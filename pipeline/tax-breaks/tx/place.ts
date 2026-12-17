@@ -11,9 +11,11 @@ import type {
   TaxBreakTable,
 } from "../../../schema/tax-breaks.ts";
 import { sumFigures } from "../lib/cells.ts";
-import { get, pdfLayoutText, sourceOf, type TaxBreaksContext } from "../lib/fetch.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { type ReadTable, readTable, segments, YEARS } from "./layout.ts";
+import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
+import { sourceOf } from "../../lib/receipts.ts";
 
 const PAGE = "https://comptroller.texas.gov/transparency/reports/tax-exemptions-and-incidence/";
 const FILE =
@@ -163,8 +165,8 @@ export const texas: TaxBreaksPlace = {
   placeId: "48",
   name: "Texas",
   folder: "tx",
-  async build(ctx: TaxBreaksContext) {
-    const pdf = await get(
+  async build(ctx: PlaceContext) {
+    const pdf = await fetchPlaceFile(
       ctx,
       "tx",
       "tax-exemptions-and-incidence-2025.pdf",

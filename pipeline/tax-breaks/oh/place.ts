@@ -11,8 +11,10 @@ import type {
   TaxBreakTable,
 } from "../../../schema/tax-breaks.ts";
 import { scaledDollars, sumFigures } from "../lib/cells.ts";
-import { get, pdfLayoutText, sourceOf, type TaxBreaksContext } from "../lib/fetch.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
+import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
+import { sourceOf } from "../../lib/receipts.ts";
 
 const FILE =
   "https://archives.obm.ohio.gov/Files/Budget_and_Planning/Operating_Budget/Fiscal_Years_2026-2027/Tax%20Expenditure%20Report%202026-2027.pdf";
@@ -193,8 +195,8 @@ export const ohio: TaxBreaksPlace = {
   placeId: "39",
   name: "Ohio",
   folder: "oh",
-  async build(ctx: TaxBreaksContext) {
-    const pdf = await get(
+  async build(ctx: PlaceContext) {
+    const pdf = await fetchPlaceFile(
       ctx,
       "oh",
       "tax-expenditure-report-2026-2027.pdf",

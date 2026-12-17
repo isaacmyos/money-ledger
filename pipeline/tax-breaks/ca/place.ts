@@ -11,8 +11,10 @@ import type {
   TaxBreakTable,
 } from "../../../schema/tax-breaks.ts";
 import { scaledDollars, sumFigures } from "../lib/cells.ts";
-import { get, pdfLayoutText, sourceOf, type TaxBreaksContext } from "../lib/fetch.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
+import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
+import { sourceOf } from "../../lib/receipts.ts";
 
 const PAGE = "https://dof.ca.gov/forecasting/revenue-and-taxation/tax-expenditure-reports/";
 const FILE =
@@ -155,8 +157,8 @@ export const california: TaxBreaksPlace = {
   placeId: "06",
   name: "California",
   folder: "ca",
-  async build(ctx: TaxBreaksContext) {
-    const pdf = await get(
+  async build(ctx: PlaceContext) {
+    const pdf = await fetchPlaceFile(
       ctx,
       "ca",
       "2026-27-tax-expenditure-report.pdf",

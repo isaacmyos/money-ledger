@@ -10,8 +10,10 @@ import type {
   TaxBreakTable,
 } from "../../../schema/tax-breaks.ts";
 import { scaledDollars, sumFigures } from "../lib/cells.ts";
-import { get, pdfLayoutText, sourceOf, type TaxBreaksContext } from "../lib/fetch.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
+import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
+import { sourceOf } from "../../lib/receipts.ts";
 
 const PAGE = "https://www.ncdor.gov/news/reports-and-statistics/biennial-tax-expenditure-report";
 const FILE =
@@ -233,8 +235,8 @@ export const northCarolina: TaxBreaksPlace = {
   placeId: "37",
   name: "North Carolina",
   folder: "nc",
-  async build(ctx: TaxBreaksContext) {
-    const pdf = await get(
+  async build(ctx: PlaceContext) {
+    const pdf = await fetchPlaceFile(
       ctx,
       "nc",
       "biennial-tax-expenditure-report-2025.pdf",

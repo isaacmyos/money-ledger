@@ -7,21 +7,7 @@
 import { TERMS } from "../lib/terms.ts";
 import { sodaCapital } from "../lib/socrata.ts";
 import type { CapitalPlace } from "../lib/place.ts";
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
+import { MONTHS } from "../../lib/months.ts";
 
 export const newYorkCity: CapitalPlace = {
   placeId: "3651000",

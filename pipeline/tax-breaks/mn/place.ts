@@ -5,8 +5,10 @@
 // department's criteria and method come from the same statute (Minn. Stat. 270C.11) in both.
 import type { TaxBreakCell, TaxBreakRow, TaxBreakTable } from "../../../schema/tax-breaks.ts";
 import { readFirstSheet } from "../../lib/xlsx.ts";
-import { get, pdfLayoutText, sourceOf, type TaxBreaksContext } from "../lib/fetch.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
+import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
+import { sourceOf } from "../../lib/receipts.ts";
 
 const PAGE = "https://www.revenue.state.mn.us/tax-expenditure-reports";
 const LIST = "https://www.revenue.state.mn.us/sites/default/files/2026-11/2026-summary-list.xlsx";
@@ -51,15 +53,15 @@ export const minnesota: TaxBreaksPlace = {
   placeId: "27",
   name: "Minnesota",
   folder: "mn",
-  async build(ctx: TaxBreaksContext) {
-    const list = await get(
+  async build(ctx: PlaceContext) {
+    const list = await fetchPlaceFile(
       ctx,
       "mn",
       "2026-summary-list.xlsx",
       LIST,
       "2026 Tax Expenditure Summary List",
     );
-    const r24 = await get(
+    const r24 = await fetchPlaceFile(
       ctx,
       "mn",
       "2024-tax-expenditure-budget.pdf",

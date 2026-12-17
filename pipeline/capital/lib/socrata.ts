@@ -4,7 +4,10 @@
 import type { CapitalDataset, CapitalPeriod } from "../../../schema/capital.ts";
 import type { Source } from "../../../schema/types.ts";
 import { checkTotal, periodOf, type CapitalLine } from "./aggregate.ts";
-import { sodaMetadata, sodaQuery, sourceOf, toCents, type CapitalContext } from "./fetch.ts";
+import { sodaMetadata, sodaQuery } from "../../lib/soda.ts";
+import { sourceOf } from "../../lib/receipts.ts";
+import { toCents } from "../../lib/money.ts";
+import { type PlaceContext } from "../../lib/place-layer.ts";
 
 export interface SodaCapital {
   folder: string;
@@ -36,7 +39,7 @@ export interface SodaCapital {
 }
 
 export async function sodaCapital(
-  ctx: CapitalContext,
+  ctx: PlaceContext,
   s: SodaCapital,
 ): Promise<{ dataset: CapitalDataset; sources: Source[] }> {
   const meta = await sodaMetadata(ctx, s.folder, s.host, s.dataset);

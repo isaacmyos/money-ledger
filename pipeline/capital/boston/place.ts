@@ -2,16 +2,16 @@
 // its department, its total project budget and its planned spending by year, and a data
 // dictionary that defines each column. One period: the plan. Each project's total budget is
 // checked against the sum of the authorizations and grants the dictionary says it is made of.
-import { execFileSync } from "node:child_process";
-import { join } from "node:path";
 import { z } from "zod";
 import type { CapitalDataset } from "../../../schema/capital.ts";
 import { csvRecords } from "../../lib/csv.ts";
 import { checkJson, parseJsonText } from "../../lib/read-json.ts";
-import { RAW_REL_DIR, ROOT } from "../config.ts";
 import { periodOf, type CapitalLine } from "../lib/aggregate.ts";
-import { get, sourceOf, toCents } from "../lib/fetch.ts";
 import type { CapitalPlace } from "../lib/place.ts";
+import { fetchPlaceFile } from "../../lib/place-layer.ts";
+import { sourceOf } from "../../lib/receipts.ts";
+import { toCents } from "../../lib/money.ts";
+import { pdfLayoutText } from "../../lib/pdf.ts";
 
 const PACKAGE = "https://data.boston.gov/api/3/action/package_show?id=capital-budget";
 const PAGE = "https://data.boston.gov/dataset/capital-budget";
@@ -35,11 +35,6 @@ function resource(body: unknown, id: string): { url: string; modified: string } 
   const hit = checkJson(body, packageShow, PACKAGE).result.resources.find((x) => x.id === id);
   if (hit === undefined) throw new Error(`Analyze Boston: resource ${id} is gone`);
   return { url: hit.url, modified: (hit.last_modified ?? "").slice(0, 10) };
-}
-
-/** The dictionary's text, to check each quoted definition against. */
-function pdfText(rel: string): string {
-  return execFileSync("pdftotext", ["-layout", join(ROOT, rel), "-"], { encoding: "utf8" });
 }
 
 function quoted(text: string, quote: string): string {
@@ -67,25 +62,31 @@ export const boston: CapitalPlace = {
   name: "Boston",
   kind: "city",
   async build(ctx) {
-    const pkg = await get(ctx, "boston", "package.json", PACKAGE, "Capital Plan: package");
+    const pkg = await fetchPlaceFile(
+      ctx,
+      "boston",
+      "package.json",
+      PACKAGE,
+      "Capital Plan: package",
+    );
     const body = parseJsonText(pkg.bytes.toString("utf8"), PACKAGE);
     const csvRes = resource(body, CSV_ID);
     const dictRes = resource(body, DICT_ID);
-    const csv = await get(
+    const csv = await fetchPlaceFile(
       ctx,
       "boston",
       "capital-plan.csv",
       csvRes.url,
       "FY27-31 Adopted Capital Plan (CSV)",
     );
-    const dict = await get(
+    const dict = await fetchPlaceFile(
       ctx,
       "boston",
       "data-dictionary.pdf",
       dictRes.url,
       "Capital Plan data dictionary (PDF)",
     );
-    const dictText = pdfText(`${RAW_REL_DIR}/boston/data-dictionary.pdf`);
+    const dictText = pdfLayoutText(dict.path);
     const rows = csvRecords(csv.bytes.toString("utf8").replace(/^\uFEFF/, ""));
     if (rows.length < 250) throw new Error(`Only ${rows.length} projects`);
 

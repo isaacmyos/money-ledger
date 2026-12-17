@@ -5,50 +5,39 @@
 import type { CapitalDataset } from "../../../schema/capital.ts";
 import { csvRecords } from "../../lib/csv.ts";
 import { periodOf, type CapitalLine } from "../lib/aggregate.ts";
-import { get, sourceOf, toCents } from "../lib/fetch.ts";
 import type { CapitalPlace } from "../lib/place.ts";
 import { TERMS } from "../lib/terms.ts";
+import { fetchPlaceFile } from "../../lib/place-layer.ts";
+import { sourceOf } from "../../lib/receipts.ts";
+import { toCents } from "../../lib/money.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const PAGE = "https://data.sandiego.gov/datasets/cip-fy-budget/";
 const CSV = "https://seshat.datasd.org/cip_fy_budget/budget_capital_fy_datasd.csv";
 const DICTIONARY = "https://seshat.datasd.org/cip_fy_budget/capital_budget_dictionary_datasd.csv";
 const PUBLISHER = "City of San Diego, Department of Finance";
 const YEARS = 12;
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 export const sanDiego: CapitalPlace = {
   placeId: "0666000",
   name: "San Diego",
   kind: "city",
   async build(ctx) {
-    const page = await get(
+    const page = await fetchPlaceFile(
       ctx,
       "san-diego",
       "dataset.html",
       PAGE,
       "CIP Budget by fiscal year: dataset page",
     );
-    const csv = await get(
+    const csv = await fetchPlaceFile(
       ctx,
       "san-diego",
       "budget_capital_fy_datasd.csv",
       CSV,
       "CIP Budget by fiscal year (CSV)",
     );
-    const dict = await get(
+    const dict = await fetchPlaceFile(
       ctx,
       "san-diego",
       "capital_budget_dictionary_datasd.csv",

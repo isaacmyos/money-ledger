@@ -7,19 +7,17 @@
 //
 //   npx tsx pipeline/contracts/record.ts           # rewrite both
 //   npx tsx pipeline/contracts/record.ts --check   # fail if either is out of step
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import prettier from "prettier";
-import { GAP_REASON_LABELS, orderGaps, validateGapsFile, type Gap } from "../../schema/gaps.ts";
+import { GAP_REASON_LABELS, type Gap } from "../../schema/gaps.ts";
 import { inventoryFileSchema, inventoryPlaceId } from "../../schema/inventory.ts";
 import { readPlaces } from "../flows/places.ts";
-import { formatJson } from "../lib/json.ts";
 import { checkJson, parseJsonText } from "../lib/read-json.ts";
-import { ROOT } from "./config.ts";
 import { searchOnlyText, TRIAGE, TRIAGE_DATE, type ContractsTriage } from "./triage.ts";
+import { GAPS_FILE, gapsWithDataset } from "../lib/gaps-file.ts";
+import { checkOnly, writeGenerated } from "../lib/generated.ts";
+import { INVENTORY_DIR, inventoryWithItem } from "../lib/inventory-file.ts";
 
-const INVENTORY = join(ROOT, "data", "inventory");
-const GAPS = join(ROOT, "data", "gaps.json");
 const MARK = `Triage ${TRIAGE_DATE} (pipeline/contracts/triage.ts):`;
 
 const placeNames = new Map(
@@ -41,28 +39,27 @@ function note(t: ContractsTriage): string {
  * (the inventory's convention: a route with a reader-facing reason is one no pipeline reads).
  */
 export async function inventoryText(text: string, where: string): Promise<string> {
-  const json = parseJsonText(text, where) as { items: { contracts: Record<string, unknown> } };
-  const file = checkJson(json, inventoryFileSchema, where);
-  const id = inventoryPlaceId(file);
+  const id = inventoryPlaceId(checkJson(parseJsonText(text, where), inventoryFileSchema, where));
   const t = TRIAGE.find((x) => x.placeId === id);
   const gap = contractGaps().find((g) => g.placeId === id);
   if (t === undefined && gap === undefined) return text;
-  const item = json.items.contracts;
-  if (t !== undefined) {
-    const before = typeof item.notes === "string" ? item.notes : "";
-    const kept = before.includes(MARK)
-      ? before.slice(0, before.indexOf(MARK)).trim()
-      : before.trim();
-    item.notes = kept === "" ? note(t) : `${kept} ${note(t)}`;
-  }
-  delete item.blocked;
-  delete item.blockedReason;
-  if (gap !== undefined) {
-    item.blocked = true;
-    item.blockedReason = `${t?.verdict === "refused" ? t.robots : GAP_REASON_LABELS[gap.reason]} (contracts, checked ${gap.checked})`;
-  }
-  checkJson(json, inventoryFileSchema, where);
-  return formatJson(json);
+  return inventoryWithItem(text, where, "contracts", (item = {}) => {
+    const { blocked: _blocked, blockedReason: _reason, ...next } = item;
+    if (t !== undefined) {
+      const before = typeof next.notes === "string" ? next.notes : "";
+      const kept = before.includes(MARK)
+        ? before.slice(0, before.indexOf(MARK)).trim()
+        : before.trim();
+      next.notes = kept === "" ? note(t) : `${kept} ${note(t)}`;
+    }
+    if (gap === undefined) return next;
+    const reason = t?.verdict === "refused" ? t.robots : GAP_REASON_LABELS[gap.reason];
+    return {
+      ...next,
+      blocked: true,
+      blockedReason: `${reason} (contracts, checked ${gap.checked})`,
+    };
+  });
 }
 
 let gapCache: Gap[] | undefined;
@@ -71,10 +68,10 @@ let gapCache: Gap[] | undefined;
 export function contractGaps(): Gap[] {
   if (gapCache !== undefined) return gapCache;
   const out: Gap[] = [];
-  for (const f of readdirSync(INVENTORY)
+  for (const f of readdirSync(INVENTORY_DIR)
     .filter((n) => n.endsWith(".json"))
     .sort()) {
-    const path = join(INVENTORY, f);
+    const path = join(INVENTORY_DIR, f);
     const inv = checkJson(
       parseJsonText(readFileSync(path, "utf8"), path),
       inventoryFileSchema,
@@ -111,35 +108,16 @@ export function contractGaps(): Gap[] {
   return out;
 }
 
-export async function gapsText(text: string): Promise<string> {
-  const current = validateGapsFile(parseJsonText(text, GAPS));
-  const next = validateGapsFile({
-    about: current.about,
-    gaps: orderGaps([...current.gaps.filter((g) => g.dataset !== "contracts"), ...contractGaps()]),
-  });
-  // The same formatting as the other gaps writers (pipeline/local/gaps.ts, pipeline/payroll/gaps.ts).
-  return prettier.format(JSON.stringify(next, null, 2), { parser: "json", filepath: GAPS });
-}
+export const gapsText = (text: string): Promise<string> =>
+  gapsWithDataset(text, "contracts", contractGaps());
 
 async function main(): Promise<void> {
-  const check = process.argv.includes("--check");
-  const stale: string[] = [];
-  const write = (path: string, before: string, after: string) => {
-    if (before === after) return;
-    if (check) stale.push(path);
-    else writeFileSync(path, after);
-  };
-  for (const f of readdirSync(INVENTORY).filter((n) => n.endsWith(".json"))) {
-    const path = join(INVENTORY, f);
-    const before = readFileSync(path, "utf8");
-    write(path, before, await inventoryText(before, path));
+  const check = checkOnly();
+  for (const f of readdirSync(INVENTORY_DIR).filter((n) => n.endsWith(".json"))) {
+    const path = join(INVENTORY_DIR, f);
+    writeGenerated(path, await inventoryText(readFileSync(path, "utf8"), path), check);
   }
-  const before = readFileSync(GAPS, "utf8");
-  write(GAPS, before, await gapsText(before));
-  if (stale.length > 0) {
-    console.error(`Out of step; run npx tsx pipeline/contracts/record.ts:\n${stale.join("\n")}`);
-    process.exit(1);
-  }
+  writeGenerated(GAPS_FILE, await gapsText(readFileSync(GAPS_FILE, "utf8")), check);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();

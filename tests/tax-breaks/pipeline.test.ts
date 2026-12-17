@@ -39,6 +39,8 @@ describe.each(TAX_BREAK_PLACES.map((p) => [p.name, p] as const))("%s", (_, place
     "rebuilds offline equal to the committed file",
     async () => {
       const ctx = {
+        repoRoot: ROOT,
+        rawDir: "data/raw/tax-breaks",
         manifest: readManifest(MANIFEST, "tax-breaks"),
         today: "2026-12-17",
         offline: true,

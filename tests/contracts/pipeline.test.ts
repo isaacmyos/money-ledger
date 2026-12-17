@@ -7,7 +7,7 @@ import { validateContractsFile } from "../../schema/contracts.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { periodsOf, vendorKind, type ContractRow } from "../../pipeline/contracts/lib/aggregate.ts";
 import { checkTotals, totalsOf } from "../../pipeline/contracts/lib/build.ts";
-import { toCents } from "../../pipeline/contracts/lib/fetch.ts";
+import { toCents } from "../../pipeline/lib/money.ts";
 import { CONTRACT_PLACES } from "../../pipeline/contracts/places.ts";
 import { reportTotals, sourceRows } from "../../pipeline/contracts/louisiana/place.ts";
 import { contractRows } from "../../pipeline/contracts/austin/place.ts";
@@ -193,6 +193,8 @@ describe("every place rebuilt from the cached answers", () => {
     "%s equals its committed file",
     async (_name, place) => {
       const ctx = {
+        repoRoot: ROOT,
+        rawDir: "data/raw/contracts",
         manifest: readManifest(MANIFEST, "contracts"),
         today: "2026-12-17",
         offline: true,

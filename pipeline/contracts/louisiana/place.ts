@@ -11,9 +11,11 @@ import { readZip } from "../../lib/zip.ts";
 import { readFirstSheet, type SheetRow } from "../../lib/xlsx.ts";
 import type { ContractRow } from "../lib/aggregate.ts";
 import { buildDataset, checkTotals, totalsOf } from "../lib/build.ts";
-import { getBytes, toCents } from "../lib/fetch.ts";
 import type { ContractsPlace } from "../lib/place.ts";
 import { TERMS } from "../lib/terms.ts";
+import { fetchPlaceFile } from "../../lib/place-layer.ts";
+import { toCents } from "../../lib/money.ts";
+import { type Fetched } from "../../lib/fetch/index.ts";
 
 const BASE = "https://checkbook.la.gov/Reports";
 /** The fiscal years whose source data adds up to the annual report (fiscal 2020's doesn't). */
@@ -76,7 +78,10 @@ export function sourceRows(
     if ([...r.cells.values()].some((v) => v.trim() === "Sum:")) {
       return {
         rows,
-        sum: { cents: toCents(r.cells.get(c.amount)), count: Number(r.cells.get(c.count)) },
+        sum: {
+          cents: toCents(r.cells.get(c.amount)),
+          count: Number(r.cells.get(c.count)),
+        },
       };
     }
     if (!r.cells.has("A") && !r.cells.has("B"))
@@ -111,16 +116,16 @@ export const louisiana: ContractsPlace = {
   build: async (ctx) => {
     const rows: ContractRow[] = [];
     const checked: string[] = [];
-    let last: Awaited<ReturnType<typeof getBytes>> | undefined;
+    let last: Fetched | undefined;
     for (const fy of LA_YEARS) {
-      const book = await getBytes(
+      const book = await fetchPlaceFile(
         ctx,
         "louisiana",
         `FY${fy}AnnualReportSourceData.xlsx`,
         sourceUrl(fy),
         `Act 589 annual report source data, fiscal year ${fy}`,
       );
-      const report = await getBytes(
+      const report = await fetchPlaceFile(
         ctx,
         "louisiana",
         `AnnualReport${fy}.pdf`,

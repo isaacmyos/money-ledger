@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { checkTotal, periodOf, type CapitalLine } from "../../pipeline/capital/lib/aggregate.ts";
-import { toCents } from "../../pipeline/capital/lib/fetch.ts";
+import { toCents } from "../../pipeline/lib/money.ts";
 import { CAPITAL_PLACES } from "../../pipeline/capital/places.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { validateCapitalFile } from "../../schema/capital.ts";
@@ -62,12 +62,15 @@ describe.each(CAPITAL_PLACES.map((p) => [p.name, p] as const))("%s", (_, place) 
     "4805000": "austin",
     "0446000": "mesa",
     "3651000": "nyc",
+    "4055000": "oklahoma-city",
   }[place.placeId];
   const cached = folder !== undefined && existsSync(join(ROOT, "data", "raw", "capital", folder));
   it.skipIf(!cached)(
     "rebuilds offline equal to the committed file",
     async () => {
       const ctx = {
+        repoRoot: ROOT,
+        rawDir: "data/raw/capital",
         manifest: readManifest(MANIFEST, "capital"),
         today: "2026-12-17",
         offline: true,

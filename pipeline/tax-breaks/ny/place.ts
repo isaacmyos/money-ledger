@@ -11,8 +11,9 @@ import type {
   TaxBreakTable,
 } from "../../../schema/tax-breaks.ts";
 import { cellOf, sumFigures } from "../lib/cells.ts";
-import { get, sourceOf, type TaxBreaksContext } from "../lib/fetch.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
+import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
+import { sourceOf } from "../../lib/receipts.ts";
 
 const BASE = "https://www.tax.ny.gov/data/stats/ter/fiscal-year27/";
 const PUBLISHER = "New York State Department of Taxation and Finance and Division of the Budget";
@@ -304,15 +305,15 @@ export const newYork: TaxBreaksPlace = {
   placeId: "36",
   name: "New York",
   folder: "ny",
-  async build(ctx: TaxBreaksContext) {
-    const index = await get(
+  async build(ctx: PlaceContext) {
+    const index = await fetchPlaceFile(
       ctx,
       "ny",
       "index.htm",
       BASE,
       "Tax expenditure report, fiscal year 2027: contents",
     );
-    const use = await get(
+    const use = await fetchPlaceFile(
       ctx,
       "ny",
       "use-of-this-report.htm",
@@ -327,7 +328,7 @@ export const newYork: TaxBreaksPlace = {
     const checks: TaxBreakCheck[] = [];
     const fetched = [index, use];
     for (const p of PAGES) {
-      const f = await get(
+      const f = await fetchPlaceFile(
         ctx,
         "ny",
         `${p.page}.htm`,

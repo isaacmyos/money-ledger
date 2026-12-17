@@ -8,7 +8,10 @@ import type { CapitalDataset } from "../../../schema/capital.ts";
 import type { Source } from "../../../schema/types.ts";
 import { checkJson, parseJsonText } from "../../lib/read-json.ts";
 import { checkTotal, periodOf, type CapitalLine } from "./aggregate.ts";
-import { get, sourceOf, toCents, type CapitalContext, type Fetched } from "./fetch.ts";
+import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
+import { sourceOf } from "../../lib/receipts.ts";
+import { toCents } from "../../lib/money.ts";
+import { type Fetched } from "../../lib/fetch/index.ts";
 
 export interface ArcgisCapital {
   folder: string;
@@ -55,14 +58,14 @@ const plain = (html: string): string =>
     .replace(/\s+/g, " ");
 
 export async function arcgisCapital(
-  ctx: CapitalContext,
+  ctx: PlaceContext,
   s: ArcgisCapital,
 ): Promise<{ dataset: CapitalDataset; sources: Source[] }> {
   const json = <T>(f: Fetched, shape: z.ZodType<T>, url: string): T =>
     checkJson(parseJsonText(f.bytes.toString("utf8"), url), shape, url);
   const layerUrl = `${s.layer}?f=json`;
   const layer = json(
-    await get(
+    await fetchPlaceFile(
       ctx,
       s.folder,
       "layer.json",
@@ -75,7 +78,7 @@ export async function arcgisCapital(
   const asOf = new Date(layer.editingInfo.dataLastEditDate).toISOString().slice(0, 10);
   const itemUrl = `https://www.arcgis.com/sharing/rest/content/items/${s.item}?f=json`;
   const item = json(
-    await get(
+    await fetchPlaceFile(
       ctx,
       s.folder,
       "item.json",
@@ -99,7 +102,7 @@ export async function arcgisCapital(
     groupByFieldsForStatistics: group,
     orderByFields: group,
   });
-  const linesFile = await get(
+  const linesFile = await fetchPlaceFile(
     ctx,
     s.folder,
     "lines.json",
@@ -110,7 +113,13 @@ export async function arcgisCapital(
   if (lines.exceededTransferLimit === true) throw new Error(`${linesUrl}: the answer was cut off`);
   const totalUrl = query({ where: s.where, outStatistics: stats(s.amount) });
   const total = json(
-    await get(ctx, s.folder, "total.json", totalUrl, `${s.words.name}: the sum over the same rows`),
+    await fetchPlaceFile(
+      ctx,
+      s.folder,
+      "total.json",
+      totalUrl,
+      `${s.words.name}: the sum over the same rows`,
+    ),
     statsShape,
     totalUrl,
   );
@@ -136,7 +145,7 @@ export async function arcgisCapital(
   for (const [k, l] of s.leftOut.entries()) {
     const url = query({ where: l.where, returnCountOnly: "true" });
     const n = json(
-      await get(
+      await fetchPlaceFile(
         ctx,
         s.folder,
         `left-out-${k + 1}.json`,

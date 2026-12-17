@@ -5,13 +5,14 @@
 // so the list is one period, named by the date the City last changed the data. The dataset has
 // no department field.
 import { z } from "zod";
-import { arcgisLayer } from "../../lib/arcgis.ts";
+import { arcgisAllRows, arcgisLayer, arcgisStats } from "../../lib/arcgis.ts";
 import { checkJson, parseJsonText } from "../../lib/read-json.ts";
 import type { ContractRow } from "../lib/aggregate.ts";
 import { buildDataset, checkTotals, totalsOf } from "../lib/build.ts";
-import { arcgisAllRows, arcgisStats, get, toCents } from "../lib/fetch.ts";
 import type { ContractsPlace } from "../lib/place.ts";
 import { TERMS } from "../lib/terms.ts";
+import { fetchPlaceFile } from "../../lib/place-layer.ts";
+import { toCents } from "../../lib/money.ts";
 
 const LAYER =
   "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0";
@@ -36,9 +37,15 @@ export const detroit: ContractsPlace = {
   name: "Detroit",
   kind: "city",
   build: async (ctx) => {
-    const l = await get(ctx, "detroit", "layer.json", `${LAYER}?f=json`, "The layer's description");
-    const edited = checkJson(parseJsonText(l.text, LAYER), arcgisLayer, LAYER).editingInfo
-      ?.dataLastEditDate;
+    const l = await fetchPlaceFile(
+      ctx,
+      "detroit",
+      "layer.json",
+      `${LAYER}?f=json`,
+      "The layer's description",
+    );
+    const edited = checkJson(parseJsonText(l.bytes.toString("utf8"), LAYER), arcgisLayer, LAYER)
+      .editingInfo?.dataLastEditDate;
     if (edited === undefined) throw new Error(`${LAYER}: no date of the last change`);
     const asOf = new Date(edited).toISOString().slice(0, 10);
     const all = await arcgisAllRows(

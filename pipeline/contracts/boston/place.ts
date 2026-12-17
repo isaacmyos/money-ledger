@@ -8,9 +8,11 @@ import { z } from "zod";
 import { checkJson, parseJsonText } from "../../lib/read-json.ts";
 import type { ContractRow } from "../lib/aggregate.ts";
 import { buildDataset, checkTotals, totalsOf } from "../lib/build.ts";
-import { ckanRecords, get, toCents } from "../lib/fetch.ts";
 import type { ContractsPlace } from "../lib/place.ts";
 import { TERMS } from "../lib/terms.ts";
+import { ckanRecords } from "../../lib/ckan.ts";
+import { fetchPlaceFile } from "../../lib/place-layer.ts";
+import { toCents } from "../../lib/money.ts";
 
 const API = "https://data.boston.gov/api/3/action";
 const PACKAGE = "city-of-boston-contract-award";
@@ -53,16 +55,18 @@ export const boston: ContractsPlace = {
   name: "Boston",
   kind: "city",
   build: async (ctx) => {
-    const p = await get(
+    const p = await fetchPlaceFile(
       ctx,
       "boston",
       "package.json",
       `${API}/package_show?id=${PACKAGE}`,
       "Contract Awards: the dataset's record",
     );
-    const res = checkJson(parseJsonText(p.text, PACKAGE), pkg, PACKAGE).result.resources.find(
-      (r) => r.id === RESOURCE,
-    );
+    const res = checkJson(
+      parseJsonText(p.bytes.toString("utf8"), PACKAGE),
+      pkg,
+      PACKAGE,
+    ).result.resources.find((r) => r.id === RESOURCE);
     if (res?.last_modified == null) throw new Error(`${PACKAGE}: no date for ${RESOURCE}`);
     const grouped = await ckanRecords(
       ctx,

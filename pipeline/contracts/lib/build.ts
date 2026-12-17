@@ -5,8 +5,8 @@ import type { ContractDataset } from "../../../schema/contracts.ts";
 import type { Source } from "../../../schema/types.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { leftOutNotes, periodsOf, type ContractRow } from "./aggregate.ts";
-import { sourceOf } from "./fetch.ts";
 import { activeLabel, dateWords, yearComplete, yearLabel, yearOf } from "./years.ts";
+import { sourceOf } from "../../lib/receipts.ts";
 
 /** What a dataset is, in the file's words (schema/contracts.ts). */
 export type DatasetWords = Omit<ContractDataset, "periods" | "asOf" | "sourceIds" | "notes"> & {

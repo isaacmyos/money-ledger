@@ -9,8 +9,10 @@ import {
   type BuiltDataset,
   type DatasetWords,
 } from "./build.ts";
-import { sodaMetadata, sodaQuery, toCents, type ContractsContext } from "./fetch.ts";
 import { yearOf } from "./years.ts";
+import { sodaMetadata, sodaQuery } from "../../lib/soda.ts";
+import { toCents } from "../../lib/money.ts";
+import { type PlaceContext } from "../../lib/place-layer.ts";
 
 export interface SodaSpec {
   /** The place's raw folder under data/raw/contracts/. */
@@ -77,7 +79,7 @@ function rowYear(r: Record<string, string>, startMonth: number): number | null {
   return yearOf(`${y}-${String(m).padStart(2, "0")}-01`, startMonth);
 }
 
-export async function sodaDataset(ctx: ContractsContext, s: SodaSpec): Promise<BuiltDataset> {
+export async function sodaDataset(ctx: PlaceContext, s: SodaSpec): Promise<BuiltDataset> {
   const meta = await sodaMetadata(ctx, s.folder, s.host, s.dataset);
   const label = `${s.words.name}: summed by year, agency, vendor and ${s.method === null ? "nothing else" : "method"}`;
   const grouped = await sodaQuery(

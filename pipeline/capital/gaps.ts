@@ -6,6 +6,7 @@
 //   npx tsx pipeline/capital/gaps.ts --check   # fail if data/gaps.json is out of step
 import type { Gap } from "../../schema/gaps.ts";
 import { writeDatasetGaps } from "../lib/gaps-file.ts";
+import { checkOnly } from "../lib/generated.ts";
 
 const CHECKED = "2026-12-17";
 
@@ -145,4 +146,4 @@ export const CAPITAL_GAPS: readonly Gap[] = [
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`)
-  await writeDatasetGaps("capital", CAPITAL_GAPS, process.argv.includes("--check"));
+  await writeDatasetGaps("capital", CAPITAL_GAPS, checkOnly());

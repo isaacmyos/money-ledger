@@ -13,8 +13,10 @@ import type {
 } from "../../../schema/tax-breaks.ts";
 import { parseJsonText } from "../../lib/read-json.ts";
 import { scaledDollars, sumFigures } from "../lib/cells.ts";
-import { type Fetched, get, sourceOf, type TaxBreaksContext } from "../lib/fetch.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
+import { type Fetched } from "../../lib/fetch/index.ts";
+import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
+import { sourceOf } from "../../lib/receipts.ts";
 
 const SITE = "https://budget.digital.mass.gov/govbudget/fy27";
 const PAGE = `${SITE}/tax-expenditure-budget/`;
@@ -138,10 +140,10 @@ export const massachusetts: TaxBreaksPlace = {
   placeId: "25",
   name: "Massachusetts",
   folder: "ma",
-  async build(ctx: TaxBreaksContext) {
+  async build(ctx: PlaceContext) {
     const files: Fetched[] = [];
     const fetchPage = async <T>(path: string, name: string): Promise<T> => {
-      const f = await get(
+      const f = await fetchPlaceFile(
         ctx,
         "ma",
         `${name}.json`,

@@ -6,6 +6,7 @@
 //   npx tsx pipeline/tax-breaks/gaps.ts --check   # fail if data/gaps.json is out of step
 import type { Gap } from "../../schema/gaps.ts";
 import { writeDatasetGaps } from "../lib/gaps-file.ts";
+import { checkOnly } from "../lib/generated.ts";
 
 const CHECKED = "2026-12-17";
 
@@ -140,4 +141,4 @@ export const TAX_BREAK_GAPS: readonly Gap[] = [
 ];
 
 if (import.meta.url === `file://${process.argv[1]}`)
-  await writeDatasetGaps("tax_breaks", TAX_BREAK_GAPS, process.argv.includes("--check"));
+  await writeDatasetGaps("tax_breaks", TAX_BREAK_GAPS, checkOnly());

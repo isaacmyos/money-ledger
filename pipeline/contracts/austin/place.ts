@@ -10,9 +10,10 @@ import { z } from "zod";
 import { checkJson } from "../../lib/read-json.ts";
 import type { ContractRow } from "../lib/aggregate.ts";
 import { buildDataset, checkTotals, totalsOf } from "../lib/build.ts";
-import { sodaMetadata, sodaQuery, toCents } from "../lib/fetch.ts";
 import type { ContractsPlace } from "../lib/place.ts";
 import { TERMS } from "../lib/terms.ts";
+import { sodaMetadata, sodaQuery } from "../../lib/soda.ts";
+import { toCents } from "../../lib/money.ts";
 
 const HOST = "https://data.austintexas.gov";
 const DATASET = "84ih-p28j";

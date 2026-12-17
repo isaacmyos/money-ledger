@@ -8,10 +8,12 @@
 import { csvRecords } from "../../lib/csv.ts";
 import type { ContractRow } from "../lib/aggregate.ts";
 import { buildDataset } from "../lib/build.ts";
-import { get, getBytes, toCents } from "../lib/fetch.ts";
 import type { ContractsPlace } from "../lib/place.ts";
 import { TERMS } from "../lib/terms.ts";
 import { yearOf } from "../lib/years.ts";
+import { fetchPlaceFile } from "../../lib/place-layer.ts";
+import { toCents } from "../../lib/money.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const PAGE = "https://data.sandiego.gov/datasets/goods-and-services-contract-spend/";
 const CSV =
@@ -19,12 +21,12 @@ const CSV =
 const DICTIONARY =
   "https://seshat.datasd.org/purchasing_contracting/goods_and_services_contract_spend_dictionary_datasd.csv";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const ABBREVIATIONS = MONTHS.map((m) => m.slice(0, 3));
 
 /** The page's "Updated Dec 15, 2026" as an ISO date. */
 export function updatedDate(html: string): string {
   const m = /Updated (\w{3}) (\d{1,2}), (\d{4})/.exec(html);
-  const month = m === null ? -1 : MONTHS.indexOf(m[1]!);
+  const month = m === null ? -1 : ABBREVIATIONS.indexOf(m[1]!);
   if (m === null || month < 0) throw new Error(`${PAGE}: no "Updated" date`);
   return `${m[3]}-${String(month + 1).padStart(2, "0")}-${m[2]!.padStart(2, "0")}`;
 }
@@ -57,11 +59,17 @@ export const sanDiego: ContractsPlace = {
   name: "San Diego",
   kind: "city",
   build: async (ctx) => {
-    const page = await get(ctx, "san-diego", "page.html", PAGE, "The dataset's page");
-    const dict = await get(ctx, "san-diego", "dictionary.csv", DICTIONARY, "The data dictionary");
-    if (!/total_contract_value[^\n]*Total value of the contract/.test(dict.text))
+    const page = await fetchPlaceFile(ctx, "san-diego", "page.html", PAGE, "The dataset's page");
+    const dict = await fetchPlaceFile(
+      ctx,
+      "san-diego",
+      "dictionary.csv",
+      DICTIONARY,
+      "The data dictionary",
+    );
+    if (!/total_contract_value[^\n]*Total value of the contract/.test(dict.bytes.toString("utf8")))
       throw new Error("San Diego's data dictionary no longer defines total_contract_value");
-    const file = await getBytes(
+    const file = await fetchPlaceFile(
       ctx,
       "san-diego",
       "contracts.csv",
@@ -72,7 +80,7 @@ export const sanDiego: ContractsPlace = {
     return [
       buildDataset({
         rows,
-        asOf: updatedDate(page.text),
+        asOf: updatedDate(page.bytes.toString("utf8")),
         startMonth: 7,
         rowWord: "contracts",
         words: {

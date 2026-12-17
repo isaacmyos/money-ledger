@@ -27,7 +27,7 @@ Vendors are named only when the name reads as an organization to the checkbook l
 
 ## How each source is read
 
-All downloads go through the shared helpers (`pipeline/lib/download.ts`'s `fetchRaw`: the robots.txt guard with groups naming Claude's agents, the honest User-Agent, sha256 in `data/raw-manifests/contracts.json`, `--offline` from `data/raw/contracts/`). Sums are made on the publisher's server where it can, and checked against the publisher's own totals by year: counts exactly, money to the dollar, or the run stops (`checkTotals` in `pipeline/contracts/lib/build.ts`).
+All downloads go through the shared fetch client (`pipeline/lib/fetch/`: the robots.txt guard with groups naming Claude's agents, the honest User-Agent, sha256 in `data/raw-manifests/contracts.json`, `--offline` or `ML_FETCH_MODE` from `data/raw/contracts/`), and the run is the shared place-layer runner (`pipeline/lib/place-layer.ts`). Sums are made on the publisher's server where it can, and checked against the publisher's own totals by year: counts exactly, money to the dollar, or the run stops (`checkTotals` in `pipeline/contracts/lib/build.ts`).
 
 - **Socrata** (`pipeline/contracts/lib/socrata.ts`): one SoQL query summed by year (and month, for a fiscal year counted from a date), agency, vendor and method, and a second by year alone; the dataset's metadata gives its last change. Where the groups by all four would be too many, the methods come from a query of their own (New Jersey), whose years must equal the main query's within a dollar.
 - **CKAN** (Boston): two `datastore_search_sql` queries, grouped and by year.
