@@ -105,7 +105,7 @@ function everyRow(c: Context, kind: "spending" | "revenue"): string {
     !estimated(c.latest) &&
     !understated(first, kind) &&
     !understated(c.latest, kind);
-  // A real zero is named once under the table, never listed as "$0" (review M4).
+  // A real zero is named once under the table, never listed as "$0".
   const isZero = (e: { part: Part }) =>
     e.part.amount.kind === "value" && e.part.amount.amount === 0;
   const zeros = latest.filter(isZero).map((e) => e.part.label);

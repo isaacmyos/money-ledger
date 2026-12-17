@@ -1,4 +1,4 @@
-// Names a checkbook's source cut off at a fixed width (polish pass, December 2026). Minnesota's
+// Names a checkbook's source cut off at a fixed width. Minnesota's
 // export keeps 30 characters of an agency's name ("Council for MN of African Heri"), Missouri's
 // and New Jersey's 30 of a payee's, Delaware's 40. Shown as the source has them, the last word
 // reads as a typo; the page adds an ellipsis and says the source shortened it.

@@ -100,7 +100,7 @@ function map(data: SiteData): string {
   if (known.length === 0) return "";
   const groups = buckets(known, 5);
   // The map's receipts, as the totals above it have: one Census table and one population table
-  // serve all 51 values (review I11).
+  // serve all 51 values.
   const sample = list
     .flatMap((s) => series(s, "state_and_local").filter((r) => r.fiscalYear === year))
     .find((r) => r.spending.total.kind === "value");

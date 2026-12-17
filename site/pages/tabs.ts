@@ -102,7 +102,7 @@ function computeTabs(data: SiteData, file: PlaceFile, scope: Scope): Tab[] {
       path ?? (key === "overview" ? (scoped ? base : slug) : `${scoped ? base : slug}/${key}`);
     tabs.push({ key, label, path: at, scoped });
   };
-  // One order for every government, federal included (polish pass, December 2026): what came in
+  // One order for every government, federal included: what came in
   // and went out by Census's count, then this year's plan (the federal "This year so far" sits
   // here too), who was paid, who does the work, what is owed, federal money, the auditors, then
   // the state's own pages and Sources. Short labels, so a state's twelve tabs fit at 1280px.

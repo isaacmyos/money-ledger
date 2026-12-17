@@ -22,7 +22,7 @@ const MINI_H = 6;
 /**
  * A category's share of points as a short bar with its number beside it, so the value never
  * depends on the bar alone. With fewer than half of the group's criteria checked, no share is
- * shown, only how many were checked: "0" from 1 of 3 would read as a total failure (review I3).
+ * shown, only how many were checked: "0" from 1 of 3 would read as a total failure.
  * A partly checked group says how much: "2 of 3".
  */
 export function miniBar(

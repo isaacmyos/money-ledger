@@ -105,7 +105,7 @@ function item(
   const unknown = e.value === "unknown";
   const volcker = isVolcker(e);
   // When the note already has our own check of the state's pages, the line under it says whose the
-  // answer is rather than that we haven't checked (review states-c 4).
+  // answer is rather than that we haven't checked.
   const ownCheck = e.ownCheck !== undefined;
   const own =
     e.ownCheck === undefined
@@ -139,7 +139,7 @@ function item(
     ? `<span class="tr-item-points">${esc(pointsWords(points))}</span>`
     : "";
   // A Volcker value is from fiscal 2019 whatever day we read it, so it carries its report, not a
-  // check date that would read as if it were checked today (review M9).
+  // check date that would read as if it were checked today.
   // An unanswered criterion with nothing to link was not checked, so it carries no check date.
   const when = volcker
     ? "<span>From the Volcker Alliance's 2021 report (fiscal 2019)</span>"

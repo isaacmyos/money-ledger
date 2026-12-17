@@ -131,7 +131,7 @@ function auditSection(
   const period = auditPeriod(audit);
   const t = termsFor(`af-${audit.reportId}`);
   // FAC may serve only a revised filing; then the date it shows isn't when the audit was first
-  // filed (review states-a, Alaska's fiscal 2024 audit).
+  // filed.
   const refiled = refiledVersion(data, place, audit);
   const accepted =
     refiled === undefined
@@ -205,8 +205,8 @@ function intro(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
   const name = possessiveName(place.place.name)
     .replace(/ /g, NBSP)
     .replace(/^the\u00a0/, "the ");
-  // The answer on the first screen, before the filters and the long list (reviews states-c 30,
-  // cities-a P17, cities-b): "26 findings in fiscal 2025, 9 of them material weaknesses; …".
+  // The answer on the first screen, before the filters and the long list: "26 findings in
+  // fiscal 2025, 9 of them material weaknesses; …".
   const counts = file.audits
     .map((a) => {
       const c = a.counts;
@@ -261,7 +261,7 @@ export function renderFindingsPlace(data: SiteData, place: PlaceFile, file: Plac
   const names = programNames(file.audits);
   const audits = file.audits.map((a) => auditSection(data, place, file, a, names)).join("\n");
   // The findings come first, so the first screen answers what auditors found; what a single
-  // audit covers follows them (reviews states-c 30, cities-a P17).
+  // audit covers follows them.
   const deep = deepLinkFor(place.place.id);
   const deeper =
     deep?.findings === undefined

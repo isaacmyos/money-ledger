@@ -79,7 +79,7 @@ export interface CityFlows {
 /**
  * An amount in the awards detail. A negative total is a net figure (cancellations and returns
  * larger than new awards), and says so; the city government's row with no award matched says
- * that instead of "$0", which would read as a counted zero (review I5).
+ * that instead of "$0", which would read as a counted zero.
  */
 function awardAmount(amount: number, noneFound: boolean): string {
   if (amount < 0) return `${money(amount, { style: "exact" })} (net)`;
@@ -184,7 +184,7 @@ export function relevant(scope: Scope, source: RevenueSource, amount: Amount): b
 const PASS_THROUGH =
   /^Corporate income tax from fiscal (\d{4}) likely includes .*pass-through entity tax/;
 
-/** A short line for the corporate income tax row, pointing to the full note (QA states-b 1). */
+/** A short line for the corporate income tax row, pointing to the full note. */
 function passThroughLine(record: FinanceRecord): string | undefined {
   const year = record.notes.map((n) => PASS_THROUGH.exec(n)?.[1]).find((y) => y !== undefined);
   return year === undefined
@@ -279,10 +279,10 @@ export function sentence(c: Context): string {
   const spent = c.latest.spending.total;
   const who = capitalFirst(c.who);
   if (spent.kind !== "value") return `${who} hasn't reported its ${c.fy} spending.`;
-  // A figure Census estimated is said to be its estimate in the headline itself (review B2).
+  // A figure Census estimated is said to be its estimate in the headline itself.
   if (estimated(c.latest))
     return `Census estimates ${c.who} spent ${money(spent.amount, { words: true })} in ${c.fy}.`;
-  // And a total known to be short is said to be Census's count (review I1).
+  // And a total known to be short is said to be Census's count.
   if (understated(c.latest, "spending"))
     return `Census counts ${money(spent.amount, { words: true })} of spending by ${c.who} in ${c.fy}.`;
   return `${who} spent ${money(spent.amount, { words: true })} in ${c.fy}.`;
@@ -303,7 +303,7 @@ export function estimateNotice(c: Context): string | undefined {
 }
 
 /**
- * Next to the headline when Census is known to leave out part of the record (review I1): the same
+ * Next to the headline when Census is known to leave out part of the record: the same
  * place and weight as the estimate notice, with what Census counts and what the audit shows.
  */
 /** A note on a large one-year change in one of Census's figures ("falls from $101.4 million"). */
@@ -313,7 +313,7 @@ const JUMP =
 /**
  * Next to the headline when a note on the latest year explains a large one-year change in
  * spending or revenue (Bridgeport's police, Nashville's property tax): the change lines and the
- * lede rest on those figures, so the first screen points to the note (QA cities-a I5, cities-b).
+ * lede rest on those figures, so the first screen points to the note.
  */
 export function jumpNotice(c: Context): string | undefined {
   const year = `fiscal ${c.latest.fiscalYear}`;
@@ -422,8 +422,8 @@ export function changeFrom(
 ): Comparison | null {
   if (current === null || previous === null || c.previous === undefined) return null;
   // A change to or from a year Census mostly estimated is the estimate's doing as much as the
-  // city's, so no page leads with one (review B2); the same for a year Census is known to
-  // understate (review I1).
+  // city's, so no page leads with one; the same for a year Census is known to
+  // understate.
   if (estimated(c.latest) || estimated(c.previous)) return null;
   // A total Census is known to understate changes by what it leaves out. Spending's and revenue's
   // understatements also mute each other (one measure's gap moves the other's balance), but a debt
@@ -475,7 +475,7 @@ const keep = (text: string): string => text.replace(/ /g, NBSP);
 /**
  * The period in the line over the headline. State and local figures mix the state's fiscal year
  * with local governments' years, which Census takes when they end between July 1 of the year
- * before and June 30 (review states-b pattern 9).
+ * before and June 30.
  */
 export function periodWords(c: Context): string {
   const year = c.latest.fiscalYear;
@@ -748,7 +748,7 @@ function yearNotesOf(r: FinanceRecord): YearNote[] | undefined {
  * The notes on earlier years that explain a chart's line: conduit debt leaving Census's count in
  * 2022, COVID-19 relief, a figure Census revised or is known to understate. The latest year's
  * notes are in "About these numbers"; a note repeated over several years is listed once, with
- * all its years (review states-c P1, cities-a I9 and I10).
+ * all its years.
  */
 export function yearNotes(c: Context, series: Series): ChartNote[] {
   const latest = new Set(c.latest.notes);
@@ -898,7 +898,7 @@ export function trend(c: Context): string {
 export function utilityDebtNote(c: Context): string {
   const general =
     "Census doesn't split debt by purpose, so this can't be set against the spending figures above, which leave utilities and transit out.";
-  // A state's own report of its debt is usually general obligation debt only (QA states-b, MN).
+  // A state's own report of its debt is usually general obligation debt only.
   const borrowing =
     c.scope === "state_government"
       ? " Census counts all borrowing by state agencies and the state's universities, including revenue bonds such as housing finance bonds, so this is larger than the state's general obligation debt."
@@ -916,8 +916,8 @@ export function utilityDebtNote(c: Context): string {
   )
     .filter(([s]) => services?.[s] === "direct")
     .map(([, words]) => words);
-  // An estimate's missing items say nothing about what the city runs (review cities-b, Salt Lake
-  // City): Census's estimate may simply have no utility items.
+  // An estimate's missing items say nothing about what the city runs: Census's estimate may
+  // simply have no utility items.
   const which =
     runs.length === 0 && estimated(c.latest)
       ? "Census estimated most of this year's figures, and its estimate has no utility or transit items, so it can't show how much of this is utility or transit debt."
@@ -929,7 +929,7 @@ export function utilityDebtNote(c: Context): string {
 
 /**
  * Next to a change in state and local figures for a year Census took from a sample of local
- * governments: part of the change can be the sample's (review states-b, Kentucky and Maryland).
+ * governments: part of the change can be the sample's.
  */
 export function sampleNote(c: Context): string {
   if (c.scope !== "state_and_local" || !sampleYear(c.latest) || c.previous === undefined) return "";
@@ -1016,7 +1016,7 @@ export function programName(name: string): string {
 /** A flows note that says a capital's state agencies are counted here (pipeline/flows). */
 const CAPITAL_NOTE = /\bis the state capital\b/;
 
-/** Flows notes the page already says in its own words, left out of the drawer (review C36). */
+/** Flows notes the page already says in its own words, left out of the drawer. */
 const SAID_ON_PAGE = [
   /^Amounts are federal obligations\b/,
   /^Place is the primary place of performance\b/,
@@ -1086,7 +1086,7 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
   const period = `federal fiscal ${flows.fiscalYear}, ${fiscalYear(flows.fiscalYear, FEDERAL_FY, "long").replace(/^fiscal\s\d{4}, /, "")}`;
   const geo = flows.sourceIds.find((id) => id.includes("geography")) ?? flows.sourceIds[0] ?? "";
   const category = flows.sourceIds.find((id) => id.includes("category")) ?? geo;
-  // A city's population comes from the city file, not the state totals (review I7).
+  // A city's population comes from the city file, not the state totals.
   const popSource =
     flows.sourceIds.find((id) => id.includes("popest") && id.includes("sub-est")) ??
     flows.sourceIds.find((id) => id.includes("popest")) ??
@@ -1104,7 +1104,7 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
         };
   const cardNotes = flows.notes.filter((n) => ON_CARD.test(n)).map((n) => ` ${n}`);
   // Direct payments (Social Security, Medicare) are left out of place totals: USAspending records
-  // Medicare where claims are processed, not where beneficiaries live (review B1).
+  // Medicare where claims are processed, not where beneficiaries live.
   const all = statCard({
     title: "Federal awards",
     note: `<p class="block-note">${icon("info", "icon")}<span>Grants, contracts, loans and other assistance. Direct payments such as Social Security and Medicare are left out, because they are recorded where they are processed, not where people live.${esc(contractsNote(flows.byType))}${esc(stateAgenciesNote(c, city))}${cardNotes.map((n) => noteHtml(n)).join("")}</span></p>`,
@@ -1147,7 +1147,7 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
   const recipients = split?.cityGovernmentRecipients ?? [];
   const onlyCity = `The ${c.govNoun} and its departments only. Money to school districts, state agencies, universities and others located here isn't the ${c.govNoun}'s.`;
   // Census's direct federal aid to the same government, as a check on a total that looks small:
-  // a match by name or federal ID can miss awards recorded under another (review cities-b).
+  // a match by name or federal ID can miss awards recorded under another.
   const censusAid = c.latest.revenue.bySource.federal_aid;
   const mayMiss =
     headline !== undefined && censusAid.kind === "value" && headline < censusAid.amount * 0.1
@@ -1287,7 +1287,7 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
           )
           .join("")}</ol>`;
   // The recipients counted as the city government, each with how it was matched, as the notes
-  // promise (review cities-b).
+  // promise.
   const matched = recipients.flatMap((r) => {
     const x = r as { name?: unknown; amount?: unknown; matchedBy?: unknown };
     if (typeof x.name !== "string" || typeof x.amount !== "number") return [];
@@ -1320,7 +1320,7 @@ export function flowsSection(c: Context, flows: FlowsPlaceFile): string {
     body: `${recipientRows}${matchedRows}<h3 class="block-title">By type of award</h3><ol class="detail-list">${typeRows}</ol>${notesList === "" ? "" : `<h3 class="block-title">Notes from the data</h3><ul class="notes">${notesList}</ul>`}`,
   });
   // Census's own figure beside it, when there is one to compare: a zero is already said under the
-  // revenue list, and a missing figure is said here in words (reviews M1, P16).
+  // revenue list, and a missing figure is said here in words.
   const sideBySide =
     censusAid.kind === "value" && censusAid.amount > 0
       ? `<p class="block-note">${icon("info", "icon")}<span>For comparison, Census counts ${esc(money(censusAid.amount, { words: true }))} of ${term("federal-aid-paid-directly")} in the revenue of ${esc(c.who)} for ${esc(c.fy)}. That is a different year and a different measure, so the two are shown side by side and never added or divided.</span></p>`
@@ -1380,7 +1380,7 @@ export function responsibilities(c: Context): string {
     ([, status]) => status === "not_provided" || status === "separate_body",
   );
   // A city that runs its own schools says so: its figures include them, which every comparison
-  // needs to know (reviews M10 and cities-b).
+  // needs to know.
   const schools =
     r.services.k12_schools === "direct"
       ? [

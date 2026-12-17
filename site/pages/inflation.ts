@@ -284,7 +284,7 @@ function withDetail(
   };
 }
 
-/** An adjusted amount in a chart and its table, to the dollar from $1,000 up (review M2). */
+/** An adjusted amount in a chart and its table, to the dollar from $1,000 up. */
 const rounded = (a: Amount): Amount =>
   a.kind === "value" ? { kind: "value", amount: wholeAbove(a.amount) } : a;
 

@@ -61,7 +61,7 @@ export function roundHalfUp(n: number, decimals: number): number {
 }
 
 // Building an Intl.NumberFormat is slow (about 0.1 ms each) and a build formats hundreds of
-// thousands of numbers, so one formatter per decimal count is kept (review M23).
+// thousands of numbers, so one formatter per decimal count is kept.
 const formatters = new Map<number, Intl.NumberFormat>();
 
 function digits(n: number, decimals: number): string {
@@ -332,7 +332,7 @@ export function show(amount: Amount, format: ValueFormat = "money"): Display {
 /**
  * A per-resident figure. The exact text shows the formula, because derived numbers show their
  * work: "$4,512.37 per resident: $25,123,456,789 ÷ 5,567,890 residents". "Per resident" is the
- * site's one term for it (review M8).
+ * site's one term for it.
  */
 export function showPerPerson(total: Amount, population: number | null | undefined): Display {
   if (total.kind !== "value") return show(total);

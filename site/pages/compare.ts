@@ -131,7 +131,7 @@ ${picked.length === 0 ? pickerPanel(data) : picker(data, picked, scope)}
 <div id="compare-result" class="compare-result">${result}</div>
 ${picked.length === 0 ? `<noscript><p class="block-note">Picking any states needs JavaScript. These comparisons have pages of their own:</p></noscript>${section({ id: "common", title: "Popular comparisons", body: pairChips(data, SUGGESTED, "Popular comparisons") })}` : relatedPairs(data, picked)}`;
   // A pair has a page per scope; the state-government one says so in its tab title, so the two
-  // never share a title in a browser tab, a bookmark or a search result (review M2).
+  // never share a title in a browser tab, a bookmark or a search result.
   const tabTitle =
     picked.length > 0 && scope === "state_government"
       ? `${title}, ${SCOPE_LABELS[scope].short.toLowerCase()}`

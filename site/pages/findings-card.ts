@@ -71,7 +71,7 @@ export function coverageNotes(extra = ""): string {
 
 /**
  * When the next audit is past its deadline and not yet filed, the audit card and page say so, as
- * the transparency page does (reviews states-a/b/c and cities-a M11). Empty otherwise.
+ * the transparency page does. Empty otherwise.
  */
 export function overdueNote(data: SiteData, place: PlaceFile): string {
   const t = transparencyOf(data);
@@ -126,7 +126,7 @@ export function findingsSection(data: SiteData, place: PlaceFile, scope: Scope):
     ],
     label: "More on what auditors found",
   });
-  // With no audit to describe, what an audit covers has nothing to qualify (review states-b, NM).
+  // With no audit to describe, what an audit covers has nothing to qualify.
   if (latest === undefined)
     return section({
       id: "audit-findings",

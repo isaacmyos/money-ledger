@@ -124,7 +124,7 @@ export function auditSentence(
   const c = audit.counts;
   const both = period.twoYears ? ", one audit covering both years," : ",";
   // One department's audit (Hawaii's departments file their own) isn't the state government's:
-  // it is "this single audit", and the file's note says whose (review states-a, Hawaii).
+  // it is "this single audit", and the file's note says whose.
   const opening = partOfGovernment(file, audit)
     ? `In this ${t("single-audit", "single audit")} for ${period.short}${both}`
     : `In ${whose(file)} ${t("single-audit", "single audit")} of its federal programs for ${period.short}${both}`;
@@ -180,7 +180,7 @@ export function auditDetail(audit: Audit, t: TermWriter = plainTerms): string {
   if (sd === c.findings)
     return `${c.findings === 2 ? "Both" : `All ${sd.toLocaleString("en-US")}`} were ${sdWords}${tail}`;
   // Every finding is accounted for: the ones neither a material weakness nor a significant
-  // deficiency are named too (review states-a, Iowa).
+  // deficiency are named too.
   const others = Math.max(0, c.findings - c.materialWeaknesses - sd);
   const rest =
     others === 0
@@ -197,7 +197,7 @@ export interface Tag {
   label: string;
   /** "type" for what kind of problem it is; "flag" for repeat and questioned costs. */
   kind: "type" | "flag";
-  /** The glossary entry that explains it (review M7). */
+  /** The glossary entry that explains it. */
   glossary?: string;
 }
 
@@ -240,7 +240,7 @@ export interface ProgramGroup {
  * Federal program clusters (2 CFR 200 and the Compliance Supplement), by Assistance Listing number,
  * each with a plain gloss. A finding filed under a cluster, or under a program in a cluster the
  * same audit also names, is grouped with the cluster, so one program never splits into groups by
- * how the auditor happened to list it (review states-b pattern 7).
+ * how the auditor happened to list it.
  */
 const CLUSTERS: readonly { name: RegExp; title: string; gloss: string; alns: readonly string[] }[] =
   [
@@ -367,7 +367,7 @@ export function clusterTitle(name: string): string | undefined {
 
 const clusterOfAln = (aln: string) => CLUSTERS.find((c) => c.alns.includes(aln));
 
-/** A program name without a leading "COVID-19 - ", so one program has one name (review P11). */
+/** A program name without a leading "COVID-19 - ", so one program has one name. */
 export function cleanProgram(name: string): string {
   return name
     .replace(/^COVID-?19\s*[-–:]?\s*/i, "")

@@ -82,7 +82,7 @@ export const subject = (name: string): string => (/^District\b/.test(name) ? "th
 
 /**
  * How much we could check, in words that never count a "No" as a gap or as a "Yes": "We could
- * check 15 of the 16 criteria; 2 of the answers are no." (reviews states-b P2, states-c 3).
+ * check 15 of the 16 criteria; 2 of the answers are no."
  */
 export function answeredWords(evidence: readonly Evidence[]): string {
   const answered = evidence.filter((e) => e.value !== "unknown").length;

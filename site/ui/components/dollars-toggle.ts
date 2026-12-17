@@ -1,7 +1,7 @@
 // Two views of the same money over time: adjusted for inflation (the default) and the dollars
 // actually reported. Both are rendered; with JavaScript a toggle shows one at a time. Without it
-// only the adjusted view shows, under its label, so a page doesn't carry every chart twice
-// (review M13). Uses the same data-view/data-show mechanism as the chart's chart/table toggle.
+// only the adjusted view shows, under its label, so a page doesn't carry every chart twice. Uses
+// the same data-view/data-show mechanism as the chart's chart/table toggle.
 import { esc } from "../html.ts";
 
 export interface DollarsToggleProps {

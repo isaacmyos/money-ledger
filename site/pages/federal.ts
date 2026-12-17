@@ -68,7 +68,7 @@ const calendarMonth = (fiscalYear: number, month: number): string =>
 /** Treasury's function lines, with the negative ones (money flowing back) apart. */
 /**
  * Treasury notes written for the pipeline, in the page's own words: the page says "deficit", never
- * "balance", and readers don't need to know how often the pipeline runs (review states-c 21, 32).
+ * "balance", and readers don't need to know how often the pipeline runs.
  */
 function readerWords(note: string): string {
   return note

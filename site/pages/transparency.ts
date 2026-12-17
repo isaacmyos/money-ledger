@@ -92,7 +92,7 @@ function scoreMap(data: SiteData, t: TransparencyData): string {
   });
 }
 
-/** Three lines on what is checked and how, beside the map rather than 8,000 px below (review I4). */
+/** Three lines on what is checked and how, beside the map rather than 8,000 px below. */
 function summary(t: TransparencyData): string {
   const lines = t.publishScores
     ? [
