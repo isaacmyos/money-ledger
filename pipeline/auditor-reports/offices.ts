@@ -188,7 +188,7 @@ export const OFFICES: readonly Office[] = [
     fips: "32",
     office: "Nevada Legislative Auditor",
     url: "https://www.leg.state.nv.us/audit/",
-    note: "A plain HTML list of full reports (/audit/Full/FullAuditReports.html), allowed by robots.txt; not built yet.",
+    note: "A plain HTML list of full reports (/audit/Full/FullAuditReports.html), allowed by robots.txt (it disallows only paths with a /Reports/ folder, which the list's address doesn't have). Read December 17, 2026 and not built: the list gives each report's title, number (LA26-12) and PDF but no date, only the two-year heading it sits under (\"2025-2026\"), so the reports can't be dated or put in order from the list; each report's issue date is printed inside its PDF (about 14 MB each), and the index reads lists only.",
   },
   {
     fips: "33",

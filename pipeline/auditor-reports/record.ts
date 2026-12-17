@@ -6,7 +6,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import prettier from "prettier";
 import { join } from "node:path";
-import { validateGapsFile, type Gap } from "../../schema/gaps.ts";
+import { orderGaps, validateGapsFile, type Gap } from "../../schema/gaps.ts";
 import { inventoryFileSchema } from "../../schema/inventory.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { parseJson } from "../lib/read-json.ts";
@@ -70,7 +70,8 @@ async function main(): Promise<void> {
           },
         ],
   );
-  const next = validateGapsFile({ ...gaps, gaps: [...kept, ...added] });
+  // In the shared order (schema/gaps.ts), so datasets added after this one stay after it.
+  const next = validateGapsFile({ ...gaps, gaps: orderGaps([...kept, ...added]) });
   // Formatted as pipeline/payroll/gaps.ts formats it.
   const text = await prettier.format(JSON.stringify(next, null, 2), {
     parser: "json",
