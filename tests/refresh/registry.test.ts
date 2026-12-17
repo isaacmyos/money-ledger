@@ -226,12 +226,23 @@ describe("the registry", () => {
   });
 });
 
-/** Files git tracks under a folder (data/raw/ is never tracked). */
+/**
+ * Files git tracks under a folder (data/raw/ is never tracked). Outside a git checkout (an exported
+ * snapshot or a release tarball, which hold only tracked files) the files on disk are the same
+ * set, less the raw cache.
+ */
 function tracked(folder: string): string[] {
-  const out = execFileSync("git", ["ls-files", "-z", "--", folder], {
-    cwd: ROOT,
-    encoding: "utf8",
-    maxBuffer: 1 << 26,
-  });
-  return out.split("\0").filter((p) => p !== "");
+  if (existsSync(join(ROOT, ".git"))) {
+    const out = execFileSync("git", ["ls-files", "-z", "--", folder], {
+      cwd: ROOT,
+      encoding: "utf8",
+      maxBuffer: 1 << 26,
+    });
+    return out.split("\0").filter((p) => p !== "");
+  }
+  return globSync(`${folder}/**/*`, { cwd: ROOT, withFileTypes: true })
+    .filter((d) => d.isFile())
+    .map((d) => join(d.parentPath, d.name).slice(ROOT.length + 1))
+    .filter((p) => !p.startsWith("data/raw/"))
+    .sort();
 }
