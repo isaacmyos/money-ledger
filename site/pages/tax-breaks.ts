@@ -168,14 +168,16 @@ export function taxBreaksPage(c: Context): TaxBreaksPage | null {
   const crumbs = `<nav class="pe-crumbs" aria-label="Breadcrumb"><ol><li><a href="/${esc(c.file.place.slug)}/revenue/">Where it comes from</a></li><li><span aria-current="page">Tax breaks</span></li></ol></nav>`;
   const jump = `<nav aria-label="Taxes in the report"><p class="cap">${f.tables
     .map((t) => `<a href="#tax-${esc(t.id)}">${esc(t.tax)}</a> (${esc(count(t.rows.length))})`)
-    .join(" · ")}</p></nav>`;
+    .join(" · ")} · <a href="#tb-report">About the report and its words</a></p></nav>`;
   const body = `<div class="pe"><div class="gr">${crumbs}${pageHead({
     title: "Tax breaks",
-    sub: `Revenue ${esc(c.name)}'s state taxes forgo through exemptions, exclusions, deductions, credits and special rates, as estimated in the state's own tax expenditure report, ${esc(f.report.title)}. ${esc(NOT_ADDED)}`,
+    sub: `The revenue ${esc(c.name)}'s state taxes give up through exemptions, exclusions, deductions, credits and special rates, as the state estimates it in its own tax expenditure report, ${esc(f.report.title)}. ${esc(NOT_ADDED)}`,
   })}${stack(
-    grid(2, reportCard(c, f), definitionsCard(f)),
+    // The tax breaks come first, so the first table is on the first screen; the report's details
+    // and its definitions follow them (the jump line links there).
     jump,
     ...f.tables.map((t) => taxCard(f, t)),
+    `<div id="tb-report">${grid(2, reportCard(c, f), definitionsCard(f))}</div>`,
     f.notes.length === 0
       ? ""
       : note(
