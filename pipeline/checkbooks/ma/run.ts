@@ -10,6 +10,7 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
@@ -30,7 +31,14 @@ import {
   maAgencyLabel,
   maMonth,
 } from "./config.ts";
-import { fetchMaYear, maYearDir, type MaYearData } from "./fetch.ts";
+import {
+  fetchMaGrantPayees,
+  fetchMaYear,
+  maYearDir,
+  type MaGrantPayeeRow,
+  type MaLedgerRow,
+  type MaYearData,
+} from "./fetch.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -42,7 +50,31 @@ const agencyName = (raw: string) =>
 
 const sourceId = (fy: number) => `ma-cthru-spending-fy${fy}`;
 
-function buildYear(d: MaYearData) {
+const keyOf = (r: Omit<MaLedgerRow, "payments" | "cents">) =>
+  [r.agency, r.appropriationType, r.program, r.objectClass, r.objectLabel].join("\u0000");
+
+/** The year's ledger rows with their categories, keyed by the ledger's own groups. */
+function ledgerCategories(d: MaYearData): { key: string; row: CategoryInput }[] {
+  return d.ledger.map((r) => {
+    const { row, code, name } = maCodedRow(r);
+    return {
+      key: keyOf(r),
+      row: { code, name, ...mapCategory(MA_CATEGORY_RULES, row), cents: r.cents },
+    };
+  });
+}
+
+/** The objects (as the ledger labels them) of the rows mapped to Grants to organizations. */
+function grantObjects(d: MaYearData): string[] {
+  const keys = new Set(
+    ledgerCategories(d)
+      .filter((c) => c.row.category === "grants_to_organizations")
+      .map((c) => c.key),
+  );
+  return [...new Set(d.ledger.filter((r) => keys.has(keyOf(r))).map((r) => r.objectLabel))];
+}
+
+function buildYear(d: MaYearData, grantRows: readonly MaGrantPayeeRow[]) {
   const fy = d.fiscalYear;
   const sourceCents = d.status.reduce((s, r) => s + r.cents, 0);
   const lines = d.status.reduce((s, r) => s + r.payments, 0);
@@ -55,10 +87,15 @@ function buildYear(d: MaYearData) {
   if (payeeCents !== totalCents)
     throw new Error(`FY${fy}: payees sum to ${payeeCents} cents, the ledger to ${totalCents}`);
 
-  const categories: CategoryInput[] = d.ledger.map((r) => {
-    const { row, code, name } = maCodedRow(r);
-    return { code, name, ...mapCategory(MA_CATEGORY_RULES, row), cents: r.cents };
-  });
+  // The grant rows by agency and payee (data/checkbooks/grants/); the categories still sum by code.
+  const rows = ledgerCategories(d);
+  const grantKeys = new Set(
+    rows.filter((r) => r.row.category === "grants_to_organizations").map((r) => r.key),
+  );
+  const grants = new GrantPayees();
+  for (const g of grantRows)
+    if (grantKeys.has(keyOf(g))) grants.add(keyOf(g), g.agency, g.vendor, g.cents);
+  const categories: CategoryInput[] = grants.split(rows);
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)
     .reduce((s, c) => s + Math.abs(c.cents), 0);
@@ -129,7 +166,8 @@ async function main(): Promise<void> {
   const sources: Source[] = [];
   for (let fy = MA.firstYear; fy <= MA.lastYear; fy++) {
     const data = await fetchMaYear(options, fy);
-    const { year, redaction, sourceCents } = buildYear(data);
+    const grantRows = await fetchMaGrantPayees(options, fy, grantObjects(data));
+    const { year, redaction, sourceCents } = buildYear(data, grantRows);
     years.push(year);
     redactions.push(redaction);
     reconciliation.push(...internalChecks(year, sourceId(fy)));

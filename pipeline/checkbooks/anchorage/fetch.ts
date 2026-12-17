@@ -293,3 +293,47 @@ export async function fetchAnc(options: CacheOptions): Promise<AncFiles> {
   }
   return { years, files, scopeGl, scopeVendorFunds, item, layer };
 }
+
+export interface GrantPayeeGroup extends LedgerGroup {
+  /** "" when the row has none. */
+  vendor: string;
+}
+
+/** The year's ledger groups by payee as well, for the accounts the run maps to grants. */
+export const grantPayeePageUrl = (fy: number, accounts: readonly string[], page: number) =>
+  statsUrl(
+    `${yearWhere(fy)} AND G_L_Account IN (${accounts.map((a) => `'${a.replace(/'/g, "''")}'`).join(",")})`,
+    [...LEDGER_FIELDS, "Vendor_Name"],
+    (page - 1) * ANC.maxRecordCount,
+  );
+
+/**
+ * The grant rows by business area, fund, account and payee (data/checkbooks/grants/), cached apart
+ * from the year's checkbook queries so the checkbook's own receipts stay as they were.
+ */
+export async function fetchGrantPayees(
+  options: CacheOptions,
+  fy: number,
+  accounts: readonly string[],
+): Promise<GrantPayeeGroup[]> {
+  if (accounts.length === 0) return [];
+  const sorted = [...accounts].sort();
+  const opts = { ...options, fetchImpl: pacedFetch };
+  const abs = (rel: string) => join(options.repoRoot, rel);
+  return (
+    await pages(
+      opts,
+      abs,
+      (p) => grantPayeePageUrl(fy, sorted, p),
+      (p) => `${ANC.rawDir}/grant-payees/fy${fy}/grant-payees-${String(p).padStart(3, "0")}.json`,
+      `Anchorage checkbook ${fy} grant accounts by payee`,
+      (r) => ({
+        businessArea: text(r["Business_Area"]),
+        fund: text(r["Fund"]),
+        account: text(r["G_L_Account"]),
+        vendor: text(r["Vendor_Name"]),
+        ...sumOf(r),
+      }),
+    )
+  ).groups;
+}

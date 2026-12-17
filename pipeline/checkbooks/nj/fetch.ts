@@ -6,7 +6,13 @@
 // data/raw/checkbooks/34/fy<year>/ and streamed back. Aliases never reuse a column name: SoQL
 // resolves GROUP BY and ORDER BY names to aliases first.
 import { parseCents } from "../lib/normalize.ts";
-import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
+import {
+  fetchSoqlPages,
+  pagedRecords,
+  soqlString,
+  soqlUrl,
+  type SoqlQuery,
+} from "../lib/socrata.ts";
 import type { CacheOptions } from "../lib/stream-download.ts";
 import { NJ } from "./config.ts";
 
@@ -130,4 +136,51 @@ export async function fetchNjYear(options: CacheOptions, fy: number): Promise<Nj
       total: soqlUrl(q.total),
     },
   };
+}
+
+export type NjGrantPayeeRow = Omit<NjLedgerRow, "rows"> & { payee: string };
+
+/** The ledger's groups by payee as well, for the expenditure descriptions mapped to grants. */
+export function njGrantPayeesQuery(fy: number, descs: readonly string[]): SoqlQuery {
+  const group = [...LEDGER_GROUP, "payee_name"];
+  return {
+    domain: NJ.domain,
+    dataset: NJ.dataset,
+    select: [...group, "sum(expended_amt) AS expended_sum"],
+    where: `budget_fiscal_year = ${fy} AND expenditure_desc IN (${descs.map(soqlString).join(", ")})`,
+    group,
+    order: group,
+  };
+}
+
+/**
+ * The grant rows by agency, object and payee (data/checkbooks/grants/), cached apart from the
+ * year's checkbook queries so the checkbook's own receipts stay as they were.
+ */
+export async function fetchNjGrantPayees(
+  options: CacheOptions,
+  fy: number,
+  descs: readonly string[],
+): Promise<NjGrantPayeeRow[]> {
+  if (descs.length === 0) return [];
+  const q = njGrantPayeesQuery(fy, [...descs].sort());
+  const pages = await fetchSoqlPages(
+    options,
+    q,
+    `${NJ.rawDir}/grant-payees/fy${fy}`,
+    "grant-payees",
+  );
+  const out: NjGrantPayeeRow[] = [];
+  for await (const r of pagedRecords(pages))
+    out.push({
+      agency: r.ibno_agency ?? "",
+      organization: r.organization_name ?? "",
+      program: r.statewide_program ?? "",
+      funding: r.funding_category ?? "",
+      expenditureCategory: r.expenditure_category ?? "",
+      expenditureDesc: r.expenditure_desc ?? "",
+      payee: r.payee_name ?? "",
+      cents: parseCents(r.expended_sum || "0"),
+    });
+  return out;
 }

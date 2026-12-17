@@ -11,6 +11,7 @@ import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
@@ -29,7 +30,14 @@ import {
   NJ_YEAR_NOTES,
   njAgencyName,
 } from "./config.ts";
-import { fetchNjYear, njYearDir, type NjYearData } from "./fetch.ts";
+import {
+  fetchNjGrantPayees,
+  fetchNjYear,
+  njYearDir,
+  type NjGrantPayeeRow,
+  type NjLedgerRow,
+  type NjYearData,
+} from "./fetch.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -64,7 +72,32 @@ const NJ_ACFR_BAND: RatioBand = {
     "Expected gap: the ACFR's expenses are on the accrual basis and include the state's pension and retiree health costs as earned, depreciation, the Lottery's prizes and the Schools Development Authority's spending, while the checkbook holds amounts spent in the year, including debt principal, capital spending the ACFR records as assets, and money moved between state funds. The ratio moves with the accrual pension expense, which the ACFR reports under 'government direction, management, and control' ($15.3-18.9 billion in FY2016-FY2018, $5.6-6.7 billion in FY2023-FY2025), hence the wider drift allowed.",
 };
 
-function buildYear(d: NjYearData) {
+const keyOf = (r: Omit<NjLedgerRow, "rows" | "cents">) =>
+  [r.agency, r.organization, r.program, r.funding, r.expenditureCategory, r.expenditureDesc].join(
+    "\u0000",
+  );
+
+function ledgerCategories(d: NjYearData): { key: string; row: CategoryInput }[] {
+  return d.ledger.map((r) => {
+    const { row, code, name } = njCodedRow(r);
+    return {
+      key: keyOf(r),
+      row: { code, name, ...mapCategory(NJ_CATEGORY_RULES, row), cents: r.cents },
+    };
+  });
+}
+
+/** The expenditure descriptions of the ledger rows mapped to Grants to organizations. */
+function grantDescs(d: NjYearData): string[] {
+  const keys = new Set(
+    ledgerCategories(d)
+      .filter((c) => c.row.category === "grants_to_organizations")
+      .map((c) => c.key),
+  );
+  return [...new Set(d.ledger.filter((r) => keys.has(keyOf(r))).map((r) => r.expenditureDesc))];
+}
+
+function buildYear(d: NjYearData, grantRows: readonly NjGrantPayeeRow[]) {
   const fy = d.fiscalYear;
   const totalCents = d.ledger.reduce((s, r) => s + r.cents, 0);
   if (totalCents !== d.total.cents)
@@ -84,10 +117,15 @@ function buildYear(d: NjYearData) {
   if (d.total.throughDate !== expectedThrough)
     throw new Error(`FY${fy}: data runs through ${d.total.throughDate}, not ${expectedThrough}`);
 
-  const categories: CategoryInput[] = d.ledger.map((r) => {
-    const { row, code, name } = njCodedRow(r);
-    return { code, name, ...mapCategory(NJ_CATEGORY_RULES, row), cents: r.cents };
-  });
+  // The grant rows by agency and payee (data/checkbooks/grants/); the categories still sum by code.
+  const rows = ledgerCategories(d);
+  const grantKeys = new Set(
+    rows.filter((r) => r.row.category === "grants_to_organizations").map((r) => r.key),
+  );
+  const grants = new GrantPayees();
+  for (const g of grantRows)
+    if (grantKeys.has(keyOf(g))) grants.add(keyOf(g), g.agency, g.payee, g.cents);
+  const categories: CategoryInput[] = grants.split(rows);
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)
     .reduce((s, c) => s + Math.abs(c.cents), 0);
@@ -147,7 +185,8 @@ async function main(): Promise<void> {
   const sources: Source[] = [];
   for (let fy = NJ.firstYear; fy <= NJ.lastYear; fy++) {
     const data = await fetchNjYear(options, fy);
-    const { year, redaction } = buildYear(data);
+    const grantRows = await fetchNjGrantPayees(options, fy, grantDescs(data));
+    const { year, redaction } = buildYear(data, grantRows);
     years.push(year);
     redactions.push(redaction);
     reconciliation.push(...internalChecks(year, sourceId(fy)));

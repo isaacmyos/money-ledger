@@ -280,3 +280,52 @@ export async function fetchLv(options: CacheOptions): Promise<LvFiles> {
     layer,
   };
 }
+
+export interface GrantPayeeGroup extends LedgerGroup {
+  vendor: string;
+}
+
+/** The year's ledger groups by payee as well, for the expenditure activity types mapped to grants. */
+export const grantPayeePageUrl = (fy: number, activities: readonly string[], page: number) =>
+  statsUrl(
+    `${yearWhere(fy)} AND EXPENDITURE_ACTIVITY_TYPE IN (${activities.map((a) => `'${a.replace(/'/g, "''")}'`).join(",")})`,
+    STATS,
+    [...LEDGER_FIELDS, ...PAYEE_FIELDS],
+    (page - 1) * LV.maxRecordCount,
+  );
+
+/**
+ * The grant rows by department, activity type, fund type and payee (data/checkbooks/grants/),
+ * cached apart from the year's checkbook queries so the checkbook's own receipts stay as they were.
+ */
+export async function fetchGrantPayees(
+  options: CacheOptions,
+  fy: number,
+  activities: readonly string[],
+): Promise<GrantPayeeGroup[]> {
+  if (activities.length === 0) return [];
+  const sorted = [...activities].sort();
+  const opts = { ...options, fetchImpl: pacedFetch };
+  const groups: GrantPayeeGroup[] = [];
+  for (let page = 1; ; page++) {
+    const path = `${LV.rawDir}/grant-payees/fy${fy}/grant-payees-${String(page).padStart(3, "0")}.json`;
+    await cacheFile(
+      opts,
+      grantPayeePageUrl(fy, sorted, page),
+      path,
+      `Las Vegas checkbook FY${fy} grant activities by payee, page ${page}`,
+    );
+    const { rows, exceeded } = readStats(join(options.repoRoot, path));
+    groups.push(
+      ...rows.map((r) => ({
+        department: text(r["DEPARTMENT"]),
+        activity: text(r["EXPENDITURE_ACTIVITY_TYPE"]),
+        fund: text(r["FUND_TYPE"]),
+        vendor: text(r["VENDOR"]),
+        ...sumOf(r),
+      })),
+    );
+    if (rows.length < LV.maxRecordCount && !exceeded) return groups;
+    if (page > 200) throw new Error(`FY${fy} grant payees: more than 200 pages`);
+  }
+}

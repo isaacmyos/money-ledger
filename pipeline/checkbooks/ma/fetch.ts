@@ -4,7 +4,13 @@
 // total). Results are cached as CSV pages in data/raw/checkbooks/ma/ and streamed back. Aliases
 // never reuse a column name: SoQL resolves GROUP BY and ORDER BY names to aliases first.
 import { parseCents } from "../lib/normalize.ts";
-import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
+import {
+  fetchSoqlPages,
+  pagedRecords,
+  soqlString,
+  soqlUrl,
+  type SoqlQuery,
+} from "../lib/socrata.ts";
 import type { CacheOptions } from "../lib/stream-download.ts";
 import { MA } from "./config.ts";
 
@@ -148,4 +154,63 @@ export async function fetchMaYear(options: CacheOptions, fy: number): Promise<Ma
       status: soqlUrl(q.status),
     },
   };
+}
+
+export type MaGrantPayeeRow = Omit<MaLedgerRow, "payments"> & { vendor: string };
+
+/** The ledger's groups by payee as well, for the objects the run maps to Grants to organizations:
+ *  the grant rows by agency, object and payee (data/checkbooks/grants/). Cached apart from the
+ *  year's checkbook queries, so the checkbook's own receipts stay as they were. */
+export function maGrantPayeesQuery(fy: number, objects: readonly string[]): SoqlQuery {
+  const group = [
+    "department",
+    "appropriation_type",
+    "appropriation_name",
+    "object_class",
+    "object_code",
+    "vendor",
+  ];
+  return {
+    domain: MA.domain,
+    dataset: MA.dataset,
+    select: [
+      "department AS agency_name",
+      "appropriation_type AS approp_type",
+      "appropriation_name AS program_name",
+      "object_class AS obj_class",
+      "object_code AS obj_label",
+      "vendor AS payee_name",
+      "sum(amount) AS total_amount",
+    ],
+    where: `budget_fiscal_year = ${fy} AND object_code IN (${objects.map(soqlString).join(", ")})`,
+    group,
+    order: group,
+  };
+}
+
+export async function fetchMaGrantPayees(
+  options: CacheOptions,
+  fy: number,
+  objects: readonly string[],
+): Promise<MaGrantPayeeRow[]> {
+  if (objects.length === 0) return [];
+  const q = maGrantPayeesQuery(fy, [...objects].sort());
+  const pages = await fetchSoqlPages(
+    options,
+    q,
+    `data/raw/checkbooks/ma/grant-payees/fy${fy}`,
+    "grant-payees",
+  );
+  const out: MaGrantPayeeRow[] = [];
+  for await (const r of pagedRecords(pages))
+    out.push({
+      agency: r.agency_name ?? "",
+      appropriationType: r.approp_type ?? "",
+      program: r.program_name ?? "",
+      objectClass: r.obj_class ?? "",
+      objectLabel: r.obj_label ?? "",
+      vendor: r.payee_name ?? "",
+      cents: parseCents(r.total_amount ?? ""),
+    });
+  return out;
 }

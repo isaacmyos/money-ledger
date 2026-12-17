@@ -6,6 +6,7 @@ import { AGENCY_PAYEE_YEARS } from "../../../schema/checkbook-payees.ts";
 import { parseCents } from "../lib/normalize.ts";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
 import type { CacheOptions } from "../lib/stream-download.ts";
+import { GRANT_ACCOUNTS } from "./categories.ts";
 import { CT } from "./config.ts";
 
 const where = (fy: number, paidOnly = true) =>
@@ -13,7 +14,7 @@ const where = (fy: number, paidOnly = true) =>
 
 export function ctQueries(
   fy: number,
-): Record<"ledger" | "payees" | "agencyPayees" | "monthly" | "status", SoqlQuery> {
+): Record<"ledger" | "payees" | "agencyPayees" | "grantPayees" | "monthly" | "status", SoqlQuery> {
   const base = { domain: CT.domain, dataset: CT.dataset };
   return {
     ledger: {
@@ -49,6 +50,37 @@ export function ctQueries(
       where: where(fy),
       group: [CT.agencyField, "vendor", "vendor_type"],
       order: [CT.agencyField, "vendor", "vendor_type"],
+    },
+    // The ledger's own groups, by payee as well, for the grant accounts only: the rows the run maps
+    // to Grants to organizations, by agency, account and payee (data/checkbooks/grants/).
+    grantPayees: {
+      ...base,
+      select: [
+        `${CT.agencyField} AS agency_name`,
+        `${CT.programField} AS program_name`,
+        "account",
+        "expense_category",
+        "vendor_type AS payee_type",
+        "vendor",
+        "sum(amount) AS amount",
+      ],
+      where: `${where(fy)} AND account IN (${GRANT_ACCOUNTS.map((a) => `'${a}'`).join(", ")})`,
+      group: [
+        CT.agencyField,
+        CT.programField,
+        "account",
+        "expense_category",
+        "vendor_type",
+        "vendor",
+      ],
+      order: [
+        CT.agencyField,
+        CT.programField,
+        "account",
+        "expense_category",
+        "vendor_type",
+        "vendor",
+      ],
     },
     monthly: {
       ...base,
@@ -89,6 +121,8 @@ export interface CtPayeeRow {
 export interface CtYearData {
   fiscalYear: number;
   ledger: CtLedgerRow[];
+  /** The grant accounts' ledger groups by payee as well. */
+  grantPayees: (Omit<CtLedgerRow, "payments"> & { vendor: string })[];
   payees: CtPayeeRow[];
   /** Who each agency paid, for the payee ledger's latest years; null for earlier years. */
   agencyPayees: (CtPayeeRow & { agency: string })[] | null;
@@ -102,11 +136,14 @@ const count = (text: string | undefined) => Number.parseInt(text ?? "0", 10);
 export async function fetchCtYear(options: CacheOptions, fy: number): Promise<CtYearData> {
   const q = ctQueries(fy);
   const dir = `data/raw/checkbooks/ct/fy${fy}`;
+  // Kept apart, so the checkbook's own receipts (every file under fy<year>/) stay as they were.
+  const grantDir = `data/raw/checkbooks/ct/grant-payees/fy${fy}`;
   const pages = {
     ledger: await fetchSoqlPages(options, q.ledger, dir, "ledger"),
     payees: await fetchSoqlPages(options, q.payees, dir, "payees"),
     monthly: await fetchSoqlPages(options, q.monthly, dir, "monthly"),
     status: await fetchSoqlPages(options, q.status, dir, "status"),
+    grantPayees: await fetchSoqlPages(options, q.grantPayees, grantDir, "grant-payees"),
     // Agency × payee only for the years the payee ledger keeps it (AGENCY_PAYEE_YEARS).
     agencyPayees:
       fy > CT.lastYear - AGENCY_PAYEE_YEARS
@@ -123,6 +160,17 @@ export async function fetchCtYear(options: CacheOptions, fy: number): Promise<Ct
       payeeType: r.payee_type ?? "",
       cents: parseCents(r.amount ?? ""),
       payments: count(r.payments),
+    });
+  const grantPayees: CtYearData["grantPayees"] = [];
+  for await (const r of pagedRecords(pages.grantPayees))
+    grantPayees.push({
+      agency: r.agency_name ?? "",
+      program: r.program_name ?? "",
+      account: r.account ?? "",
+      expenseCategory: r.expense_category ?? "",
+      payeeType: r.payee_type ?? "",
+      vendor: r.vendor ?? "",
+      cents: parseCents(r.amount ?? ""),
     });
   const payees: CtPayeeRow[] = [];
   for await (const r of pagedRecords(pages.payees))
@@ -155,6 +203,7 @@ export async function fetchCtYear(options: CacheOptions, fy: number): Promise<Ct
   return {
     fiscalYear: fy,
     ledger,
+    grantPayees,
     payees,
     agencyPayees,
     monthly,

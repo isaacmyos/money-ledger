@@ -33,7 +33,8 @@ The checkbook layer maps each source code to a shared category; "Grants to organ
 2. **Year totals** are the checkbook file's own amounts for those codes (already reconciled to each source's totals, `docs/checkbooks-method.md`), next to the whole category and every payment that year.
 3. **Recipients and agencies.** A checkbook run that maps categories row by row now passes each row's payee and agency to `assembleYear` (`CategoryInput.payee`, `.agency`). The rows mapped to grants to organizations are written beside the payee ledger, to `data/checkbooks/grants/<id>.json` (`schema/checkbook-grants.ts`, `pipeline/checkbooks/lib/grant-rows.ts`), apportioned to the category's amount to the dollar and named only by the payee ledger. Twenty runs pass payees (Austin, Baltimore, Boston, Chicago, Dallas, Delaware, Denver, Detroit, the District, Fort Worth, Houston, Kansas City, Los Angeles, Louisville, Manchester, Mesa, Phoenix, Providence, San Francisco, Vermont); they were rerun from the cache and their checkbook and payee files came out byte-identical.
    - Nine runs that sum their source by code now also sum the rows they map to grants to organizations by agency and payee (`GrantPayees` in `grant-rows.ts`: a second key while reading the rows, then one category row per agency and payee for `assembleYear`, which still sums the categories by code): Missouri, Nevada, New York, North Carolina, North Dakota, Oklahoma, Oregon, Virginia and Washington. They were rerun offline from `data/raw/checkbooks/` on December 17, 2026, and their checkbook and payee files came out byte-identical (sha256 checked against the committed files), with no change to their source receipts or raw manifests.
-   - Eight can't be done from what is cached, so their pages still show the years and codes and say the recipients aren't shown. Connecticut's, Massachusetts's and New Jersey's runs read the publishers' own sums by account and, apart, by payee; Anchorage's and Las Vegas's read ArcGIS statistics queries the same way. Each needs one more query grouped by agency, account and payee. Arizona's and California's caches hold the sums the runs made while downloading, not the rows, so they need the files downloaded again. Minnesota's source publishes no payees by category.
+   - Five more were given the one query they lacked on December 17, 2026: the ledger's own groups by payee as well (agency × account × payee), asked of each publisher's documented API for the accounts the run maps to grants only, and split into the grant rows with `GrantPayees` (every grant row's payees must add up to it to the cent): Connecticut and Massachusetts (Socrata, by agency, program and account), New Jersey (Socrata, by agency, organization, program and object), Anchorage and Las Vegas (ArcGIS statistics queries, paged). Their answers are cached apart (`data/raw/checkbooks/<place>/grant-payees/`), so the checkbook's own receipts are unchanged. The five runs were rerun online (New Jersey's, Anchorage's and Las Vegas's caches were gone, so their every query was downloaded again and gave the same answers), and their checkbook files, payee ledgers and source receipts came out byte-identical (sha256 checked against the committed files).
+   - Arizona and California still can't: their caches hold the sums the runs made while downloading, not the rows, and their raw files are 21.5 GB (Arizona) and 177.5 GB (California) by their manifests, more than the 20 GB free on the machine. Minnesota's source publishes no payees by category.
 
 **Places with no grant field** (`status: "no_field"`, with the reason on the page):
 
@@ -42,7 +43,7 @@ The checkbook layer maps each source code to a shared category; "Grants to organ
 | Maryland, the District of Columbia | No object or account code in the payment data; grants are counted by paying agency |
 | Sacramento, New Mexico, South Dakota | No spending code at all (the checkbook's own note) |
 
-Mesa is the edge case the rule is for: its checkbook fills the category by agency and payee under general codes ("Other Professional Services", "Cash Clearing", $10 million in FY2026), so only "Community Spirit Contributions" counts here, $9,000 to $16,000 a year. 36 of the 41 checkbook places have a grant field; 28 of them have recipients and agencies.
+Mesa is the edge case the rule is for: its checkbook fills the category by agency and payee under general codes ("Other Professional Services", "Cash Clearing", $10 million in FY2026), so only "Community Spirit Contributions" counts here, $9,000 to $16,000 a year. 36 of the 41 checkbook places have a grant field; 33 of them have recipients and agencies.
 
 ## Feeder 2: federal grant money passed on (every state and city)
 
@@ -76,14 +77,14 @@ The candidates in `docs/parity-mn.md` (and the inventory), triaged December 16, 
 | Vermont | State of Vermont Grants Issued (`xifk-zskz`), Department of Finance and Management | **Built.** The annual report under 32 V.S.A. § 314; no license marked; awards in the year issued, in full (not payments); FY2014–FY2025; every grantee, governments marked |
 | Nashville | Direct Appropriation Awards (ArcGIS item `bae7ef97…`), Metro Government | **Built.** Metro's Open Data Executive Order; one ArcGIS statistics query; FY2009–FY2026; direct appropriations to named nonprofits only |
 | Seattle | Neighborhood Matching Funds (`pr2n-4pn6`), Department of Neighborhoods | **Built.** Public domain; one program; award years from 2010 |
-| California | California Grants Portal grant awards (data.ca.gov) | **Held.** robots.txt allows the CSV downloads, but data.ca.gov's conditions of use say "By visiting this website, you are accepting the policies and practices described in this Notice", and the files say "License not specified". Held, as NASBO's terms were (`docs/fiscal-method.md`); recorded in `data/gaps.json` (`grants`) |
+| California | California Grants Portal Grant Awards (data.ca.gov; files on publish.data.ca.gov), California State Library | **Built December 17, 2026** (held until then on data.ca.gov's conditions of use, which bind by visiting; built under the owner's standing acceptance of such terms, `docs/data-terms.md`). robots.txt allows the CSV downloads (data.ca.gov's disallows its API, which isn't used); the four yearly files (fiscal 2022-23 to 2025-26) are read whole and summed by year and recipient: every row must carry its file's fiscal year and every award ID appear once. Awards reported under AB 132 for grants closing on or after July 1, 2022, in full, not payments; grantmakers may take a year to report, so the latest years are incomplete. "License not specified" on the files is noted in the receipt |
 | New York City | Discretionary Contract Awards, Discretionary Award Tracker | **Not built:** stopped updating in mid-2021; recorded in `data/gaps.json` |
 | Chicago | Mid-Year Grants (`iyu8-jkf8`) | **Not built:** grants the City receives, not gives; delegate-agency payments are in feeder 1; recorded in `data/gaps.json` |
 | Burlington | Burlington Grants | **Not built:** applications the City makes to funders; recorded in `data/gaps.json` |
 | Philadelphia | Five program datasets (Catalyst Fund, PHL Made, anti-violence, storefront, Water Department) | **Not built yet:** allowed, but separate program files with different fields; each could be added like Seattle's |
 | Louisville | Youth Development Grants, ARP housing awards (ArcGIS) | **Not built yet:** program-level; the Metro's grant codes feed feeder 1 |
 
-Built datasets are one query each, summed on the publisher's server by year and grantee (`pipeline/grants/portals.ts`), cached under `data/raw/grants/portals/`, the query URL as the receipt.
+Built datasets are one query each, summed on the publisher's server by year and grantee (`pipeline/grants/portals.ts`), cached under `data/raw/grants/portals/`, the query URL as the receipt; California's are its yearly CSV files, read whole and summed here.
 
 ## The page, Search and Ask
 
@@ -95,10 +96,11 @@ Built datasets are one query each, summed on the publisher's server by year and 
 
 | Item | Size |
 | --- | --- |
-| `data/grants/` (115 files, committed) | 3.2 MB |
-| `data/checkbooks/grants/` (29 files, committed) | 8.2 MB (the nine added December 17, 2026: 4.6 MB) |
+| `data/grants/` (115 files, committed) | 3.5 MB |
+| `data/checkbooks/grants/` (34 files, committed) | 11 MB (the nine added December 17, 2026: 4.6 MB; the five added later that day: 3.0 MB) |
 | `data/raw-manifests/grants.json` and `grants-spotcheck.json` | 1.8 MB and 69 KB |
-| `data/raw/grants/` (not committed): 1,284 API answers and 4 dataset queries | 30 MB |
+| `data/raw/grants/` (not committed): 1,284 API answers, 4 dataset queries and California's 4 award files | 52 MB |
+| `data/raw/checkbooks/<place>/grant-payees/` (not committed): the five places' grant queries | 89 MB (New Jersey 58 MB) |
 | `dist/`: 115 Grants pages | 2.5 MB of HTML |
 | `dist/_ask/places/`: the `grants` facts | 0.3 MB in all |
 

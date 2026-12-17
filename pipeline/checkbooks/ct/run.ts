@@ -8,6 +8,7 @@ import type {
   CheckbookReconciliation,
 } from "../../../schema/checkbook.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
@@ -26,7 +27,7 @@ import {
   CT_PRIVACY,
   ctAgencyLabel,
 } from "./config.ts";
-import { fetchCtExpenseLedger, fetchCtYear, type CtYearData } from "./fetch.ts";
+import { fetchCtExpenseLedger, fetchCtYear, type CtLedgerRow, type CtYearData } from "./fetch.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -54,7 +55,9 @@ function buildYear(d: CtYearData): {
       `FY${fy}: ledger sums to ${totalCents} cents, the status query to ${paid.cents}`,
     );
 
-  const categories: CategoryInput[] = d.ledger.map((r) => {
+  const keyOf = (r: Omit<CtLedgerRow, "payments" | "cents">) =>
+    [r.agency, r.program, r.account, r.expenseCategory, r.payeeType].join("\u0000");
+  const rows = d.ledger.map((r) => {
     const mapped = mapCategory(CT_CATEGORY_RULES, {
       code: r.account,
       name: r.expenseCategory,
@@ -62,8 +65,19 @@ function buildYear(d: CtYearData): {
       program: r.program,
       payeeType: r.payeeType,
     });
-    return { code: r.account, name: r.expenseCategory, ...mapped, cents: r.cents };
+    return {
+      key: keyOf(r),
+      row: { code: r.account, name: r.expenseCategory, ...mapped, cents: r.cents },
+    };
   });
+  // The grant rows by agency and payee (data/checkbooks/grants/); the categories still sum by code.
+  const grantKeys = new Set(
+    rows.filter((r) => r.row.category === "grants_to_organizations").map((r) => r.key),
+  );
+  const grants = new GrantPayees();
+  for (const g of d.grantPayees)
+    if (grantKeys.has(keyOf(g))) grants.add(keyOf(g), g.agency, g.vendor, g.cents);
+  const categories: CategoryInput[] = grants.split(rows);
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)
     .reduce((s, c) => s + Math.abs(c.cents), 0);

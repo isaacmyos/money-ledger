@@ -29,6 +29,7 @@ import { centsToDollars } from "../lib/apportion.ts";
 import { censusScopeFor, censusStateSpending } from "../lib/census.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { GrantPayees } from "../lib/grant-rows.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
@@ -53,6 +54,7 @@ import {
 } from "./config.ts";
 import {
   extentUrl,
+  fetchGrantPayees,
   fetchLv,
   ledgerPageUrl,
   loadUrl,
@@ -60,6 +62,7 @@ import {
   payeePageUrl,
   totalUrl,
   yearDir,
+  type GrantPayeeGroup,
   type LedgerGroup,
   type LvFiles,
   type Sum,
@@ -105,7 +108,21 @@ interface Built {
   redaction: ReturnType<typeof assembleYear>["redaction"];
 }
 
-function buildYear(y: YearFiles): Built {
+const ledgerKey = (g: Pick<LedgerGroup, "department" | "activity" | "fund">) =>
+  `${g.department}\u0000${g.activity}\u0000${g.fund}`;
+
+/** The activity types of the ledger groups mapped to Grants to organizations. */
+function grantActivities(y: YearFiles): string[] {
+  return [
+    ...new Set(
+      y.ledger
+        .filter((g) => categoryOf(g).category === "grants_to_organizations")
+        .map((g) => g.activity),
+    ),
+  ];
+}
+
+function buildYear(y: YearFiles, grantRows: readonly GrantPayeeGroup[]): Built {
   const fy = y.fiscalYear;
   for (const [what, s] of [
     ["ledger pages", sumBy(y.ledger)],
@@ -118,7 +135,7 @@ function buildYear(y: YearFiles): Built {
       );
   const totalCents = y.table.cents;
   for (const [what, keys] of [
-    ["ledger", y.ledger.map((g) => `${g.department}\u0000${g.activity}\u0000${g.fund}`)],
+    ["ledger", y.ledger.map(ledgerKey)],
     ["payee", y.payees.map((g) => g.vendor)],
   ] as const)
     if (new Set(keys).size !== keys.length) throw new Error(`FY${fy}: a ${what} group repeats`);
@@ -133,15 +150,26 @@ function buildYear(y: YearFiles): Built {
   });
 
   const agencies: AgencyInput[] = [];
-  const categories: CategoryInput[] = [];
+  const rows: { key: string; row: CategoryInput }[] = [];
   for (const g of y.ledger) {
     agencies.push({
       name: g.department || "Department not recorded",
       cents: g.cents,
       count: g.lines,
     });
-    categories.push({ code: g.activity, name: g.activity, ...categoryOf(g), cents: g.cents });
+    rows.push({
+      key: ledgerKey(g),
+      row: { code: g.activity, name: g.activity, ...categoryOf(g), cents: g.cents },
+    });
   }
+  // The grant rows by agency and payee (data/checkbooks/grants/); the categories still sum by code.
+  const grantKeys = new Set(
+    rows.filter((r) => r.row.category === "grants_to_organizations").map((r) => r.key),
+  );
+  const grants = new GrantPayees();
+  for (const g of grantRows)
+    if (grantKeys.has(ledgerKey(g))) grants.add(ledgerKey(g), g.department, g.vendor, g.cents);
+  const categories: CategoryInput[] = grants.split(rows);
   const unmapped = categories
     .filter((c) => c.rule === UNMAPPED_RULE)
     .reduce((s, c) => s + c.cents, 0);
@@ -286,7 +314,7 @@ async function main(): Promise<void> {
   const previous = files.loads[1]!;
   for (const y of files.years) {
     const fy = y.fiscalYear;
-    const built = buildYear(y);
+    const built = buildYear(y, await fetchGrantPayees(options, fy, grantActivities(y)));
     years.push(built.year);
     redactions.push(built.redaction);
     reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));

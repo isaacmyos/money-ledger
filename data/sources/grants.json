@@ -1,5 +1,15 @@
 [
   {
+    "id": "grants-portal-ca-grants-portal-awards",
+    "name": "California State Library (California Grants Portal)",
+    "dataset": "California Grants Portal Grant Awards (https://data.ca.gov/dataset/california-grants-portal-grant-awards-2025-2026), the yearly CSV files read whole and summed by year and grantee: https://publish.data.ca.gov/dataset/0ae62873-b7f0-498e-a595-476fa8478b0b/resource/86870d5c-e9fa-46f5-8f86-2a9893662ce1/download/grant-awards-fiscal-year-2022-2023.csv, https://publish.data.ca.gov/dataset/572d06aa-4f1f-44ad-80a4-167bec020881/resource/018f3523-652d-4197-a4a8-a055bfd1544f/download/grant-awards-fiscal-year-2023-2024.csv, https://publish.data.ca.gov/dataset/14aca9b5-d384-43eb-ba8e-81fc94aea432/resource/97bbaf09-c935-4897-9529-b8cc56b080a1/download/grant-awards-fiscal-year-2024-2025.csv, https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv; the sha256 is the latest file's",
+    "url": "https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv",
+    "coversYear": 2026,
+    "retrieved": "2026-12-17",
+    "sha256": "b845f820cf2643f7d8d3f93f65925c7591c97ea9bc5d1fee3ce044125ad7a829",
+    "terms": "License not specified on the files (data.ca.gov; the dataset page says Public Access Level: Public, Rights: No restrictions). data.ca.gov's conditions of use say visiting the site is acceptance; terms that bind by use are accepted by the site owner's standing decision of December 17, 2026 (docs/data-terms.md). The files were downloaded from publish.data.ca.gov, whose robots.txt allows them (data.ca.gov's disallows its API, which was not used). Nothing was clicked or submitted."
+  },
+  {
     "id": "grants-portal-md-grant-loan-data",
     "name": "Maryland Department of Budget and Management",
     "dataset": "State of Maryland Grant and Loan Data (https://opendata.maryland.gov/d/absk-avps), grants summed by year and grantee on the publisher's server: SELECT fiscalyear AS year, grantee AS grantee, sum(amount) AS amount, count(*) AS awards WHERE category = 'Grant' GROUP BY fiscalyear, grantee ORDER BY fiscalyear, grantee LIMIT 500000",

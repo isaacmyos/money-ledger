@@ -5,7 +5,8 @@
 import type { CategoryRule } from "../lib/category-map.ts";
 
 /** Grant and transfer accounts: what they bought depends on the program and the payee. */
-const GRANT_ACCOUNTS = [
+/** The grant accounts: the only accounts the grant rules map (grant-payees query, fetch.ts). */
+export const GRANT_ACCOUNTS = [
   "55050",
   "55051",
   "55052",

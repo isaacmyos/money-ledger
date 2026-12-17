@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import type { GrantPortal } from "../../schema/grants.ts";
 import type { Source } from "../../schema/types.ts";
+import { csvRecords } from "../lib/csv.ts";
 import { fetchRaw } from "../lib/download.ts";
 import { sodaQueryUrl, soqlCents } from "../lib/soda.ts";
 import { parseJsonText } from "../lib/read-json.ts";
@@ -24,6 +25,11 @@ interface PortalConfig {
   host: string;
   dataset: string;
   arcgisLayer?: string;
+  /**
+   * CSV files to read whole, one per year (California's, whose portal disallows its API to
+   * programs but allows the file downloads); summed here by year and grantee.
+   */
+  csvFiles?: readonly { year: number; url: string }[];
   yearField: string;
   nameField: string;
   amountField: string;
@@ -36,6 +42,47 @@ interface PortalConfig {
 }
 
 export const PORTALS: readonly PortalConfig[] = [
+  {
+    id: "ca-grants-portal-awards",
+    placeId: "06",
+    name: "California Grants Portal Grant Awards",
+    publisher: "California State Library (California Grants Portal)",
+    page: "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2025-2026",
+    host: "",
+    dataset: "",
+    csvFiles: [
+      {
+        year: 2023,
+        url: "https://publish.data.ca.gov/dataset/0ae62873-b7f0-498e-a595-476fa8478b0b/resource/86870d5c-e9fa-46f5-8f86-2a9893662ce1/download/grant-awards-fiscal-year-2022-2023.csv",
+      },
+      {
+        year: 2024,
+        url: "https://publish.data.ca.gov/dataset/572d06aa-4f1f-44ad-80a4-167bec020881/resource/018f3523-652d-4197-a4a8-a055bfd1544f/download/grant-awards-fiscal-year-2023-2024.csv",
+      },
+      {
+        year: 2025,
+        url: "https://publish.data.ca.gov/dataset/14aca9b5-d384-43eb-ba8e-81fc94aea432/resource/97bbaf09-c935-4897-9529-b8cc56b080a1/download/grant-awards-fiscal-year-2024-2025.csv",
+      },
+      {
+        year: 2026,
+        url: "https://publish.data.ca.gov/dataset/270d2b0c-8042-4f2b-ba5a-4ffa1498960b/resource/3b2bd98d-2151-4474-82ad-70741c588b42/download/grant-awards-fiscal-year-2025-2026.csv",
+      },
+    ],
+    yearField: "FiscalYear",
+    nameField: "RecipientName",
+    amountField: "TotalAwardAmount",
+    where: "",
+    firstYear: 2023,
+    yearLabel: (y) => `State fiscal year ${y} (July ${y - 1} to June ${y})`,
+    coverage:
+      "Awards that state grantmakers report to the California Grants Portal under AB 132, for grants that close on or after July 1, 2022: each award's total amount, to public agencies, nonprofits, businesses, tribal governments and others. Grantmakers may take up to a year to submit award data, so the latest years are incomplete. Awards, not payments.",
+    terms:
+      "License not specified on the files (data.ca.gov; the dataset page says Public Access Level: Public, Rights: No restrictions). data.ca.gov's conditions of use say visiting the site is acceptance; terms that bind by use are accepted by the site owner's standing decision of December 17, 2026 (docs/data-terms.md). The files were downloaded from publish.data.ca.gov, whose robots.txt allows them (data.ca.gov's disallows its API, which was not used). Nothing was clicked or submitted.",
+    notes: [
+      "Awards as grantmakers report them, in the fiscal year of the file they are in; a multi-year award counts in full. Not what was paid, so they don't line up with the checkbook's payments.",
+      "Grantmakers may take up to a year to submit award data, so the latest fiscal years hold fewer awards than they will.",
+    ],
+  },
   {
     id: "md-grant-loan-data",
     placeId: "24",
@@ -145,9 +192,57 @@ function arcgisUrlOf(p: PortalConfig): string {
 }
 
 const urlOf = (p: PortalConfig) =>
-  p.arcgisLayer === undefined
-    ? sodaQueryUrl(p.host, p.dataset, "json", queryOf(p))
-    : arcgisUrlOf(p);
+  p.csvFiles !== undefined
+    ? p.csvFiles.at(-1)!.url
+    : p.arcgisLayer === undefined
+      ? sodaQueryUrl(p.host, p.dataset, "json", queryOf(p))
+      : arcgisUrlOf(p);
+
+/** "$1,234.50" as cents; a blank amount is none. */
+const dollarCents = (s: string | undefined): number =>
+  soqlCents((s ?? "").replace(/[$,\s]/g, "") || "0");
+
+/**
+ * A portal published as yearly CSV files: every file read whole and summed here by year and
+ * grantee. Each row must carry its file's fiscal year ("2025-2026" in the 2026 file), and no award
+ * ID may appear twice in a file.
+ */
+async function readCsvPortal(p: PortalConfig, ctx: GrantsContext) {
+  const rows: Record<string, string>[] = [];
+  let entry: Awaited<ReturnType<typeof fetchRaw>>["entry"] | undefined;
+  for (const f of p.csvFiles ?? []) {
+    const raw = await fetchRaw(
+      { repoRoot: ROOT, manifest: ctx.manifest, today: ctx.today, offline: ctx.offline },
+      f.url,
+      `${RAW_REL_DIR}/portals/${p.id}-${f.year}.csv`,
+      `${p.name}: fiscal year ${f.year - 1}-${f.year}`,
+    );
+    entry = raw.entry;
+    const byGrantee = new Map<string, { cents: number; awards: number }>();
+    const ids = new Set<string>();
+    for (const r of csvRecords(raw.bytes.toString("utf8"))) {
+      if (r[p.yearField] !== `${f.year - 1}-${f.year}`)
+        throw new Error(`${p.id} ${f.year}: a row of fiscal year ${r[p.yearField]}`);
+      const id = r.PortalID ?? "";
+      if (id === "" || ids.has(id)) throw new Error(`${p.id} ${f.year}: award ID "${id}"`);
+      ids.add(id);
+      const name = (r[p.nameField] ?? "").trim();
+      const g = byGrantee.get(name) ?? { cents: 0, awards: 0 };
+      g.cents += dollarCents(r[p.amountField]);
+      g.awards += 1;
+      byGrantee.set(name, g);
+    }
+    for (const [name, g] of byGrantee)
+      rows.push({
+        year: String(f.year),
+        ...(name === "" ? {} : { grantee: name }),
+        amount: (g.cents / 100).toFixed(2),
+        awards: String(g.awards),
+      });
+  }
+  if (entry === undefined) throw new Error(`${p.id}: no files`);
+  return { rows, entry };
+}
 
 const arcgisSchema = z.object({
   features: z.array(
@@ -158,6 +253,7 @@ const arcgisSchema = z.object({
 const relPathOf = (p: PortalConfig) => `${RAW_REL_DIR}/portals/${p.id}.json`;
 
 async function readPortal(p: PortalConfig, ctx: GrantsContext) {
+  if (p.csvFiles !== undefined) return readCsvPortal(p, ctx);
   const raw = await fetchRaw(
     { repoRoot: ROOT, manifest: ctx.manifest, today: ctx.today, offline: ctx.offline },
     urlOf(p),
@@ -234,7 +330,10 @@ export async function portalSources(ctx: GrantsContext): Promise<Source[]> {
     out.push({
       id: `grants-portal-${p.id}`,
       name: p.publisher,
-      dataset: `${p.name} (${p.page}), grants summed by year and grantee on the publisher's server: ${p.arcgisLayer === undefined ? queryOf(p) : "an ArcGIS statistics query (the URL)"}`,
+      dataset:
+        p.csvFiles !== undefined
+          ? `${p.name} (${p.page}), the yearly CSV files read whole and summed by year and grantee: ${p.csvFiles.map((f) => f.url).join(", ")}; the sha256 is the latest file's`
+          : `${p.name} (${p.page}), grants summed by year and grantee on the publisher's server: ${p.arcgisLayer === undefined ? queryOf(p) : "an ArcGIS statistics query (the URL)"}`,
       url: urlOf(p),
       coversYear: Math.max(...years),
       retrieved: entry.retrieved,
