@@ -6,24 +6,24 @@ import type { BudgetDocument } from "../../../schema/budgets.ts";
 import { readManifest } from "../../lib/manifest.ts";
 import { fetchBudgetFile } from "./fetch.ts";
 import { htmlToText } from "./html.ts";
-import { pdfPageCount, pdfPageText } from "./pdf.ts";
+import { pdfPageCount, pdfPageText } from "../../lib/pdf.ts";
 import type { LoadedDocument, PlaceBudgetSpec, PlaceContext } from "./place.ts";
 
-export function loadDocuments(
+export async function loadDocuments(
   root: string,
   spec: PlaceBudgetSpec,
   opts: { offline: boolean; today: string; log: (line: string) => void },
-): {
+): Promise<{
   docs: Map<string, LoadedDocument>;
   manifestPath: string;
   manifest: ReturnType<typeof readManifest>;
-} {
+}> {
   const manifestPath = join(root, "data", "raw-manifests", `budgets-${spec.placeId}.json`);
   const manifest = readManifest(manifestPath, `budgets-${spec.placeId}`);
   const docs = new Map<string, LoadedDocument>();
   for (const d of spec.documents) {
     const relPath = `data/raw/budgets/${spec.placeId}/${d.file}`;
-    const { entry, absPath } = fetchBudgetFile(
+    const { entry, path: absPath } = await fetchBudgetFile(
       { repoRoot: root, manifest, ...opts },
       d.url,
       relPath,

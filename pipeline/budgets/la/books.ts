@@ -16,6 +16,7 @@
 import type { BudgetLine, BudgetTable, BudgetValue } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { collapse } from "../lib/normalize.ts";
+import { monthNumber } from "../../lib/months.ts";
 
 /** pdftotext prints some books' spaces as control characters and their hyphens as "Ǧ" or "‐". */
 export function clean(text: string): string {
@@ -215,21 +216,6 @@ export function comparativeRevenue(
 
 // ---- OPB: Statewide State General Fund Revenues and Expenditures ----
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
 export interface GeneralFundRevenue {
   /** The total row's label as printed, spaces restored. */
   label: string;
@@ -264,7 +250,7 @@ export function generalFundRevenue(pageText: string): GeneralFundRevenue {
   if (numeric)
     conference = `${numeric[3]}-${(numeric[1] as string).padStart(2, "0")}-${(numeric[2] as string).padStart(2, "0")}`;
   else if (named) {
-    const month = MONTHS.indexOf(named[1] as string) + 1;
+    const month = monthNumber(named[1] ?? "");
     if (month === 0) throw new Error(`unknown month ${named[1]}`);
     conference = `${named[3]}-${String(month).padStart(2, "0")}-${(named[2] as string).padStart(2, "0")}`;
   }

@@ -30,7 +30,7 @@ const log = (line: string) => console.log(line);
 
 async function runPlace(spec: ExecutionPlaceSpec, offline: boolean, today: string): Promise<void> {
   log(`budget execution ${spec.placeId} ${spec.placeName}`);
-  const { docs, manifestPath, manifest } = loadExecutionDocuments(ROOT, spec, {
+  const { docs, manifestPath, manifest } = await loadExecutionDocuments(ROOT, spec, {
     offline,
     today,
     log,

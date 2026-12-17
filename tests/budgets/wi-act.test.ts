@@ -20,7 +20,7 @@ import {
 import { ENACTED_ACTS, VETOES } from "../../pipeline/budgets/wi/55.ts";
 import { millions, readRevenueTable } from "../../pipeline/budgets/wi/revenue.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
-import { hasPdfplumber } from "../../pipeline/budgets/lib/pdf.ts";
+import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 import { ROOT, hasPdftotext, rawCached } from "./raw-cache.ts";
 
 const pages = (texts: Record<number, string>) => (p: number) => {

@@ -130,8 +130,8 @@ describe("budget execution rebuilt from the cached queries", () => {
   for (const spec of EXECUTION_PLACES)
     it.skipIf(!cached(spec.placeId))(
       `${spec.placeId} equals the committed file`,
-      () => {
-        const { docs } = loadExecutionDocuments(ROOT, spec, {
+      async () => {
+        const { docs } = await loadExecutionDocuments(ROOT, spec, {
           offline: true,
           today: "2000-01-01",
           log: () => undefined,

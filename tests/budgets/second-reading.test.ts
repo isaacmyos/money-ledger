@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import type { BudgetCite, BudgetCycleFile } from "../../schema/budgets.ts";
 import { assembleCycles } from "../../pipeline/budgets/lib/assemble.ts";
 import { figureFingerprint } from "../../pipeline/budgets/lib/fingerprint.ts";
-import { hasPdfplumber } from "../../pipeline/budgets/lib/pdf.ts";
+import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 import type {
   CycleDraft,
   LoadedDocument,

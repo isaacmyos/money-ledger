@@ -17,6 +17,7 @@
 // - readApproval, readVote, readIntroducedBy: dates and votes from the House and Senate Journals
 //   and the bill.
 import { figureValue } from "../lib/layout.ts";
+import { monthNumber } from "../../lib/months.ts";
 
 export interface Figure {
   value: number;
@@ -334,26 +335,11 @@ export function readReceiptsHeader(page: string, fy: number): string {
   return `${words[3]} ${years[3]}`;
 }
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
 function isoDate(text: string): string {
   const m = /^([A-Z][a-z]+) (\d{1,2}), (\d{4})$/.exec(text);
-  const month = MONTHS.indexOf(m?.[1] ?? "");
-  if (!m || month < 0) throw new Error(`not a date: ${text}`);
-  return `${m[3]}-${String(month + 1).padStart(2, "0")}-${String(Number(m[2])).padStart(2, "0")}`;
+  const month = monthNumber(m?.[1] ?? "");
+  if (!m || month === 0) throw new Error(`not a date: ${text}`);
+  return `${m[3]}-${String(month).padStart(2, "0")}-${String(Number(m[2])).padStart(2, "0")}`;
 }
 
 export interface Approval {

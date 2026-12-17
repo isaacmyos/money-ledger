@@ -33,6 +33,7 @@
 //   robots.txt, so nothing there was read.
 import type { BudgetStage } from "../../../schema/budgets.ts";
 import type { DocumentSpec } from "../lib/place.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 export const PLACE_ID = "5414600";
 export const PUBLISHER = "City of Charleston, West Virginia (Finance Department)";
@@ -47,21 +48,6 @@ export interface CharlestonWvDoc extends DocumentSpec {
   /** The edition as the cover prints it, in words: "Approved March 17, 2025". */
   edition: string;
 }
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-] as const;
 
 /** "2025-03-17" -> "March 17, 2025". */
 export function inWords(iso: string): string {

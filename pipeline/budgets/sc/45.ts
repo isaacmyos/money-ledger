@@ -61,6 +61,7 @@ import {
   type Recap,
   type RevenueStatement,
 } from "./readers.ts";
+import { monthNumber } from "../../lib/months.ts";
 
 const LSA = "South Carolina Legislative Services Agency (South Carolina Legislature Online)";
 const GOV = "Office of the Governor of South Carolina, Executive Budget Office";
@@ -845,25 +846,11 @@ function adoptedSnapshot(ctx: PlaceContext, y: YearSpec): BudgetSnapshot {
 // ---------------------------------------------------------------------------------------------
 // Events
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const DATE =
   "((?:January|February|March|April|May|June|July|August|September|October|November|December) \\d{1,2}, \\d{4})";
 function isoDate(text: string): string {
   const m = /^(\w+) (\d{1,2}), (\d{4})$/.exec(text);
-  const month = m ? MONTHS.indexOf(m[1] ?? "") + 1 : 0;
+  const month = m ? monthNumber(m[1] ?? "") : 0;
   if (!m || month === 0) throw new Error(`not a date: ${text}`);
   return `${m[3]}-${String(month).padStart(2, "0")}-${String(m[2]).padStart(2, "0")}`;
 }

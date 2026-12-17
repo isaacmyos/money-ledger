@@ -12,6 +12,7 @@
 // - readGfStatus: OFPR's "General Fund Status - Fund Balance Summary" (one page).
 // - readBillCover and readBillDisposition: the Legislature's printed bill and its bill page.
 import { collapse } from "../lib/normalize.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 /** A printed figure: "$1,234", "(1,234)", "($1,234)", "-$1,234", "0", "1,433.000". */
 const FIGURE = /^\(?-?\$?\(?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?\)?$/;
@@ -307,21 +308,6 @@ export interface BillCover {
   date: string;
   quote: string;
 }
-
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 function isoDate(month: string, day: string, year: string, where: string): string {
   const m = MONTHS.findIndex((name) => name.startsWith(month.replace(/\.$/, "")));

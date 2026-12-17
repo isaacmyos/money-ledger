@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import { assembleCycles } from "../../pipeline/budgets/lib/assemble.ts";
 import { contextFor, loadDocuments } from "../../pipeline/budgets/lib/context.ts";
-import { hasPdfplumber } from "../../pipeline/budgets/lib/pdf.ts";
+import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 import { PLACES } from "../../pipeline/budgets/places/index.ts";
 import {
   ROOT,
@@ -22,8 +22,8 @@ describe("budgets re-extracted from the raw books", () => {
     const ready = rawCached(spec.placeId) && hasPdftotext();
     it.skipIf(!ready)(
       `${spec.placeId} ${spec.placeName} matches the committed files`,
-      () => {
-        const { docs } = loadDocuments(ROOT, spec, {
+      async () => {
+        const { docs } = await loadDocuments(ROOT, spec, {
           offline: true,
           today: "2000-01-01",
           log: () => undefined,

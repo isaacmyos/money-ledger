@@ -21,7 +21,7 @@ import { sortedManifest } from "../lib/manifest.ts";
 import { censusCrosscheck } from "./lib/census.ts";
 import { assembleCycles } from "./lib/assemble.ts";
 import { contextFor, loadDocuments } from "./lib/context.ts";
-import { hasPdfplumber } from "./lib/pdf.ts";
+import { hasPdfplumber } from "../lib/pdf.ts";
 import type { PlaceBudgetSpec } from "./lib/place.ts";
 import { PLACES } from "./places/index.ts";
 
@@ -30,7 +30,7 @@ const log = (line: string) => console.log(line);
 
 async function runPlace(spec: PlaceBudgetSpec, offline: boolean, today: string): Promise<void> {
   log(`budgets ${spec.placeId} ${spec.placeName}`);
-  const { docs, manifestPath, manifest } = loadDocuments(ROOT, spec, { offline, today, log });
+  const { docs, manifestPath, manifest } = await loadDocuments(ROOT, spec, { offline, today, log });
   // Recorded before any check runs, so a blocked place keeps its downloads for the next run.
   await writeJsonIfChanged(manifestPath, sortedManifest(manifest));
   const ctx = contextFor(docs);

@@ -43,6 +43,7 @@ import {
   type TrackingRun,
   type TrackingRunSpec,
 } from "./books.ts";
+import { MONTHS } from "../../lib/months.ts";
 
 const OB = "Pennsylvania Office of the Budget";
 const LEGIS = "Pennsylvania General Assembly (palegis.us)";
@@ -1091,20 +1092,6 @@ function adopted(ctx: PlaceContext, y: Year): BudgetSnapshot {
   };
 }
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const longDate = (iso: string) => {
   const [yy, mm, dd] = iso.split("-").map(Number) as [number, number, number];
   return `${MONTHS[mm - 1]} ${dd}, ${yy}`;

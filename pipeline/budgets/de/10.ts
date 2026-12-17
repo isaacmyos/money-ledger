@@ -52,6 +52,7 @@ import {
 import { DOCUMENTS, YEARS, ids, type DeYear } from "./documents.ts";
 import { readBillStatus, readRevenueResolution, type BillStatus } from "./status.ts";
 import { readFiscalOverview, readRevenueTable, type SummaryFigure } from "./summary.ts";
+import { monthNumber } from "../../lib/months.ts";
 
 type Stage = BudgetSnapshot["stage"];
 
@@ -673,21 +674,6 @@ function cycleFor(ctx: PlaceContext, y: DeYear): CycleDraft {
   };
 }
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
 /** "Approved June 24, 2026", printed on the session law's first or last page. */
 function approvalDate(
   ctx: PlaceContext,
@@ -698,7 +684,7 @@ function approvalDate(
     if (page < 1) continue;
     const m = /^\s*(Approved (\w+) (\d{1,2}), (20\d\d))\s*$/m.exec(ctx.pageText(doc, page));
     if (!m) continue;
-    const month = MONTHS.indexOf(m[2] as string) + 1;
+    const month = monthNumber(m[2] ?? "");
     if (month === 0) continue;
     return {
       printed: m[1] as string,

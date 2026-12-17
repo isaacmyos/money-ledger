@@ -746,7 +746,7 @@ function eventsOf(ctx: PlaceContext, fiscalYear: number): BudgetEvent[] {
   );
 }
 
-const MONTHS = ["July 1", "June 30"];
+const YEAR_BOUNDS = ["July 1", "June 30"];
 
 function cycleOf(ctx: PlaceContext, fiscalYear: number): CycleDraft {
   const books = BOOKS.filter((b) => bookOf(b).fiscalYear === fiscalYear);
@@ -768,7 +768,7 @@ function cycleOf(ctx: PlaceContext, fiscalYear: number): CycleDraft {
     );
   return {
     cycle: `fy${fiscalYear}`,
-    cycleLabel: `Fiscal year ${fiscalYear} (${MONTHS[0]}, ${fiscalYear - 1} to ${MONTHS[1]}, ${fiscalYear})`,
+    cycleLabel: `Fiscal year ${fiscalYear} (${YEAR_BOUNDS[0]}, ${fiscalYear - 1} to ${YEAR_BOUNDS[1]}, ${fiscalYear})`,
     cadence: "annual",
     events: eventsOf(ctx, fiscalYear),
     snapshots,

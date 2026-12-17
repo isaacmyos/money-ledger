@@ -700,7 +700,7 @@ const JCCRS = {
  * The Governor's books whose Table 3 and Table 5 (General Fund by budget code) are read. In the
  * 2023-25, 2025-27 and 2026-27 books those tables are printed sideways on a portrait page;
  * pdfplumber returns each printed line with its characters reversed ("549,165,049,21" for
- * 12,940,561,945), and lib/pdf_numbers.py reads such lines a second time, reversed, so the second
+ * 12,940,561,945), and pipeline/lib/pdf_numbers.py reads such lines a second time, reversed, so the second
  * reading confirms their figures (docs/budgets-requests.md, North Carolina, resolved). Every book
  * is read.
  */

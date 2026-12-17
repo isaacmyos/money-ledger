@@ -48,6 +48,7 @@ import {
   type RowSpec,
 } from "./books.ts";
 import { DOCUMENTS } from "./documents.ts";
+import { monthNumber } from "../../lib/months.ts";
 
 type Stage = BudgetSnapshot["stage"];
 
@@ -573,20 +574,6 @@ function snapshot(ctx: PlaceContext, b: Book): BudgetSnapshot {
 
 // ---- events ----
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const iso = (year: number, month: number, day: number) =>
   `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
@@ -691,7 +678,7 @@ function hearings(ctx: PlaceContext, fiscalYear: number, adoptedOn: string | nul
     for (const m of text.matchAll(
       /^\s*((?:Monday|Tuesday|Wednesday|Thursday|Friday), ([A-Z][a-z]+) (\d{1,2}), (20\d\d))\s*$/gm,
     )) {
-      const date = iso(Number(m[4]), MONTHS.indexOf(m[2] as string) + 1, Number(m[3]));
+      const date = iso(Number(m[4]), monthNumber(m[2] ?? ""), Number(m[3]));
       if (!first.has(date)) first.set(date, { page, quote: m[1] as string });
     }
   }

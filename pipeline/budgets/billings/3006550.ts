@@ -483,8 +483,9 @@ const CALENDAR: Record<number, { filed: number; adopted: number; dash: string }>
   2027: { filed: 9, adopted: 22, dash: "-" },
 };
 
-const MONTHS = ["June", "July"];
-const inWords = (month: 0 | 1, day: number, year: number) => `${MONTHS[month]} ${day}, ${year}`;
+const YEAR_BOUNDS = ["June", "July"];
+const inWords = (month: 0 | 1, day: number, year: number) =>
+  `${YEAR_BOUNDS[month]} ${day}, ${year}`;
 
 function eventsFor(ctx: PlaceContext, fiscalYear: number): BudgetEvent[] {
   const book = bookFor(fiscalYear);

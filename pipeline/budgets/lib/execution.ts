@@ -6,8 +6,8 @@
 // downloads the queries (data/raw/budgets/<placeId>/execution/, manifest
 // data/raw-manifests/budget-execution-<placeId>.json), runs the checks, and assembles the file.
 // Every figure is a sum the publisher's own portal computed, so each has one URL as its receipt.
-import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   EXECUTION_SCHEMA_VERSION,
   executionShare,
@@ -20,10 +20,10 @@ import {
   type ExecutionTable,
 } from "../../../schema/budgets.ts";
 import type { Source } from "../../../schema/types.ts";
-import { sha256Hex } from "../../lib/hash.ts";
-import { readManifest, upsertEntry, type Manifest } from "../../lib/manifest.ts";
+import { adoptCached } from "../../lib/fetch/index.ts";
+import { readManifest, type Manifest } from "../../lib/manifest.ts";
 import { fetchBudgetFile } from "./fetch.ts";
-import { pdfPageCount, pdfPageText } from "./pdf.ts";
+import { pdfPageCount, pdfPageText } from "../../lib/pdf.ts";
 
 export interface ExecutionDocSpec {
   id: string;
@@ -73,15 +73,15 @@ export interface ExecutionPlaceSpec {
 export const sourceIdOf = (placeId: string, docId: string): string =>
   `budget-execution-${placeId}-${docId}`;
 
-export function loadExecutionDocuments(
+export async function loadExecutionDocuments(
   root: string,
   spec: ExecutionPlaceSpec,
   opts: { offline: boolean; today: string; log: (line: string) => void },
-): {
+): Promise<{
   docs: Map<string, { spec: ExecutionDocSpec; absPath: string; document: BudgetDocument }>;
   manifestPath: string;
   manifest: Manifest;
-} {
+}> {
   const manifestPath = join(root, "data", "raw-manifests", `budget-execution-${spec.placeId}.json`);
   const manifest = readManifest(manifestPath, `budget-execution-${spec.placeId}`);
   const docs = new Map<
@@ -91,13 +91,15 @@ export function loadExecutionDocuments(
   for (const d of spec.documents) {
     if (docs.has(d.id)) throw new Error(`${spec.placeId}: document ${d.id} twice`);
     const relPath = `data/raw/budgets/${spec.placeId}/execution/${d.file}`;
-    if (d.seedFrom !== undefined) seed(root, manifest, d.url, d.seedFrom, relPath, d.title);
-    const { entry, absPath } = fetchBudgetFile(
-      { repoRoot: root, manifest, ...opts },
-      d.url,
-      relPath,
-      d.title,
-    );
+    const ctx = { repoRoot: root, manifest, ...opts };
+    if (d.seedFrom !== undefined) {
+      const from = readManifest(
+        join(root, "data", "raw-manifests", `${d.seedFrom}.json`),
+        d.seedFrom,
+      );
+      await adoptCached(ctx, from, d.url, relPath, d.title);
+    }
+    const { entry, path: absPath } = await fetchBudgetFile(ctx, d.url, relPath, d.title);
     docs.set(d.id, {
       spec: d,
       absPath,
@@ -116,30 +118,6 @@ export function loadExecutionDocuments(
     });
   }
   return { docs, manifestPath, manifest };
-}
-
-/**
- * Copies a file another pipeline cached (same URL, sha256 confirmed) to `relPath`, with its manifest
- * entry, so a report already downloaded once is not fetched again. Does nothing once this
- * manifest has the URL, or when the other cache is absent (the download then happens as usual).
- */
-function seed(
-  root: string,
-  manifest: Manifest,
-  url: string,
-  from: string,
-  relPath: string,
-  label: string,
-): void {
-  if (manifest.entries.some((e) => e.url === url)) return;
-  const other = readManifest(join(root, "data", "raw-manifests", `${from}.json`), from);
-  const entry = other.entries.find((e) => e.url === url);
-  if (entry === undefined) throw new Error(`${from} has no entry for ${url}`);
-  const src = join(root, entry.path);
-  if (!existsSync(src) || sha256Hex(readFileSync(src)) !== entry.sha256) return;
-  mkdirSync(dirname(join(root, relPath)), { recursive: true });
-  copyFileSync(src, join(root, relPath));
-  upsertEntry(manifest, { ...entry, label, path: relPath });
 }
 
 export function executionContext(

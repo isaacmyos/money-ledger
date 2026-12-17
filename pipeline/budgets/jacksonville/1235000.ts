@@ -46,6 +46,7 @@ import type {
 import { quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { bookTable, type RowSpec } from "./books.ts";
+import { monthNumber } from "../../lib/months.ts";
 
 const PUBLISHER = "City of Jacksonville, Finance and Administration, Budget Office";
 const COUNCIL = "City of Jacksonville, City Council, Finance Committee";
@@ -699,22 +700,8 @@ function snapshot(ctx: PlaceContext, b: Book): BudgetSnapshot {
 
 // ---- events ----
 
-const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 const isoOf = (month: string, day: string, year: string) =>
-  `${year}-${String(MONTHS.indexOf(month) + 1).padStart(2, "0")}-${day.padStart(2, "0")}`;
+  `${year}-${String(monthNumber(month)).padStart(2, "0")}-${day.padStart(2, "0")}`;
 
 function financeEvents(ctx: PlaceContext, f: FinancePage): BudgetEvent[] {
   const text = ctx.htmlText(f.id);

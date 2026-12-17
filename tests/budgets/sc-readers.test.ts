@@ -15,7 +15,7 @@ import {
   readGovRecap,
   readGovRevenue,
 } from "../../pipeline/budgets/sc/readers.ts";
-import { hasPdfplumber } from "../../pipeline/budgets/lib/pdf.ts";
+import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { ROOT, rawCached } from "./raw-cache.ts";
 

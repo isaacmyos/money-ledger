@@ -4,13 +4,17 @@
 // the loop they share: read the manifest, skip documents already cached with a matching sha256,
 // wait, download through the shared downloader (lib/fetch.ts: honest User-Agent, robots.txt guard,
 // sha256 manifest), and save the manifest after each document.
-import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { sha256Hex } from "../../lib/hash.ts";
+import {
+  checkRobots,
+  curl,
+  type FetchOptions,
+  servedFromCache,
+  type Transport,
+} from "../../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
-import { readManifest, sortedManifest, type Manifest } from "../../lib/manifest.ts";
-import { assertRobotsAllowedSync } from "../../lib/robots.ts";
+import { readManifest, sortedManifest } from "../../lib/manifest.ts";
 import { fetchBudgetFile, type BudgetFetchOptions } from "./fetch.ts";
 import type { DocumentSpec } from "./place.ts";
 
@@ -38,14 +42,24 @@ export interface PrefetchOptions {
   retry?: { attempts: number; delayMs: number };
   /** Document ids to fetch; every document when empty. Defaults to the command line's arguments. */
   only?: readonly string[];
+  /** The host's own transport, when curl's defaults don't suit it (./fetch.ts). */
+  transport?: Transport;
+  /** Per-download settings: retries, a check of what arrived. */
+  request?: FetchOptions;
 }
 
 /** What a prefetch reaches outside itself; tests pass their own. */
 export interface PrefetchDeps {
   repoRoot: string;
   today: string;
-  fetch: (options: BudgetFetchOptions, url: string, relPath: string, label: string) => unknown;
-  readRobots: (url: string) => void;
+  fetch: (
+    options: BudgetFetchOptions,
+    url: string,
+    relPath: string,
+    label: string,
+    request: FetchOptions,
+  ) => unknown;
+  readRobots: (url: string) => unknown;
   sleep: (ms: number) => Promise<void>;
   log: (line: string) => void;
 }
@@ -54,18 +68,10 @@ const defaultDeps = (): PrefetchDeps => ({
   repoRoot: ROOT,
   today: new Date().toISOString().slice(0, 10),
   fetch: fetchBudgetFile,
-  readRobots: assertRobotsAllowedSync,
+  readRobots: (url) => checkRobots(url, { transport: curl() }),
   sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
   log: (line) => console.log(line),
 });
-
-function isCached(repoRoot: string, manifest: Manifest, url: string, relPath: string): boolean {
-  const known = manifest.entries.find((e) => e.url === url);
-  const absPath = join(repoRoot, relPath);
-  return (
-    known !== undefined && existsSync(absPath) && sha256Hex(readFileSync(absPath)) === known.sha256
-  );
-}
 
 export async function prefetchDocuments(
   options: PrefetchOptions,
@@ -73,6 +79,7 @@ export async function prefetchDocuments(
 ): Promise<void> {
   const d = { ...defaultDeps(), ...deps };
   const { placeId, delayMs, refreshLabels = true, spaceRobots = false, retry } = options;
+  const request = options.request ?? {};
   const only = new Set(options.only ?? process.argv.slice(2));
   const manifestPath = join(d.repoRoot, "data", "raw-manifests", `budgets-${placeId}.json`);
   const manifest = readManifest(manifestPath, `budgets-${placeId}`);
@@ -82,28 +89,29 @@ export async function prefetchDocuments(
     today: d.today,
     offline: false,
     log: d.log,
+    ...(options.transport === undefined ? {} : { transport: options.transport }),
   };
   const robotsRead = new Set<string>();
   for (const doc of options.documents) {
     if (only.size > 0 && !only.has(doc.id)) continue;
     const relPath = `data/raw/budgets/${placeId}/${doc.file}`;
-    if (isCached(d.repoRoot, manifest, doc.url, relPath)) {
+    if (await servedFromCache(fetchOptions, doc.url, relPath)) {
       if (!refreshLabels) continue;
       // Cached: the downloader only rewrites the entry's label and path, with no request.
-      d.fetch(fetchOptions, doc.url, relPath, doc.title);
+      await d.fetch(fetchOptions, doc.url, relPath, doc.title, request);
       await writeJsonIfChanged(manifestPath, sortedManifest(manifest));
       continue;
     }
     const origin = new URL(doc.url).origin;
     if (spaceRobots && !robotsRead.has(origin)) {
       await d.sleep(delayMs);
-      d.readRobots(doc.url);
+      await d.readRobots(doc.url);
       robotsRead.add(origin);
     }
     for (let attempt = 1; ; attempt++) {
       await d.sleep(attempt === 1 ? delayMs : (retry?.delayMs ?? delayMs));
       try {
-        d.fetch(fetchOptions, doc.url, relPath, doc.title);
+        await d.fetch(fetchOptions, doc.url, relPath, doc.title, request);
         break;
       } catch (error) {
         if (!retry || attempt >= retry.attempts) throw error;

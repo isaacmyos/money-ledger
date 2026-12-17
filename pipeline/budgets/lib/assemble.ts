@@ -10,7 +10,7 @@ import {
 import { rawConfirms, type SecondReadingAlternate } from "./alternate-reading.ts";
 import { checkCycle, failures, type CheckOutcome } from "./checks.ts";
 import { figureFingerprint, pdfFigures, type DocumentBytes } from "./fingerprint.ts";
-import { pdfplumberNumbers } from "./pdf.ts";
+import { pdfplumberNumbers } from "../../lib/pdf.ts";
 import type { CycleDraft, LoadedDocument, PlaceBudgetSpec, PlaceContext } from "./place.ts";
 
 const SECOND_READING = {

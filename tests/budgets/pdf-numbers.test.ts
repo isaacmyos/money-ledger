@@ -4,11 +4,11 @@ import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { hasPdfplumber } from "../../pipeline/budgets/lib/pdf.ts";
+import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 
 const SCRIPT = join(
   dirname(fileURLToPath(import.meta.url)),
-  "../../pipeline/budgets/lib/pdf_numbers.py",
+  "../../pipeline/lib/pdf_numbers.py",
 );
 
 /** Run closed() and numbers() from pdf_numbers.py on each line (no pdfplumber needed). */
