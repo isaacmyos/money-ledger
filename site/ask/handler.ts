@@ -222,7 +222,7 @@ const SITE_PAGES: Record<string, string> = {
   transparency:
     "the Transparency page: what each state publishes (payment records, budget books, payroll files and audits), not how much it spends. For one state's records call get_checkbook, get_budget or why_missing",
   "audit-findings":
-    "the national What auditors found page, of findings in federal single audits; the tools don't hold the findings themselves, so point to the page",
+    "the national What auditors found page, of findings in federal single audits; for one place's findings, its subrecipients' audits and its state auditor's reports call get_audits",
   styleguide: "the site's style guide, whose figures are samples, not data",
 };
 

@@ -445,3 +445,81 @@ a.chip {
   line-height: var(--leading-20);
   font-weight: var(--weight-medium);
 }
+
+/* ---------- Beyond the place's own audit: subrecipients and the state auditor's reports ---------- */
+
+.af-depth {
+  margin-block: var(--space-24);
+}
+
+.af-depth .card {
+  min-width: 0;
+}
+
+.af-table {
+  min-width: 0;
+}
+
+/* The organization's kind, and a finding count's types, in a quiet second line. */
+.af-sub-kind {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+  font-weight: var(--weight-regular);
+  white-space: normal;
+}
+
+.af-table tbody th {
+  min-width: 10em;
+  font-weight: var(--weight-medium);
+}
+
+/* A year needs no room for a name. */
+.af-years tbody th {
+  min-width: 0;
+}
+
+.af-sub-note {
+  font-size: var(--text-14);
+  line-height: var(--leading-14);
+  color: var(--ink-2);
+}
+
+.af-sub-note summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+}
+
+.af-sub-note ul {
+  display: grid;
+  gap: var(--space-8);
+  padding-inline-start: var(--space-16);
+  list-style: disc;
+}
+
+.af-reps {
+  display: grid;
+  gap: var(--space-12);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.af-reps li {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.af-reps a {
+  font-weight: var(--weight-medium);
+}
+
+.af-rep-meta {
+  color: var(--ink-2);
+  font-size: var(--text-12);
+  line-height: var(--leading-12);
+}

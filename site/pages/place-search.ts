@@ -11,7 +11,8 @@
 //   table of every payee; the table itself is searched for any other name ("every payee" row);
 // - job titles from the payroll file, with their page or their row in the list of every title;
 // - every local government in a state's Local tab, with its page or its row in the table;
-// - the place's tabs, and the tables of every payee and every job title.
+// - the place's tabs, and the tables of every payee and every job title;
+// - on the Audits tab, its subrecipients' single audits and its state auditor's reports.
 //
 // Privacy: payees come from the ledger, which holds organizations only; payroll gives agencies and
 // job titles, never a person's name.
@@ -26,6 +27,7 @@ import { extras, payrollScope } from "./extras-data.ts";
 import { leadYear, localFile, localHref, localPlan, typeWord } from "./local.ts";
 import { placeSearchPath } from "./place-search-path.ts";
 import { grantsFile, grantsHref } from "./grants.ts";
+import { depthSearchRows } from "./findings-depth.ts";
 import { agencyFilterHref, payeeLedger, payeePageHref, payeePlan, payeesHref } from "./payees.ts";
 import {
   agencyHref,
@@ -224,6 +226,8 @@ function buildIndex(data: SiteData, file: PlaceFile): PlaceIndex | null {
     ]);
   if (find.j !== undefined && p !== null)
     rows.push(["t", `Every ${p.labels.job.one}`, "Workforce tab, the whole list", find.j]);
+  // The Audits tab's two blocks beyond the place's own audit (findings-depth.ts).
+  rows.push(...depthSearchRows(data, file));
 
   const labels: PlaceIndex["labels"] = {};
   const agencyWordsAll = [...new Set(agencyLabels)];

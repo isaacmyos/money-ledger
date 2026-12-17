@@ -18,6 +18,7 @@ import type {
 } from "./facts.ts";
 import { getLocal, LOCAL_TOOL } from "./local.ts";
 import { grantsResult } from "./grants-tool.ts";
+import { auditsResult } from "./audits-tool.ts";
 import { AGENCY_TOOL, getAgency } from "./agency.ts";
 import type { AskAgencies } from "./agency-facts.ts";
 import type { AskLocal } from "./local-facts.ts";
@@ -579,6 +580,16 @@ export function getGrants(facts: Facts, input: Record<string, unknown>): ToolOut
     return { error: `The site has no grants file for ${place.name}.` };
   const fy = clampInt(input["fiscal_year"], 1900, 2100, 0);
   return grantsResult(place.name, place.grants, fy === 0 ? null : fy, dollars);
+}
+
+// ---------- what auditors found ----------
+
+export function getAudits(facts: Facts, input: Record<string, unknown>): ToolOutput {
+  const place = load(facts, input["place"]);
+  if ("error" in place) return place;
+  if (place.kind === "federal" || place.audits === undefined || place.audits === null)
+    return { error: `The site has no audit records for ${place.name}.` };
+  return auditsResult(place.name, place.audits, dollars);
 }
 
 // ---------- every payee (the payee ledger) ----------
@@ -1511,6 +1522,16 @@ export const TOOL_DEFS: readonly ToolDef[] = [
     },
   },
   {
+    name: "get_audits",
+    description:
+      "What auditors found for a state or city, from three records kept apart: its own federal single audits (findings, material weaknesses, repeat findings, questioned costs), the single audits of the nonprofits, local governments and other organizations it passed federal money to (by audit year, with the largest that reported findings; only those big enough to need a single audit, and federal money only), and, for a state, its own auditor's latest reports where the site lists them. Records, not scores; never add the three together.",
+    input_schema: {
+      type: "object",
+      properties: { place },
+      required: ["place"],
+    },
+  },
+  {
     name: "get_federal_money",
     description:
       "Federal awards (grants, contracts, loans) obligated for work in a state or city, with per-resident figures, the largest grant programs and agencies, and for a city how much went to the city government itself. Also every federal fiscal year since 2019 by type of award, with the change between two years before and after inflation.",
@@ -1591,6 +1612,7 @@ const RUN: Record<string, (facts: Facts, input: Record<string, unknown>) => Tool
   get_workforce: getWorkforce,
   get_federal_money: getFederalMoney,
   get_grants: getGrants,
+  get_audits: getAudits,
   compare_places: comparePlaces,
   rank_places: rankPlaces,
   why_missing: whyMissing,
@@ -1619,6 +1641,8 @@ export function stepLabel(name: string, input: Record<string, unknown>): string 
       return `Looked up ${p}'s workforce`;
     case "get_grants":
       return `Looked up grants ${p} made to organizations`;
+    case "get_audits":
+      return `Looked up what auditors found for ${p}`;
     case "get_federal_money":
       return `Looked up federal money for ${p}`;
     case "compare_places":

@@ -17,6 +17,7 @@ import { agencyCrosswalk, agencyPageHref } from "./agencies-paths.ts";
 import { extras, payrollScope } from "./extras-data.ts";
 import { budgetRows, checkbookChip } from "./extra-tabs.ts";
 import { findingsPath } from "./findings-words.ts";
+import { agencyDepthCard } from "./findings-depth.ts";
 import { agencyFilterHref, payeeLinks } from "./payees.ts";
 import { agencyGlance, agencyHref, payrollChips } from "./payroll.ts";
 import type { Context } from "./place.ts";
@@ -378,6 +379,7 @@ function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): AgencyPage 
     tiles(c, a),
     ...rows,
     a.findings.length === 0 ? "" : findingsCard(c, a),
+    agencyDepthCard(c.data, c.file, a.depth, unit.one),
     missing.length === 0
       ? ""
       : note(`<ul>${missing.map((m) => `<li>${m}</li>`).join("")}</ul>`, "Not in every record"),

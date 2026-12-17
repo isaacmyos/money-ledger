@@ -46,6 +46,7 @@ import { REPO_URL } from "../repo.ts";
 import { transparencyOf } from "./transparency-data.ts";
 import { goDeeper } from "../ui/components/go-deeper.ts";
 import { deepLinkFor } from "./deep-links.ts";
+import { depthBlocks, depthJump } from "./findings-depth.ts";
 
 /** Audits with more findings than this fold into one row per program. */
 export const OPEN_UP_TO = 12;
@@ -219,7 +220,7 @@ function intro(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
     })
     .join("; ");
   const answer = counts === "" ? "" : `<p class="af-answer">${esc(capital(counts))}.</p>`;
-  return `<header class="intro"><p class="answer-context">${esc(placeLabel(data, place))} · What auditors found</p><h1 class="intro-title">What auditors found in ${esc(name)} federal programs</h1>${answer}<p class="intro-lede">${lede}</p>${latest === undefined ? "" : `${overdueNote(data, place)}${noteBlock(file)}`}</header>`;
+  return `<header class="intro"><p class="answer-context">${esc(placeLabel(data, place))} · What auditors found</p><h1 class="intro-title">What auditors found in ${esc(name)} federal programs</h1>${answer}<p class="intro-lede">${lede}</p>${latest === undefined ? "" : `${overdueNote(data, place)}${noteBlock(file)}`}${depthJump(data, place)}</header>`;
 }
 
 function about(data: SiteData, file: PlaceFindings): string {
@@ -271,6 +272,7 @@ export function renderFindingsPlace(data: SiteData, place: PlaceFile, file: Plac
 ${filters(file)}
 ${audits}
 </div>
+${depthBlocks(data, place)}
 ${about(data, file)}
 ${deeper}
 ${more(place)}`;
@@ -302,7 +304,7 @@ function auditsTabs(data: SiteData, place: PlaceFile): string {
 function renderNoAudit(data: SiteData, place: PlaceFile, file: PlaceFindings): string {
   const label = placeLabel(data, place);
   const body = `${pageHead({ title: "What auditors found", sub: esc(`${label}: federal single audits.`) })}
-${stack(card({ id: "findings", title: "No single audit on file", body: `<p class="af-sentence">${esc(file.note ?? "The Federal Audit Clearinghouse has no single audit for this government in these years.")}</p>${overdueNote(data, place)}` }), more(place))}`;
+${stack(card({ id: "findings", title: "No single audit on file", body: `<p class="af-sentence">${esc(file.note ?? "The Federal Audit Clearinghouse has no single audit for this government in these years.")}</p>${overdueNote(data, place)}` }), depthBlocks(data, place), more(place))}`;
   return page({
     tabs: auditsTabs(data, place),
     title: `${label}: what auditors found`,

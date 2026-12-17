@@ -36,6 +36,8 @@ import { validateWorkforceFile, type WorkforceFile } from "../schema/workforce.t
 import { validatePayrollFile, type PayrollFile } from "../schema/payroll.ts";
 import { validateLocalFile } from "../schema/local.ts";
 import { validateGrantsFile, type GrantsFile } from "../schema/grants.ts";
+import { validateSubrecipientsFile, type SubrecipientsFile } from "../schema/subrecipients.ts";
+import { validateAuditorReportsFile, type AuditorReportsFile } from "../schema/auditor-reports.ts";
 import { validateAgencyCrosswalk, type AgencyCrosswalk } from "../schema/agencies.ts";
 import { LocalFiles } from "./local-files.ts";
 import type { ExtraData, PensionFile, PlaceBudgets } from "./pages/extras-data.ts";
@@ -303,6 +305,9 @@ async function loadExtras(
   const ledgers = read<PayeeLedgerFile>(join("checkbooks", "payees"), validatePayeeLedger);
   // Grants to organizations (data/grants/), for the Grants page under the Payees tab.
   const grantFiles = read<GrantsFile>("grants", validateGrantsFile);
+  // Subrecipients' single audits and state auditors' report indexes, for the Audits page.
+  const subFiles = read<SubrecipientsFile>("subrecipients", validateSubrecipientsFile);
+  const reportFiles = read<AuditorReportsFile>("auditor-reports", validateAuditorReportsFile);
   ledgers.catch(() => undefined);
   // A state's local governments (data/local/<fips>.json), for its Local tab: read alongside too.
   // Checked one at a time and then let go (site/local-files.ts reads each again when needed):
@@ -360,6 +365,8 @@ async function loadExtras(
     checkbooks: new Map(checkbooks),
     payees: new Map(payees),
     grants: new Map(await grantFiles),
+    subrecipients: new Map(await subFiles),
+    auditorReports: new Map(await reportFiles),
     workforce: new Map(workforce),
     payroll: new Map(payroll),
     local,
@@ -428,6 +435,14 @@ export async function loadSiteData(DATA: string): Promise<SiteData> {
     ...(findings.summary === null
       ? []
       : [{ label: "data/findings/summary.json", sourceIds: findings.summary.sourceIds }]),
+    ...[...(extras.subrecipients?.values() ?? [])].map((f) => ({
+      label: `data/subrecipients/${f.placeId}.json`,
+      sourceIds: f.sourceIds,
+    })),
+    ...[...(extras.auditorReports?.values() ?? [])].map((f) => ({
+      label: `data/auditor-reports/${f.placeId}.json`,
+      sourceIds: f.sourceIds,
+    })),
   ]);
   return {
     places,
