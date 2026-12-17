@@ -1,30 +1,71 @@
 # Contributing
 
-Read [docs/PROJECT.md](docs/PROJECT.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first ("Start here" there says which files to read for each kind of change). Work on a branch and open a pull request; every change goes through `npm run check`, `npm test`, `npm run build` and `npm run e2e` (CI runs all four on every pull request and push to `main`), then an independent review.
+Thank you for helping. Read [docs/PROJECT.md](docs/PROJECT.md) for what the site is and why, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organized ("Start here" there says which files to read for each kind of change). Found a wrong number? [Open an issue](https://github.com/isaacmyos/money-ledger/issues/new/choose) with the page and the source you compared it with; that is the most useful contribution of all.
 
 ## Setup
 
 - Node 22 (`.nvmrc`), then `npm ci`.
-- For the budget tests and pipelines: `pdftotext` (poppler-utils), `python3`, and for the pipelines pdfplumber (`pip install pdfplumber`).
-- `npm run e2e` uses `/usr/bin/google-chrome` locally; CI installs Playwright's Chromium.
-- The full test suite is large. On a machine with little memory, run `npx vitest run --pool=forks --maxWorkers=1`, or run one folder (`npx vitest run tests/checkbooks`).
+- For the budget tests and pipelines: `pdftotext` (poppler-utils) and `python3`; the budget pipelines also need pdfplumber (`pip install pdfplumber`).
+- For the browser tests, once: `npx playwright install chromium`. To use another Chromium-based browser instead, set `ML_CHROME` to its executable.
+- `npm run build` writes the site to `dist/`; `npm run serve` serves it at http://localhost:4173 with the production headers.
+
+## Tests
+
+- `npm run check`: types (`npm run typecheck`), lint (`npm run lint`) and format (`npm run format:check`; `npm run format` fixes it). About a minute the first time, half that once its caches are warm.
+- `npm test`: the unit tests (schemas, pipeline logic on fixtures and committed data, components, Ask AI tools). About 2 minutes on 2 cores.
+- `npm run test:site`: the tests that load all of `data/` and render every page. Several minutes, and about 1.8 GB of memory per worker.
+- `npm run test:raw`: the unit tests plus the reconciliations that re-read raw downloads in `data/raw/`. Useful only after a pipeline run, and slow.
+- `npm run test:all`: `npm test` and `npm run test:site` together.
+- `npm run e2e`: Playwright against a fresh build: pages, keyboard, accessibility (axe) and the Content-Security-Policy.
+- `npm run verify`: everything CI runs, on one build.
+
+Run one folder or file by adding its path: `npm test -- tests/checkbooks`. Raw downloads are never committed, so a default run behaves as on a fresh clone: it doesn't read `data/raw/` even where it exists (`tests/setup/hide-raw.ts`), and the tests that need a raw file skip themselves. `ML_RAW_TESTS=1` lets them read it; `npm run refresh` sets it for the dataset it refreshed.
+
+CI (`.github/workflows/ci.yml`) runs `check`, `unit`, `site`, `build` and `e2e` as separate jobs on every pull request and push to `main`; `e2e` tests the site `build` made.
+
+## Refreshing data
+
+Every dataset is declared once in [`pipeline/layers.ts`](pipeline/layers.ts): its script, outputs, receipts, schema, checks, tests and the settings that move each year. Refresh any of them with one command:
+
+```sh
+npm run refresh -- status                 # what is due, and which setting to change
+npm run refresh -- checkbooks --place austin
+npm run refresh -- capital --offline      # rebuild from the cache only
+```
+
+It runs the dataset's pipeline, validates what it wrote, runs its checks and tests (raw-file tests included), and prints what changed. Put that summary in the pull request (`--summary summary.md` writes it as Markdown). [docs/REFRESH.md](docs/REFRESH.md) is the runbook. A new year must reconcile to the source's own published totals exactly as the old years do: if a check fails, find out why; never loosen a tolerance to make it pass.
+
+## Adding a place or a dataset
+
+- **A place for an existing dataset** follows that dataset's guide ([budgets](docs/budgets-adding-a-place.md), [checkbooks](docs/checkbooks-adding-a-state.md), [payroll](docs/agents/payroll-place.md)) and its method doc ([docs/README.md](docs/README.md) lists them). Put shared code in the dataset's `lib/` (for example `pipeline/checkbooks/lib/`) or in `pipeline/lib/`, never in a copy in another place's folder.
+- **A new dataset** is registered in three places, each one entry:
+  1. [`pipeline/layers.ts`](pipeline/layers.ts), so `npm run refresh` can run, check and test it (`tests/refresh/` fails while a data file, receipt or entry point belongs to no entry);
+  2. [`site/layers.ts`](site/layers.ts), with a page module in `site/pages/`, so a place's pages read and show it;
+  3. [`site/ask/tools/`](site/ask/tools/), one file and a line in its `index.ts`, if Ask AI should answer from it.
+
+  Its schema goes in `schema/`, its pipeline in `pipeline/<dataset>/` (downloads go through `pipeline/lib/fetch/`), its tests in `tests/<dataset>/`, and its method doc, with a "Refreshing" section, in `docs/<dataset>-method.md`.
 
 ## Code standards
 
 - TypeScript (strict), Node 22, no framework. HTML comes from plain functions that return strings.
-- Small single-purpose files with clear names. No `any`, no dead code, no commented-out code. Comments explain why.
+- Small single-purpose files with clear names. No `any`, no dead code, no commented-out code. Comments explain why; review ids and history belong in commit messages.
 - Missing is never zero. Use the `Amount` kinds (`value`, `not_reported`, `not_applicable`, `outside_basis`).
 - Money is whole dollars as integers. Per-person figures use the same fiscal year's population.
-- Every number has a receipt: source, table, year and link.
-- Pipeline totals must equal the source's published totals, or the pipeline run and the tests fail (raw-file tests run where `data/raw/` exists; see `docs/ARCHITECTURE.md`, "Checks").
+- Every number has a receipt: source, table, year and link, in `data/sources/`.
+- Pipeline totals must equal the source's published totals, or the pipeline run and its tests fail.
+- Every download goes through the robots.txt check with the honest User-Agent (`pipeline/lib/fetch/`).
 - Fewer than 10 runtime dependencies. Ask in `docs/requests.md` before adding one. Dependabot proposes updates weekly (`.github/dependabot.yml`).
-- Put shared code in the dataset's `lib/` (for example `pipeline/checkbooks/lib/`) rather than copying it into another place's folder.
-- Under 50 KB of JavaScript per page, and a build under 2.5 ms a page (about 24 s for today's 9,700 pages; `site/build-time.ts`). Past it the build warns, and CI marks the run with a warning annotation; it never fails on time unless you set `ML_STRICT_BUILD_TIME=1`.
+- Under 50 KB of JavaScript per page, and a build under 2.5 ms a page (`site/build-time.ts`). Past the time budget the build warns and CI annotates the run; it fails on time only with `ML_STRICT_BUILD_TIME=1`.
 - WCAG 2.1 AA. Every chart has an equivalent table.
 - No third-party trackers, outside fonts or external scripts.
-- Commit messages start with the area ("Checkbooks: ...", "Budgets: Ohio ...", "CI: ...") and say what changed and why.
-- Stay in the folders you own. For anything outside them, add a line to `docs/requests.md`.
 - Build for review or deploy only from a clean checkout. `dist/build-info.json` records the commit and any uncommitted inputs; CI refuses to build with uncommitted inputs, and a local build warns. While others are editing the working tree, build a clean copy: `git worktree add ../ml-clean HEAD`, then `npm ci && npm run build` there.
+
+## Commits and pull requests
+
+- A commit message starts with the area, then says what changed and why, in plain words: "Checkbooks: Austin's fiscal 2026 payments", "Budgets: Ohio's 2027 enacted book", "CI: e2e in two halves on one build". One subject a commit; the body says why, and names the review finding or request it answers.
+- Work on a branch and open a pull request; the template (`.github/PULL_REQUEST_TEMPLATE.md`) lists the checks. A data refresh carries its change summary in the description.
+- CI must pass, and every change gets a review. `CODEOWNERS` names who reviews by default.
+- Working in parallel with others (agents included): stay in the folders you own, and for anything outside them add a line to `docs/requests.md`.
 
 ## Neutrality rules
 
