@@ -1,0 +1,2032 @@
+{
+  "schemaVersion": 1,
+  "placeId": "04",
+  "name": "Arizona",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": { "firstYear": 2017, "lastYear": 2026, "names": 129 },
+    "budget": { "cycle": "fy2027", "names": 208 },
+    "payroll": null,
+    "findings": {
+      "reportIds": ["2024-06-GSAFAC-0000400802", "2023-06-GSAFAC-0000063713"],
+      "findings": 50
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/04.json",
+  "agencies": [
+    {
+      "slug": "acupuncture-board-of-examiners",
+      "name": "Acupuncture Board of Examiners",
+      "checkbook": {
+        "ids": ["acupuncture-board-of-examiners"],
+        "names": ["Acupuncture Board of Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["acupuncture-board-of-examiners", "acupuncture-examiners-board-of"],
+        "names": ["Acupuncture Board of Examiners", "Acupuncture Examiners, Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "arizona-commerce-authority",
+      "name": "Arizona Commerce Authority",
+      "checkbook": {
+        "ids": ["arizona-commerce-authority"],
+        "names": ["Arizona Commerce Authority"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["arizona-commerce-authority", "commerce-authority-arizona"],
+        "names": ["Arizona Commerce Authority", "Commerce Authority, Arizona"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "arizona-health-care-cost-containment-system-ahcccs",
+      "name": "Arizona Health Care Cost Containment System (AHCCCS)",
+      "checkbook": {
+        "ids": ["arizona-health-care-cost-containment-system-ahcccs"],
+        "names": ["Arizona Health Care Cost Containment System (AHCCCS)"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["ahcccs"], "names": ["AHCCCS"], "how": "alias" },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-120",
+          "phrase": "AHCCCS Office",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-130",
+          "phrase": "AHCCCS Office",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "arizona-historical-society",
+      "name": "Arizona Historical Society",
+      "checkbook": {
+        "ids": ["arizona-historical-society"],
+        "names": ["Arizona Historical Society"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["arizona-historical-society", "historical-society-arizona"],
+        "names": ["Arizona Historical Society", "Historical Society, Arizona"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "arizona-state-lottery-commission",
+      "name": "Arizona State Lottery Commission",
+      "checkbook": {
+        "ids": ["lottery-commission"],
+        "names": ["Lottery Commission"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["lottery", "lottery-commission-arizona-state"],
+        "names": ["Lottery Commission, Arizona State", "Lottery"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "arizona-state-retirement-system",
+      "name": "Arizona State Retirement System",
+      "checkbook": {
+        "ids": ["arizona-state-retirement-system-asrs"],
+        "names": ["Arizona State Retirement System ASRS"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["retirement-system-arizona-state", "state-retirement-system"],
+        "names": ["State Retirement System", "Retirement System, Arizona State"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "arizona-state-university",
+      "name": "Arizona State University",
+      "checkbook": {
+        "ids": ["arizona-state-university"],
+        "names": ["Arizona State University"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["arizona-state-university", "universities-arizona-state-university"],
+        "names": ["Arizona State University", "Universities: Arizona State University"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "attorney-general-department-of-law",
+      "name": "Attorney General - Department of Law",
+      "checkbook": {
+        "ids": ["attorney-general-department-of-law"],
+        "names": ["Attorney General Department of Law)"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["attorney-general-department-of-law"],
+        "names": ["Attorney General - Department of Law"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "auditor-general",
+      "name": "Auditor General",
+      "checkbook": { "ids": ["auditor-general"], "names": ["Auditor General"], "how": "alias" },
+      "budget": {
+        "keys": ["legislative-auditor-general", "legislature-auditor-general"],
+        "names": ["Legislative - Auditor General", "Legislature: Auditor General"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "barbering-and-cosmetology-board",
+      "name": "Barbering and Cosmetology Board",
+      "checkbook": {
+        "ids": ["barbering-and-cosmetology-board"],
+        "names": ["Barbering and Cosmetology Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["barbering-and-cosmetology-board"],
+        "names": ["Barbering and Cosmetology Board"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-for-charter-schools",
+      "name": "Board for Charter Schools",
+      "checkbook": {
+        "ids": ["board-for-charter-schools"],
+        "names": ["Board for Charter Schools"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["charter-schools-state-board-for", "state-board-for-charter-schools"],
+        "names": ["State Board for Charter Schools", "Charter Schools, State Board for"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-for-private-postsecondary-education",
+      "name": "Board for Private Postsecondary Education",
+      "checkbook": {
+        "ids": ["board-for-private-postsecondary-edu"],
+        "names": ["Board for Private Postsecondary Edu"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "private-postsecondary-education-board-for",
+          "state-board-for-private-post-secondary-education"
+        ],
+        "names": [
+          "Private Postsecondary Education, Board for",
+          "State Board For Private Post-Secondary Education"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-accountancy",
+      "name": "Board of Accountancy",
+      "checkbook": {
+        "ids": ["board-of-accountancy"],
+        "names": ["Board of Accountancy"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["accountancy-state-board-of", "board-of-accountancy"],
+        "names": ["Board of Accountancy", "Accountancy, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-athletic-training",
+      "name": "Board of Athletic Training",
+      "checkbook": {
+        "ids": ["board-of-athletic-training"],
+        "names": ["Board of Athletic Training"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["athletic-training-board-of", "board-of-athletic-training"],
+        "names": ["Board of Athletic Training", "Athletic Training, Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-behavioral-health-examiners",
+      "name": "Board of Behavioral Health Examiners",
+      "checkbook": {
+        "ids": ["board-of-behavioral-health-examiners"],
+        "names": ["Board of Behavioral Health Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["behavioral-health-examiners-board-of", "board-of-behavioral-health-examiners"],
+        "names": ["Board of Behavioral Health Examiners", "Behavioral Health Examiners, Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-chiropractic-examiners",
+      "name": "Board of Chiropractic Examiners",
+      "checkbook": {
+        "ids": ["board-of-chiropractic-examiners"],
+        "names": ["Board of Chiropractic Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-chiropractic-examiners", "chiropractic-examiners-state-board-of"],
+        "names": ["Board of Chiropractic Examiners", "Chiropractic Examiners, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-dental-examiners",
+      "name": "Board of Dental Examiners",
+      "checkbook": {
+        "ids": ["board-of-dental-examiners"],
+        "names": ["Board of Dental Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-dental-examiners", "dental-examiners-state-board-of"],
+        "names": ["Board of Dental Examiners", "Dental Examiners, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-dispensing-opticians",
+      "name": "Board of Dispensing Opticians",
+      "checkbook": {
+        "ids": ["board-of-dispensing-opticians"],
+        "names": ["Board of Dispensing Opticians"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["board-of-dispensing-opticians", "opticians-state-board-of-dispensing"],
+        "names": ["Board of Dispensing Opticians", "Opticians, State Board of Dispensing"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-education",
+      "name": "Board of Education",
+      "checkbook": {
+        "ids": ["board-of-education"],
+        "names": ["Board of Education"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-education", "education-state-board-of"],
+        "names": ["Board of Education", "Education, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-equalization",
+      "name": "Board of Equalization",
+      "checkbook": {
+        "ids": ["board-of-equalization"],
+        "names": ["Board of Equalization"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["equalization-state-board-of", "state-board-of-equalization"],
+        "names": ["State Board of Equalization", "Equalization, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-examiners-of-nursing-care-institution-administrators-and-assi",
+      "name": "Board of Examiners of Nursing Care Institution Administrators and Assisted Living Facility Managers",
+      "checkbook": {
+        "ids": ["board-of-exam-nursing-care"],
+        "names": ["Board of Exam Nursing Care"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "board-of-examiners-of-nursing-care-institution-administrators-and-assisted-living-facility-managers",
+          "nursing-care-institution-administrators-board"
+        ],
+        "names": [
+          "Board of Examiners of Nursing Care Institution Administrators and Assisted Living Facility Managers",
+          "Nursing Care Institution Administrators Board"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-executive-clemency",
+      "name": "Board of Executive Clemency",
+      "checkbook": {
+        "ids": ["board-of-executive-clemency"],
+        "names": ["Board of Executive Clemency"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-executive-clemency", "executive-clemency-board-of"],
+        "names": ["Board of Executive Clemency", "Executive Clemency, Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-fingerprinting",
+      "name": "Board of Fingerprinting",
+      "checkbook": {
+        "ids": ["board-of-fingerprinting"],
+        "names": ["Board of Fingerprinting"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-fingerprinting"],
+        "names": ["Board of Fingerprinting"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-homeopathic-and-integrated-medicine-examiners",
+      "name": "Board of Homeopathic and Integrated Medicine Examiners",
+      "checkbook": {
+        "ids": ["board-of-homeopathic-examiners"],
+        "names": ["Board of Homeopathic Examiners"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "board-of-homeopathic-and-integrated-medicine-examiners",
+          "homeopathic-and-integrated-medicine-examiners-bd-of"
+        ],
+        "names": [
+          "Board of Homeopathic and Integrated Medicine Examiners",
+          "Homeopathic and Integrated Medicine Examiners, Bd of"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-massage-therapy",
+      "name": "Board of Massage Therapy",
+      "checkbook": {
+        "ids": ["board-of-massage-therapy"],
+        "names": ["Board of Massage Therapy"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-massage-therapy", "massage-therapy-board-of"],
+        "names": ["Board of Massage Therapy", "Massage Therapy, Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-nursing",
+      "name": "Board of Nursing",
+      "checkbook": {
+        "ids": ["board-of-nursing"],
+        "names": ["Board of Nursing"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-nursing", "nursing-state-board-of"],
+        "names": ["Board of Nursing", "Nursing, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-occupational-therapy-examiners",
+      "name": "Board of Occupational Therapy Examiners",
+      "checkbook": {
+        "ids": ["board-of-occupational-therapy-examiners"],
+        "names": ["Board of Occupational Therapy Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": [
+          "board-of-occupational-therapy-examiners",
+          "occupational-therapy-examiners-board-of"
+        ],
+        "names": [
+          "Board of Occupational Therapy Examiners",
+          "Occupational Therapy Examiners, Board of"
+        ],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-optometry",
+      "name": "Board of Optometry",
+      "checkbook": {
+        "ids": ["board-of-optometry"],
+        "names": ["Board of Optometry"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-optometry", "optometry-state-board-of"],
+        "names": ["Board of Optometry", "Optometry, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-osteopathic-examiners",
+      "name": "Board of Osteopathic Examiners",
+      "checkbook": {
+        "ids": ["board-of-osteopathic-examiners"],
+        "names": ["Board of Osteopathic Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-osteopathic-examiners", "osteopathic-examiners-arizona-board-of"],
+        "names": ["Board of Osteopathic Examiners", "Osteopathic Examiners, Arizona Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-pharmacy",
+      "name": "Board of Pharmacy",
+      "checkbook": {
+        "ids": ["board-of-pharmacy"],
+        "names": ["Board of Pharmacy"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-pharmacy", "pharmacy-arizona-state-board-of"],
+        "names": ["Board of Pharmacy", "Pharmacy, Arizona State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-physical-therapy",
+      "name": "Board of Physical Therapy",
+      "checkbook": {
+        "ids": ["board-of-physical-therapy"],
+        "names": ["Board of Physical Therapy"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["board-of-physical-therapy-examiners", "physical-therapy-board-of"],
+        "names": ["Physical Therapy, Board of", "Board of Physical Therapy Examiners"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-podiatry-examiners",
+      "name": "Board of Podiatry Examiners",
+      "checkbook": {
+        "ids": ["board-of-podiatry-examiners"],
+        "names": ["Board of Podiatry Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-podiatry-examiners", "podiatry-examiners-state-board-of"],
+        "names": ["Board of Podiatry Examiners", "Podiatry Examiners, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-psychologist-examiners",
+      "name": "Board of Psychologist Examiners",
+      "checkbook": {
+        "ids": ["board-of-psychologist-examiners"],
+        "names": ["Board of Psychologist Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-psychologist-examiners", "psychologist-examiners-state-board-of"],
+        "names": ["Board of Psychologist Examiners", "Psychologist Examiners, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-regents",
+      "name": "Board of Regents",
+      "checkbook": { "ids": ["board-of-regents"], "names": ["Board of Regents"], "how": "alias" },
+      "budget": {
+        "keys": ["board-of-regents", "universities-board-of-regents"],
+        "names": ["Board of Regents", "Universities: Board of Regents"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-respiratory-care-examiners",
+      "name": "Board of Respiratory Care Examiners",
+      "checkbook": {
+        "ids": ["board-of-respiratory-care-examiners"],
+        "names": ["Board of Respiratory Care Examiners"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-respiratory-care-examiners", "respiratory-care-examiners-board-of"],
+        "names": ["Board of Respiratory Care Examiners", "Respiratory Care Examiners, Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-tax-appeals",
+      "name": "Board of Tax Appeals",
+      "checkbook": {
+        "ids": ["board-of-tax-appeals"],
+        "names": ["Board of Tax Appeals"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["state-board-of-tax-appeals", "tax-appeals-state-board-of"],
+        "names": ["State Board of Tax Appeals", "Tax Appeals, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "board-of-technical-registration",
+      "name": "Board of Technical Registration",
+      "checkbook": {
+        "ids": ["board-of-technical-registration"],
+        "names": ["Board of Technical Registration"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["board-of-technical-registration", "technical-registration-state-board-of"],
+        "names": ["Board of Technical Registration", "Technical Registration, State Board of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "citizens-clean-elections-commission",
+      "name": "Citizens Clean Elections Commission",
+      "checkbook": {
+        "ids": ["citizens-clean-election-commission"],
+        "names": ["Citizens Clean Election Commission"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["citizens-clean-elections-commission", "clean-elections-commission"],
+        "names": ["Citizens Clean Elections Commission", "Clean Elections Commission"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "commission-for-deaf-and-hard-of-hearing",
+      "name": "Commission for Deaf and Hard of Hearing",
+      "checkbook": {
+        "ids": ["commission-for-deaf-and-hard-of-hearing"],
+        "names": ["Commission for Deaf and Hard of Hearing"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": [
+          "commission-for-the-deaf-and-hard-of-hearing",
+          "deaf-and-the-hard-of-hearing-commission-for-the"
+        ],
+        "names": [
+          "Commission for the Deaf and Hard of Hearing",
+          "Deaf and the Hard of Hearing, Commission for the"
+        ],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "commission-on-arts",
+      "name": "Commission on the Arts",
+      "checkbook": {
+        "ids": ["commission-on-arts"],
+        "names": ["Commission on the Arts"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["arts-arizona-commission-on-the", "commission-on-the-arts"],
+        "names": ["Commission on the Arts", "Arts, Arizona Commission on the"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "constable-ethics-standards-and-training-board",
+      "name": "Constable Ethics Standards and Training Board",
+      "checkbook": {
+        "ids": ["constable-ethics-standards-and-training-board"],
+        "names": ["Constable Ethics Standards and Training Board"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "constable-ethics-standards-and-training",
+          "constable-ethics-standards-and-training-board"
+        ],
+        "names": [
+          "Constable Ethics Standards and Training Board",
+          "Constable Ethics Standards and Training"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "corporation-commission",
+      "name": "Corporation Commission",
+      "checkbook": {
+        "ids": ["corporation-commission"],
+        "names": ["Corporation Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["corporation-commission"],
+        "names": ["Corporation Commission"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "court-of-appeals",
+      "name": "Court of Appeals",
+      "checkbook": {
+        "ids": ["court-of-appeals", "court-of-appeals-division-ii"],
+        "names": ["Court of Appeals", "Court of Appeals Division II"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["court-of-appeals", "judiciary-court-of-appeals"],
+        "names": ["Court of Appeals", "Judiciary: Court of Appeals"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "criminal-justice-commission",
+      "name": "Criminal Justice Commission",
+      "checkbook": {
+        "ids": ["criminal-justice-commission"],
+        "names": ["Criminal Justice Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["criminal-justice-commission", "criminal-justice-commission-arizona"],
+        "names": ["Criminal Justice Commission", "Criminal Justice Commission, Arizona"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-administration",
+      "name": "Department of Administration",
+      "checkbook": {
+        "ids": ["department-of-administration"],
+        "names": ["Department of Administration"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "administration-arizona-department-of",
+          "administration-arizona-department-of-automation-projects-fund",
+          "administration-arizona-department-of-school-facilities-division",
+          "department-of-administration"
+        ],
+        "names": [
+          "Department of Administration",
+          "Administration, Arizona Department of",
+          "Administration, Arizona Department of: Automation Projects Fund",
+          "Administration, Arizona Department of: School Facilities Division"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-111",
+          "phrase": "Department of Administration",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-agriculture",
+      "name": "Department of Agriculture",
+      "checkbook": {
+        "ids": ["department-of-agriculture"],
+        "names": ["Department of Agriculture"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["agriculture-arizona-department-of", "arizona-department-of-agriculture"],
+        "names": ["Arizona Department of Agriculture", "Agriculture, Arizona Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-child-safety",
+      "name": "Department of Child Safety",
+      "checkbook": {
+        "ids": ["department-of-child-safety"],
+        "names": ["Department of Child Safety"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["child-safety-department-of", "department-of-child-safety"],
+        "names": ["Department of Child Safety", "Child Safety, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-120",
+          "phrase": "Department of Child Safety’s",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-corrections",
+      "name": "Department of Corrections",
+      "checkbook": {
+        "ids": ["department-of-corrections"],
+        "names": ["Department of Corrections"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["corrections-state-department-of", "department-of-corrections"],
+        "names": ["Department of Corrections", "Corrections, State Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-economic-security",
+      "name": "Department of Economic Security",
+      "checkbook": {
+        "ids": ["department-of-economic-security"],
+        "names": ["Department of Economic Security"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-economic-security", "economic-security-department-of"],
+        "names": ["Department of Economic Security", "Economic Security, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-104",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-105",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-106",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-107",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-108",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-119",
+          "phrase": "Department of Economic Security’s",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-105",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-106",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-107",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-108",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-109",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-110",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-111",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-112",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-113",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-114",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-115",
+          "phrase": "Department of Economic Security",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-education",
+      "name": "Department of Education",
+      "checkbook": {
+        "ids": ["department-of-education"],
+        "names": ["Department of Education"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-education", "education-department-of"],
+        "names": ["Department of Education", "Education, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-110",
+          "phrase": "Department of Education’s",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-111",
+          "phrase": "Department of Education and Arizona Department",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-112",
+          "phrase": "Department of Education",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-122",
+          "phrase": "Department of Education’s",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-emergency-and-military-affairs",
+      "name": "Department of Emergency and Military Affairs",
+      "checkbook": {
+        "ids": ["department-of-emergency-and-military-affairs"],
+        "names": ["Department of Emergency and Military Affairs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": [
+          "department-of-emergency-and-military-affairs",
+          "emergency-and-military-affairs-department-of"
+        ],
+        "names": [
+          "Department of Emergency and Military Affairs",
+          "Emergency and Military Affairs, Department of"
+        ],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-116",
+          "phrase": "Department of Emergency and Military Affairs",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-environmental-quality",
+      "name": "Department of Environmental Quality",
+      "checkbook": {
+        "ids": ["department-of-environmental-quality"],
+        "names": ["Department of Environmental Quality"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-environmental-quality", "environmental-quality-department-of"],
+        "names": ["Department of Environmental Quality", "Environmental Quality, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-forestry-and-fire-management",
+      "name": "Department of Forestry and Fire Management",
+      "checkbook": {
+        "ids": ["department-of-forestry-and-fire-management"],
+        "names": ["Department of Forestry and Fire Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": [
+          "forestry-and-fire-management",
+          "forestry-and-fire-management-arizona-department-of"
+        ],
+        "names": [
+          "Forestry and Fire Management",
+          "Forestry and Fire Management, Arizona Department of"
+        ],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-gaming",
+      "name": "Department of Gaming",
+      "checkbook": {
+        "ids": ["department-of-gaming"],
+        "names": ["Department of Gaming"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-gaming", "gaming-department-of"],
+        "names": ["Department of Gaming", "Gaming, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-health-services",
+      "name": "Department of Health Services",
+      "checkbook": {
+        "ids": ["department-of-health-services"],
+        "names": ["Department of Health Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-health-services", "health-services-department-of"],
+        "names": ["Department of Health Services", "Health Services, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-115",
+          "phrase": "Department of Health Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-121",
+          "phrase": "Department of Health Services",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-homeland-security",
+      "name": "Department of Homeland Security",
+      "checkbook": {
+        "ids": ["department-of-homeland-security"],
+        "names": ["Department of Homeland Security"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-homeland-security", "homeland-security-arizona-department-of"],
+        "names": ["Department of Homeland Security", "Homeland Security, Arizona Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-housing",
+      "name": "Department of Housing",
+      "checkbook": {
+        "ids": ["department-of-housing"],
+        "names": ["Department of Housing"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["arizona-department-of-housing", "housing-arizona-department-of"],
+        "names": ["Arizona Department of Housing", "Housing, Arizona Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-102",
+          "phrase": "Department of Housing",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-116",
+          "phrase": "Department of Housing",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-117",
+          "phrase": "Department of Housing",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-119",
+          "phrase": "Department of Housing",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-insurance-and-financial-institutions",
+      "name": "Department of Insurance and Financial Institutions",
+      "checkbook": {
+        "ids": ["department-of-insurance-and-financial-institutions"],
+        "names": ["Department of Insurance and Financial Institutions"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": [
+          "department-of-insurance-and-financial-institutions",
+          "insurance-and-financial-institutions-department-of"
+        ],
+        "names": [
+          "Department of Insurance and Financial Institutions",
+          "Insurance and Financial Institutions, Department of"
+        ],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-juvenile-corrections",
+      "name": "Department of Juvenile Corrections",
+      "checkbook": {
+        "ids": ["department-of-juvenile-corrections"],
+        "names": ["Department of Juvenile Corrections"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-juvenile-corrections", "juvenile-corrections-department-of"],
+        "names": ["Department of Juvenile Corrections", "Juvenile Corrections, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-liquor-licenses-and-control",
+      "name": "Department of Liquor Licenses and Control",
+      "checkbook": {
+        "ids": ["department-of-liquor-licenses-and-control"],
+        "names": ["Department of Liquor Licenses and Control"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": [
+          "department-of-liquor-licenses-and-control",
+          "liquor-licenses-and-control-department-of"
+        ],
+        "names": [
+          "Department of Liquor Licenses and Control",
+          "Liquor Licenses and Control, Department of"
+        ],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-public-safety",
+      "name": "Department of Public Safety",
+      "checkbook": {
+        "ids": ["department-of-public-safety"],
+        "names": ["Department of Public Safety"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-public-safety", "public-safety-department-of"],
+        "names": ["Department of Public Safety", "Public Safety, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-revenue",
+      "name": "Department of Revenue",
+      "checkbook": {
+        "ids": ["department-of-revenue"],
+        "names": ["Department of Revenue"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-revenue", "revenue-department-of"],
+        "names": ["Department of Revenue", "Revenue, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-transportation",
+      "name": "Department of Transportation",
+      "checkbook": {
+        "ids": ["department-of-transportation"],
+        "names": ["Department of Transportation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-transportation", "transportation-department-of"],
+        "names": ["Department of Transportation", "Transportation, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-veterans-services",
+      "name": "Department of Veterans Services",
+      "checkbook": {
+        "ids": ["department-of-veterans-services"],
+        "names": ["Department of Veterans Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["arizona-department-of-veterans-services", "veterans-services-department-of"],
+        "names": ["Arizona Department of Veterans' Services", "Veterans' Services, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-water-resources",
+      "name": "Department of Water Resources",
+      "checkbook": {
+        "ids": ["department-of-water-resources"],
+        "names": ["Department of Water Resources"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-water-resources", "water-resources-department-of"],
+        "names": ["Department of Water Resources", "Water Resources, Department of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-102",
+          "phrase": "Department of Water Resources",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "early-childhood-development-and-health-board",
+      "name": "Early Childhood Development and Health Board",
+      "checkbook": {
+        "ids": ["early-childhood-develop-and-health-board"],
+        "names": ["Early Childhood Develop and Health Board"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "early-childhood-development-and-health-board",
+          "early-childhood-development-and-health-board-arizona"
+        ],
+        "names": [
+          "Early Childhood Development and Health Board",
+          "Early Childhood Development and Health Board, Arizona"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "exposition-and-state-fair-board",
+      "name": "Exposition and State Fair Board",
+      "checkbook": {
+        "ids": ["exposition-and-state-fair-board"],
+        "names": ["Exposition and State Fair Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["exposition-and-state-fair-board", "exposition-and-state-fair-board-arizona"],
+        "names": ["Exposition and State Fair Board", "Exposition and State Fair Board, Arizona"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "game-and-fish-department",
+      "name": "Game and Fish Department",
+      "checkbook": {
+        "ids": ["game-and-fish-department"],
+        "names": ["Game and Fish Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["game-and-fish-department", "game-and-fish-department-arizona"],
+        "names": ["Game and Fish Department", "Game and Fish Department, Arizona"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "governor-s-office",
+      "name": "Governor's Office",
+      "checkbook": {
+        "ids": ["governor-s-office"],
+        "names": ["Governor's Office"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["governor-office-of-the", "office-of-the-governor"],
+        "names": ["Office of the Governor", "Governor, Office of the"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-103",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-102",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-104",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "governor-s-office-of-equal-opportunity",
+      "name": "Governor's Office of Equal Opportunity",
+      "checkbook": {
+        "ids": ["office-of-equal-opportunity"],
+        "names": ["Office of Equal Opportunity"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["equal-opportunity-governors-office-of", "governors-office-of-equal-opportunity"],
+        "names": [
+          "Governor's Office of Equal Opportunity",
+          "Equal Opportunity, Governor's Office of"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "governor-s-office-of-highway-safety",
+      "name": "Governor's Office of Highway Safety",
+      "checkbook": {
+        "ids": ["governor-s-office-of-highway-safety"],
+        "names": ["Governor's Office of Highway Safety"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["governors-office-of-highway-safety"],
+        "names": ["Governor's Office of Highway Safety"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "governor-s-office-on-tribal-relations",
+      "name": "Governor's Office on Tribal Relations",
+      "checkbook": {
+        "ids": ["governor-s-office-on-tribal-relations"],
+        "names": ["Governor's Office on Tribal Relations"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["tribal-relations", "tribal-relations-governors-office-on"],
+        "names": ["Tribal Relations", "Tribal Relations, Governor's Office on"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "house-of-representatives",
+      "name": "House of Representatives",
+      "checkbook": {
+        "ids": ["house-of-representatives"],
+        "names": ["House of Representatives"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["house-of-representatives", "legislature-house-of-representatives"],
+        "names": ["House of Representatives", "Legislature: House of Representatives"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "industrial-commission",
+      "name": "Industrial Commission",
+      "checkbook": {
+        "ids": ["industrial-commission"],
+        "names": ["Industrial Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["industrial-commission-of-arizona"],
+        "names": ["Industrial Commission of Arizona"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-102",
+          "phrase": "Industrial Commission",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "joint-legislative-budget-committee",
+      "name": "Joint Legislative Budget Committee",
+      "checkbook": {
+        "ids": ["joint-legislative-budget-committee"],
+        "names": ["Joint Legislative Budget Committee"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "joint-legislative-budget-committee",
+          "legislature-joint-legislative-budget-committee"
+        ],
+        "names": [
+          "Joint Legislative Budget Committee",
+          "Legislature: Joint Legislative Budget Committee"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "land-department",
+      "name": "Land Department",
+      "checkbook": {
+        "ids": ["land-department"],
+        "names": ["Land Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["land-department-state", "state-land-department"],
+        "names": ["State Land Department", "Land Department, State"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "legislative-council",
+      "name": "Legislative Council",
+      "checkbook": {
+        "ids": ["legislative-council"],
+        "names": ["Legislative Council"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["legislative-legislative-council", "legislature-legislative-council"],
+        "names": ["Legislative - Legislative Council", "Legislature: Legislative Council"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "medical-board",
+      "name": "Medical Board",
+      "checkbook": { "ids": ["medical-board"], "names": ["Medical Board"], "how": "normalized" },
+      "budget": {
+        "keys": ["arizona-medical-board", "medical-board-arizona"],
+        "names": ["Arizona Medical Board", "Medical Board, Arizona"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "mine-inspector",
+      "name": "Mine Inspector",
+      "checkbook": { "ids": ["mine-inspector"], "names": ["Mine Inspector"], "how": "normalized" },
+      "budget": {
+        "keys": ["mine-inspector-state", "state-mine-inspector"],
+        "names": ["State Mine Inspector", "Mine Inspector, State"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "natural-resource-conservation-board",
+      "name": "Natural Resource Conservation Board",
+      "checkbook": {
+        "ids": ["natural-resource-conservation-board"],
+        "names": ["Natural Resource Conservation Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": [
+          "natural-resource-conservation-board",
+          "natural-resource-conservation-board-state"
+        ],
+        "names": [
+          "Natural Resource Conservation Board",
+          "Natural Resource Conservation Board, State"
+        ],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "naturopathic-physicians-medical-board",
+      "name": "Naturopathic Physicians Medical Board",
+      "checkbook": {
+        "ids": ["naturopathic-physicians-medical-board"],
+        "names": ["Naturopathic Physicians Medical Board"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "naturopathic-physicians-board-of-medical-examiners",
+          "naturopathic-physicians-medical-board"
+        ],
+        "names": [
+          "Naturopathic Physicians Medical Board",
+          "Naturopathic Physicians Board of Medical Examiners"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "navigable-stream-adjudication-commission",
+      "name": "Navigable Stream Adjudication Commission",
+      "checkbook": {
+        "ids": ["navigable-stream-adjudication-commission"],
+        "names": ["Navigable Stream Adjudication Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["navigable-stream-adjudication-commission"],
+        "names": ["Navigable Stream Adjudication Commission"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "northern-arizona-university",
+      "name": "Northern Arizona University",
+      "checkbook": {
+        "ids": ["northern-arizona-university"],
+        "names": ["Northern Arizona University"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["northern-arizona-university", "universities-northern-arizona-university"],
+        "names": ["Northern Arizona University", "Universities: Northern Arizona University"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2023-06-GSAFAC-0000063713",
+          "referenceNumber": "2023-129",
+          "phrase": "Northern Arizona University’s Office",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "office-of-administrative-hearings",
+      "name": "Office of Administrative Hearings",
+      "checkbook": {
+        "ids": ["office-of-administrative-hearings"],
+        "names": ["Office of Administrative Hearings"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["administrative-hearings-office-of", "office-of-administrative-hearings"],
+        "names": ["Office of Administrative Hearings", "Administrative Hearings, Office of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-economic-opportunity",
+      "name": "Office of Economic Opportunity",
+      "checkbook": {
+        "ids": ["office-of-economic-opportunity"],
+        "names": ["Office of Economic Opportunity"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["economic-opportunity", "economic-opportunity-office-of"],
+        "names": ["Economic Opportunity", "Economic Opportunity, Office of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-119",
+          "phrase": "Office of Economic Opportunity",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "office-of-tourism",
+      "name": "Office of Tourism",
+      "checkbook": {
+        "ids": ["office-of-tourism"],
+        "names": ["Office of Tourism"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-tourism", "tourism-office-of"],
+        "names": ["Office of Tourism", "Tourism, Office of"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000400802",
+          "referenceNumber": "2024-102",
+          "phrase": "Office of Tourism",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "ombudsman-citizens-aide",
+      "name": "Ombudsman-Citizens' Aide",
+      "checkbook": {
+        "ids": ["ombudsman-citizens-aide-office"],
+        "names": ["Ombudsman Citizens Aide Office"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["legislature-ombudsman-citizens-aide-office", "ombudsman-citizens-aide"],
+        "names": ["Ombudsman-Citizens' Aide", "Legislature: Ombudsman-Citizens Aide Office"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "parks-board",
+      "name": "Parks Board",
+      "checkbook": { "ids": ["parks-board"], "names": ["Parks Board"], "how": "normalized" },
+      "budget": {
+        "keys": ["parks-board-arizona-state", "state-parks-board"],
+        "names": ["State Parks Board", "Parks Board, Arizona State"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "personnel-board",
+      "name": "Personnel Board",
+      "checkbook": {
+        "ids": ["personnel-board"],
+        "names": ["Personnel Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["personnel-board-state", "state-personnel-board"],
+        "names": ["State Personnel Board", "Personnel Board, State"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "pioneers-home",
+      "name": "Pioneers' Home",
+      "checkbook": { "ids": ["pioneers-home"], "names": ["Pioneers' Home"], "how": "normalized" },
+      "budget": {
+        "keys": ["arizona-pioneers-home", "pioneers-home-arizona"],
+        "names": ["Arizona Pioneers' Home", "Pioneers' Home, Arizona"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "prescott-historical-society",
+      "name": "Prescott Historical Society",
+      "checkbook": {
+        "ids": ["prescott-historical-society"],
+        "names": ["Prescott Historical Society"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["historical-society-prescott", "prescott-historical-society"],
+        "names": ["Prescott Historical Society", "Historical Society, Prescott"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "public-safety-personnel-retirement-system",
+      "name": "Public Safety Personnel Retirement System",
+      "checkbook": {
+        "ids": ["public-safety-personnel-retirement-system"],
+        "names": ["Public Safety Personnel Retirement System"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["public-safety-personnel-retirement-system"],
+        "names": ["Public Safety Personnel Retirement System"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "real-estate-department",
+      "name": "Real Estate Department",
+      "checkbook": {
+        "ids": ["real-estate-department"],
+        "names": ["Real Estate Department"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-real-estate", "real-estate-department-state"],
+        "names": ["Department of Real Estate", "Real Estate Department, State"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "registrar-of-contractors",
+      "name": "Registrar of Contractors",
+      "checkbook": {
+        "ids": ["registrar-of-contractors"],
+        "names": ["Registrar of Contractors"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["contractors-registrar-of", "registrar-of-contractors"],
+        "names": ["Registrar of Contractors", "Contractors, Registrar of"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "residential-utility-consumer-office",
+      "name": "Residential Utility Consumer Office",
+      "checkbook": {
+        "ids": ["residential-utility-consumer-office"],
+        "names": ["Residential Utility Consumer Office"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["residential-utility-consumer-office"],
+        "names": ["Residential Utility Consumer Office"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "schools-for-deaf-and-blind",
+      "name": "Schools for the Deaf and the Blind",
+      "checkbook": {
+        "ids": ["schools-for-deaf-and-blind"],
+        "names": ["Schools for the Deaf and the Blind"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "arizona-state-schools-for-the-deaf-and-the-blind",
+          "deaf-and-the-blind-schools-for-the"
+        ],
+        "names": [
+          "Arizona State Schools for the Deaf and the Blind",
+          "Deaf and the Blind, Schools for the"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "secretary-of-state-department-of-state",
+      "name": "Secretary of State - Department of State",
+      "checkbook": {
+        "ids": ["secretary-of-state-department-of-state"],
+        "names": ["Secretary of State Department of State)"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["secretary-of-state", "secretary-of-state-department-of-state"],
+        "names": ["Secretary of State - Department of State", "Secretary of State"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "senate",
+      "name": "Senate",
+      "checkbook": { "ids": ["senate"], "names": ["Senate"], "how": "alias" },
+      "budget": {
+        "keys": ["legislature-senate", "senate"],
+        "names": ["Senate", "Legislature: Senate"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "state-treasurer",
+      "name": "State Treasurer",
+      "checkbook": {
+        "ids": ["state-treasurer"],
+        "names": ["State Treasurer"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["state-treasurer", "treasurer-state"],
+        "names": ["State Treasurer", "Treasurer, State"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "supreme-court",
+      "name": "Supreme Court",
+      "checkbook": { "ids": ["supreme-court"], "names": ["Supreme Court"], "how": "alias" },
+      "budget": {
+        "keys": ["judiciary-supreme-court", "supreme-court"],
+        "names": ["Supreme Court", "Judiciary: Supreme Court"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "university-of-arizona",
+      "name": "University of Arizona",
+      "checkbook": {
+        "ids": ["university-of-arizona"],
+        "names": ["University of Arizona"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "universities-university-of-arizona-health-sciences-center",
+          "universities-university-of-arizona-main-campus",
+          "university-of-arizona-health-sciences-center",
+          "university-of-arizona-main-campus"
+        ],
+        "names": [
+          "University of Arizona - Main Campus",
+          "University of Arizona - Health Sciences Center",
+          "Universities: University of Arizona - Main Campus",
+          "Universities: University of Arizona - Health Sciences Center"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "veterinary-medical-examining-board",
+      "name": "Veterinary Medical Examining Board",
+      "checkbook": {
+        "ids": ["veterinary-medical-examining-board"],
+        "names": ["Veterinary Medical Examining Board"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["veterinary-medical-examining-board"],
+        "names": ["Veterinary Medical Examining Board"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "water-infrastructure-finance-authority-of-arizona",
+      "name": "Water Infrastructure Finance Authority of Arizona",
+      "checkbook": {
+        "ids": [
+          "water-infrastructure-finance-authority",
+          "water-infrastructure-finance-authority-of-arizona"
+        ],
+        "names": [
+          "Water Infrastructure Finance Authority",
+          "Water Infrastructure Finance Authority of Arizona"
+        ],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["water-infrastructure-finance-authority"],
+        "names": ["Water Infrastructure Finance Authority"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Board of Medical Student Loans",
+      "Companion Animal Spay/Neuter Committee",
+      "Cotton Research and Protection Council",
+      "Parents Commission Drug Edu",
+      "Statewide Systems Processing"
+    ],
+    "budget": [
+      "Governor's Office of Strategic Planning and Budgeting",
+      "Judiciary: Superior Court",
+      "Local Government",
+      "Power Authority",
+      "Power Authority, Arizona",
+      "Statewide and Large Automation Projects",
+      "Superior Court"
+    ],
+    "payroll": []
+  },
+  "ambiguous": [
+    {
+      "layer": "checkbook",
+      "key": "university",
+      "names": ["Arizona State University", "University of Arizona"]
+    }
+  ],
+  "findingsUnattributed": 15,
+  "notes": []
+}

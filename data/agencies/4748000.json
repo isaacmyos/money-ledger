@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4748000",
+  "name": "Memphis",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": null,
+    "budget": { "cycle": "fy2027", "names": 23 },
+    "payroll": { "year": 2025, "names": 17 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000402140", "2024-06-GSAFAC-0000360545"],
+      "findings": 0
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/4748000.json",
+  "agencies": [
+    {
+      "slug": "city-attorney",
+      "name": "City Attorney",
+      "checkbook": null,
+      "budget": { "keys": ["city-attorney"], "names": ["City Attorney"], "how": "normalized" },
+      "payroll": { "ids": ["city-attorney"], "names": ["City Attorney"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-engineer",
+      "name": "City Engineer",
+      "checkbook": null,
+      "budget": { "keys": ["city-engineer"], "names": ["City Engineer"], "how": "alias" },
+      "payroll": { "ids": ["city-engineering"], "names": ["City Engineering"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "court-clerk",
+      "name": "Court Clerk",
+      "checkbook": null,
+      "budget": { "keys": ["court-clerk"], "names": ["Court Clerk"], "how": "normalized" },
+      "payroll": {
+        "ids": ["city-court-clerk"],
+        "names": ["City Court Clerk"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "executive",
+      "name": "Executive",
+      "checkbook": null,
+      "budget": { "keys": ["executive"], "names": ["Executive"], "how": "normalized" },
+      "payroll": { "ids": ["executive"], "names": ["Executive"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "finance-and-administration",
+      "name": "Finance and Administration",
+      "checkbook": null,
+      "budget": {
+        "keys": ["finance-and-administration"],
+        "names": ["Finance and Administration"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["finance-and-administration"],
+        "names": ["Finance and Administration"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fire-services",
+      "name": "Fire Services",
+      "checkbook": null,
+      "budget": { "keys": ["fire-services"], "names": ["Fire Services"], "how": "normalized" },
+      "payroll": { "ids": ["fire-services"], "names": ["Fire Services"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "general-services",
+      "name": "General Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "housing-and-community-development",
+      "name": "Housing and Community Development",
+      "checkbook": null,
+      "budget": {
+        "keys": ["housing-and-community-development"],
+        "names": ["Housing and Community Development"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["housing-and-community-development"],
+        "names": ["Housing and Community Development"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-resources",
+      "name": "Human Resources",
+      "checkbook": null,
+      "budget": { "keys": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "information-technology",
+      "name": "Information Technology",
+      "checkbook": null,
+      "budget": {
+        "keys": ["information-technology"],
+        "names": ["Information Technology"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["information-technology"],
+        "names": ["Information Technology"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "judicial-city-courts",
+      "name": "Judicial (City Courts)",
+      "checkbook": null,
+      "budget": {
+        "keys": ["judicial-city-courts"],
+        "names": ["Judicial City Courts"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["judicial"], "names": ["Judicial"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "legislative-city-council",
+      "name": "Legislative (City Council)",
+      "checkbook": null,
+      "budget": {
+        "keys": ["legislative-council"],
+        "names": ["Legislative Council"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["legislative"], "names": ["Legislative"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "library-services",
+      "name": "Library Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["library-services"],
+        "names": ["Library Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["library-services"],
+        "names": ["Library Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "memphis-parks",
+      "name": "Memphis Parks",
+      "checkbook": null,
+      "budget": { "keys": ["memphis-parks"], "names": ["Memphis Parks"], "how": "normalized" },
+      "payroll": { "ids": ["memphis-parks"], "names": ["Memphis Parks"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "police-services",
+      "name": "Police Services",
+      "checkbook": null,
+      "budget": { "keys": ["police-services"], "names": ["Police Services"], "how": "normalized" },
+      "payroll": { "ids": ["police-services"], "names": ["Police Services"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "public-works",
+      "name": "Public Works",
+      "checkbook": null,
+      "budget": { "keys": ["public-works"], "names": ["Public Works"], "how": "normalized" },
+      "payroll": { "ids": ["public-works"], "names": ["Public Works"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "solid-waste",
+      "name": "Solid Waste",
+      "checkbook": null,
+      "budget": { "keys": ["solid-waste"], "names": ["Solid Waste"], "how": "normalized" },
+      "payroll": { "ids": ["solid-waste"], "names": ["Solid Waste"], "how": "normalized" },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [],
+    "budget": ["Community Enhancement", "Libraries", "Retirement Investors"],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 0,
+  "notes": []
+}

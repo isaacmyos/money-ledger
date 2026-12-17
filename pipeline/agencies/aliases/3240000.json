@@ -1,0 +1,24 @@
+{
+  "placeId": "3240000",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "Office of the Mayor and Council",
+      "checkbook": ["Office of the Mayor and Council"],
+      "payroll": ["Office of the Mayor", "Office of the City Council"],
+      "note": "The checkbook records the Mayor's office and the City Council's office as one; the payroll file records them apart."
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "checkbook",
+      "name": "Citywide accounts",
+      "reason": "Citywide (non-departmental) payments, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Non-Departmental Expenditures",
+      "reason": "Citywide (non-departmental) payments, not a department."
+    }
+  ]
+}

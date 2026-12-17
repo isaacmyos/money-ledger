@@ -1,0 +1,32 @@
+{
+  "placeId": "0446000",
+  "reviewed": "2026-12-17",
+  "groups": [],
+  "exclude": [
+    {
+      "layer": "checkbook",
+      "name": "Department not recorded",
+      "reason": "Payments the source records without a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Centralized Appropriations",
+      "reason": "Citywide appropriations, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Centralized Appropriations II",
+      "reason": "Citywide appropriations, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Centralized Appropriations",
+      "reason": "Citywide appropriations, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Contingencies",
+      "reason": "A citywide reserve, not a department."
+    }
+  ]
+}

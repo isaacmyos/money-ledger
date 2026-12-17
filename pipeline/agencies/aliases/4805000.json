@@ -1,0 +1,69 @@
+{
+  "placeId": "4805000",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "Communications and Public Information",
+      "checkbook": ["Communications & Public Information"],
+      "payroll": ["Communications & Public Inform"]
+    },
+    {
+      "name": "Communications and Technology Management",
+      "checkbook": ["Communications & Technology Management"],
+      "payroll": ["Communications & Tech Mgmt"]
+    },
+    {
+      "name": "Small and Minority Business Resources",
+      "checkbook": ["Small and Minority Business Resources"],
+      "payroll": ["Small & Minority Business Rsrc"]
+    },
+    {
+      "name": "Forensic Science",
+      "checkbook": ["Forensic Science"],
+      "budget": ["Forensic Science"],
+      "payroll": ["Forensics"]
+    },
+    {
+      "name": "Fleet Mobility Services",
+      "checkbook": ["Fleet Services"],
+      "payroll": ["Fleet Mobility Services"],
+      "note": "The checkbook keeps the department's former name, Fleet Services."
+    },
+    {
+      "name": "Housing",
+      "checkbook": ["Neighborhood Housing & Community Development"],
+      "budget": ["Housing"],
+      "payroll": ["Housing Department"],
+      "note": "The checkbook keeps the department's former name, Neighborhood Housing and Community Development."
+    },
+    {
+      "name": "Planning",
+      "checkbook": ["Planning & Zoning"],
+      "budget": ["Planning"],
+      "payroll": ["Planning Department"],
+      "note": "The checkbook keeps the department's former name, Planning and Zoning."
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "checkbook",
+      "name": "Enterprise Debt Service",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "General Obligation Debt Service",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Nondepartmental",
+      "reason": "Citywide (non-departmental) payments, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Social Services Grants",
+      "reason": "City grants to outside organizations, not a department."
+    }
+  ]
+}

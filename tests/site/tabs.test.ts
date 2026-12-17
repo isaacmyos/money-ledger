@@ -79,10 +79,11 @@ describe("tabs", () => {
     expect(hrefs).toContain("mn/sources");
   });
 
+  // Reads every page from disk: about 3 s alone, longer beside other site test files.
   it("never say 'coming soon'", () => {
     for (const [path, html] of pages.entries())
       expect(html.toLowerCase(), path).not.toContain("coming soon");
-  });
+  }, 60_000);
 });
 
 describe("the household calculator", () => {

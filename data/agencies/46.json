@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "placeId": "46",
+  "name": "South Dakota",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": { "firstYear": 2025, "lastYear": 2026, "names": 33 },
+    "budget": { "cycle": "fy2028", "names": 31 },
+    "payroll": null,
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000412792", "2024-06-GSAFAC-0000362992"],
+      "findings": 14
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/46.json",
+  "agencies": [
+    {
+      "slug": "bureau-of-finance-and-management",
+      "name": "Bureau of Finance and Management",
+      "checkbook": {
+        "ids": ["bureau-of-finance-and-management"],
+        "names": ["Bureau of Finance and Management"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["finance-and-management"],
+        "names": ["Finance and Management"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "bureau-of-human-resources-and-administration",
+      "name": "Bureau of Human Resources and Administration",
+      "checkbook": {
+        "ids": ["bureau-of-human-resources-and-administration"],
+        "names": ["Bureau of Human Resources and Administration"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["human-resources-and-administration"],
+        "names": ["Human Resources and Administration"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "bureau-of-information-and-technology",
+      "name": "Bureau of Information and Technology",
+      "checkbook": {
+        "ids": ["bureau-of-information-and-technology"],
+        "names": ["Bureau of Information and Technology"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["information-and-telecommunications"],
+        "names": ["Information and Telecommunications"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-agriculture-and-natural-resources",
+      "name": "Department of Agriculture and Natural Resources",
+      "checkbook": {
+        "ids": [
+          "department-of-agriculture-and-natural-resources",
+          "department-of-agriculture-and-natural-resources-agency-code-032"
+        ],
+        "names": [
+          "Department of Agriculture and Natural Resources",
+          "Department of Agriculture and Natural Resources (agency code 032)"
+        ],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["agriculture-and-natural-resources"],
+        "names": ["Agriculture and Natural Resources"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-corrections",
+      "name": "Department of Corrections",
+      "checkbook": {
+        "ids": ["department-of-corrections"],
+        "names": ["Department of Corrections"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["corrections"], "names": ["Corrections"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-education",
+      "name": "Department of Education",
+      "checkbook": {
+        "ids": ["department-of-education"],
+        "names": ["Department of Education"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["education-excluding-state-aid-and-technical-colleges", "state-aid-to-education"],
+        "names": [
+          "Education (Excluding State Aid and Technical Colleges)",
+          "State Aid to Education"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-game-fish-and-parks",
+      "name": "Department of Game, Fish and Parks",
+      "checkbook": {
+        "ids": ["department-of-game-fish-and-parks"],
+        "names": ["Department of Game, Fish and Parks"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["game-fish-and-parks"],
+        "names": ["Game, Fish, and Parks"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-health",
+      "name": "Department of Health",
+      "checkbook": {
+        "ids": ["department-of-health"],
+        "names": ["Department of Health"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["health"], "names": ["Health"], "how": "normalized" },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-007",
+          "phrase": "Department of Health",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-human-services",
+      "name": "Department of Human Services",
+      "checkbook": {
+        "ids": ["department-of-human-services"],
+        "names": ["Department of Human Services"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["human-services"], "names": ["Human Services"], "how": "normalized" },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-004",
+          "phrase": "Department of Human Services",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-labor-and-regulation",
+      "name": "Department of Labor and Regulation",
+      "checkbook": {
+        "ids": ["department-of-labor-and-regulation"],
+        "names": ["Department of Labor and Regulation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["labor-and-regulation"],
+        "names": ["Labor and Regulation"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-public-safety",
+      "name": "Department of Public Safety",
+      "checkbook": {
+        "ids": ["department-of-public-safety"],
+        "names": ["Department of Public Safety"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["public-safety"], "names": ["Public Safety"], "how": "normalized" },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000362992",
+          "referenceNumber": "2024-007",
+          "phrase": "Department of Public Safety",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-revenue",
+      "name": "Department of Revenue",
+      "checkbook": {
+        "ids": ["department-of-revenue", "department-of-revenue-agency-code-028"],
+        "names": ["Department of Revenue", "Department of Revenue (agency code 028)"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["revenue"], "names": ["Revenue"], "how": "alias" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-social-services",
+      "name": "Department of Social Services",
+      "checkbook": {
+        "ids": ["department-of-social-services"],
+        "names": ["Department of Social Services"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["social-services"], "names": ["Social Services"], "how": "normalized" },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-008",
+          "phrase": "Department of Social Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-009",
+          "phrase": "Department of Social Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-010",
+          "phrase": "Department of Social Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-011",
+          "phrase": "Department of Social Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-012",
+          "phrase": "Department of Social Services",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2024-06-GSAFAC-0000362992",
+          "referenceNumber": "2024-006",
+          "phrase": "Department of Social Services",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-military",
+      "name": "Department of the Military",
+      "checkbook": {
+        "ids": ["department-of-military"],
+        "names": ["Department of the Military"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["military"], "names": ["Military"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-transportation",
+      "name": "Department of Transportation",
+      "checkbook": {
+        "ids": ["department-of-transportation"],
+        "names": ["Department of Transportation"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["transportation"], "names": ["Transportation"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-tribal-relations",
+      "name": "Department of Tribal Relations",
+      "checkbook": {
+        "ids": ["department-of-tribal-relations"],
+        "names": ["Department of Tribal Relations"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["tribal-relations"],
+        "names": ["Tribal Relations"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-veterans-affairs",
+      "name": "Department of Veterans Affairs",
+      "checkbook": {
+        "ids": ["department-of-veterans-affairs"],
+        "names": ["Department of Veterans Affairs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["veterans-affairs"],
+        "names": ["Veterans' Affairs"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "governor-s-office",
+      "name": "Governor's Office",
+      "checkbook": { "ids": ["governor-s-office"], "names": ["Governor's Office"], "how": "alias" },
+      "budget": {
+        "keys": ["office-of-the-governor-excluding-goed"],
+        "names": ["Office of the Governor (Excluding GOED)"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-010",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-011",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2025-06-GSAFAC-0000412792",
+          "referenceNumber": "2025-012",
+          "phrase": "Governor’s Office",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "office-of-school-and-public-lands",
+      "name": "Office of School and Public Lands",
+      "checkbook": {
+        "ids": ["office-of-school-and-public-lands"],
+        "names": ["Office of School and Public Lands"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["school-and-public-lands"],
+        "names": ["School and Public Lands"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-attorney-general",
+      "name": "Office of the Attorney General",
+      "checkbook": {
+        "ids": ["office-of-attorney-general"],
+        "names": ["Office of the Attorney General"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["attorney-general"],
+        "names": ["Attorney General"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "public-utilities-commission",
+      "name": "Public Utilities Commission",
+      "checkbook": {
+        "ids": ["public-utilities-commission"],
+        "names": ["Public Utilities Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["public-utilities-commission"],
+        "names": ["Public Utilities Commission"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "secretary-of-state",
+      "name": "Secretary of State",
+      "checkbook": {
+        "ids": ["secretary-of-state"],
+        "names": ["Secretary of State"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["secretary-of-state"],
+        "names": ["Secretary of State"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "state-auditor",
+      "name": "State Auditor",
+      "checkbook": { "ids": ["state-auditor"], "names": ["State Auditor"], "how": "normalized" },
+      "budget": { "keys": ["state-auditor"], "names": ["State Auditor"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "state-treasurer",
+      "name": "State Treasurer",
+      "checkbook": {
+        "ids": ["south-dakota-investment-council", "state-treasurer"],
+        "names": ["State Treasurer", "South Dakota Investment Council"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["state-treasurer-including-investment-council"],
+        "names": ["State Treasurer (Including Investment Council)"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "unified-judicial-system",
+      "name": "Unified Judicial System",
+      "checkbook": {
+        "ids": ["unified-judicial-system"],
+        "names": ["Unified Judicial System"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["unified-judicial-system"],
+        "names": ["Unified Judicial System"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Department of Legislative Audit",
+      "Department of Tourism",
+      "Legislative Research Council",
+      "South Dakota Retirement System"
+    ],
+    "budget": [
+      "Governor's Office of Economic Development",
+      "Legislature",
+      "Regents",
+      "Technical Colleges"
+    ],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 5,
+  "notes": []
+}

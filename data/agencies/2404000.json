@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2404000",
+  "name": "Baltimore",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2023, "lastYear": 2026, "names": 54 },
+    "budget": null,
+    "payroll": { "year": 2025, "names": 61 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000400439", "2024-06-GSAFAC-0000370035"],
+      "findings": 35
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/2404000.json",
+  "agencies": [
+    {
+      "slug": "baltimore-city-office-of-information-and-technology",
+      "name": "Baltimore City Office of Information and Technology",
+      "checkbook": {
+        "ids": ["m-r-office-of-information-and-technology"],
+        "names": ["M-R Office of Information and Technology"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["baltimore-city-office-of-information-and-technology", "bcit-311-call-center"],
+        "names": ["Baltimore City Office of Information and Technology", "BCIT 311 Call Center"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "board-of-elections",
+      "name": "Board of Elections",
+      "checkbook": {
+        "ids": ["board-of-elections"],
+        "names": ["Board of Elections"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["elections"], "names": ["Elections"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "cable-and-communications",
+      "name": "Cable and Communications",
+      "checkbook": {
+        "ids": ["m-r-cable-and-communications"],
+        "names": ["M-R Cable and Communications"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["cable-and-communications"],
+        "names": ["Cable & Communications"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-council",
+      "name": "City Council",
+      "checkbook": { "ids": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "comptroller",
+      "name": "Comptroller",
+      "checkbook": { "ids": ["comptroller"], "names": ["Comptroller"], "how": "alias" },
+      "budget": null,
+      "payroll": {
+        "ids": [
+          "comptroller",
+          "comptroller-accounts-payable",
+          "comptroller-audits",
+          "comptroller-communication-services",
+          "comptroller-municipal-post-office",
+          "comptroller-real-estate"
+        ],
+        "names": [
+          "Comptroller",
+          "Comptroller - Accounts Payable",
+          "Comptroller - Audits",
+          "Comptroller - Communication Services",
+          "Comptroller - Municipal Post Office",
+          "Comptroller - Real Estate"
+        ],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "convention-complex",
+      "name": "Convention Complex",
+      "checkbook": {
+        "ids": ["m-r-convention-complex"],
+        "names": ["M-R Convention Complex"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["convention-center"], "names": ["Convention Center"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "courts-circuit-court",
+      "name": "Courts - Circuit Court",
+      "checkbook": {
+        "ids": ["courts-circuit-court"],
+        "names": ["Courts - Circuit Court"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["courts-circuit-court"],
+        "names": ["Courts - Circuit Court"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "courts-orphans-court",
+      "name": "Courts - Orphans' Court",
+      "checkbook": {
+        "ids": ["courts-orphans-court"],
+        "names": ["Courts - Orphans' Court"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["courts-orphan-s-court"],
+        "names": ["Courts - Orphan's Court"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "enoch-pratt-free-library",
+      "name": "Enoch Pratt Free Library",
+      "checkbook": {
+        "ids": ["enoch-pratt-free-library"],
+        "names": ["Enoch Pratt Free Library"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["enoch-pratt-free-library"],
+        "names": ["Enoch Pratt Free Library"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "environmental-control-board",
+      "name": "Environmental Control Board",
+      "checkbook": {
+        "ids": ["m-r-environmental-control-board"],
+        "names": ["M-R Environmental Control Board"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["environmental-control-board"],
+        "names": ["Environmental Control Board"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "checkbook": { "ids": ["finance"], "names": ["Finance"], "how": "alias" },
+      "budget": null,
+      "payroll": {
+        "ids": [
+          "finance-accounting-and-payroll",
+          "finance-administration-and-budgets",
+          "finance-collections",
+          "finance-purchasing",
+          "finance-risk-management",
+          "finance-treasury"
+        ],
+        "names": [
+          "Finance - Accounting & Payroll",
+          "Finance - Administration & Budgets",
+          "Finance - Collections",
+          "Finance - Purchasing",
+          "Finance - Risk Management",
+          "Finance - Treasury"
+        ],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fire",
+      "name": "Fire",
+      "checkbook": { "ids": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["fire-department"], "names": ["Fire Department"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "general-services",
+      "name": "General Services",
+      "checkbook": {
+        "ids": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "health",
+      "name": "Health",
+      "checkbook": { "ids": ["health"], "names": ["Health"], "how": "normalized" },
+      "budget": null,
+      "payroll": {
+        "ids": ["health-department"],
+        "names": ["Health Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "housing-and-community-development",
+      "name": "Housing and Community Development",
+      "checkbook": {
+        "ids": ["housing-and-community-development"],
+        "names": ["Housing and Community Development"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["housing-and-community-development"],
+        "names": ["Housing & Community Development"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-resources",
+      "name": "Human Resources",
+      "checkbook": {
+        "ids": ["human-resources"],
+        "names": ["Human Resources"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "law",
+      "name": "Law",
+      "checkbook": { "ids": ["law"], "names": ["Law"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["law-department"], "names": ["Law Department"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "legislative-reference",
+      "name": "Legislative Reference",
+      "checkbook": {
+        "ids": ["legislative-reference"],
+        "names": ["Legislative Reference"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["legislative-reference"],
+        "names": ["Legislative Reference"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "liquor-license-board",
+      "name": "Liquor License Board",
+      "checkbook": {
+        "ids": ["liquor-license-board"],
+        "names": ["Liquor License Board"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["liquor-license-board"],
+        "names": ["Liquor License Board"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office-of-children-and-family-success",
+      "name": "Mayor's Office of Children and Family Success",
+      "checkbook": {
+        "ids": ["m-r-office-of-children-and-family-success"],
+        "names": ["M-R Office of Children and Family Success"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["mocfs"], "names": ["MOCFS"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office-of-employment-development",
+      "name": "Mayor's Office of Employment Development",
+      "checkbook": {
+        "ids": ["m-r-office-of-employment-development"],
+        "names": ["M-R Office of Employment Development"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["mayor-s-office-of-employment-development"],
+        "names": ["Mayor's Office of Employment Development"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office-of-homeless-services",
+      "name": "Mayor's Office of Homeless Services",
+      "checkbook": {
+        "ids": ["m-r-office-of-homeless-services"],
+        "names": ["M-R Office of Homeless Services"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["mayor-s-office-of-homeless-services"],
+        "names": ["Mayor's Office of Homeless Services"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office-of-neighborhood-safety-and-engagement",
+      "name": "Mayor's Office of Neighborhood Safety and Engagement",
+      "checkbook": {
+        "ids": ["m-r-office-of-neighborhood-safety-and-engagement"],
+        "names": ["M-R Office of Neighborhood Safety and Engagement"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["monse"], "names": ["MONSE"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "mayoralty",
+      "name": "Mayoralty",
+      "checkbook": { "ids": ["mayoralty"], "names": ["Mayoralty"], "how": "alias" },
+      "budget": null,
+      "payroll": { "ids": ["mayor-s-office"], "names": ["Mayor's Office"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "municipal-and-zoning-appeals",
+      "name": "Municipal and Zoning Appeals",
+      "checkbook": {
+        "ids": ["municipal-and-zoning-appeals"],
+        "names": ["Municipal and Zoning Appeals"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["municipal-zoning-and-appeals"],
+        "names": ["Municipal Zoning & Appeals"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-equity-and-civil-rights",
+      "name": "Office of Equity and Civil Rights",
+      "checkbook": {
+        "ids": ["office-of-equity-and-civil-rights"],
+        "names": ["Office of Equity and Civil Rights"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-equity-and-civil-rights"],
+        "names": ["Office of Equity and Civil Rights"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-small-and-minority-business-advocacy-and-development",
+      "name": "Office of Small and Minority Business Advocacy and Development",
+      "checkbook": {
+        "ids": ["m-r-office-of-small-minority-business-advocacy-and-development"],
+        "names": ["M-R Office of Small Minority Business Advocacy & Development"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-small-and-minority-business-advocacy-and-development"],
+        "names": ["Office of Small and Minority Business Advocacy and Development"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-inspector-general",
+      "name": "Office of the Inspector General",
+      "checkbook": {
+        "ids": ["m-r-office-of-inspector-general"],
+        "names": ["M-R Office of the Inspector General"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-the-inspector-general"],
+        "names": ["Office of the Inspector General"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-labor-commissioner",
+      "name": "Office of the Labor Commissioner",
+      "checkbook": {
+        "ids": ["m-r-office-of-labor-commissioner"],
+        "names": ["M-R Office of the Labor Commissioner"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["labor-commissioner-s-office"],
+        "names": ["Labor Commissioner's Office"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "planning",
+      "name": "Planning",
+      "checkbook": { "ids": ["planning"], "names": ["Planning"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["planning"], "names": ["Planning"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "police",
+      "name": "Police",
+      "checkbook": { "ids": ["police"], "names": ["Police"], "how": "normalized" },
+      "budget": null,
+      "payroll": {
+        "ids": ["police-department"],
+        "names": ["Police Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-works",
+      "name": "Public Works",
+      "checkbook": { "ids": ["public-works"], "names": ["Public Works"], "how": "alias" },
+      "budget": null,
+      "payroll": {
+        "ids": [
+          "public-works-administration",
+          "public-works-solid-waste",
+          "public-works-solid-waste-weekly",
+          "public-works-water-and-waste-water"
+        ],
+        "names": [
+          "Public Works - Administration",
+          "Public Works - Solid Waste",
+          "Public Works - Solid Waste (weekly)",
+          "Public Works - Water & Waste Water"
+        ],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "recreation-and-parks",
+      "name": "Recreation and Parks",
+      "checkbook": {
+        "ids": ["recreation-and-parks"],
+        "names": ["Recreation and Parks"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": [
+          "rec-and-parks",
+          "recreation-and-parks-administration",
+          "recreation-and-parks-parks",
+          "recreation-and-parks-recreation"
+        ],
+        "names": [
+          "Rec & Parks",
+          "Recreation & Parks - Administration",
+          "Recreation & Parks - Parks",
+          "Recreation & Parks - Recreation"
+        ],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "sheriff",
+      "name": "Sheriff",
+      "checkbook": { "ids": ["sheriff"], "names": ["Sheriff"], "how": "normalized" },
+      "budget": null,
+      "payroll": {
+        "ids": ["sheriff-s-office"],
+        "names": ["Sheriff's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "state-s-attorney",
+      "name": "State's Attorney",
+      "checkbook": {
+        "ids": ["state-s-attorney"],
+        "names": ["State's Attorney"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["state-s-attorney-s-office"],
+        "names": ["State's Attorney's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "transportation",
+      "name": "Transportation",
+      "checkbook": { "ids": ["transportation"], "names": ["Transportation"], "how": "alias" },
+      "budget": null,
+      "payroll": {
+        "ids": [
+          "transportation-crossing-guards",
+          "transportation-highways",
+          "transportation-highways-weekly",
+          "transportation-towing",
+          "transportation-traffic"
+        ],
+        "names": [
+          "Transportation - Crossing Guards",
+          "Transportation - Highways",
+          "Transportation - Highways (weekly)",
+          "Transportation - Towing",
+          "Transportation - Traffic"
+        ],
+        "how": "alias"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "City Council Services",
+      "Employees' Retirement Systems",
+      "M-R Office of Recovery Programs"
+    ],
+    "budget": [],
+    "payroll": [
+      "Councilmatic Services",
+      "Retire - ERS/EOS",
+      "Retire - Fire & Police",
+      "SCS - Special City Services"
+    ]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 35,
+  "notes": []
+}

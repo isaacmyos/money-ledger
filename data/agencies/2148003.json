@@ -1,0 +1,696 @@
+{
+  "schemaVersion": 1,
+  "placeId": "2148003",
+  "name": "Louisville",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2015, "lastYear": 2026, "names": 80 },
+    "budget": null,
+    "payroll": { "year": 2025, "names": 45 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000394590", "2024-06-GSAFAC-0000357580"],
+      "findings": 6
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/2148003.json",
+  "agencies": [
+    {
+      "slug": "air-pollution-control-district",
+      "name": "Air Pollution Control District",
+      "checkbook": {
+        "ids": ["air-pollution-control-district", "apcd"],
+        "names": ["Air Pollution Control District", "Apcd"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["air-pollution-control-district"],
+        "names": ["Air Pollution Control District"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "alcoholic-beverage-control",
+      "name": "Alcoholic Beverage Control",
+      "checkbook": {
+        "ids": ["alcoholic-beverage-control"],
+        "names": ["Alcoholic Beverage Control"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["alcoholic-beverage-control"],
+        "names": ["Alcoholic Beverage Control"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "brightside",
+      "name": "Brightside",
+      "checkbook": { "ids": ["brightside"], "names": ["Brightside"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["brightside"], "names": ["Brightside"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "codes-and-regulations",
+      "name": "Codes and Regulations",
+      "checkbook": {
+        "ids": ["codes-and-regulations", "codes-and-regulations-department"],
+        "names": ["Codes and Regulations", "Codes and Regulations Department"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["codes-and-regulations"],
+        "names": ["Codes & Regulations"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "criminal-justice-commission",
+      "name": "Criminal Justice Commission",
+      "checkbook": {
+        "ids": ["criminal-justice-commission"],
+        "names": ["Criminal Justice Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["criminal-justice-commission"],
+        "names": ["Criminal Justice Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-corrections",
+      "name": "Department of Corrections",
+      "checkbook": {
+        "ids": ["department-of-corrections"],
+        "names": ["Department of Corrections"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["department-of-corrections"],
+        "names": ["Department of Corrections"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "economic-development",
+      "name": "Economic Development",
+      "checkbook": {
+        "ids": ["economic-development"],
+        "names": ["Economic Development"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["economic-development"],
+        "names": ["Economic Development"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "emergency-management-agency-metrosafe",
+      "name": "Emergency Management Agency Metrosafe",
+      "checkbook": {
+        "ids": ["emergency-management-agency-metrosafe"],
+        "names": ["Emergency Management Agency Metrosafe"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["emergency-management-agency-metrosafe"],
+        "names": ["Emergency Management Agency MetroSafe"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "emergency-medical-services",
+      "name": "Emergency Medical Services",
+      "checkbook": {
+        "ids": ["emergency-medical-services"],
+        "names": ["Emergency Medical Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["emergency-medical-services"],
+        "names": ["Emergency Medical Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "facilities-and-fleet-management",
+      "name": "Facilities and Fleet Management",
+      "checkbook": {
+        "ids": ["facilities-and-fleet-management"],
+        "names": ["Facilities and Fleet Management"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["facilities-and-fleet-management"],
+        "names": ["Facilities and Fleet Management"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-relations-commission",
+      "name": "Human Relations Commission",
+      "checkbook": {
+        "ids": ["human-relations-commission"],
+        "names": ["Human Relations Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["human-relations-commission"],
+        "names": ["Human Relations Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "human-resources",
+      "name": "Human Resources",
+      "checkbook": {
+        "ids": ["human-resources"],
+        "names": ["Human Resources"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "jefferson-county-coroner",
+      "name": "Jefferson County Coroner",
+      "checkbook": {
+        "ids": ["jefferson-county-coroner"],
+        "names": ["Jefferson County Coroner"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["jefferson-county-coroner"],
+        "names": ["Jefferson County Coroner"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "kentuckianaworks",
+      "name": "Kentuckianaworks",
+      "checkbook": {
+        "ids": ["kentuckianaworks"],
+        "names": ["Kentuckianaworks"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["kentuckianaworks"],
+        "names": ["KentuckianaWorks"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "louisville-fire",
+      "name": "Louisville Fire",
+      "checkbook": {
+        "ids": ["louisville-fire", "louisville-fire-department"],
+        "names": ["Louisville Fire", "Louisville Fire Department"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["louisville-fire"], "names": ["Louisville Fire"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "louisville-free-public-library",
+      "name": "Louisville Free Public Library",
+      "checkbook": {
+        "ids": ["louisville-free-public-library"],
+        "names": ["Louisville Free Public Library"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["louisville-free-public-library"],
+        "names": ["Louisville Free Public Library"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "louisville-metro-police-department",
+      "name": "Louisville Metro Police Department",
+      "checkbook": {
+        "ids": ["louisville-metro-police-department", "metro-police"],
+        "names": ["Louisville Metro Police Department", "Metro Police"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["louisville-metro-police-department"],
+        "names": ["Louisville Metro Police Department"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "louisville-zoo",
+      "name": "Louisville Zoo",
+      "checkbook": { "ids": ["louisville-zoo"], "names": ["Louisville Zoo"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["louisville-zoo"], "names": ["Louisville Zoo"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office",
+      "name": "Mayor's Office",
+      "checkbook": {
+        "ids": ["mayor-office", "mayor-s-office"],
+        "names": ["Mayor Office", "Mayor's Office"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["mayor-s-office"], "names": ["Mayor's Office"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "metro-animal-services",
+      "name": "Metro Animal Services",
+      "checkbook": {
+        "ids": ["metro-animal-services"],
+        "names": ["Metro Animal Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["metro-animal-services"],
+        "names": ["Metro Animal Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "metro-council",
+      "name": "Metro Council",
+      "checkbook": {
+        "ids": ["louisville-metro-council", "metro-council"],
+        "names": ["Louisville Metro Council", "Metro Council"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["metro-council"], "names": ["Metro Council"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "metro-technology-services",
+      "name": "Metro Technology Services",
+      "checkbook": {
+        "ids": ["metro-technology-services"],
+        "names": ["Metro Technology Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["metro-technology-services"],
+        "names": ["Metro Technology Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "metro-tv",
+      "name": "Metro Tv",
+      "checkbook": { "ids": ["metro-tv"], "names": ["Metro Tv"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["metro-tv"], "names": ["Metro TV"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "office-of-equity",
+      "name": "Office of Equity",
+      "checkbook": {
+        "ids": ["office-of-equity"],
+        "names": ["Office of Equity"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-equity"],
+        "names": ["Office of Equity"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-housing-and-community-development",
+      "name": "Office of Housing and Community Development",
+      "checkbook": {
+        "ids": ["office-of-housing-and-community-development"],
+        "names": ["Office of Housing and Community Development"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-housing-and-community-development"],
+        "names": ["Office of Housing & Community Development"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000394590",
+          "referenceNumber": "2025-005",
+          "phrase": "Office of Housing and Community Development",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "office-of-inspector-general",
+      "name": "Office of Inspector General",
+      "checkbook": {
+        "ids": ["office-of-inspector-general"],
+        "names": ["Office of Inspector General"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-inspector-general"],
+        "names": ["Office of Inspector General"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-internal-audit",
+      "name": "Office of Internal Audit",
+      "checkbook": {
+        "ids": ["office-of-internal-audit"],
+        "names": ["Office of Internal Audit"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-internal-audit"],
+        "names": ["Office of Internal Audit"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-management-and-budget-finance",
+      "name": "Office of Management and Budget, Finance",
+      "checkbook": {
+        "ids": ["office-of-management-and-budget-finance"],
+        "names": ["Office of Management and Budget, Finance"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": { "ids": ["omb-finance"], "names": ["OMB Finance"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "office-of-planning",
+      "name": "Office of Planning",
+      "checkbook": {
+        "ids": ["office-of-planning"],
+        "names": ["Office of Planning"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-planning"],
+        "names": ["Office of Planning"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-social-services",
+      "name": "Office of Social Services",
+      "checkbook": {
+        "ids": ["office-of-social-services"],
+        "names": ["Office of Social Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-social-services"],
+        "names": ["Office of Social Services"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-06-GSAFAC-0000394590",
+          "referenceNumber": "2025-005",
+          "phrase": "Office of Social Services",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "office-of-strategic-initiatives",
+      "name": "Office of Strategic Initiatives",
+      "checkbook": {
+        "ids": ["office-of-strategic-initiatives"],
+        "names": ["Office of Strategic Initiatives"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-strategic-initiatives"],
+        "names": ["Office of Strategic Initiatives"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-sustainability",
+      "name": "Office of Sustainability",
+      "checkbook": {
+        "ids": ["office-of-sustainability"],
+        "names": ["Office of Sustainability"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-sustainability"],
+        "names": ["Office of Sustainability"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-violence-prevention",
+      "name": "Office of Violence Prevention",
+      "checkbook": {
+        "ids": ["office-of-violence-prevention"],
+        "names": ["Office of Violence Prevention"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-violence-prevention"],
+        "names": ["Office of Violence Prevention"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "other-statutory-obligations",
+      "name": "Other Statutory Obligations",
+      "checkbook": {
+        "ids": ["other-statutory-obligations"],
+        "names": ["Other Statutory Obligations"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["other-statutory-obligations"],
+        "names": ["Other Statutory Obligations"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "parking-authority-of-river-city-parc",
+      "name": "Parking Authority of River City - Parc",
+      "checkbook": {
+        "ids": ["parking-authority-of-river-city-parc"],
+        "names": ["Parking Authority of River City - Parc"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["parking-authority-of-river-city-parc"],
+        "names": ["Parking Authority of River City (PARC)"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "parks-and-recreation",
+      "name": "Parks and Recreation",
+      "checkbook": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks & Recreation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-health-and-wellness",
+      "name": "Public Health and Wellness",
+      "checkbook": {
+        "ids": ["public-health-and-wellness"],
+        "names": ["Public Health and Wellness"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["public-health-and-wellness"],
+        "names": ["Public Health & Wellness"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-works-and-assets",
+      "name": "Public Works and Assets",
+      "checkbook": {
+        "ids": ["public-works-and-assets"],
+        "names": ["Public Works and Assets"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["public-works-and-assets"],
+        "names": ["Public Works & Assets"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "records-compliance",
+      "name": "Records Compliance",
+      "checkbook": {
+        "ids": ["records-compliance"],
+        "names": ["Records Compliance"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["records-compliance"],
+        "names": ["Records Compliance"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "revenue-commission",
+      "name": "Revenue Commission",
+      "checkbook": {
+        "ids": ["revenue-commission"],
+        "names": ["Revenue Commission"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["revenue-commission"],
+        "names": ["Revenue Commission"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "waterfront-development-corporation",
+      "name": "Waterfront Development Corporation",
+      "checkbook": {
+        "ids": ["waterfront-development-corp", "waterfront-development-corporation"],
+        "names": ["Waterfront Development Corporation", "Waterfront Development Corp"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["waterfront-development-corporation"],
+        "names": ["Waterfront Development Corporation"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "youth-transitional-services",
+      "name": "Youth Transitional Services",
+      "checkbook": {
+        "ids": ["youth-transitional-services"],
+        "names": ["Youth Transitional Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["youth-transitional-services"],
+        "names": ["Youth Transitional Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "County Clerk",
+      "Develop Louisville",
+      "Emergency Management Services",
+      "Es and Metrosafe",
+      "Fire and Police Pension",
+      "Group Violence Intervention",
+      "Neighborhoods Parks and Cultural Affairs Cabinet Secre",
+      "Suburban Fire Districts"
+    ],
+    "budget": [],
+    "payroll": ["Belle of Louisville", "Commonwealth Attorney", "Jefferson County Attorney"]
+  },
+  "ambiguous": [
+    {
+      "layer": "checkbook",
+      "key": "metro police",
+      "names": ["Louisville Metro Police Department", "Metro Police"]
+    },
+    {
+      "layer": "checkbook",
+      "key": "fire",
+      "names": ["Louisville Fire", "Louisville Fire Department"]
+    },
+    {
+      "layer": "checkbook",
+      "key": "codes regulations",
+      "names": ["Codes and Regulations", "Codes and Regulations Department"]
+    },
+    { "layer": "checkbook", "key": "mayor", "names": ["Mayor Office", "Mayor's Office"] },
+    { "layer": "checkbook", "key": "es metrosafe", "names": ["Es and Metrosafe", "Es/Metrosafe"] }
+  ],
+  "findingsUnattributed": 5,
+  "notes": []
+}

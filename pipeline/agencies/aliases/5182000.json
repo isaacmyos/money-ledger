@@ -1,0 +1,63 @@
+{
+  "placeId": "5182000",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "City Council",
+      "budget": ["Municipal Council"],
+      "payroll": ["CITY COUNCIL"]
+    },
+    {
+      "name": "Cultural Affairs",
+      "budget": ["Cultural Affairs"],
+      "payroll": ["CULTURAL AFFAIRS AND HISTORIC HOUSES"]
+    },
+    {
+      "name": "Sheriff and Corrections",
+      "budget": ["Sheriff and Corrections"],
+      "payroll": ["SHERIFF"]
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "Debt Service",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Reserve for Contingencies",
+      "reason": "A citywide reserve, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Transfer to Other Funds",
+      "reason": "Transfers between funds, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Community Organization Grants",
+      "reason": "City grants to outside organizations, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Revenue Reimbursements",
+      "reason": "A citywide account, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Employee Special Benefits",
+      "reason": "A citywide account, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Leases",
+      "reason": "A citywide account, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Vehicle Replacements",
+      "reason": "A citywide account, not a department."
+    }
+  ]
+}

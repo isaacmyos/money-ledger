@@ -1,0 +1,38 @@
+{
+  "placeId": "4748000",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "City Engineer",
+      "budget": ["City Engineer"],
+      "payroll": ["City Engineering"]
+    },
+    {
+      "name": "Judicial (City Courts)",
+      "budget": ["Judicial City Courts"],
+      "payroll": ["Judicial"]
+    },
+    {
+      "name": "Legislative (City Council)",
+      "budget": ["Legislative Council"],
+      "payroll": ["Legislative"]
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "Grants and Subsidies",
+      "reason": "City grants to outside organizations, not a division."
+    },
+    {
+      "layer": "budget",
+      "name": "Unallocated",
+      "reason": "Citywide (unallocated) appropriations, not a division."
+    },
+    {
+      "layer": "budget",
+      "name": "Unemployment Compensation",
+      "reason": "Citywide employee benefits, not a division."
+    }
+  ]
+}

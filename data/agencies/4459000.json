@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4459000",
+  "name": "Providence",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2017, "lastYear": 2026, "names": 69 },
+    "budget": { "cycle": "fy2027", "names": 72 },
+    "payroll": null,
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000413980", "2024-06-GSAFAC-0000368071"],
+      "findings": 1
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/4459000.json",
+  "agencies": [
+    {
+      "slug": "city-council",
+      "name": "City Council",
+      "checkbook": { "ids": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "budget": { "keys": ["city-council"], "names": ["City Council"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "diversity-equity-inclusion-and-belonging",
+      "name": "Diversity, Equity, Inclusion, and Belonging",
+      "checkbook": {
+        "ids": ["equity-inclusion-belonging"],
+        "names": ["Equity Inclusion Belonging"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["diversity-equity-inclusion-and-belonging"],
+        "names": ["Diversity, Equity, Inclusion, and Belonging"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "information-technology",
+      "name": "Information Technology",
+      "checkbook": {
+        "ids": ["information-technology"],
+        "names": ["Information Technology"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["information-technology"],
+        "names": ["Information Technology"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "law-department",
+      "name": "Law Department",
+      "checkbook": {
+        "ids": ["law-department-city-solicitor"],
+        "names": ["Law Department / City Solicitor"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["law-department"], "names": ["Law Department"], "how": "alias" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "planning-and-urban-development",
+      "name": "Planning & Urban Development",
+      "checkbook": {
+        "ids": ["planning-and-urban-development"],
+        "names": ["Planning & Urban Development"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["planning-and-urban-development"],
+        "names": ["Planning and Urban Development"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "recreation",
+      "name": "Recreation",
+      "checkbook": { "ids": ["recreation"], "names": ["Recreation"], "how": "alias" },
+      "budget": {
+        "keys": ["recreation", "recreation-seasonal"],
+        "names": ["Recreation", "Recreation Seasonal"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "sustainability",
+      "name": "Sustainability",
+      "checkbook": { "ids": ["sustainability"], "names": ["Sustainability"], "how": "normalized" },
+      "budget": { "keys": ["sustainability"], "names": ["Sustainability"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "City Courts",
+      "Department of Inspections & Standards",
+      "Department of Public Works",
+      "Finance Departments",
+      "Human Services",
+      "Mayoral Offices",
+      "Miscellaneous Departments",
+      "Office of Economic Opportunity",
+      "Parks",
+      "People and Culture",
+      "Providence Public Schools",
+      "Public Property & Purchasing",
+      "Public Safety"
+    ],
+    "budget": [
+      "Archives",
+      "Arts, Culture, Film, and Tourism",
+      "Board of Canvassers",
+      "Board of Tax Assessment and Review",
+      "Botanical / Greenhouse",
+      "Building Administration",
+      "Building Board",
+      "Bureau of Licenses",
+      "Ceremonies",
+      "City Clerk",
+      "City Collector",
+      "City Controller",
+      "City Council Administration",
+      "City Sergeant",
+      "City Tax Assessor",
+      "Commissioner of Public Safety",
+      "Communications",
+      "Electrical Installation",
+      "Emergency Management",
+      "Engineering and Sanitation",
+      "Environmental Control",
+      "Finance",
+      "Fire",
+      "Forestry Services",
+      "Garage R and M Equipment",
+      "Heat and Power",
+      "Highway",
+      "Housing Authority",
+      "Housing Court",
+      "Housing and Human Services",
+      "Human Relations",
+      "League of Cities and Towns",
+      "Mayor's Office",
+      "Municipal Court",
+      "Museum of Natural History",
+      "Neighborhood Parks Services",
+      "North Burial Ground",
+      "Office of Economic Development",
+      "Office of the Internal Auditor",
+      "Parking Administration",
+      "Pera",
+      "Personnel",
+      "Plumbing Drainage and Gas Piping",
+      "Police",
+      "Probate Court",
+      "Public Property",
+      "Public Works Administration",
+      "Purchasing",
+      "Recorder of Deeds",
+      "Retirement Office",
+      "Sewer Construction",
+      "Storm Response",
+      "Structures and Zoning",
+      "Superintendent of Parks",
+      "Total Rewards",
+      "Traffic Engineering",
+      "Treasury",
+      "Vital Statistics",
+      "Workers Compensation",
+      "Zoning Board of Review",
+      "Zoological Services"
+    ],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 1,
+  "notes": []
+}

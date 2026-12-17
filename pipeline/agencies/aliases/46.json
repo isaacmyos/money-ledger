@@ -1,0 +1,64 @@
+{
+  "placeId": "46",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "Bureau of Finance and Management",
+      "checkbook": ["Bureau of Finance and Management"],
+      "budget": ["Finance and Management"]
+    },
+    {
+      "name": "Bureau of Human Resources and Administration",
+      "checkbook": ["Bureau of Human Resources and Administration"],
+      "budget": ["Human Resources and Administration"]
+    },
+    {
+      "name": "Bureau of Information and Technology",
+      "checkbook": ["Bureau of Information and Technology"],
+      "budget": ["Information and Telecommunications"],
+      "note": "The budget keeps the bureau's former name, Information and Telecommunications."
+    },
+    {
+      "name": "Department of Agriculture and Natural Resources",
+      "checkbook": [
+        "Department of Agriculture and Natural Resources",
+        "Department of Agriculture and Natural Resources (agency code 032)"
+      ],
+      "budget": ["Agriculture and Natural Resources"],
+      "note": "The checkbook records the department under two agency codes."
+    },
+    {
+      "name": "Department of Revenue",
+      "checkbook": ["Department of Revenue", "Department of Revenue (agency code 028)"],
+      "budget": ["Revenue"],
+      "note": "The checkbook records the department under two agency codes."
+    },
+    {
+      "name": "Department of Education",
+      "checkbook": ["Department of Education"],
+      "budget": [
+        "Education (Excluding State Aid and Technical Colleges)",
+        "State Aid to Education"
+      ],
+      "note": "The budget prints the department's own budget and the state aid it pays to school districts on separate lines."
+    },
+    {
+      "name": "Governor's Office",
+      "checkbook": ["Governor's Office"],
+      "budget": ["Office of the Governor (Excluding GOED)"]
+    },
+    {
+      "name": "State Treasurer",
+      "checkbook": ["State Treasurer", "South Dakota Investment Council"],
+      "budget": ["State Treasurer (Including Investment Council)"],
+      "note": "The budget's line includes the Investment Council, which the checkbook records apart."
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "Employee Compensation Package",
+      "reason": "A statewide pay appropriation, not an agency."
+    }
+  ]
+}

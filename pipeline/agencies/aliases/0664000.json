@@ -1,0 +1,34 @@
+{
+  "placeId": "0664000",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "Youth, Parks, and Community Enrichment",
+      "budget": ["Youth, Parks, and Community Enrichment"],
+      "payroll": ["Parks & Recreation Department"],
+      "note": "The payroll file uses the department's former name, Parks and Recreation."
+    },
+    {
+      "name": "Information Technology",
+      "budget": ["Information Technology"],
+      "payroll": ["Technology"]
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "checkbook",
+      "name": "City of Sacramento (department not published)",
+      "reason": "Payments the source publishes without a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Debt Service",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Non-Appropriated",
+      "reason": "Citywide non-appropriated accounts, not a department."
+    }
+  ]
+}

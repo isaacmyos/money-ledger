@@ -1,0 +1,104 @@
+{
+  "placeId": "0455000",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "Phoenix Employment Relations Board",
+      "checkbook": ["Phoenix Employment Relations Board (PERB)"],
+      "budget": ["Phoenix Employment Relations Board"]
+    },
+    {
+      "name": "Regional Wireless Cooperative",
+      "checkbook": ["Regional Wireless Cooperative (RWC)"],
+      "budget": ["Regional Wireless Cooperative"]
+    },
+    {
+      "name": "Community and Economic Development",
+      "checkbook": ["Community and Economic Development"],
+      "budget": ["Community and Economic Development"],
+      "payroll": ["Community & Economic Develop"]
+    },
+    {
+      "name": "Information Technology Services",
+      "checkbook": ["Information Technology Services"],
+      "budget": ["Information Technology Services"],
+      "payroll": ["Information Technology Depart."]
+    },
+    {
+      "name": "City Manager's Office",
+      "checkbook": ["City Manager's Office"],
+      "budget": ["City Manager's Office"],
+      "payroll": ["City Manager And Staff-Funct."]
+    },
+    {
+      "name": "Mayor's Office",
+      "checkbook": ["Mayor's Office"],
+      "budget": ["Mayor's Office"],
+      "payroll": ["Office Of The Mayor: Staff"]
+    },
+    {
+      "name": "City Council",
+      "checkbook": ["City Council"],
+      "budget": ["City Council"],
+      "payroll": ["Office Of The Council: Staff"]
+    },
+    {
+      "name": "Retirement Systems",
+      "checkbook": ["Retirement Systems"],
+      "budget": ["Retirement"],
+      "note": "The budget's schedules call the Retirement Systems department 'Retirement'; the budget book's department page is Retirement Systems."
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "checkbook",
+      "name": "Department not recorded",
+      "reason": "Payments the source records without a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Capital Debt - CIC Lease Purchase",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Capital Debt - Issuance Costs",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Debt - CIC Lease Purchase",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Debt - General Obligation Bonds",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Debt - Issuance Costs",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Debt - Revenue Bonds",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "checkbook",
+      "name": "Debt Service",
+      "reason": "Debt service, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Contingencies",
+      "reason": "A citywide reserve, not a department."
+    },
+    {
+      "layer": "budget",
+      "name": "Other Non-Departmental",
+      "reason": "Citywide (non-departmental) appropriations, not a department."
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4967000",
+  "name": "Salt Lake City",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": null,
+    "budget": { "cycle": "fy2027", "names": 58 },
+    "payroll": { "year": 2026, "names": 18 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000399640", "2024-06-GSAFAC-0000357232"],
+      "findings": 0
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/4967000.json",
+  "agencies": [
+    {
+      "slug": "911-communications-bureau",
+      "name": "911 Communications Bureau",
+      "checkbook": null,
+      "budget": {
+        "keys": ["911-communication-bureau-general-fund", "911-communications-bureau"],
+        "names": ["911 Communications Bureau", "911 Communication Bureau: General Fund"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["911-bureau"], "names": ["911 Bureau"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "city-attorney-s-office",
+      "name": "City Attorney's Office",
+      "checkbook": null,
+      "budget": {
+        "keys": [
+          "attorneys-office",
+          "salt-lake-city-attorney-general-fund",
+          "salt-lake-city-attorney-governmental-immunity-internal-svc-fund",
+          "salt-lake-city-attorney-insurance-and-risk-mgmt-internal-svc-fund"
+        ],
+        "names": [
+          "Attorney's Office",
+          "Salt Lake City Attorney: General Fund",
+          "Salt Lake City Attorney: Governmental Immunity Internal Svc. Fund",
+          "Salt Lake City Attorney: Insurance and Risk Mgmt. Internal Svc. Fund"
+        ],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["attorney"], "names": ["Attorney"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "city-council-office",
+      "name": "City Council Office",
+      "checkbook": null,
+      "budget": {
+        "keys": ["city-council-office-general-fund", "council-office"],
+        "names": ["Council Office", "City Council Office: General Fund"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["city-council"], "names": ["City Council"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "community-and-neighborhoods",
+      "name": "Community and Neighborhoods",
+      "checkbook": null,
+      "budget": {
+        "keys": ["community-and-neighborhoods", "dept-of-community-and-neighborhoods-general-fund"],
+        "names": [
+          "Community and Neighborhoods",
+          "Dept of Community and Neighborhoods: General Fund"
+        ],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["community-and-neighborhoods"],
+        "names": ["Community & Neighborhoods"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "community-reinvestment-agency",
+      "name": "Community Reinvestment Agency",
+      "checkbook": null,
+      "budget": {
+        "keys": ["community-reinvestment-agency-community-reinvestment-agency-fund"],
+        "names": ["Community Reinvestment Agency: Community Reinvestment Agency Fund"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["redevelopment-agency"],
+        "names": ["Redevelopment Agency"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "department-of-airports",
+      "name": "Department of Airports",
+      "checkbook": null,
+      "budget": {
+        "keys": ["department-of-airports-airport-fund"],
+        "names": ["Department of Airports: Airport Fund"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["airport"], "names": ["Airport"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "economic-development",
+      "name": "Economic Development",
+      "checkbook": null,
+      "budget": {
+        "keys": ["department-of-economic-development-general-fund", "economic-development"],
+        "names": ["Economic Development", "Department of Economic Development: General Fund"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["economic-development"],
+        "names": ["Economic Development"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance-department",
+      "name": "Finance Department",
+      "checkbook": null,
+      "budget": {
+        "keys": [
+          "department-of-finance-general-fund",
+          "department-of-finance-insurance-and-risk-mgmt-internal-svc-fund",
+          "department-of-finance-property-tax-pass-through-fund",
+          "finance-department"
+        ],
+        "names": [
+          "Finance Department",
+          "Department of Finance: General Fund",
+          "Department of Finance: Insurance and Risk Mgmt. Internal Svc. Fund",
+          "Department of Finance: Property Tax Pass Through Fund"
+        ],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["finance"], "names": ["Finance"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "fire-department",
+      "name": "Fire Department",
+      "checkbook": null,
+      "budget": {
+        "keys": ["fire-department", "fire-department-general-fund"],
+        "names": ["Fire Department", "Fire Department: General Fund"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["fire"], "names": ["Fire"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "human-resources",
+      "name": "Human Resources",
+      "checkbook": null,
+      "budget": {
+        "keys": [
+          "human-resources",
+          "human-resources-general-fund",
+          "human-resources-insurance-and-risk-mgmt-internal-svc-fund"
+        ],
+        "names": [
+          "Human Resources",
+          "Human Resources: General Fund",
+          "Human Resources: Insurance and Risk Mgmt. Internal Svc. Fund"
+        ],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "information-management-services",
+      "name": "Information Management Services",
+      "checkbook": null,
+      "budget": {
+        "keys": ["information-management-services-information-management-service-fund"],
+        "names": ["Information Management Services: Information Management Service Fund"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["information-management-services"],
+        "names": ["Information Management Services"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "justice-courts",
+      "name": "Justice Courts",
+      "checkbook": null,
+      "budget": {
+        "keys": ["justice-court-general-fund", "justice-courts"],
+        "names": ["Justice Courts", "Justice Court: General Fund"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["justice-courts"], "names": ["Justice Courts"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office",
+      "name": "Mayor's Office",
+      "checkbook": null,
+      "budget": {
+        "keys": ["mayors-office", "office-of-the-mayor-general-fund"],
+        "names": ["Mayor's Office", "Office of the Mayor: General Fund"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["mayor"], "names": ["Mayor"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "police-department",
+      "name": "Police Department",
+      "checkbook": null,
+      "budget": {
+        "keys": ["police-department", "police-department-general-fund"],
+        "names": ["Police Department", "Police Department: General Fund"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["police"], "names": ["Police"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "public-lands",
+      "name": "Public Lands",
+      "checkbook": null,
+      "budget": {
+        "keys": ["public-lands", "public-lands-general-fund", "public-lands-golf-enterprise-fund"],
+        "names": [
+          "Public Lands",
+          "Public Lands: General Fund",
+          "Public Lands: Golf Enterprise Fund"
+        ],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["public-lands"], "names": ["Public Lands"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "public-services",
+      "name": "Public Services",
+      "checkbook": null,
+      "budget": {
+        "keys": [
+          "public-services",
+          "public-services-department-fleet-management-internal-service-fund",
+          "public-services-department-general-fund"
+        ],
+        "names": [
+          "Public Services",
+          "Public Services Department: General Fund",
+          "Public Services Department: Fleet Management Internal Service Fund"
+        ],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["public-services"], "names": ["Public Services"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "public-utilities",
+      "name": "Public Utilities",
+      "checkbook": null,
+      "budget": {
+        "keys": [
+          "public-utilities-department-sewer-utility-enterprise-fund",
+          "public-utilities-department-storm-water-utility-enterprise-fund",
+          "public-utilities-department-street-lighting-enterprise-funds",
+          "public-utilities-department-water-utility-enterprise-fund"
+        ],
+        "names": [
+          "Public Utilities Department: Sewer Utility Enterprise Fund",
+          "Public Utilities Department: Storm Water Utility Enterprise Fund",
+          "Public Utilities Department: Street Lighting Enterprise Funds",
+          "Public Utilities Department: Water Utility Enterprise Fund"
+        ],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["public-utilities"], "names": ["Public Utilities"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "sustainability",
+      "name": "Sustainability",
+      "checkbook": null,
+      "budget": {
+        "keys": ["sustainability-department-refuse-fund"],
+        "names": ["Sustainability Department: Refuse Fund"],
+        "how": "alias"
+      },
+      "payroll": { "ids": ["sustainability"], "names": ["Sustainability"], "how": "alias" },
+      "findings": []
+    }
+  ],
+  "unmatched": { "checkbook": [], "budget": [], "payroll": [] },
+  "ambiguous": [],
+  "findingsUnattributed": 0,
+  "notes": []
+}

@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4805000",
+  "name": "Austin",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2009, "lastYear": 2026, "names": 55 },
+    "budget": { "cycle": "fy2027", "names": 15 },
+    "payroll": { "year": 2024, "names": 34 },
+    "findings": {
+      "reportIds": ["2025-09-GSAFAC-0000402376", "2024-09-GSAFAC-0000356923"],
+      "findings": 3
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/4805000.json",
+  "agencies": [
+    {
+      "slug": "animal-services",
+      "name": "Animal Services",
+      "checkbook": {
+        "ids": ["animal-services"],
+        "names": ["Animal Services"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["animal-services"], "names": ["Animal Services"], "how": "normalized" },
+      "payroll": { "ids": ["animal-services"], "names": ["Animal Services"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "austin-convention-center",
+      "name": "Austin Convention Center",
+      "checkbook": {
+        "ids": ["austin-convention-center"],
+        "names": ["Austin Convention Center"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["convention-center"],
+        "names": ["Convention Center"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "austin-energy",
+      "name": "Austin Energy",
+      "checkbook": { "ids": ["austin-energy"], "names": ["Austin Energy"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["austin-energy"], "names": ["Austin Energy"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "austin-public-health",
+      "name": "Austin Public Health",
+      "checkbook": {
+        "ids": ["austin-public-health"],
+        "names": ["Austin Public Health"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["public-health"], "names": ["Public Health"], "how": "normalized" },
+      "payroll": {
+        "ids": ["austin-public-health"],
+        "names": ["Austin Public Health"],
+        "how": "normalized"
+      },
+      "findings": [
+        {
+          "reportId": "2025-09-GSAFAC-0000402376",
+          "referenceNumber": "2025-002",
+          "phrase": "Austin Public Health Department",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "austin-public-library",
+      "name": "Austin Public Library",
+      "checkbook": {
+        "ids": ["austin-public-library"],
+        "names": ["Austin Public Library"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["public-library"], "names": ["Public Library"], "how": "normalized" },
+      "payroll": {
+        "ids": ["austin-public-library"],
+        "names": ["Austin Public Library"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "austin-resource-recovery",
+      "name": "Austin Resource Recovery",
+      "checkbook": {
+        "ids": ["austin-resource-recovery"],
+        "names": ["Austin Resource Recovery"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["austin-resource-recovery"],
+        "names": ["Austin Resource Recovery"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "austin-water",
+      "name": "Austin Water",
+      "checkbook": { "ids": ["austin-water"], "names": ["Austin Water"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["austin-water"], "names": ["Austin Water"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "aviation",
+      "name": "Aviation",
+      "checkbook": { "ids": ["aviation"], "names": ["Aviation"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["aviation"], "names": ["Aviation"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "building-services",
+      "name": "Building Services",
+      "checkbook": {
+        "ids": ["building-services"],
+        "names": ["Building Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["building-services"],
+        "names": ["Building Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "communications-and-public-information",
+      "name": "Communications and Public Information",
+      "checkbook": {
+        "ids": ["communications-and-public-information"],
+        "names": ["Communications & Public Information"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["communications-and-public-inform"],
+        "names": ["Communications & Public Inform"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "communications-and-technology-management",
+      "name": "Communications and Technology Management",
+      "checkbook": {
+        "ids": ["communications-and-technology-management"],
+        "names": ["Communications & Technology Management"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["communications-and-tech-mgmt"],
+        "names": ["Communications & Tech Mgmt"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "development-services",
+      "name": "Development Services",
+      "checkbook": {
+        "ids": ["development-services"],
+        "names": ["Development Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["development-services"],
+        "names": ["Development Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "economic-development",
+      "name": "Economic Development",
+      "checkbook": {
+        "ids": ["economic-development"],
+        "names": ["Economic Development"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["economic-development"],
+        "names": ["Economic Development"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "emergency-medical-services",
+      "name": "Emergency Medical Services",
+      "checkbook": {
+        "ids": ["emergency-medical-services"],
+        "names": ["Emergency Medical Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["emergency-medical-services"],
+        "names": ["Emergency Medical Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["emergency-medical-services"],
+        "names": ["Emergency Medical Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "financial-services",
+      "name": "Financial Services",
+      "checkbook": {
+        "ids": ["financial-services"],
+        "names": ["Financial Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["financial-services"],
+        "names": ["Financial Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fire",
+      "name": "Fire",
+      "checkbook": { "ids": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "budget": { "keys": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "payroll": { "ids": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "fleet-mobility-services",
+      "name": "Fleet Mobility Services",
+      "checkbook": { "ids": ["fleet-services"], "names": ["Fleet Services"], "how": "alias" },
+      "budget": null,
+      "payroll": {
+        "ids": ["fleet-mobility-services"],
+        "names": ["Fleet Mobility Services"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "forensic-science",
+      "name": "Forensic Science",
+      "checkbook": { "ids": ["forensic-science"], "names": ["Forensic Science"], "how": "alias" },
+      "budget": { "keys": ["forensic-science"], "names": ["Forensic Science"], "how": "alias" },
+      "payroll": { "ids": ["forensics"], "names": ["Forensics"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "housing",
+      "name": "Housing",
+      "checkbook": {
+        "ids": ["neighborhood-housing-and-community-development"],
+        "names": ["Neighborhood Housing & Community Development"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["housing"], "names": ["Housing"], "how": "alias" },
+      "payroll": { "ids": ["housing-department"], "names": ["Housing Department"], "how": "alias" },
+      "findings": []
+    },
+    {
+      "slug": "human-resources",
+      "name": "Human Resources",
+      "checkbook": {
+        "ids": ["human-resources"],
+        "names": ["Human Resources"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "information-security-office",
+      "name": "Information Security Office",
+      "checkbook": {
+        "ids": ["information-security-office"],
+        "names": ["Information Security Office"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["information-security-office"],
+        "names": ["Information Security Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "law",
+      "name": "Law",
+      "checkbook": { "ids": ["law"], "names": ["Law"], "how": "normalized" },
+      "budget": null,
+      "payroll": { "ids": ["law"], "names": ["Law"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "management-services",
+      "name": "Management Services",
+      "checkbook": {
+        "ids": ["management-services"],
+        "names": ["Management Services"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["management-services"],
+        "names": ["Management Services"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mayor-and-council",
+      "name": "Mayor & Council",
+      "checkbook": {
+        "ids": ["mayor-and-council"],
+        "names": ["Mayor & Council"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["mayor-and-council"],
+        "names": ["Mayor and Council"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "municipal-court",
+      "name": "Municipal Court",
+      "checkbook": {
+        "ids": ["municipal-court"],
+        "names": ["Municipal Court"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["municipal-court"], "names": ["Municipal Court"], "how": "normalized" },
+      "payroll": { "ids": ["municipal-court"], "names": ["Municipal Court"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "office-of-arts-culture-music-and-entertainment",
+      "name": "Office of Arts, Culture, Music and Entertainment",
+      "checkbook": {
+        "ids": ["office-of-arts-culture-music-and-entertainment"],
+        "names": ["Office of Arts, Culture, Music and Entertainment"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["arts-culture-music-and-entertainment"],
+        "names": ["Arts, Culture, Music and Entertainment"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-city-auditor",
+      "name": "Office of the City Auditor",
+      "checkbook": {
+        "ids": ["office-of-city-auditor"],
+        "names": ["Office of the City Auditor"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-the-city-auditor"],
+        "names": ["Office Of The City Auditor"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-city-clerk",
+      "name": "Office of the City Clerk",
+      "checkbook": {
+        "ids": ["office-of-city-clerk"],
+        "names": ["Office of the City Clerk"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["office-of-the-city-clerk"],
+        "names": ["Office of the City Clerk"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "parks-and-recreation",
+      "name": "Parks & Recreation",
+      "checkbook": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks & Recreation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "planning",
+      "name": "Planning",
+      "checkbook": {
+        "ids": ["planning-and-zoning"],
+        "names": ["Planning & Zoning"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["planning"], "names": ["Planning"], "how": "alias" },
+      "payroll": {
+        "ids": ["planning-department"],
+        "names": ["Planning Department"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "police",
+      "name": "Police",
+      "checkbook": { "ids": ["police"], "names": ["Police"], "how": "normalized" },
+      "budget": { "keys": ["police"], "names": ["Police"], "how": "normalized" },
+      "payroll": { "ids": ["police"], "names": ["Police"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "small-and-minority-business-resources",
+      "name": "Small and Minority Business Resources",
+      "checkbook": {
+        "ids": ["small-and-minority-business-resources"],
+        "names": ["Small and Minority Business Resources"],
+        "how": "alias"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["small-and-minority-business-rsrc"],
+        "names": ["Small & Minority Business Rsrc"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "watershed-protection",
+      "name": "Watershed Protection",
+      "checkbook": {
+        "ids": ["watershed-protection"],
+        "names": ["Watershed Protection"],
+        "how": "normalized"
+      },
+      "budget": null,
+      "payroll": {
+        "ids": ["watershed-protection"],
+        "names": ["Watershed Protection"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Austin Conv & Visitors Bureau",
+      "Austin Transportation",
+      "Homeless Strategy Office",
+      "Public Works",
+      "Telecommunications & Regulatory Affairs"
+    ],
+    "budget": ["Homeless Strategies and Operations", "Joint Emergency Communications"],
+    "payroll": ["Capital Delivery Services", "Transportation & Public Works"]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 2,
+  "notes": []
+}

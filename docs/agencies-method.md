@@ -40,7 +40,7 @@ Then, in order (`pipeline/agencies/match.ts`):
 ### What the alias file can also say
 
 - `strip`: a pattern set aside from every name of one layer before keying, where a publisher prefixes its codes: Philadelphia's payroll ("PPD Police"), New Mexico's budget ("66500 Department of Health").
-- `skip`: a layer whose rows aren't agencies at all, with the reason readers see. Oregon's budget on this site is by program area, so it isn't joined.
+- `skip`: a layer whose rows aren't agencies at all, with the reason readers see. Oregon's budget on this site is by program area, so it isn't joined; Fort Worth's checkbook names only the fund charged, never a department, so it isn't joined either, and Fort Worth has no agency pages.
 - `name`: the display name, where the layers' spellings are all abbreviated or out of date.
 
 A checkbook whose rows are something other than agencies (`agencyUnit` in the checkbook file: Kansas City's cost centers) is never joined. A cost center named like a department is only part of it, so the department's page says the checkbook records cost centers and links to it, and shows no payment figure.
@@ -79,4 +79,4 @@ Only a place with an alias file gets a crosswalk and pages. The report still lis
 - Nothing is added across layers. A budget's two lines for one agency (Minnesota's Public Safety, by budget area) are shown as two rows; a payroll's several groupings of one department (New York City's Department of Education) are shown as rows, with only their headcounts summed in the top figure.
 - People are never named: payees come from the payee ledger (organizations only), and payroll gives counts and pay by agency.
 
-Size: about 1,600 pages in the 24 reviewed places, 48 MB of HTML, and 2 MB of Ask AI files (`tests/site/agencies.test.ts` holds each page under 60 KB and all under 70 MB).
+Size: about 2,770 pages in the 49 reviewed places (1,156 of them, 32 MB, from the 25 places reviewed on December 17, 2026), 80 MB of HTML, and 3.5 MB of Ask AI files (`tests/site/agencies.test.ts` holds each page under 60 KB and all under 85 MB; the total was 70 MB before those 25 places).

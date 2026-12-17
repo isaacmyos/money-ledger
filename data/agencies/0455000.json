@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0455000",
+  "name": "Phoenix",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2015, "lastYear": 2026, "names": 60 },
+    "budget": { "cycle": "fy2027", "names": 40 },
+    "payroll": { "year": 2025, "names": 35 },
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000392458", "2024-06-GSAFAC-0000069471"],
+      "findings": 0
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/0455000.json",
+  "agencies": [
+    {
+      "slug": "aviation",
+      "name": "Aviation",
+      "checkbook": { "ids": ["aviation"], "names": ["Aviation"], "how": "normalized" },
+      "budget": { "keys": ["aviation"], "names": ["Aviation"], "how": "normalized" },
+      "payroll": { "ids": ["aviation"], "names": ["Aviation"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "budget-and-research",
+      "name": "Budget and Research",
+      "checkbook": {
+        "ids": ["budget-and-research"],
+        "names": ["Budget and Research"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["budget-and-research"],
+        "names": ["Budget and Research"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["budget-and-research"],
+        "names": ["Budget And Research"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-auditor",
+      "name": "City Auditor",
+      "checkbook": { "ids": ["city-auditor"], "names": ["City Auditor"], "how": "normalized" },
+      "budget": { "keys": ["city-auditor"], "names": ["City Auditor"], "how": "normalized" },
+      "payroll": { "ids": ["city-auditor"], "names": ["City Auditor"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-clerk",
+      "name": "City Clerk",
+      "checkbook": { "ids": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "budget": { "keys": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "payroll": { "ids": ["city-clerk"], "names": ["City Clerk"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "city-council",
+      "name": "City Council",
+      "checkbook": { "ids": ["city-council"], "names": ["City Council"], "how": "alias" },
+      "budget": { "keys": ["city-council"], "names": ["City Council"], "how": "alias" },
+      "payroll": {
+        "ids": ["office-of-the-council-staff"],
+        "names": ["Office Of The Council: Staff"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "city-manager-s-office",
+      "name": "City Manager's Office",
+      "checkbook": {
+        "ids": ["city-manager-s-office"],
+        "names": ["City Manager's Office"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["city-managers-office"],
+        "names": ["City Manager's Office"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["city-manager-and-staff-funct"],
+        "names": ["City Manager And Staff-Funct."],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "communications-office",
+      "name": "Communications Office",
+      "checkbook": {
+        "ids": ["communications-office"],
+        "names": ["Communications Office"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["communications-office"],
+        "names": ["Communications Office"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["communications-office"],
+        "names": ["Communications Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "community-and-economic-development",
+      "name": "Community and Economic Development",
+      "checkbook": {
+        "ids": ["community-and-economic-development"],
+        "names": ["Community and Economic Development"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["community-and-economic-development"],
+        "names": ["Community and Economic Development"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["community-and-economic-develop"],
+        "names": ["Community & Economic Develop"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "environmental-programs",
+      "name": "Environmental Programs",
+      "checkbook": {
+        "ids": ["environmental-programs"],
+        "names": ["Environmental Programs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["environmental-programs"],
+        "names": ["Environmental Programs"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["environmental-programs"],
+        "names": ["Environmental Programs"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "equal-opportunity",
+      "name": "Equal Opportunity",
+      "checkbook": {
+        "ids": ["equal-opportunity"],
+        "names": ["Equal Opportunity"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["equal-opportunity-department"],
+        "names": ["Equal Opportunity Department"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["equal-opportunity-department"],
+        "names": ["Equal Opportunity Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "finance",
+      "name": "Finance",
+      "checkbook": { "ids": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "budget": { "keys": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "payroll": {
+        "ids": ["finance-department"],
+        "names": ["Finance Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "fire",
+      "name": "Fire",
+      "checkbook": { "ids": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "budget": { "keys": ["fire"], "names": ["Fire"], "how": "normalized" },
+      "payroll": { "ids": ["fire-department"], "names": ["Fire Department"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "government-relations",
+      "name": "Government Relations",
+      "checkbook": {
+        "ids": ["government-relations"],
+        "names": ["Government Relations"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["government-relations"],
+        "names": ["Government Relations"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["government-relations"],
+        "names": ["Government Relations"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "housing",
+      "name": "Housing",
+      "checkbook": { "ids": ["housing"], "names": ["Housing"], "how": "normalized" },
+      "budget": { "keys": ["housing"], "names": ["Housing"], "how": "normalized" },
+      "payroll": { "ids": ["housing-dept"], "names": ["Housing Dept"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "human-resources",
+      "name": "Human Resources",
+      "checkbook": {
+        "ids": ["human-resources"],
+        "names": ["Human Resources"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "payroll": { "ids": ["human-resources"], "names": ["Human Resources"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "human-services",
+      "name": "Human Services",
+      "checkbook": { "ids": ["human-services"], "names": ["Human Services"], "how": "normalized" },
+      "budget": { "keys": ["human-services"], "names": ["Human Services"], "how": "normalized" },
+      "payroll": {
+        "ids": ["human-services-department"],
+        "names": ["Human Services Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "information-technology-services",
+      "name": "Information Technology Services",
+      "checkbook": {
+        "ids": ["information-technology-services"],
+        "names": ["Information Technology Services"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["information-technology-services"],
+        "names": ["Information Technology Services"],
+        "how": "alias"
+      },
+      "payroll": {
+        "ids": ["information-technology-depart"],
+        "names": ["Information Technology Depart."],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "law",
+      "name": "Law",
+      "checkbook": { "ids": ["law"], "names": ["Law"], "how": "normalized" },
+      "budget": { "keys": ["law"], "names": ["Law"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "library",
+      "name": "Library",
+      "checkbook": { "ids": ["library"], "names": ["Library"], "how": "normalized" },
+      "budget": { "keys": ["library"], "names": ["Library"], "how": "normalized" },
+      "payroll": {
+        "ids": ["library-department"],
+        "names": ["Library Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "mayor-s-office",
+      "name": "Mayor's Office",
+      "checkbook": { "ids": ["mayor-s-office"], "names": ["Mayor's Office"], "how": "alias" },
+      "budget": { "keys": ["mayors-office"], "names": ["Mayor's Office"], "how": "alias" },
+      "payroll": {
+        "ids": ["office-of-the-mayor-staff"],
+        "names": ["Office Of The Mayor: Staff"],
+        "how": "alias"
+      },
+      "findings": []
+    },
+    {
+      "slug": "municipal-court",
+      "name": "Municipal Court",
+      "checkbook": {
+        "ids": ["municipal-court"],
+        "names": ["Municipal Court"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["municipal-court"], "names": ["Municipal Court"], "how": "normalized" },
+      "payroll": { "ids": ["municipal-court"], "names": ["Municipal Court"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "neighborhood-services",
+      "name": "Neighborhood Services",
+      "checkbook": {
+        "ids": ["neighborhood-services"],
+        "names": ["Neighborhood Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["neighborhood-services"],
+        "names": ["Neighborhood Services"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["neighborhood-services-dept"],
+        "names": ["Neighborhood Services Dept"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-arts-and-culture",
+      "name": "Office of Arts and Culture",
+      "checkbook": {
+        "ids": ["office-of-arts-and-culture"],
+        "names": ["Office of Arts and Culture"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-arts-and-culture"],
+        "names": ["Office of Arts and Culture"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["arts-and-culture"],
+        "names": ["Arts and Culture"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "office-of-sustainability",
+      "name": "Office of Sustainability",
+      "checkbook": {
+        "ids": ["office-of-sustainability"],
+        "names": ["Office of Sustainability"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["office-of-sustainability"],
+        "names": ["Office of Sustainability"],
+        "how": "normalized"
+      },
+      "payroll": { "ids": ["sustainability"], "names": ["Sustainability"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "parks-and-recreation",
+      "name": "Parks and Recreation",
+      "checkbook": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["parks-and-recreation"],
+        "names": ["Parks and Recreation"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "phoenix-convention-center",
+      "name": "Phoenix Convention Center",
+      "checkbook": {
+        "ids": ["phoenix-convention-center"],
+        "names": ["Phoenix Convention Center"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["phoenix-convention-center"],
+        "names": ["Phoenix Convention Center"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["phoenix-convention-center"],
+        "names": ["Phoenix Convention Center"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "phoenix-employment-relations-board",
+      "name": "Phoenix Employment Relations Board",
+      "checkbook": {
+        "ids": ["phoenix-employment-relations-board-perb"],
+        "names": ["Phoenix Employment Relations Board (PERB)"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["phoenix-employment-relations-board"],
+        "names": ["Phoenix Employment Relations Board"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "planning-and-development",
+      "name": "Planning and Development",
+      "checkbook": {
+        "ids": ["planning-and-development"],
+        "names": ["Planning and Development"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["planning-and-development"],
+        "names": ["Planning and Development"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["planning-and-development-dept"],
+        "names": ["Planning & Development Dept"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "police",
+      "name": "Police",
+      "checkbook": { "ids": ["police"], "names": ["Police"], "how": "normalized" },
+      "budget": { "keys": ["police"], "names": ["Police"], "how": "normalized" },
+      "payroll": {
+        "ids": ["police-department"],
+        "names": ["Police Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-defender",
+      "name": "Public Defender",
+      "checkbook": {
+        "ids": ["public-defender"],
+        "names": ["Public Defender"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["public-defender"], "names": ["Public Defender"], "how": "normalized" },
+      "payroll": {
+        "ids": ["public-defender-s-office"],
+        "names": ["Public Defender's Office"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "public-transit",
+      "name": "Public Transit",
+      "checkbook": { "ids": ["public-transit"], "names": ["Public Transit"], "how": "normalized" },
+      "budget": { "keys": ["public-transit"], "names": ["Public Transit"], "how": "normalized" },
+      "payroll": { "ids": ["public-transit"], "names": ["Public Transit"], "how": "normalized" },
+      "findings": []
+    },
+    {
+      "slug": "public-works",
+      "name": "Public Works",
+      "checkbook": { "ids": ["public-works"], "names": ["Public Works"], "how": "normalized" },
+      "budget": { "keys": ["public-works"], "names": ["Public Works"], "how": "normalized" },
+      "payroll": {
+        "ids": ["public-works-department"],
+        "names": ["Public Works Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "regional-wireless-cooperative",
+      "name": "Regional Wireless Cooperative",
+      "checkbook": {
+        "ids": ["regional-wireless-cooperative-rwc"],
+        "names": ["Regional Wireless Cooperative (RWC)"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["regional-wireless-cooperative"],
+        "names": ["Regional Wireless Cooperative"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "retirement-systems",
+      "name": "Retirement Systems",
+      "checkbook": {
+        "ids": ["retirement-systems"],
+        "names": ["Retirement Systems"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["retirement"], "names": ["Retirement"], "how": "alias" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "street-transportation",
+      "name": "Street Transportation",
+      "checkbook": {
+        "ids": ["street-transportation"],
+        "names": ["Street Transportation"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["street-transportation"],
+        "names": ["Street Transportation"],
+        "how": "normalized"
+      },
+      "payroll": {
+        "ids": ["street-transportation-dept"],
+        "names": ["Street Transportation Dept"],
+        "how": "normalized"
+      },
+      "findings": []
+    },
+    {
+      "slug": "water-services",
+      "name": "Water Services",
+      "checkbook": { "ids": ["water-services"], "names": ["Water Services"], "how": "normalized" },
+      "budget": { "keys": ["water-services"], "names": ["Water Services"], "how": "normalized" },
+      "payroll": {
+        "ids": ["water-services-department"],
+        "names": ["Water Services Department"],
+        "how": "normalized"
+      },
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": ["Downtown Development", "Elections", "Golf", "Historic Preservation", "Trust"],
+    "budget": ["City Prosecutor", "Solid Waste Disposal"],
+    "payroll": [
+      "City Attorney & City Prosec.",
+      "City Retirement Board",
+      "Office Of Mayor And Council"
+    ]
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 0,
+  "notes": []
+}

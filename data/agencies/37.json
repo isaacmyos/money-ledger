@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 1,
+  "placeId": "37",
+  "name": "North Carolina",
+  "kind": "state",
+  "unit": { "one": "agency", "many": "agencies" },
+  "layers": {
+    "checkbook": { "firstYear": 2020, "lastYear": 2023, "names": 35 },
+    "budget": { "cycle": "fy2026-2027", "names": 86 },
+    "payroll": null,
+    "findings": {
+      "reportIds": ["2025-06-GSAFAC-0000409828", "2024-06-GSAFAC-0000359366"],
+      "findings": 41
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/37.json",
+  "agencies": [
+    {
+      "slug": "department-of-administration",
+      "name": "Department of Administration",
+      "checkbook": {
+        "ids": ["department-of-administration"],
+        "names": ["Department of Administration"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["administration"], "names": ["Administration"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-agriculture-and-consumer-services",
+      "name": "Department of Agriculture and Consumer Services",
+      "checkbook": {
+        "ids": ["department-of-agriculture-and-consumer-services"],
+        "names": ["Department of Agriculture and Consumer Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["agriculture-and-consumer-services"],
+        "names": ["Agriculture and Consumer Services"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-commerce",
+      "name": "Department of Commerce",
+      "checkbook": {
+        "ids": ["department-of-commerce"],
+        "names": ["Department of Commerce"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["commerce"], "names": ["Commerce"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-environmental-quality",
+      "name": "Department of Environmental Quality",
+      "checkbook": {
+        "ids": ["department-of-environmental-quality"],
+        "names": ["Department of Environmental Quality"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["environmental-quality"],
+        "names": ["Environmental Quality"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-health-and-human-services",
+      "name": "Department of Health and Human Services",
+      "checkbook": {
+        "ids": ["department-of-health-and-human-services"],
+        "names": ["Department of Health and Human Services"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": [
+          "aging-and-adult-services",
+          "central-management-and-support",
+          "child-and-family-well-being",
+          "child-development-and-early-education",
+          "emp-and-indep-for-people-with-disabilities",
+          "health-benefits",
+          "health-services-regulation",
+          "mental-hlth-dev-disabl-subs-use-serv",
+          "public-health",
+          "services-for-the-blind-deaf-hard-of-hearing",
+          "social-services"
+        ],
+        "names": [
+          "Central Management and Support",
+          "Aging and Adult Services",
+          "Child Development and Early Education",
+          "Public Health",
+          "Child and Family Well-Being",
+          "Social Services",
+          "Health Benefits",
+          "Services for the Blind/Deaf/Hard of Hearing",
+          "Mental Hlth./Dev. Disabl./Subs. Use Serv.",
+          "Health Services Regulation",
+          "Emp. and Indep. for People with Disabilities"
+        ],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-information-technology",
+      "name": "Department of Information Technology",
+      "checkbook": {
+        "ids": ["department-of-information-technology"],
+        "names": ["Department of Information Technology"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-information-technology"],
+        "names": ["Department of Information Technology"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-insurance",
+      "name": "Department of Insurance",
+      "checkbook": {
+        "ids": ["department-of-insurance"],
+        "names": ["Department of Insurance"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["insurance"], "names": ["Insurance"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-justice",
+      "name": "Department of Justice",
+      "checkbook": {
+        "ids": ["department-of-justice"],
+        "names": ["Department of Justice"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-justice"],
+        "names": ["Department of Justice"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-labor",
+      "name": "Department of Labor",
+      "checkbook": {
+        "ids": ["department-of-labor"],
+        "names": ["Department of Labor"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["labor"], "names": ["Labor"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-military-and-veterans-affairs",
+      "name": "Department of Military and Veterans Affairs",
+      "checkbook": {
+        "ids": ["department-of-military-and-veterans-affairs"],
+        "names": ["Department of Military and Veterans Affairs"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["military-and-veterans-affairs"],
+        "names": ["Military and Veterans Affairs"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-natural-and-cultural-resources",
+      "name": "Department of Natural and Cultural Resources",
+      "checkbook": {
+        "ids": ["department-of-natural-and-cultural-resources"],
+        "names": ["Department of Natural and Cultural Resources"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["natural-and-cultural-resources"],
+        "names": ["Natural and Cultural Resources"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-public-instruction",
+      "name": "Department of Public Instruction",
+      "checkbook": {
+        "ids": ["department-of-public-instruction"],
+        "names": ["Department of Public Instruction"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-public-instruction"],
+        "names": ["Department of Public Instruction"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-public-safety",
+      "name": "Department of Public Safety",
+      "checkbook": {
+        "ids": ["department-of-public-safety"],
+        "names": ["Department of Public Safety"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["department-of-public-safety"],
+        "names": ["Department of Public Safety"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2024-06-GSAFAC-0000359366",
+          "referenceNumber": "2024-001",
+          "phrase": "Department of Public Safety",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-revenue",
+      "name": "Department of Revenue",
+      "checkbook": {
+        "ids": ["department-of-revenue"],
+        "names": ["Department of Revenue"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["revenue"], "names": ["Revenue"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-state-treasurer",
+      "name": "Department of State Treasurer",
+      "checkbook": {
+        "ids": ["department-of-state-treasurer"],
+        "names": ["Department of State Treasurer"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["treasurer"], "names": ["Treasurer"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-secretary-of-state",
+      "name": "Department of the Secretary of State",
+      "checkbook": {
+        "ids": ["department-of-secretary-of-state"],
+        "names": ["Department of the Secretary of State"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["secretary-of-state"],
+        "names": ["Secretary of State"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "judicial-branch",
+      "name": "Judicial Branch",
+      "checkbook": { "ids": ["judicial-branch"], "names": ["Judicial Branch"], "how": "alias" },
+      "budget": {
+        "keys": ["administrative-office-of-the-courts"],
+        "names": ["Administrative Office of the Courts"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "nc-community-college-system-office",
+      "name": "NC Community College System Office",
+      "checkbook": {
+        "ids": ["nc-community-college-system-office"],
+        "names": ["NC Community College System Office"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["north-carolina-community-college-system"],
+        "names": ["North Carolina Community College System"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "nc-general-assembly",
+      "name": "NC General Assembly",
+      "checkbook": {
+        "ids": ["nc-general-assembly"],
+        "names": ["NC General Assembly"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["general-assembly"],
+        "names": ["General Assembly"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "nc-school-of-science-and-mathematics",
+      "name": "NC School of Science and Mathematics",
+      "checkbook": {
+        "ids": ["nc-school-of-science-and-mathematics"],
+        "names": ["NC School of Science and Mathematics"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["nc-school-of-science-and-mathematics"],
+        "names": ["NC School of Science and Mathematics"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-administrative-hearings",
+      "name": "Office of Administrative Hearings",
+      "checkbook": {
+        "ids": ["office-of-administrative-hearings"],
+        "names": ["Office of Administrative Hearings"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["administrative-hearings"],
+        "names": ["Administrative Hearings"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-indigent-defense-services",
+      "name": "Office of Indigent Defense Services",
+      "checkbook": {
+        "ids": ["office-of-indigent-defense-services"],
+        "names": ["Office of Indigent Defense Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["indigent-defense-services"],
+        "names": ["Indigent Defense Services"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-state-budget-and-management",
+      "name": "Office of State Budget and Management",
+      "checkbook": {
+        "ids": ["office-of-state-budget-and-management"],
+        "names": ["Office of State Budget and Management"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["budget-and-management"],
+        "names": ["Budget and Management"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-lieutenant-governor",
+      "name": "Office of the Lieutenant Governor",
+      "checkbook": {
+        "ids": ["office-of-lieutenant-governor"],
+        "names": ["Office of the Lieutenant Governor"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["lieutenant-governor"],
+        "names": ["Lieutenant Governor"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-state-auditor",
+      "name": "Office of the State Auditor",
+      "checkbook": {
+        "ids": ["office-of-state-auditor"],
+        "names": ["Office of the State Auditor"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["auditor"], "names": ["Auditor"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "office-of-state-controller",
+      "name": "Office of the State Controller",
+      "checkbook": {
+        "ids": ["office-of-state-controller"],
+        "names": ["Office of the State Controller"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["controller"], "names": ["Controller"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "state-board-of-elections",
+      "name": "State Board of Elections",
+      "checkbook": {
+        "ids": ["state-board-of-elections"],
+        "names": ["State Board of Elections"],
+        "how": "alias"
+      },
+      "budget": { "keys": ["elections"], "names": ["Elections"], "how": "alias" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "wildlife-resources-commission",
+      "name": "Wildlife Resources Commission",
+      "checkbook": {
+        "ids": ["wildlife-resources-commission"],
+        "names": ["Wildlife Resources Commission"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["wildlife-resources-commission"],
+        "names": ["Wildlife Resources Commission"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "NC Auctioneer Licensing Board",
+      "NC Board of Barber Examiners",
+      "NC Psychology Board",
+      "NC State Board of Cosmetic Art Examiners",
+      "NC State Board of Electrolysis Examiners",
+      "NC State Board of Opticians"
+    ],
+    "budget": [
+      "Appalachian State University",
+      "Commerce - Economic Development",
+      "Commerce - General State Aid",
+      "Department of Adult Correction",
+      "East Carolina Univ. - Academic Affairs",
+      "East Carolina Univ. - Health Affairs",
+      "Eastern NC School for the Deaf",
+      "Elizabeth City State University",
+      "Fayetteville State University",
+      "Governor",
+      "Governor Morehead School",
+      "Housing Finance Agency",
+      "Human Resources",
+      "Industrial Commission",
+      "Insurance - Fire Marshal",
+      "NC A and T University",
+      "NC School for the Deaf",
+      "NC State University - Academic Affairs",
+      "NC State University - Ag. Research",
+      "NC State University - Coop. Extension",
+      "North Carolina Central University",
+      "North Carolina State Highway Patrol",
+      "State Bureau of Investigation",
+      "UNC BOG - Aid to Private Institutions",
+      "UNC BOG - Institutional Programs",
+      "UNC BOG - Related Ed. Programs",
+      "UNC School of the Arts",
+      "UNC System Office",
+      "UNC at Asheville",
+      "UNC at Chapel Hill - Academic Affairs",
+      "UNC at Chapel Hill - Area Health Ed.",
+      "UNC at Chapel Hill - Health Affairs",
+      "UNC at Charlotte",
+      "UNC at Greensboro",
+      "UNC at Pembroke",
+      "UNC at Wilmington",
+      "University System",
+      "Western Carolina University",
+      "Winston-Salem State University"
+    ],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 40,
+  "notes": []
+}

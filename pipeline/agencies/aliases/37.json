@@ -1,0 +1,82 @@
+{
+  "placeId": "37",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "Department of Health and Human Services",
+      "checkbook": ["Department of Health and Human Services"],
+      "budget": [
+        "Central Management and Support",
+        "Aging and Adult Services",
+        "Child Development and Early Education",
+        "Public Health",
+        "Child and Family Well-Being",
+        "Social Services",
+        "Health Benefits",
+        "Services for the Blind/Deaf/Hard of Hearing",
+        "Mental Hlth./Dev. Disabl./Subs. Use Serv.",
+        "Health Services Regulation",
+        "Emp. and Indep. for People with Disabilities"
+      ],
+      "note": "The budget appropriates to the department by division; each division is its own line."
+    },
+    {
+      "name": "State Board of Elections",
+      "checkbook": ["State Board of Elections"],
+      "budget": ["Elections"]
+    },
+    {
+      "name": "Judicial Branch",
+      "checkbook": ["Judicial Branch"],
+      "budget": ["Administrative Office of the Courts"],
+      "note": "The budget's tables carry the Judicial Branch's appropriation under the Administrative Office of the Courts, which administers it."
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "Education",
+      "reason": "A budget function (a total by area of government), not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "General Government",
+      "reason": "A budget function (a total by area of government), not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "Health and Human Services",
+      "reason": "A budget function (a total by area of government), not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "Justice and Public Safety",
+      "reason": "A budget function (a total by area of government), not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "Natural and Economic Resources",
+      "reason": "A budget function (a total by area of government), not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "Reserves and Other Adjustments",
+      "reason": "A statewide reserve or adjustment, not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "General Fund Reserve - Pay Plan",
+      "reason": "A statewide reserve or adjustment, not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "Budget and Management - Special Approp.",
+      "reason": "Special appropriations the Office of State Budget and Management passes on, not an agency."
+    },
+    {
+      "layer": "budget",
+      "name": "Treasurer - Other Retirement Plans/Benefits",
+      "reason": "Retirement benefits the Treasurer pays for the state, not the department's own budget."
+    }
+  ]
+}

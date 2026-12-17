@@ -1,0 +1,191 @@
+{
+  "placeId": "2404000",
+  "reviewed": "2026-12-17",
+  "groups": [
+    {
+      "name": "Finance",
+      "checkbook": ["Finance"],
+      "payroll": [
+        "Finance - Accounting & Payroll",
+        "Finance - Administration & Budgets",
+        "Finance - Collections",
+        "Finance - Purchasing",
+        "Finance - Risk Management",
+        "Finance - Treasury"
+      ],
+      "note": "The payroll file records the department by division."
+    },
+    {
+      "name": "Public Works",
+      "checkbook": ["Public Works"],
+      "payroll": [
+        "Public Works - Administration",
+        "Public Works - Solid Waste",
+        "Public Works - Solid Waste (weekly)",
+        "Public Works - Water & Waste Water"
+      ],
+      "note": "The payroll file records the department by division."
+    },
+    {
+      "name": "Recreation and Parks",
+      "checkbook": ["Recreation and Parks"],
+      "payroll": [
+        "Rec & Parks",
+        "Recreation & Parks - Administration",
+        "Recreation & Parks - Parks",
+        "Recreation & Parks - Recreation"
+      ],
+      "note": "The payroll file records the department by division."
+    },
+    {
+      "name": "Transportation",
+      "checkbook": ["Transportation"],
+      "payroll": [
+        "Transportation - Crossing Guards",
+        "Transportation - Highways",
+        "Transportation - Highways (weekly)",
+        "Transportation - Towing",
+        "Transportation - Traffic"
+      ],
+      "note": "The payroll file records the department by division."
+    },
+    {
+      "name": "Comptroller",
+      "checkbook": ["Comptroller"],
+      "payroll": [
+        "Comptroller",
+        "Comptroller - Accounts Payable",
+        "Comptroller - Audits",
+        "Comptroller - Communication Services",
+        "Comptroller - Municipal Post Office",
+        "Comptroller - Real Estate"
+      ],
+      "note": "The payroll file records the department by division."
+    },
+    {
+      "name": "Board of Elections",
+      "checkbook": ["Board of Elections"],
+      "payroll": ["Elections"]
+    },
+    {
+      "name": "Courts - Orphans' Court",
+      "checkbook": ["Courts - Orphans' Court"],
+      "payroll": ["Courts - Orphan's Court"]
+    },
+    {
+      "name": "Mayoralty",
+      "checkbook": ["Mayoralty"],
+      "payroll": ["Mayor's Office"],
+      "note": "Mayoralty is the City's name for the Mayor's Office as an agency."
+    },
+    {
+      "name": "Cable and Communications",
+      "checkbook": ["M-R Cable and Communications"],
+      "payroll": ["Cable & Communications"]
+    },
+    {
+      "name": "Convention Complex",
+      "checkbook": ["M-R Convention Complex"],
+      "payroll": ["Convention Center"],
+      "note": "The Convention Complex agency runs the Baltimore Convention Center."
+    },
+    {
+      "name": "Environmental Control Board",
+      "checkbook": ["M-R Environmental Control Board"],
+      "payroll": ["Environmental Control Board"]
+    },
+    {
+      "name": "Mayor's Office of Children and Family Success",
+      "checkbook": ["M-R Office of Children and Family Success"],
+      "payroll": ["MOCFS"]
+    },
+    {
+      "name": "Mayor's Office of Employment Development",
+      "checkbook": ["M-R Office of Employment Development"],
+      "payroll": ["Mayor's Office of Employment Development"]
+    },
+    {
+      "name": "Mayor's Office of Homeless Services",
+      "checkbook": ["M-R Office of Homeless Services"],
+      "payroll": ["Mayor's Office of Homeless Services"]
+    },
+    {
+      "name": "Baltimore City Office of Information and Technology",
+      "checkbook": ["M-R Office of Information and Technology"],
+      "payroll": ["Baltimore City Office of Information and Technology", "BCIT 311 Call Center"],
+      "note": "The payroll file records the office's 311 call center apart."
+    },
+    {
+      "name": "Mayor's Office of Neighborhood Safety and Engagement",
+      "checkbook": ["M-R Office of Neighborhood Safety and Engagement"],
+      "payroll": ["MONSE"]
+    },
+    {
+      "name": "Office of Small and Minority Business Advocacy and Development",
+      "checkbook": ["M-R Office of Small Minority Business Advocacy & Development"],
+      "payroll": ["Office of Small and Minority Business Advocacy and Development"]
+    },
+    {
+      "name": "Office of the Inspector General",
+      "checkbook": ["M-R Office of the Inspector General"],
+      "payroll": ["Office of the Inspector General"]
+    },
+    {
+      "name": "Office of the Labor Commissioner",
+      "checkbook": ["M-R Office of the Labor Commissioner"],
+      "payroll": ["Labor Commissioner's Office"]
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "checkbook",
+      "name": "Agency not recorded",
+      "reason": "Payments the source records without an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R Debt Service",
+      "reason": "Debt service, not an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R TIF Debt Service",
+      "reason": "Debt service, not an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R Conditional Purchase Agreements",
+      "reason": "Debt service, not an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R Self-Insurance Fund",
+      "reason": "A citywide account or fund, not an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R Miscellaneous General Expenses",
+      "reason": "A citywide account or fund, not an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R Educational Grants",
+      "reason": "City grants to outside organizations, not an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R Health and Welfare Grants",
+      "reason": "City grants to outside organizations, not an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R Art and Culture",
+      "reason": "City grants to outside organizations, not an agency."
+    },
+    {
+      "layer": "checkbook",
+      "name": "M-R Civic Promotion",
+      "reason": "City grants to outside organizations, not an agency."
+    }
+  ]
+}

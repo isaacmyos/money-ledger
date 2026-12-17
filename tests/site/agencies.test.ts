@@ -17,7 +17,7 @@ import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 
 /** Bytes per agency page (with the 2 KB of link-preview tags the build adds) and in all. */
-export const AGENCY_BUDGET = { pageBytes: 60_000, totalBytes: 70_000_000 } as const;
+export const AGENCY_BUDGET = { pageBytes: 60_000, totalBytes: 85_000_000 } as const;
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PLACES = { mn: "27", nyc: "3651000", kc: "2938000", tx: "48" } as const;
@@ -212,7 +212,7 @@ describe("Ask AI's get_agency", () => {
   });
 
   it("errs plainly for a place without a crosswalk or an agency it doesn't have", () => {
-    const none = runTool(facts, "get_agency", { place: "Arizona", agency: "health" });
+    const none = runTool(facts, "get_agency", { place: "Detroit", agency: "health" });
     expect(isError(none)).toBe(true);
     const miss = runTool(facts, "get_agency", { place: "Minnesota", agency: "zzz unknown" });
     expect(isError(miss)).toBe(true);

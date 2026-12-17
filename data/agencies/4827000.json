@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "placeId": "4827000",
+  "name": "Fort Worth",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": null,
+    "budget": { "cycle": "fy2027", "names": 22 },
+    "payroll": null,
+    "findings": {
+      "reportIds": ["2025-09-GSAFAC-0000403551", "2024-09-GSAFAC-0000354054"],
+      "findings": 0
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/4827000.json",
+  "agencies": [],
+  "unmatched": {
+    "checkbook": [],
+    "budget": [
+      "City Attorney",
+      "City Auditor",
+      "City Manager's Office",
+      "City Secretary",
+      "Code Compliance",
+      "Communications and Public Engagement",
+      "Development Services",
+      "Economic Development",
+      "Emergency Management and Communications",
+      "Environmental Services",
+      "FWLab",
+      "Financial Management Services",
+      "Fire",
+      "Human Resources",
+      "Library",
+      "Municipal Court",
+      "Neighborhood Services",
+      "Pard",
+      "Police",
+      "Property Management",
+      "Transportation and Public Works"
+    ],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 0,
+  "notes": [
+    "Fort Worth's checkbook names no department: its only organizational field is the fund charged (General Fund, Water & Sewer, each bond and capital fund), so its payments aren't joined to departments here."
+  ]
+}

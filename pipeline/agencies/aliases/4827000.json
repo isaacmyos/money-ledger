@@ -1,0 +1,18 @@
+{
+  "placeId": "4827000",
+  "reviewed": "2026-12-17",
+  "groups": [],
+  "skip": [
+    {
+      "layer": "checkbook",
+      "reason": "Fort Worth's checkbook names no department: its only organizational field is the fund charged (General Fund, Water & Sewer, each bond and capital fund), so its payments aren't joined to departments here."
+    }
+  ],
+  "exclude": [
+    {
+      "layer": "budget",
+      "name": "Non-Departmental",
+      "reason": "Citywide (non-departmental) appropriations, not a department."
+    }
+  ]
+}

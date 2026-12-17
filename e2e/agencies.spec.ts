@@ -1,6 +1,8 @@
 // The agency pages (site/pages/agencies.ts) at phone and desktop widths: Minnesota's Department of
-// Human Services, New York City's Department of Education, Kansas City's Fire Department and
-// Texas's Health and Human Services Commission. Each loads under the production
+// Human Services, New York City's Department of Education, Kansas City's Fire Department, Texas's
+// Health and Human Services Commission, and three of the places reviewed later: California's State
+// University (one budget line, the checkbook's campuses), Baltimore's Public Works (the payroll's
+// divisions) and Nashville's Police Department (no checkbook). Each loads under the production
 // Content-Security-Policy without errors, passes axe (WCAG 2.2 AA), fits the screen, says what it
 // joins and what it lacks, and links on to the pages it summarizes.
 import { expect, test, type Page } from "@playwright/test";
@@ -12,6 +14,9 @@ const PAGES = {
   "Kansas City, Fire": "/mo/kansas-city/agencies/fire/",
   "Texas, Health and Human Services Commission":
     "/tx/agencies/health-and-human-services-commission/",
+  "California, California State University": "/ca/agencies/california-state-university/",
+  "Baltimore, Public Works": "/md/baltimore/agencies/public-works/",
+  "Nashville, Police Department": "/tn/nashville/agencies/police-department/",
 } as const;
 
 function watchErrors(page: Page): string[] {

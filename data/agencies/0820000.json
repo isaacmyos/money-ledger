@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "placeId": "0820000",
+  "name": "Denver",
+  "kind": "city",
+  "unit": { "one": "department", "many": "departments" },
+  "layers": {
+    "checkbook": { "firstYear": 2018, "lastYear": 2024, "names": 75 },
+    "budget": { "cycle": "fy2027", "names": 20 },
+    "payroll": null,
+    "findings": {
+      "reportIds": ["2024-12-GSAFAC-0000374681", "2023-12-GSAFAC-0000041120"],
+      "findings": 11
+    }
+  },
+  "aliasFile": "pipeline/agencies/aliases/0820000.json",
+  "agencies": [
+    {
+      "slug": "community-planning-and-development",
+      "name": "Community Planning and Development",
+      "checkbook": {
+        "ids": ["community-planning-and-development"],
+        "names": ["Community Planning and Development"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["community-planning-and-development"],
+        "names": ["Community Planning and Development"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "denver-economic-development-and-opportunity",
+      "name": "Denver Economic Development and Opportunity",
+      "checkbook": {
+        "ids": ["denver-economic-development-and-opportunity"],
+        "names": ["Denver Economic Development and Opportunity"],
+        "how": "alias"
+      },
+      "budget": {
+        "keys": ["economic-development"],
+        "names": ["Economic Development"],
+        "how": "alias"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-finance",
+      "name": "Department of Finance",
+      "checkbook": {
+        "ids": ["department-of-finance"],
+        "names": ["Department of Finance"],
+        "how": "normalized"
+      },
+      "budget": { "keys": ["finance"], "names": ["Finance"], "how": "normalized" },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-general-services",
+      "name": "Department of General Services",
+      "checkbook": {
+        "ids": ["department-of-general-services"],
+        "names": ["Department of General Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["general-services"],
+        "names": ["General Services"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "department-of-housing-stability",
+      "name": "Department of Housing Stability",
+      "checkbook": {
+        "ids": ["department-of-housing-stability"],
+        "names": ["Department of Housing Stability"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["housing-stability"],
+        "names": ["Housing Stability"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": [
+        {
+          "reportId": "2023-12-GSAFAC-0000041120",
+          "referenceNumber": "2023-002",
+          "phrase": "Department of Housing Stability",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-12-GSAFAC-0000041120",
+          "referenceNumber": "2023-006",
+          "phrase": "Department of Housing Stability",
+          "how": "normalized"
+        },
+        {
+          "reportId": "2023-12-GSAFAC-0000041120",
+          "referenceNumber": "2023-008",
+          "phrase": "Department of Housing Stability",
+          "how": "normalized"
+        }
+      ]
+    },
+    {
+      "slug": "department-of-transportation-and-infrastructure",
+      "name": "Department of Transportation and Infrastructure",
+      "checkbook": {
+        "ids": ["department-of-transportation-and-infrastructure"],
+        "names": ["Department of Transportation and Infrastructure"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["transportation-and-infrastructure"],
+        "names": ["Transportation and Infrastructure"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    },
+    {
+      "slug": "technology-services",
+      "name": "Technology Services",
+      "checkbook": {
+        "ids": ["technology-services"],
+        "names": ["Technology Services"],
+        "how": "normalized"
+      },
+      "budget": {
+        "keys": ["technology-services"],
+        "names": ["Technology Services"],
+        "how": "normalized"
+      },
+      "payroll": null,
+      "findings": []
+    }
+  ],
+  "unmatched": {
+    "checkbook": [
+      "Affordability Programs",
+      "Airport",
+      "Annual Rental Payments (Arp)",
+      "Arts and Venues Division",
+      "Auditor's Office",
+      "Board of Adjustment and Zoning",
+      "Board of Ethics (Budget Use)",
+      "Career Service Authority",
+      "Child Welfare",
+      "City Attorney Office",
+      "City Council",
+      "Civic Events",
+      "Civil Service Commission",
+      "County Court",
+      "Denver Art Museum",
+      "Denver Department of Public Health and Environment",
+      "Denver Public Library",
+      "Department of Excise and License",
+      "Department of Housing Stability Special",
+      "Department of Parks and Recreation",
+      "Department of Transportation and Infrastructure Asphalt Plant",
+      "District Attorney Office",
+      "Division of Workforce Development",
+      "Dps-Stapleton Mill Levy Payment",
+      "Emergency Management",
+      "Environmental Quality Division",
+      "Fire Department",
+      "Golf",
+      "Head Start",
+      "Human Rights and Community Relations",
+      "Human Services Aid to the Needy",
+      "Human Services Developmental Disabilities",
+      "Mayor's Office - Administration",
+      "Mayor's Office of Education and Children",
+      "Museum of Natural History",
+      "Office of Climate Action, Sustainability and Resiliency",
+      "Office of Municipal Public Defender",
+      "Office of Social Equity and Innovation",
+      "Office of Special Events",
+      "Office of the Clerk and Recorder",
+      "Office of the Independent Monitor",
+      "Offices Under the Mayor",
+      "Opioid Settlement Program",
+      "Payment Denver Cares",
+      "Payment Medically Indigent",
+      "Payment Poison Center",
+      "Payment Public Health Clinic",
+      "Payment Temporary Health Clinic",
+      "Police Department",
+      "Safety Administration",
+      "Service Delivery and Administration",
+      "Special Payments",
+      "Undersheriff",
+      "Unemployment Comp Insurance",
+      "Wastewater Management Division",
+      "Workers Compensation"
+    ],
+    "budget": ["Health", "Human Services"],
+    "payroll": []
+  },
+  "ambiguous": [],
+  "findingsUnattributed": 8,
+  "notes": []
+}
