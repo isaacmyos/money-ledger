@@ -13,6 +13,7 @@
     "check": "tsc --noEmit && eslint . && prettier --check .",
     "format": "prettier --write .",
     "e2e": "playwright test",
+    "refresh": "tsx pipeline/refresh/cli.ts",
     "pipeline:census": "tsx pipeline/census/run.ts",
     "pipeline:federal": "tsx pipeline/federal/run.ts",
     "pipeline:flows": "tsx pipeline/flows/run.ts",

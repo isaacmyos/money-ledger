@@ -308,7 +308,11 @@ function layerLines(r: LayerReport, labelOf: (id: string) => string): string[] {
     lines.push(`  checks   ${c.command}: ${c.ok ? "in step" : "OUT OF STEP"}`);
   if (r.problems.length > 0)
     lines.push(`  schema   ${plural(r.problems.length, "problem")} (below)`);
-  else if (r.outcome !== "failed") lines.push("  schema   every output and receipt passes");
+  else if (r.outcome !== "failed") {
+    const checked = files.changed.length + files.added.length + files.unchanged;
+    const verb = checked === 1 ? "passes" : "pass";
+    lines.push(`  schema   ${plural(checked, "file")} ${verb} (outputs, receipts and manifests)`);
+  }
   const t = r.tests;
   if (t !== null) {
     const which = t.files.length <= 3 ? t.files.join(", ") : plural(t.files.length, "file");
