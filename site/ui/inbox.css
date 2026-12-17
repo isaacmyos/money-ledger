@@ -7,6 +7,11 @@
   margin-block: var(--space-16) var(--space-8);
 }
 
+/* display: grid above would otherwise override the hidden attribute once the inbox opens. */
+.inbox-login[hidden] {
+  display: none;
+}
+
 .inbox-bar,
 .inbox-tools {
   display: flex;
