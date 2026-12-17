@@ -2,8 +2,9 @@
 // converting thousands to dollars), and every record's parts add up to its totals.
 //
 // It always checks the committed data against data/census/published-lines.json. When the raw files
-// are cached under data/raw/ (after `npm run pipeline:census`), it also re-reads them, with their
-// sha256 checked against the manifest, and confirms both the extract and the item-level sums.
+// are cached under data/raw/ and the run asks for them (`npm run test:raw`, or `npm run refresh --
+// census`), it also re-reads them, with their sha256 checked against the manifest, and confirms
+// both the extract and the item-level sums.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";

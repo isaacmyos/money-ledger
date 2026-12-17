@@ -2,38 +2,41 @@
   "name": "every-tax-dollar",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
+  "description": "A nonpartisan record of how the federal government, every US state and the largest cities raise and spend public money, with the official source behind every number.",
+  "homepage": "https://everytaxdollar.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isaacmyos/money-ledger.git"
+  },
+  "bugs": "https://github.com/isaacmyos/money-ledger/issues",
+  "keywords": [
+    "public-finance",
+    "government-spending",
+    "budgets",
+    "open-data",
+    "census",
+    "usaspending"
+  ],
   "license": "MIT",
+  "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build": "tsx site/build.ts",
     "serve": "tsx e2e/serve.ts",
-    "test": "vitest run --project unit",
-    "test:site": "vitest run --project site",
-    "test:raw": "ML_RAW_TESTS=1 vitest run --project unit",
-    "test:all": "vitest run",
     "check": "npm run -s typecheck && npm run -s lint && npm run -s format:check",
     "typecheck": "tsc",
     "lint": "eslint .",
     "format": "prettier --write --cache .",
     "format:check": "prettier --check --cache .",
+    "test": "vitest run --project unit",
+    "test:site": "vitest run --project site",
+    "test:raw": "ML_RAW_TESTS=1 vitest run --project unit",
+    "test:all": "vitest run",
     "e2e": "playwright test",
     "verify": "bash scripts/verify.sh",
-    "refresh": "tsx pipeline/refresh/cli.ts",
-    "pipeline:census": "tsx pipeline/census/run.ts",
-    "pipeline:federal": "tsx pipeline/federal/run.ts",
-    "pipeline:flows": "tsx pipeline/flows/run.ts",
-    "pipeline:prices": "tsx pipeline/prices/run.ts",
-    "pipeline:geo": "tsx pipeline/geo/run.ts",
-    "pipeline:cities": "tsx pipeline/cities/run.ts",
-    "pipeline:findings": "tsx pipeline/findings/run.ts",
-    "pipeline:workforce": "tsx pipeline/workforce/run.ts",
-    "pipeline:pensions": "tsx pipeline/pensions/run.ts",
-    "pipeline:budgets": "tsx pipeline/budgets/run.ts",
-    "pipeline:agencies": "tsx pipeline/agencies/run.ts",
-    "pipeline:transparency": "tsx pipeline/transparency/fac.ts && tsx pipeline/transparency/score.ts"
+    "refresh": "tsx pipeline/refresh/cli.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

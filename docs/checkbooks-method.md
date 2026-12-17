@@ -134,5 +134,4 @@ Fetching uses Node's fetch; set `NODE_USE_ENV_PROXY=1` behind a proxy.
 ## Open items for the lead
 
 - The README sources table needs two publishers for `tests/site/readme.test.ts`: "Connecticut Office of the State Comptroller" (data.ct.gov Open Expenditures, payments; public domain) and "Minnesota Management and Budget" (Open Checkbook, State Payments; public data). That test already fails on another worker's "City of Minneapolis".
-- `package.json` could gain `"pipeline:checkbooks": "tsx pipeline/checkbooks/ct/run.ts && tsx pipeline/checkbooks/mn/run.ts"` (root config is not ours).
 - The site does not read `data/checkbooks/` yet.

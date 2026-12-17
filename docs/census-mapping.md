@@ -124,8 +124,8 @@ We use Census's latest release that matches its item-level detail. Where a secon
 ## Running it
 
 ```
-npm run pipeline:census              # download what is missing or changed, then build
-npm run pipeline:census -- --offline # build only from cached raw files (sha256-checked)
+npm run refresh -- census              # download what is missing or changed, then build and check
+npm run refresh -- census --offline    # build only from cached raw files (sha256-checked)
 ```
 
 A rerun with unchanged sources rewrites nothing. A source whose sha256 changes is downloaded again, and its manifest entry gets a new date.

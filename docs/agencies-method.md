@@ -55,7 +55,7 @@ A slug is kept from the previous crosswalk while any of the agency's layer names
 
 ## Reviewing a place
 
-1. Run `npm run pipeline:agencies` (or `npx tsx pipeline/agencies/run.ts --place <id>`). It reads only the validated data files and fetches nothing.
+1. Run `npm run refresh -- agencies` (or `npx tsx pipeline/agencies/run.ts --place <id>` for one place). It reads only the validated data files and fetches nothing.
 2. Read the place's section of `docs/agencies-report.md`: the names in one layer only, and any ambiguous keys.
 3. For each, look at the publishers' own documents if needed, and either add an alias group (with a `note` when the names alone don't show they're one agency, such as a rename), exclude a line that isn't an agency (with the reason), or leave it unmatched. Leave it unmatched when unsure: a missing link is better than a wrong one.
 4. Set `reviewed` to the day, rerun, and run `npx vitest run tests/agencies`.
