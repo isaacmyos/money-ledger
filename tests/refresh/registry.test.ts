@@ -1,0 +1,237 @@
+// The registry (pipeline/layers.ts) must describe the repository as it is: every data file,
+// receipt and entry point belongs to exactly one dataset, and everything it names exists.
+import { execFileSync } from "node:child_process";
+import { existsSync, globSync, readFileSync, readdirSync } from "node:fs";
+import { join, matchesGlob } from "node:path";
+import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import {
+  CHECKBOOK_FOLDERS,
+  GROUPS,
+  LAYERS,
+  PAYROLL_FOLDERS,
+  SHARED_OUTPUTS,
+  unattended,
+  type Layer,
+} from "../../pipeline/layers.ts";
+import { orderLayers } from "../../pipeline/refresh/plan.ts";
+import { expand } from "../../pipeline/refresh/snapshot.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const files = (pattern: string) => globSync(pattern, { cwd: ROOT }).sort();
+const owners = (path: string, globsOf: (l: Layer) => readonly string[]) =>
+  LAYERS.filter((l) => globsOf(l).some((g) => matchesGlob(path, g))).map((l) => l.id);
+
+/** The datasets of code review 3, section 1.4 (transparency's FAC step split in two). */
+const DATASETS = [
+  "census",
+  "cities",
+  "federal",
+  "prices",
+  "flows",
+  "geo",
+  "findings",
+  "transparency-fac",
+  "transparency-scores",
+  "transparency-evidence",
+  "subrecipients",
+  "auditor-reports",
+  "workforce",
+  "pensions",
+  "local",
+  "budgets",
+  "budget-execution",
+  "checkbooks",
+  "payroll",
+  "grants",
+  "contracts",
+  "capital",
+  "tax-breaks",
+  "agencies",
+  "anomalies",
+  "fiscal",
+  "inventory",
+];
+
+describe("the registry", () => {
+  it("lists every dataset once", () => {
+    const ids = LAYERS.map((l) => l.id);
+    expect([...ids].sort()).toEqual([...DATASETS].sort());
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("puts every data file in exactly one dataset's outputs (or the shared files)", () => {
+    const problems = tracked("data")
+      .filter((p) => !/^data\/(sources|raw-manifests)\//.test(p))
+      .flatMap((p) => {
+        const who = owners(p, (l) => l.outputs.map((o) => o.glob));
+        if (SHARED_OUTPUTS.some((o) => matchesGlob(p, o.glob)) && who.length <= 1) return [];
+        return who.length === 1
+          ? []
+          : [`${p}: ${who.length === 0 ? "no dataset" : who.join(", ")}`];
+      });
+    expect(problems).toEqual([]);
+  });
+
+  it("puts every receipt and raw-file manifest in exactly one dataset", () => {
+    const problems = [
+      ...tracked("data/sources").map(
+        (p) => [p, owners(p, (l) => l.receipts?.sources ?? [])] as const,
+      ),
+      ...tracked("data/raw-manifests").map(
+        (p) => [p, owners(p, (l) => l.receipts?.manifests ?? [])] as const,
+      ),
+    ].flatMap(([p, who]) => (who.length === 1 ? [] : [`${p}: ${who.join(", ") || "no dataset"}`]));
+    expect(problems).toEqual([]);
+  });
+
+  it("makes every pipeline entry point some dataset's", () => {
+    const scripts = new Set(
+      LAYERS.flatMap((l) => {
+        const run = l.run;
+        if (run === undefined) return [];
+        if (run.folders === undefined) return [run.script];
+        return Object.values(run.folders).map((f) => run.script.replace("{folder}", f));
+      }),
+    );
+    const entries = files("pipeline/{*,*/*}/run*.ts").filter(
+      (p) => !p.startsWith("pipeline/refresh/"),
+    );
+    expect(entries.filter((p) => !scripts.has(p))).toEqual([]);
+  });
+
+  it("names scripts that exist", () => {
+    const named = LAYERS.flatMap((l) => [
+      ...(l.run === undefined
+        ? []
+        : l.run.folders === undefined
+          ? [l.run.script]
+          : Object.values(l.run.folders).map((f) => l.run!.script.replace("{folder}", f))),
+      ...(l.checks ?? []).map((c) => c.script),
+      ...(l.tools ?? []).map((t) => t.script),
+    ]);
+    expect(named.filter((p) => !existsSync(join(ROOT, p)))).toEqual([]);
+  });
+
+  it.each([
+    ["checkbooks", CHECKBOOK_FOLDERS],
+    ["payroll", PAYROLL_FOLDERS],
+  ] as const)("maps every %s folder to the place its config names", (layer, folders) => {
+    const onDisk = readdirSync(join(ROOT, "pipeline", layer), { withFileTypes: true })
+      .filter((d) => d.isDirectory() && d.name !== "lib")
+      .map((d) => d.name)
+      .sort();
+    expect(Object.values(folders).sort()).toEqual(onDisk);
+    for (const [id, folder] of Object.entries(folders)) {
+      const config = readFileSync(join(ROOT, "pipeline", layer, folder, "config.ts"), "utf8");
+      expect(config, `${folder}/config.ts`).toMatch(new RegExp(`(placeId|fips): "${id}"`));
+    }
+  });
+
+  it("names settings that exist", () => {
+    const problems = LAYERS.flatMap((l) =>
+      (l.knobs ?? []).flatMap((k) => {
+        const found = expand(ROOT, [k.file.replace("{folder}", "*").replace("{id}", "*")]);
+        if (found.length === 0) return [`${l.id}: no file ${k.file}`];
+        const identifier = /^[A-Za-z_]\w*$/.test(k.name);
+        if (identifier && !found.some((f) => readFileSync(join(ROOT, f), "utf8").includes(k.name)))
+          return [`${l.id}: ${k.name} is not in ${k.file}`];
+        return [];
+      }),
+    );
+    expect(problems).toEqual([]);
+  });
+
+  it("links method docs that exist, with their headings", () => {
+    const slug = (heading: string) =>
+      heading
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-");
+    const problems = LAYERS.flatMap((l) => {
+      const [file, anchor] = l.method.split("#") as [string, string | undefined];
+      if (!existsSync(join(ROOT, file))) return [`${l.id}: no ${file}`];
+      if (anchor === undefined) return [];
+      const headings = readFileSync(join(ROOT, file), "utf8")
+        .split("\n")
+        .filter((line) => line.startsWith("#"))
+        .map((line) => slug(line.replace(/^#+\s*/, "")));
+      return headings.includes(anchor) ? [] : [`${l.id}: no heading #${anchor} in ${file}`];
+    });
+    expect(problems).toEqual([]);
+  });
+
+  it("names tests that exist", () => {
+    const empty = LAYERS.filter((l) => l.tests.length > 0 && expand(ROOT, l.tests).length === 0);
+    expect(empty.map((l) => l.id)).toEqual([]);
+    // geo has no tests of its own yet; any other dataset without tests is a mistake.
+    expect(LAYERS.filter((l) => l.tests.length === 0).map((l) => l.id)).toEqual(["geo"]);
+  });
+
+  it("gives every gaps dataset in data/gaps.json one owner", () => {
+    const gaps = z
+      .object({ gaps: z.array(z.object({ dataset: z.string() })) })
+      .parse(JSON.parse(readFileSync(join(ROOT, "data", "gaps.json"), "utf8")));
+    const problems = [...new Set(gaps.gaps.map((g) => g.dataset))].flatMap((dataset) => {
+      const who = LAYERS.filter((l) => l.gaps?.includes(dataset));
+      return who.length === 1
+        ? []
+        : [`${dataset}: ${who.map((l) => l.id).join(", ") || "no dataset"}`];
+    });
+    expect(problems).toEqual([]);
+  });
+
+  it("says who runs each dataset, and why a person must", () => {
+    for (const l of LAYERS) {
+      expect(l.runner === "ci" || l.why !== undefined, `${l.id} needs a why`).toBe(true);
+      expect(l.group === "manual", `${l.id}: manual is a person's`).toBe(l.runner === "person");
+      expect(l.runner === "person", `${l.id}: a person's dataset runs nothing`).toBe(
+        l.run === undefined,
+      );
+      for (const a of l.after ?? [])
+        expect(
+          LAYERS.some((x) => x.id === a),
+          `${l.id} after ${a}`,
+        ).toBe(true);
+    }
+    expect(() => orderLayers(LAYERS, true)).not.toThrow();
+  });
+
+  it("schedules every dataset that can run unattended", () => {
+    const scheduled = new Set(
+      orderLayers(
+        LAYERS.filter((l) => unattended(l) && GROUPS[l.group].schedule.length > 0),
+        false,
+      ).map((o) => o.layer.id),
+    );
+    expect(LAYERS.filter((l) => unattended(l) && !scheduled.has(l.id)).map((l) => l.id)).toEqual(
+      [],
+    );
+  });
+
+  it("refers only to npm scripts that exist", () => {
+    const scripts = Object.keys(
+      z
+        .object({ scripts: z.record(z.string(), z.string()) })
+        .parse(JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"))).scripts,
+    );
+    const texts = ["docs/REFRESH.md", ".github/workflows/refresh.yml", "docs/operations.md"].map(
+      (f) => readFileSync(join(ROOT, f), "utf8"),
+    );
+    const used = [
+      ...new Set(texts.flatMap((t) => [...t.matchAll(/npm run ([\w:-]+)/g)].map((m) => m[1]!))),
+    ];
+    expect(used.filter((s) => !scripts.includes(s) && s !== "$script")).toEqual([]);
+  });
+});
+
+/** Files git tracks under a folder (data/raw/ is never tracked). */
+function tracked(folder: string): string[] {
+  const out = execFileSync("git", ["ls-files", "-z", "--", folder], {
+    cwd: ROOT,
+    encoding: "utf8",
+    maxBuffer: 1 << 26,
+  });
+  return out.split("\0").filter((p) => p !== "");
+}
