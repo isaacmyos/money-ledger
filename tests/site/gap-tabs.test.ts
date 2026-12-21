@@ -15,6 +15,8 @@ import type { Context } from "../../site/pages/place.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
 import { siteData, sitePages, type SitePages } from "./site-pages.ts";
 import { sitemapXml } from "../../site/seo/files.ts";
+import { inventoryFileSchema } from "../../schema/inventory.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -260,16 +262,14 @@ describe("data/gaps.json", () => {
     const blocked = new Set<string>();
     for (const name of readdirSync(dir).filter((n) => /^\d+\.json$/.test(n))) {
       const id = name.replace(/\.json$/, "");
-      const inv = JSON.parse(readFileSync(join(dir, name), "utf8")) as {
-        items: Record<string, { blocked?: boolean }>;
-      };
+      const inv = readJson(join(dir, name), inventoryFileSchema);
       for (const [item, dataset] of [
         ["checkbook", "checkbook"],
         ["budget_enacted", "budget"],
         ["budget_proposed", "budget"],
         ["payroll", "payroll"],
       ] as const) {
-        if (inv.items[item]?.blocked !== true) continue;
+        if (inv.items[item].blocked !== true) continue;
         blocked.add(`${id} ${dataset}`);
         const f = places().find((p) => p.place.id === id);
         if (f === undefined || hasData(f, dataset)) continue;
@@ -277,12 +277,12 @@ describe("data/gaps.json", () => {
         if (data.gaps?.get(`${id} ${dataset}`) === undefined) missing.push(`${id} ${dataset}`);
       }
       // A place's own grant dataset that isn't built says why on its Grants page.
-      if (inv.items.grants?.blocked === true) {
+      if (inv.items.grants.blocked === true) {
         blocked.add(`${id} grants`);
         if (data.gaps?.get(`${id} grants`) === undefined) missing.push(`${id} grants`);
       }
       // So does a place's own contract data that isn't built, on its Payees tab.
-      if (inv.items.contracts?.blocked === true) {
+      if (inv.items.contracts.blocked === true) {
         blocked.add(`${id} contracts`);
         if (data.gaps?.get(`${id} contracts`) === undefined) missing.push(`${id} contracts`);
       }

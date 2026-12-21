@@ -65,6 +65,8 @@ export function initFeedback(form: HTMLFormElement): void {
           website: trap?.value ?? "",
         }),
       });
+      // Not parsed with a schema (zod would not fit a page's 50 KB of JavaScript): the one field
+      // read is checked where it is used.
       const d = (await r.json().catch(() => ({}))) as { error?: unknown };
       if (!r.ok) {
         say(

@@ -17,9 +17,16 @@ import {
 } from "../../pipeline/findings/subrecipients/match.ts";
 import { placeAudits } from "../../pipeline/findings/places.ts";
 import { retrievalPatterns, targets } from "../../pipeline/findings/subrecipients/targets.ts";
-import type { YearData } from "../../pipeline/findings/subrecipients/fetch.ts";
+import {
+  findingRow,
+  generalRow,
+  passRow,
+  type YearData,
+} from "../../pipeline/findings/subrecipients/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { entryOf, firstOf } from "../../shared/must.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data/subrecipients");
@@ -29,9 +36,15 @@ const none: AliasFile = { about: "", reviewed: "2026-12-17", places: {} };
 const byId = (id: string) => all.find((t) => t.placeId === id)!;
 const read = (id: string): SubrecipientsFile =>
   validateSubrecipientsFile(JSON.parse(readFileSync(join(DIR, `${id}.json`), "utf8")), id);
-const sample = JSON.parse(
-  readFileSync(join(import.meta.dirname, "fixtures/subrecipients-sample.json"), "utf8"),
-) as YearData;
+const sample: YearData = readJson(
+  join(import.meta.dirname, "fixtures/subrecipients-sample.json"),
+  z.strictObject({
+    year: z.number(),
+    pass: z.array(passRow),
+    general: z.array(generalRow),
+    findings: z.array(findingRow),
+  }),
+);
 
 describe("pass-through names", () => {
   const m = matcher(all, none);

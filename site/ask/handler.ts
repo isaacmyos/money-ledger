@@ -14,7 +14,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { parseJson, readJson } from "../../shared/read-json.ts";
+import { checkJson, parseJson, readJson } from "../../shared/read-json.ts";
 import { date } from "../ui/format.ts";
 import {
   answer,
@@ -29,6 +29,7 @@ import type { AskAgencies } from "./agency-facts.ts";
 import { METHODS_FILE, methodsGuideSchema, type MethodsGuide } from "./methods.ts";
 import { storeFor, type Store } from "./store.ts";
 import type { Facts } from "./tools/define.ts";
+import { statusOf } from "../../shared/http-status.ts";
 
 type Env = Record<string, string | undefined>;
 
@@ -95,7 +96,11 @@ export function configFrom(env: Env): Config {
 
 // ---------- the place files ----------
 
-/** Facts read from the build's files: the index at once, each place on first use. */
+/**
+ * Facts read from the build's files: the index at once, each place on first use. The same build
+ * wrote them (facts.ts) from data that passed its schemas, so they are read as the types it wrote
+ * them with, not checked again on every cold start.
+ */
 export function fileFacts(dir: string): Facts {
   const read = (name: string): unknown => JSON.parse(readFileSync(join(dir, name), "utf8"));
   const head = read("index.json") as Pick<AskData, "index" | "updated">;
@@ -339,6 +344,34 @@ export const normalizeQuestion = (q: string): string =>
     .replace(/[^\p{L}\p{N}$%]+/gu, " ")
     .trim();
 
+/** A Messages API content block: text and tool calls are read; any other kind passes through. */
+const block = z.union([
+  z.looseObject({ type: z.literal("text"), text: z.string() }),
+  z.looseObject({
+    type: z.literal("tool_use"),
+    id: z.string(),
+    name: z.string(),
+    input: z.unknown(),
+  }),
+  z.looseObject({ type: z.string().refine((t) => t !== "text" && t !== "tool_use") }),
+]);
+const tokens = z.number().optional();
+/** The Messages API's answer, as answer.ts reads it. */
+const modelAnswer = z.object({
+  content: z.array(block),
+  stop_reason: z.string().nullable(),
+  usage: z
+    .object({
+      input_tokens: tokens,
+      output_tokens: tokens,
+      cache_read_input_tokens: tokens,
+      cache_creation_input_tokens: tokens,
+    })
+    .optional(),
+});
+/** Its answer to a refused request: the message, when there is one. */
+const modelRefusal = z.object({ error: z.object({ message: z.string() }) });
+
 function modelCaller(c: Config, fetchFn: typeof fetch): CallModel {
   return async (body: ModelRequest): Promise<ModelResponse> => {
     const r = await fetchFn(`${c.apiBase}/v1/messages`, {
@@ -350,12 +383,13 @@ function modelCaller(c: Config, fetchFn: typeof fetch): CallModel {
       },
       body: JSON.stringify(body),
     });
-    const d = (await r.json().catch(() => ({}))) as ModelResponse & {
-      error?: { message?: string };
-    };
-    if (!r.ok)
-      throw Object.assign(new Error(d.error?.message ?? `API ${r.status}`), { status: r.status });
-    return d;
+    const d: unknown = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const refusal = modelRefusal.safeParse(d);
+      const message = refusal.success ? refusal.data.error.message : `API ${r.status}`;
+      throw Object.assign(new Error(message), { status: r.status });
+    }
+    return checkJson(d, modelAnswer, "the model's answer");
   };
 }
 
@@ -366,6 +400,10 @@ const cachedAnswer = z.object({
   check: z.string(),
 });
 export type CachedAnswer = z.infer<typeof cachedAnswer>;
+
+/** The reader's earlier questions and answers, as the drawer sends them; any other turn is dropped. */
+const priorTurns = z.array(z.unknown());
+const priorTurn = z.looseObject({ q: z.string(), a: z.string() });
 
 export interface Deps {
   env: Env;
@@ -404,7 +442,7 @@ export function makeHandler(deps: Deps): (req: Req, res: ServerResponse) => Prom
     try {
       body = await readBody(req);
     } catch (e) {
-      return json(res, (e as { status?: number }).status ?? 400, { error: "Bad request." });
+      return json(res, statusOf(e) ?? 400, { error: "Bad request." });
     }
     const q = typeof body.q === "string" ? body.q.replace(/\s+/g, " ").trim() : "";
     if (q === "") return json(res, 400, { error: "Ask a question." });
@@ -413,14 +451,11 @@ export function makeHandler(deps: Deps): (req: Req, res: ServerResponse) => Prom
         error: `Please keep questions under ${MAX_QUESTION} characters.`,
         code: "too_long",
       });
-    const history = (Array.isArray(body.history) ? (body.history as unknown[]) : [])
+    const history = (priorTurns.safeParse(body.history).data ?? [])
       .slice(-MAX_HISTORY)
       .flatMap((h) => {
-        const x = h as { q?: unknown; a?: unknown };
-        return typeof x.q === "string" &&
-          typeof x.a === "string" &&
-          x.q.trim() !== "" &&
-          x.a.trim() !== ""
+        const x = priorTurn.safeParse(h).data;
+        return x !== undefined && x.q.trim() !== "" && x.a.trim() !== ""
           ? [{ q: x.q.slice(0, MAX_QUESTION), a: x.a.slice(0, MAX_PRIOR_ANSWER) }]
           : [];
       });
@@ -552,7 +587,7 @@ export function makeHandler(deps: Deps): (req: Req, res: ServerResponse) => Prom
           await store.setJSON(cacheKey, keep, c.cacheHours * 3600).catch(() => undefined);
         }
       } catch (e) {
-        const status = (e as { status?: number }).status;
+        const status = statusOf(e);
         const busy = status === 429 || status === 529 || status === 503;
         send("error", {
           error: busy

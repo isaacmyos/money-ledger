@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import type { PayrollFile } from "../../schema/payroll.ts";
+import { validatePayrollFile } from "../../schema/payroll.ts";
 import { askData } from "../../site/ask/facts.ts";
 import { memoryFacts } from "../../site/ask/handler.ts";
 import { isError, type Facts } from "../../site/ask/tools/define.ts";
@@ -24,6 +24,7 @@ import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { layerFiles } from "../../site/pages/extras-data.ts";
 import { capture, entryOf, firstOf, lastOf } from "../../shared/must.ts";
+import { readValidated } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -48,9 +49,7 @@ const workforceOf = (id: string): (readonly [string, string])[] => {
     return [e[0], e[1]] as const;
   });
 };
-const file = JSON.parse(
-  readFileSync(join(ROOT, "data", "payroll", "27.json"), "utf8"),
-) as PayrollFile;
+const file = readValidated(join(ROOT, "data", "payroll", "27.json"), validatePayrollFile);
 
 /** Visible words: no tags, scripts or attribute values. */
 const text = (html: string) =>

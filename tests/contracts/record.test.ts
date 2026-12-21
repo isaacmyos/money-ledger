@@ -6,6 +6,8 @@ import { describe, expect, it } from "vitest";
 import { validateGapsFile } from "../../schema/gaps.ts";
 import { gapsText, inventoryText } from "../../pipeline/contracts/record.ts";
 import { TRIAGE } from "../../pipeline/contracts/triage.ts";
+import { inventoryFileSchema } from "../../schema/inventory.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const GAPS = join(ROOT, "data", "gaps.json");
@@ -31,9 +33,10 @@ describe("contracts triage", () => {
     for (const t of TRIAGE.filter((x) => x.verdict === "built")) expect(built).toContain(t.placeId);
     // The inventory marks every route with a reason blocked, as tests/site/gap-tabs.test.ts asks.
     for (const g of gaps) {
-      const inv = JSON.parse(
-        readFileSync(join(ROOT, "data", "inventory", `${g.placeId}.json`), "utf8"),
-      ) as { items: { contracts: { blocked?: boolean } } };
+      const inv = readJson(
+        join(ROOT, "data", "inventory", `${g.placeId}.json`),
+        inventoryFileSchema,
+      );
       expect(inv.items.contracts.blocked, g.placeId).toBe(true);
     }
   });

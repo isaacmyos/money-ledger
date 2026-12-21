@@ -3,8 +3,8 @@
 // KV_REST_API_URL and _TOKEN that Vercel's Upstash integration adds); otherwise a map in memory,
 // which only local runs and tests may use (the handler refuses to answer without Redis unless
 // ASK_ALLOW_MEMORY=1).
-import type { z } from "zod";
-import { parseJson } from "../../shared/read-json.ts";
+import { z } from "zod";
+import { checkJson, parseJson } from "../../shared/read-json.ts";
 
 export interface Store {
   readonly redis: boolean;
@@ -39,6 +39,11 @@ export function redisConfig(env: Env): { url: string; token: string } | null {
 /** Runs Redis commands in one Upstash REST pipeline request; each command's result, in order. */
 export type RedisRun = (commands: string[][]) => Promise<unknown[]>;
 
+/** Upstash's answer to a pipeline: one result or error per command, in order. */
+const pipelineAnswer = z.array(
+  z.object({ result: z.unknown().optional(), error: z.string().optional() }),
+);
+
 /** The pipeline runner Ask's store uses; the feedback form's store (site/feedback/) shares it. */
 export function redisRunner(url: string, token: string, fetchFn: typeof fetch): RedisRun {
   return async (commands) => {
@@ -48,7 +53,7 @@ export function redisRunner(url: string, token: string, fetchFn: typeof fetch): 
       body: JSON.stringify(commands),
     });
     if (!r.ok) throw new Error(`Redis HTTP ${r.status}`);
-    const out = (await r.json()) as { result?: unknown; error?: string }[];
+    const out = checkJson(await r.json(), pipelineAnswer, "Redis's answer");
     return out.map((x) => {
       if (x.error !== undefined) throw new Error(`Redis: ${x.error}`);
       return x.result;

@@ -3,6 +3,7 @@
 // (verify.ts) before anything is shown. If a number isn't in the results, the model is asked once
 // to rewrite with only those numbers; if it still can't, the reader gets a plain answer that
 // quotes the tools' own sentences. The model call is passed in, so tests run with a mock.
+import { z } from "zod";
 import type { AskLink } from "./facts.ts";
 import {
   METHODS_TOOL,
@@ -39,10 +40,10 @@ export interface Message {
 }
 
 export interface Usage {
-  input_tokens?: number;
-  output_tokens?: number;
-  cache_read_input_tokens?: number;
-  cache_creation_input_tokens?: number;
+  input_tokens?: number | undefined;
+  output_tokens?: number | undefined;
+  cache_read_input_tokens?: number | undefined;
+  cache_creation_input_tokens?: number | undefined;
 }
 
 export interface ModelRequest {
@@ -57,10 +58,13 @@ export interface ModelRequest {
 export interface ModelResponse {
   content: Block[];
   stop_reason: string | null;
-  usage?: Usage;
+  usage?: Usage | undefined;
 }
 
 export type CallModel = (body: ModelRequest) => Promise<ModelResponse>;
+
+/** A tool call's arguments: an object, or nothing the tools can read. */
+const toolInput = z.record(z.string(), z.unknown());
 
 /** Site pages any answer may link to without a tool having returned them. */
 export const ALWAYS_LINKS = [
@@ -216,8 +220,7 @@ export async function answer(input: AnswerInput, o: AnswerOptions): Promise<Answ
     }
     messages.push({ role: "assistant", content });
     const blocks: ToolResultBlock[] = uses.map((u) => {
-      const args =
-        u.input !== null && typeof u.input === "object" ? (u.input as Record<string, unknown>) : {};
+      const args = toolInput.safeParse(u.input).data ?? {};
       const own = methods !== null && u.name === METHODS_TOOL_NAME;
       const label = own ? methodsStep(args) : stepLabel(u.name, args);
       steps.push(label);

@@ -57,6 +57,14 @@ export function readJson<S extends z.ZodType>(path: string, schema: S): z.output
 }
 
 /**
+ * Reads a JSON file and checks it with one of schema/'s validators (`validatePlaceFile`), which
+ * name the file in their errors.
+ */
+export function readValidated<T>(path: string, validate: (json: unknown, label: string) => T): T {
+  return validate(parseJsonText(readFileSync(path, "utf8"), path), path);
+}
+
+/**
  * readJson for a file that is read, changed and written back: it returns the file's own value, not
  * zod's copy (which puts the schema's keys first and drops keys it doesn't name), so a rewrite keeps
  * the file's key order and its other keys. Only for schemas without transforms or defaults, whose

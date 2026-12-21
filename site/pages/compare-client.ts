@@ -1,6 +1,8 @@
 // The compare page's script, bundled by the build into /compare.js: the site's usual interactions,
 // plus rendering any pick from the form ("?s=mn&s=wi&scope=…") with the same renderer the build
 // uses for the pre-rendered pairs. Without JavaScript the pre-rendered pairs still work.
+// /compare/data.json is the build's own file, so it is cast to the build's type, not parsed with a
+// schema: zod would not fit a page's 50 KB of JavaScript.
 import "../ui/interactions.ts";
 import type { CompareData } from "./compare-data.ts";
 import { compareTitle, parsePick, pickQuery, renderComparison } from "./compare-view.ts";

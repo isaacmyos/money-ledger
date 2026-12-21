@@ -4,6 +4,8 @@ import type { SiteData } from "../../site/pages/data.ts";
 import { LAUNCHED, SITE_URL } from "../../site/seo/config.ts";
 import { finishSite, prepareFinish, type Finisher } from "../../site/seo/index.ts";
 import { siteData, sitePages, type SitePages } from "./site-pages.ts";
+import { z } from "zod";
+import { parseJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MAX_IMAGE_BYTES = 150 * 1024;
@@ -181,9 +183,11 @@ describe("404 page and manifest", () => {
   });
 
   it("has a manifest whose icons are all built", () => {
-    const manifest = JSON.parse(
+    const manifest = parseJson(
       String(finisher.files.find((f) => f.path === "manifest.webmanifest")?.body),
-    ) as { icons: { src: string }[] };
+      z.looseObject({ icons: z.array(z.looseObject({ src: z.string() })) }),
+      "manifest.webmanifest",
+    );
     const paths = new Set(finisher.files.map((f) => `/${f.path}`));
     for (const i of manifest.icons)
       expect(paths.has(i.src) || i.src === "/favicon.svg", i.src).toBe(true);

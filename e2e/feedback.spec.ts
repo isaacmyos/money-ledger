@@ -10,6 +10,8 @@ import { readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { z } from "zod";
+import { parseJson } from "../shared/read-json.ts";
 import { axeProblems } from "./axe.ts";
 
 const port = Number(process.env.ML_PORT ?? 4300) + 800;
@@ -58,6 +60,9 @@ function watchErrors(page: Page): string[] {
   return errors;
 }
 
+/** What the form posts: a JSON object. */
+const sentBody = z.record(z.string(), z.unknown());
+
 /** Answers /api/feedback with `status` and `body`, recording what each request sent. */
 async function mockFeedback(
   page: Page,
@@ -66,7 +71,7 @@ async function mockFeedback(
 ): Promise<Record<string, unknown>[]> {
   const sent: Record<string, unknown>[] = [];
   await page.route("**/api/feedback", async (route) => {
-    sent.push(JSON.parse(route.request().postData() ?? "{}") as Record<string, unknown>);
+    sent.push(parseJson(route.request().postData() ?? "{}", sentBody, "the form's request"));
     await route.fulfill({ status, json: body });
   });
   return sent;

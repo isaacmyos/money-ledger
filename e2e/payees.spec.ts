@@ -2,16 +2,14 @@
 // production Content-Security-Policy without errors, pass axe (WCAG 2.2 AA) and fit the screen;
 // the table of every payee loads its chunks, searches, filters by agency and year, and reads
 // ?q= and ?agency=, and its "who each agency paid" section filters it.
-import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import type { PayeeLedgerFile } from "../schema/checkbook-payees.ts";
+import { validatePayeeLedger } from "../schema/checkbook-payees.ts";
+import { readValidated } from "../shared/read-json.ts";
 import { payeePlan } from "../site/pages/payees.ts";
 import { axeProblems } from "./axe.ts";
 import { firstOf, itemAt, lastOf } from "../shared/must.ts";
 
-const ledger = JSON.parse(
-  readFileSync("data/checkbooks/payees/27.json", "utf8"),
-) as PayeeLedgerFile;
+const ledger = readValidated("data/checkbooks/payees/27.json", validatePayeeLedger);
 const plan = payeePlan(ledger);
 const payee = firstOf([...plan.payees.values()]);
 const agency = firstOf(ledger.agencies);

@@ -1,14 +1,14 @@
 // The payroll layer of the Workforce tab and its pages, at phone and desktop widths: they load
 // under the production Content-Security-Policy without errors, pass axe (WCAG 2.2 AA), fit the
 // screen, and the job-title list filters as the reader types (and from ?q=).
-import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import type { PayrollFile } from "../schema/payroll.ts";
+import { validatePayrollFile } from "../schema/payroll.ts";
+import { readValidated } from "../shared/read-json.ts";
 import { pagePlan } from "../site/pages/payroll.ts";
 import { axeProblems } from "./axe.ts";
 import { firstOf } from "../shared/must.ts";
 
-const file = JSON.parse(readFileSync("data/payroll/27.json", "utf8")) as PayrollFile;
+const file = readValidated("data/payroll/27.json", validatePayrollFile);
 const plan = pagePlan(file);
 const agency = file.latest.agencies.find((a) =>
   (a.divisions ?? []).some((d) => plan.divisions.has(`${a.id}/${d.id}`)),

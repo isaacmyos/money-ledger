@@ -4,7 +4,6 @@
 // the layer stays inside its size budget, and reader text follows the site's rules. Ask AI's
 // get_local reads the same file, computes its figures in code and passes the number check.
 import { beforeAll, describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   LOCAL_BUDGET,
@@ -34,6 +33,9 @@ import { unpackNames } from "../../site/pages/local-names.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
 import { layerFiles } from "../../site/pages/extras-data.ts";
 import { capture, entryOf, firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { z } from "zod";
+import { cityList } from "../../pipeline/cities/list.ts";
+import { parseJson, readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -157,9 +159,7 @@ describe("the Local tab", () => {
   });
 
   it("links every one of the site's cities in a state with the layer to its own page", () => {
-    const list = JSON.parse(readFileSync(join(ROOT, "data", "cities.json"), "utf8")) as {
-      cities: { id: string; slug: string; financeUnit: { censusId: string } }[];
-    };
+    const list = readJson(join(ROOT, "data", "cities.json"), cityList);
     let checked = 0;
     for (const city of list.cities) {
       const f = localFile(data, city.id.slice(0, 2));
@@ -176,15 +176,19 @@ describe("the Local tab", () => {
   it("serves the table one file per year, with a row for every government listed", () => {
     const f = localFile(data, "27")!;
     const files = new Map(localDataFiles(data).map((x) => [x.path, x.body]));
-    const index = JSON.parse(entryOf(files, "mn/local/data/index.json")) as {
-      names: string;
-      words: string[];
-      types: string;
-    };
+    const index = parseJson(
+      entryOf(files, "mn/local/data/index.json"),
+      z.looseObject({ names: z.string(), words: z.array(z.string()), types: z.string() }),
+      "index.json",
+    );
     expect(unpackNames(index.names, index.words)).toEqual(f.units.map((u) => u.name));
     expect(index.types).toHaveLength(f.units.length);
     for (const y of f.financeYears) {
-      const file = JSON.parse(entryOf(files, `mn/local/data/y${y}.json`)) as { i: number[] };
+      const file = parseJson(
+        entryOf(files, `mn/local/data/y${y}.json`),
+        z.looseObject({ i: z.array(z.number()) }),
+        `y${y}.json`,
+      );
       expect(file.i.length).toBe(f.units.filter((u) => u.f.some((r) => r[0] === y)).length);
     }
   });

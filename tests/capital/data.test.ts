@@ -6,6 +6,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCapitalFile, type CapitalFile } from "../../schema/capital.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { validateGapsFile } from "../../schema/gaps.ts";
+import { readValidated } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data", "capital");
@@ -48,9 +50,7 @@ describe("capital files", () => {
 describe("capital gaps", () => {
   it("are the entries pipeline/capital/gaps.ts writes, for places not built", async () => {
     const { CAPITAL_GAPS } = await import("../../pipeline/capital/gaps.ts");
-    const gaps = JSON.parse(readFileSync(join(ROOT, "data", "gaps.json"), "utf8")) as {
-      gaps: { dataset: string; placeId: string }[];
-    };
+    const gaps = readValidated(join(ROOT, "data", "gaps.json"), validateGapsFile);
     expect(gaps.gaps.filter((g) => g.dataset === "capital")).toEqual(CAPITAL_GAPS);
     const built = new Set(files.map((f) => f.placeId));
     for (const g of CAPITAL_GAPS) expect(built.has(g.placeId), g.placeId).toBe(false);

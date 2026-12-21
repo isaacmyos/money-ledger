@@ -1,5 +1,5 @@
 // The robots.txt guard (pipeline/lib/fetch/robots.ts), with canned robots.txt bodies: no network.
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cacheFile } from "../pipeline/lib/fetch/index.ts";
@@ -17,6 +17,8 @@ import {
   setRobotsBody,
 } from "../pipeline/lib/fetch/robots.ts";
 import { suiteDir } from "./support/temp.ts";
+import { z } from "zod";
+import { readJson } from "../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..");
 
@@ -339,6 +341,11 @@ describe("documented-API allowlist", () => {
   });
 });
 
+/** What every manifest has, the federal one (which keeps no files) included: each entry's URL. */
+const manifestUrls = z.looseObject({
+  entries: z.array(z.looseObject({ url: z.string() })).optional(),
+});
+
 describe("raw-file manifests", () => {
   // Hosts whose robots.txt is known to disallow us: no manifest may record a download from them.
   const KNOWN: Record<string, string> = { "https://app.fac.gov": FAC_APP };
@@ -349,7 +356,7 @@ describe("raw-file manifests", () => {
     for (const f of readdirSync(dir, { recursive: true, encoding: "utf8" }).filter((n) =>
       n.endsWith(".json"),
     )) {
-      const m = JSON.parse(readFileSync(join(dir, f), "utf8")) as { entries?: { url: string }[] };
+      const m = readJson(join(dir, f), manifestUrls);
       for (const e of m.entries ?? []) {
         const u = new URL(e.url);
         const body = KNOWN[u.origin];

@@ -10,6 +10,8 @@ import { grantCodeVerdict } from "../../pipeline/grants/checkbook.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { recipientsOf, subrecipientKind } from "../../pipeline/grants/subawards.ts";
 import { hasRaw } from "../support/raw.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -82,9 +84,17 @@ describe.runIf(cached)("the raw cache, read back", () => {
       (e) =>
         e.label.startsWith("VT subawards by fiscal year") && e.url.includes("spending_over_time"),
     )!;
-    const body = JSON.parse(readFileSync(join(ROOT, entry.path), "utf8")) as {
-      results: { aggregated_amount: number; time_period: { fiscal_year: string } }[];
-    };
+    const body = readJson(
+      join(ROOT, entry.path),
+      z.looseObject({
+        results: z.array(
+          z.looseObject({
+            aggregated_amount: z.number(),
+            time_period: z.looseObject({ fiscal_year: z.string() }),
+          }),
+        ),
+      }),
+    );
     for (const y of vt.subawards!.years) {
       const r = body.results.find((x) => Number(x.time_period.fiscal_year) === y.fiscalYear);
       expect(y.total).toBe(r === undefined ? 0 : Math.round(r.aggregated_amount));
@@ -93,10 +103,7 @@ describe.runIf(cached)("the raw cache, read back", () => {
 
   it("Vermont's grants dataset sums to the file's years", () => {
     const entry = manifest.entries.find((e) => e.path.endsWith("portals/vt-grants-issued.json"))!;
-    const rows = JSON.parse(readFileSync(join(ROOT, entry.path), "utf8")) as Record<
-      string,
-      string
-    >[];
+    const rows = readJson(join(ROOT, entry.path), z.array(z.record(z.string(), z.string())));
     const portal = vt.portals.find((p) => p.id === "vt-grants-issued")!;
     for (const y of portal.years) {
       const cents = rows

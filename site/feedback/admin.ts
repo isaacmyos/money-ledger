@@ -13,6 +13,7 @@ import { z } from "zod";
 import { adminToken } from "./config.ts";
 import { addressHash, header, json, originOk, readBody, type Req } from "./http.ts";
 import { feedbackStoreFor, KEY_PREFIX, type FeedbackStore } from "./store.ts";
+import { statusOf } from "../../shared/http-status.ts";
 
 type Env = Record<string, string | undefined>;
 
@@ -97,7 +98,7 @@ export function makeAdminHandler(
       try {
         body = await readBody(req, 2000);
       } catch (e) {
-        return json(res, (e as { status?: number }).status ?? 400, { error: "Bad request." });
+        return json(res, statusOf(e) ?? 400, { error: "Bad request." });
       }
       const a = action.safeParse(body);
       if (!a.success) return json(res, 400, { error: "Unknown action." });

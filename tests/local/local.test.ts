@@ -28,6 +28,9 @@ import { parseF33 } from "../../pipeline/local/f33.ts";
 import { localGaps } from "../../pipeline/local/gaps.ts";
 import { hasRaw } from "../support/raw.ts";
 import { entryOf, firstOf } from "../../shared/must.ts";
+import { validateGapsFile } from "../../schema/gaps.ts";
+import { validateSources } from "../../schema/validate.ts";
+import { readValidated } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "local", "27.json"), "utf8");
@@ -174,19 +177,21 @@ describe("the reconciliation checks", () => {
 });
 
 describe("the schema", () => {
+  /** A copy of the committed file to break, checked first so only the break can fail it. */
+  const fresh = () => validateLocalFile(JSON.parse(raw));
   it("refuses a row whose parts don't add up, a failed check, and an ISO date in a note", () => {
-    const bad = JSON.parse(raw) as LocalFile;
+    const bad = fresh();
     firstOf(firstOf(bad.units).f)[F.revenue]! += 1;
     expect(() => validateLocalFile(bad)).toThrow(/sources sum/);
-    const failed = JSON.parse(raw) as LocalFile;
+    const failed = fresh();
     firstOf(failed.checks).ok = false;
     expect(() => validateLocalFile(failed)).toThrow(/failed/);
-    const iso = JSON.parse(raw) as LocalFile;
+    const iso = fresh();
     iso.notes.push("Retrieved 2026-12-16.");
     expect(() => validateLocalFile(iso)).toThrow(/dates in words/);
   });
   it("refuses totals that aren't the units' own sums", () => {
-    const bad = JSON.parse(raw) as LocalFile;
+    const bad = fresh();
     firstOf(bad.totals).byType.county[T.spending]! += 1;
     expect(() => validateLocalFile(bad)).toThrow(/units' sums/);
   });
@@ -250,9 +255,7 @@ describe("Minnesota", () => {
       readdirSync(join(ROOT, "data", "sources"), { recursive: true, encoding: "utf8" })
         .filter((n) => n.endsWith(".json"))
         .flatMap((n) =>
-          (
-            JSON.parse(readFileSync(join(ROOT, "data", "sources", n), "utf8")) as { id: string }[]
-          ).map((s) => s.id),
+          readValidated(join(ROOT, "data", "sources", n), validateSources).map((s) => s.id),
         ),
     );
     for (const id of mn.sourceIds) expect(ids.has(id), id).toBe(true);
@@ -292,11 +295,9 @@ describe("Minnesota", () => {
 
 describe("states held back", () => {
   it("each have a reader's reason in data/gaps.json and no local file", () => {
-    const gaps = (
-      JSON.parse(readFileSync(join(ROOT, "data", "gaps.json"), "utf8")) as {
-        gaps: { placeId: string; dataset: string }[];
-      }
-    ).gaps.filter((g) => g.dataset === "local");
+    const gaps = readValidated(join(ROOT, "data", "gaps.json"), validateGapsFile).gaps.filter(
+      (g) => g.dataset === "local",
+    );
     expect(gaps).toMatchObject(localGaps());
     for (const g of gaps)
       expect(existsSync(join(ROOT, "data", "local", `${g.placeId}.json`))).toBe(false);

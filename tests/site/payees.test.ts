@@ -20,13 +20,13 @@ import {
   payeeDataFiles,
   payeeLedger,
   payeePlan,
-  type PayeeChunk,
-  type PayeeIndex,
 } from "../../site/pages/payees.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { agencyWords } from "../../site/pages/agency-words.ts";
 import { layerFiles } from "../../site/pages/extras-data.ts";
 import { capture, entryOf, firstOf, lastOf } from "../../shared/must.ts";
+import { z } from "zod";
+import { parseJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -49,6 +49,14 @@ beforeAll(async () => {
   mn = new Map(renderPlace(data, f).map((p) => [p.path, p.html]));
   facts = memoryFacts(askData(data));
 }, 120_000);
+
+/** The table's index and chunks (payees.ts, PayeeIndex and PayeeChunk), as far as these tests read. */
+const payeeIndex = z.looseObject({
+  count: z.number(),
+  chunks: z.number(),
+  agencies: z.array(z.tuple([z.string(), z.string()])),
+});
+const payeeChunk = z.looseObject({ n: z.string(), k: z.string() });
 
 describe("size budget", () => {
   it(`keeps each place's payee layer within ${PAYEE_BUDGET.files} pages and ${PAYEE_BUDGET.bytes / 1e6} MB, and all within ${PAYEE_BUDGET.totalBytes / 1e6} MB`, () => {
@@ -102,13 +110,17 @@ describe("Minnesota's payee pages", () => {
     expect(t).toContain("BLUE PLUS");
     expect(t).toContain(INDIVIDUALS_LABEL);
     expect(t).toContain("Who each agency paid");
-    const index = JSON.parse(entryOf(files, "mn/agencies/payees/data/index.json")) as PayeeIndex;
+    const index = parseJson(
+      entryOf(files, "mn/agencies/payees/data/index.json"),
+      payeeIndex,
+      "index",
+    );
     const l = payeeLedger(data, "27")!;
     expect(index.count).toBe(l.payees.length);
     expect(index.chunks).toBe(Math.ceil(l.payees.length / CHUNK_ROWS));
     let rows = 0;
     for (let k = 0; k < index.chunks; k++)
-      rows += (JSON.parse(entryOf(files, `mn/agencies/payees/data/p${k}.json`)) as PayeeChunk).k
+      rows += parseJson(entryOf(files, `mn/agencies/payees/data/p${k}.json`), payeeChunk, `p${k}`).k
         .length;
     expect(rows).toBe(l.payees.length);
     for (const [id] of index.agencies)
@@ -141,7 +153,7 @@ describe("Minnesota's payee pages", () => {
   it("names no person in any data file", () => {
     for (const [path, body] of files) {
       if (!/\/p\d+\.json$/.test(path)) continue;
-      const c = JSON.parse(body) as PayeeChunk;
+      const c = parseJson(body, payeeChunk, path);
       const rows = c.n.split("\n").map((n, j) => [n, c.k[j]] as const);
       expect(
         rows.filter((r) => {

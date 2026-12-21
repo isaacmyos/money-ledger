@@ -1,14 +1,16 @@
 // The payroll publisher as sentences name it (site/pages/publisher.ts): never the "Org, Unit" form
 // or an aside in parentheses, which read badly in "from ... payroll files".
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { publisherInSentence } from "../../site/pages/publisher.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
 const DIR = join(import.meta.dirname, "..", "..", "data", "payroll");
 const publishers = readdirSync(DIR)
   .filter((f) => f.endsWith(".json"))
-  .map((f) => (JSON.parse(readFileSync(join(DIR, f), "utf8")) as { publisher: string }).publisher);
+  .map((f) => readJson(join(DIR, f), z.looseObject({ publisher: z.string() })).publisher);
 
 describe("publisherInSentence", () => {
   it.each([

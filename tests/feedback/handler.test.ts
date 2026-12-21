@@ -9,6 +9,7 @@ import { memoryFeedbackStore, redisFeedbackStore } from "../../site/feedback/sto
 import { redisRunner } from "../../site/ask/store.ts";
 import { fakeUpstash, UPSTASH_ENV } from "./fake-upstash.ts";
 import { request, send } from "./http-fakes.ts";
+import { jsonObject } from "../support/json.ts";
 
 const TOKEN = "a-long-inbox-token-for-tests";
 const ENV = { ...UPSTASH_ENV, FEEDBACK_ADMIN_TOKEN: TOKEN };
@@ -125,10 +126,7 @@ describe("what is kept", () => {
     expect(r.headers["cache-control"]).toBe("no-store");
     for (const k of up.keys()) expect(k.startsWith("feedback:")).toBe(true);
     expect(up.ttl("feedback:msg:id-1")).toBe(KEEP_DAYS * 86400);
-    const stored = JSON.parse(String(up.commands.find((c) => c[0] === "SET")?.[2])) as Record<
-      string,
-      unknown
-    >;
+    const stored = jsonObject(String(up.commands.find((c) => c[0] === "SET")?.[2]));
     expect(stored).toEqual({
       id: "id-1",
       at: NOW.toISOString(),

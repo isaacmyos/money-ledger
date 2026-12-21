@@ -1,8 +1,10 @@
 // The inbox page's script (/inbox.js; inbox-page.ts draws the page). The token lives in one
 // variable in this closure: never in localStorage, sessionStorage, a cookie or the address, so
 // closing or reloading the tab forgets it. Messages are drawn with textContent only, so nothing a
-// reader wrote can run as HTML.
+// reader wrote can run as HTML. The admin API's answers are cast, not parsed with a schema: zod
+// would not fit a page's 50 KB of JavaScript, and the API is this site's own (admin.ts).
 import { FEEDBACK_ADMIN_API } from "./config.ts";
+import { statusOf } from "../../shared/http-status.ts";
 
 interface Item {
   id: string;
@@ -168,7 +170,7 @@ function init(): void {
   }
 
   function fail(e: unknown): void {
-    const code = (e as { status?: number }).status;
+    const code = statusOf(e);
     const text = e instanceof Error ? e.message : "Something went wrong.";
     // A wrong token or a lockout: back to the token field, with the reason.
     if (code === 401 || code === 429) lock(text);

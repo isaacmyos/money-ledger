@@ -13,6 +13,7 @@ import {
 } from "../../site/ask/handler.ts";
 import { memoryStore } from "../../site/ask/store.ts";
 import { DATA, facts } from "./fixture.ts";
+import { bodyText, jsonObject } from "../support/json.ts";
 
 interface Sent {
   status: number;
@@ -66,7 +67,7 @@ function api(...replies: unknown[]) {
     seen.push({
       url,
       key: new Headers(init.headers).get("x-api-key"),
-      body: JSON.parse(init.body as string) as Record<string, unknown>,
+      body: jsonObject(bodyText(init), "the request to the model"),
     });
     const next = replies.shift();
     if (next === undefined)
@@ -106,7 +107,7 @@ const events = (body: string) =>
     .split("\n\n")
     .map((b) => {
       const ev = /event: (.*)/.exec(b)?.[1] ?? "";
-      const data = JSON.parse(/data: (.*)/.exec(b)?.[1] ?? "{}") as Record<string, unknown>;
+      const data = jsonObject(/data: (.*)/.exec(b)?.[1] ?? "{}", "an event");
       return [ev, data] as const;
     });
 

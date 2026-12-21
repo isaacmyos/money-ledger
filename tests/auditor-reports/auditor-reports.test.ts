@@ -17,6 +17,9 @@ import {
 } from "../../pipeline/auditor-reports/readers.ts";
 import { STATES } from "../../pipeline/census/states.ts";
 import { itemAt } from "../../shared/must.ts";
+import { z } from "zod";
+import { inventoryFileSchema } from "../../schema/inventory.ts";
+import { parseJson, readJson, readValidated } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const FIX = join(import.meta.dirname, "fixtures");
@@ -36,13 +39,16 @@ function served(files: Record<string, string>): { get: Get; urls: string[] } {
   };
 }
 
+/** The fixture's three WordPress lists, each served as its own answer. */
+const caLists = z.object({
+  posts: z.array(z.unknown()),
+  types: z.array(z.unknown()),
+  agencies: z.array(z.unknown()),
+});
+
 describe("the readers, on cached copies of each list", () => {
   it("California: reports with their agencies, responses left out", async () => {
-    const ca = JSON.parse(fixture("ca.json")) as {
-      posts: unknown[];
-      types: unknown[];
-      agencies: unknown[];
-    };
+    const ca = parseJson(fixture("ca.json"), caLists, "fixtures/ca.json");
     const { get, urls } = served({
       "ca/audit-types-p1.json": JSON.stringify(ca.types),
       "ca/agencies-p1.json": JSON.stringify(ca.agencies),
@@ -154,11 +160,7 @@ describe("the triage table", () => {
         .sort(),
     );
     for (const o of OFFICES) {
-      const inv = JSON.parse(
-        readFileSync(join(ROOT, "data/inventory", `${o.fips}.json`), "utf8"),
-      ) as {
-        items: { auditor_reports?: { url: string; blocked?: true } };
-      };
+      const inv = readJson(join(ROOT, "data/inventory", `${o.fips}.json`), inventoryFileSchema);
       expect(inv.items.auditor_reports?.url).toBe(o.url);
       expect(inv.items.auditor_reports?.blocked === true).toBe(o.gap !== undefined);
     }
@@ -179,7 +181,7 @@ describe("the committed indexes", () => {
   });
 
   it("refuse a list out of order or with a report twice", () => {
-    const d = JSON.parse(readFileSync(join(dir, "27.json"), "utf8")) as { reports: unknown[] };
+    const d = readValidated(join(dir, "27.json"), validateAuditorReportsFile);
     expect(() => validateAuditorReportsFile({ ...d, reports: [...d.reports].reverse() })).toThrow(
       /newest first/,
     );

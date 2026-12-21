@@ -1,16 +1,26 @@
 // The production response headers and redirects, read from vercel.json so the e2e server and the
 // screenshot scripts never restate (and drift from) the Content-Security-Policy (review M19) or
 // the moved addresses (redesign D4).
-import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { z } from "zod";
+import { readJson } from "../shared/read-json.ts";
 
-interface VercelConfig {
-  headers: { source: string; headers: { key: string; value: string }[] }[];
-  redirects?: { source: string; destination: string; permanent?: boolean }[];
-}
+/** The parts of vercel.json read here; the rest of the file is Vercel's to check. */
+const vercelConfig = z.looseObject({
+  headers: z.array(
+    z.object({
+      source: z.string(),
+      headers: z.array(z.object({ key: z.string(), value: z.string() })),
+    }),
+  ),
+  redirects: z
+    .array(
+      z.object({ source: z.string(), destination: z.string(), permanent: z.boolean().optional() }),
+    )
+    .optional(),
+});
 
-const vercel = JSON.parse(
-  readFileSync(new URL("../vercel.json", import.meta.url), "utf8"),
-) as VercelConfig;
+const vercel = readJson(fileURLToPath(new URL("../vercel.json", import.meta.url)), vercelConfig);
 
 /** Lower-cased header names and their values, as vercel.json sends them on every path. */
 export const PRODUCTION_HEADERS: Readonly<Record<string, string>> = Object.fromEntries(

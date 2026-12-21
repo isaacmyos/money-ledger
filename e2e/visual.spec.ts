@@ -10,21 +10,26 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
+import { z } from "zod";
+import { readJson } from "../shared/read-json.ts";
 
 const OUT = "test-results/visual";
 const WIDTHS = [390, 1280] as const;
 const THEMES = ["light", "dark"] as const;
 
-interface CityRecord {
-  fiscalYear: number;
-  spending: { total: { kind: string } };
-  imputedShare?: { mostlyEstimated?: boolean };
-  understates?: unknown[];
-}
-interface CityFile {
-  place: { kind: string; slug: string };
-  records: CityRecord[];
-}
+/** The parts of a place file (schema/validate.ts) the picks read; the build checks the rest. */
+const cityFile = z.looseObject({
+  place: z.looseObject({ kind: z.string(), slug: z.string() }),
+  records: z.array(
+    z.looseObject({
+      fiscalYear: z.number(),
+      spending: z.looseObject({ total: z.looseObject({ kind: z.string() }) }),
+      imputedShare: z.looseObject({ mostlyEstimated: z.boolean().optional() }).optional(),
+      understates: z.array(z.unknown()).optional(),
+    }),
+  ),
+});
+type CityFile = z.infer<typeof cityFile>;
 
 /** A city whose latest record is mostly Census's estimate, and one known to be understated. */
 function cityPicks(): { estimated: string | undefined; understated: string | undefined } {
@@ -35,7 +40,7 @@ function cityPicks(): { estimated: string | undefined; understated: string | und
       .sort((a, b) => b.fiscalYear - a.fiscalYear)[0];
   const cities = readdirSync(dir)
     .filter((n) => n.endsWith(".json"))
-    .map((n) => JSON.parse(readFileSync(join(dir, n), "utf8")) as CityFile)
+    .map((n) => readJson(join(dir, n), cityFile))
     .filter((f) => f.place.kind === "city")
     .sort((a, b) => a.place.slug.localeCompare(b.place.slug));
   const estimated = cities.find((f) => latest(f)?.imputedShare?.mostlyEstimated === true);

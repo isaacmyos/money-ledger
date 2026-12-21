@@ -2,6 +2,7 @@
 import { EventEmitter } from "node:events";
 import type { ServerResponse } from "node:http";
 import type { Req } from "../../site/feedback/http.ts";
+import { jsonObject } from "../support/json.ts";
 
 export interface Sent {
   status: number;
@@ -45,6 +46,6 @@ export async function send(
   return {
     status: res.statusCode,
     headers: res.headers,
-    json: res.body === "" ? {} : (JSON.parse(res.body) as Record<string, unknown>),
+    json: res.body === "" ? {} : jsonObject(res.body, "the reply"),
   };
 }

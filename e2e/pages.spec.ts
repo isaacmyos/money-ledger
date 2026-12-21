@@ -1,9 +1,10 @@
 // The main pages at phone and desktop widths: they load without errors under the production
 // Content-Security-Policy, pass axe (WCAG 2.2 AA), work by keyboard and without JavaScript, and
 // show exactly the numbers in the data files.
-import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
-import type { Amount, FinanceRecord, PlaceFile } from "../schema/types.ts";
+import type { Amount, FinanceRecord } from "../schema/types.ts";
+import { validatePlaceFile } from "../schema/validate.ts";
+import { readValidated } from "../shared/read-json.ts";
 import { money } from "../site/ui/format.ts";
 import { axeProblems } from "./axe.ts";
 
@@ -65,7 +66,7 @@ for (const width of [390, 1280]) {
 }
 
 test.describe("Minnesota's numbers equal the data file", () => {
-  const file = JSON.parse(readFileSync("data/places/27.json", "utf8")) as PlaceFile;
+  const file = readValidated("data/places/27.json", validatePlaceFile);
   const latest = (scope: FinanceRecord["scope"]) =>
     file.records
       .filter((r) => r.scope === scope && r.spending.total.kind === "value")

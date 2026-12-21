@@ -1,8 +1,10 @@
 // The transparency pages at phone and desktop widths: they load cleanly under the production
 // Content-Security-Policy, pass axe, fit the screen, and show the values in the data files. With
 // scores unpublished (site/pages/transparency-publish.ts), no page shows a score.
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { validateScores } from "../schema/transparency-scores.ts";
+import { readValidated } from "../shared/read-json.ts";
 import { PUBLISH_TRANSPARENCY_SCORES } from "../site/pages/transparency-publish.ts";
 import { axeProblems } from "./axe.ts";
 
@@ -70,9 +72,7 @@ test.describe("every transparency page at 390px", () => {
 });
 
 test.describe("transparency numbers equal the data files", () => {
-  const scores = JSON.parse(readFileSync("data/transparency/scores.json", "utf8")) as {
-    places: { fips: string; score: number | null; rank: number | null; known: number }[];
-  };
+  const scores = readValidated("data/transparency/scores.json", validateScores);
   const wa = scores.places.find((p) => p.fips === "53");
 
   test("Washington's page: its score once published, its evidence either way", async ({ page }) => {

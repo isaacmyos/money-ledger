@@ -4,6 +4,9 @@
 // in, and renders the checked answer with its sources. The answer's Markdown is built as DOM
 // nodes, never as HTML, and only links to the site's own pages (or https pages the tools gave)
 // are kept.
+//
+// /api/ask's answers are cast to AnswerEvent, not parsed with a schema: zod would not fit a page's
+// 50 KB of JavaScript, and every field is checked where it is used (a missing one shows nothing).
 
 interface Source {
   label: string;

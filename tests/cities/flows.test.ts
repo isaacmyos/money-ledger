@@ -23,6 +23,8 @@ import {
   STATE_CAPITALS,
 } from "../../pipeline/flows/recipients.ts";
 import { hasRaw } from "../support/raw.ts";
+import { z } from "zod";
+import { parseJson } from "../../shared/read-json.ts";
 
 /** The recipient-name abbreviations pipeline/flows/run.ts accepts. */
 const ABBREVIATIONS: Record<string, string[]> = {
@@ -48,6 +50,17 @@ const sourceIds = new Set(
     ...validateSources(read("sources/cities.json")),
   ].map((s) => s.id),
 );
+
+/** The filter in a recorded USAspending request body (its manifest label): where it asked about. */
+const countyRequest = z.looseObject({
+  filters: z.looseObject({
+    place_of_performance_locations: z
+      .array(z.looseObject({ state: z.string(), county: z.string().optional() }))
+      .optional(),
+  }),
+});
+/** A cached USAspending answer: its rows' amounts. */
+const amounts = z.looseObject({ results: z.array(z.looseObject({ amount: z.number() })) });
 
 describe("city flows", () => {
   it("cites the city's own population source and says how much state agencies hold", () => {
@@ -171,9 +184,7 @@ describe("New York City flows (review M5)", () => {
         `^${type} New York City FY${nyc.file.fiscalYear}(, by awarding agency)?; POST body `,
       ).exec(e.label);
       if (!label || !e.url.includes("/awarding_agency/")) return false;
-      const body = JSON.parse(e.label.slice(label[0].length)) as {
-        filters: { place_of_performance_locations?: { state: string; county?: string }[] };
-      };
+      const body = parseJson(e.label.slice(label[0].length), countyRequest, e.label);
       const where = body.filters.place_of_performance_locations ?? [];
       return (
         where.every((l) => l.state === "NY" && !("city" in l)) &&
@@ -205,12 +216,11 @@ describe("New York City flows (review M5)", () => {
         const bytes = readFileSync(path);
         return sha256Hex(bytes) === e.sha256 ? bytes.toString("utf8") : null;
       });
-      if (texts.some((t) => t === null)) continue;
+      const cached = texts.filter((t) => t !== null);
+      if (cached.length < texts.length) continue;
       const cents = sumOf(
-        texts.flatMap((t) =>
-          (JSON.parse(t!) as { results: { amount: number }[] }).results.map((r) =>
-            Math.round(r.amount * 100),
-          ),
+        cached.flatMap((t) =>
+          parseJson(t, amounts, type).results.map((r) => Math.round(r.amount * 100)),
         ),
       );
       expect(centsToDollars(cents), type).toBe(nyc.file.byType[type]);

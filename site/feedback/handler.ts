@@ -14,6 +14,7 @@ import { adminToken, KEEP_DAYS, MAX_MESSAGES } from "./config.ts";
 import { addressHash, header, json, originOk, readBody, type Req } from "./http.ts";
 import { linksOnly, readInput, type StoredMessage } from "./message.ts";
 import { feedbackStoreFor, KEY_PREFIX, type FeedbackStore } from "./store.ts";
+import { statusOf } from "../../shared/http-status.ts";
 
 type Env = Record<string, string | undefined>;
 
@@ -71,7 +72,7 @@ export function makeFeedbackHandler(deps: Deps): (req: Req, res: ServerResponse)
     try {
       body = await readBody(req, 8000);
     } catch (e) {
-      return json(res, (e as { status?: number }).status ?? 400, { error: "Bad request." });
+      return json(res, statusOf(e) ?? 400, { error: "Bad request." });
     }
     const read = readInput(body);
     if (!read.ok) return json(res, 400, { error: read.error, code: "invalid" });

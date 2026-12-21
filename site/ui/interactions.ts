@@ -4,6 +4,9 @@
 // Loaded in <head> without defer so the saved theme applies before first paint (no flash);
 // the rest waits for the DOM. It imports only DOM-free helpers (search-rank.ts), which the build
 // bundles in, so it ships as one small file.
+//
+// The JSON it reads (the search indexes, a chart's readings) is the build's own, so it is cast to
+// the build's types, not parsed with a schema: zod would not fit a page's 50 KB of JavaScript.
 import {
   countWords,
   findHref,

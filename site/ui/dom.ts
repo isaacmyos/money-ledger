@@ -7,6 +7,10 @@ export function byId<T extends HTMLElement>(id: string, kind: abstract new () =>
   return element instanceof kind ? element : null;
 }
 
+/**
+ * A JSON file this build wrote for the page, as the type the build wrote it with. A page script
+ * casts rather than parses with a schema: zod would not fit a page's 50 KB of JavaScript.
+ */
 export async function fetchJson<T>(url: string): Promise<T> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url}: ${r.status}`);

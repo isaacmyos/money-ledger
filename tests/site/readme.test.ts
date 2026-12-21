@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { validateSources } from "../../schema/validate.ts";
+import { readValidated } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -19,14 +21,11 @@ describe("README", () => {
     for (const file of readdirSync(dir, { recursive: true, encoding: "utf8" }).filter(
       (f) => f.endsWith(".json") && !local.test(f),
     )) {
-      const sources = JSON.parse(readFileSync(join(dir, file), "utf8")) as {
-        id?: string;
-        name: string;
-      }[];
+      const sources = readValidated(join(dir, file), validateSources);
       // A place's own grant lists (grants-portal-*) and contract lists (contracts-*) are covered
       // by the same one row.
       for (const s of sources.filter(
-        (x) => !x.id?.startsWith("grants-portal-") && !x.id?.startsWith("contracts-"),
+        (x) => !x.id.startsWith("grants-portal-") && !x.id.startsWith("contracts-"),
       ))
         publishers.add(s.name.split(",")[0] ?? s.name);
     }

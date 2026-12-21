@@ -1,6 +1,13 @@
 // A stand-in for Upstash's REST pipeline endpoint: the Redis commands the feedback store sends,
 // kept in maps with lifetimes on a clock the test controls. Every command is recorded, so a test
 // can check what was written (and that no IP address ever was).
+import { z } from "zod";
+import { parseJson } from "../../shared/read-json.ts";
+import { bodyText } from "../support/json.ts";
+
+/** What a pipeline request carries: Redis commands, each a list of words. */
+const commandBatch = z.array(z.array(z.string()));
+
 interface Entry {
   v: string | string[];
   exp: number;
@@ -108,14 +115,14 @@ export function fakeUpstash(): FakeUpstash {
     const address = url instanceof Request ? url.url : url.toString();
     if (address !== `${UPSTASH_ENV.UPSTASH_REDIS_REST_URL}/pipeline`)
       throw new Error(`unexpected URL ${address}`);
-    if ((init?.headers as Record<string, string>).Authorization !== "Bearer fake-token")
+    if (new Headers(init?.headers).get("Authorization") !== "Bearer fake-token")
       return new Response("unauthorized", { status: 401 });
     if (fail !== 0) {
       const status = fail;
       fail = 0;
       return new Response("down", { status });
     }
-    const batch = JSON.parse(init?.body as string) as string[][];
+    const batch = parseJson(bodyText(init), commandBatch, "a Redis pipeline");
     commands.push(...batch);
     return Response.json(batch.map((c) => ({ result: run(c) })));
   }) as typeof fetch;
