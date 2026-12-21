@@ -97,6 +97,26 @@ export class GrantPayees {
 }
 
 /**
+ * The run's category rows with each Grants to organizations row split by agency and payee (see
+ * GrantPayees), from the source's rows by agency and payee whose key is a grant row's.
+ */
+export function splitGrantRows<P>(
+  rows: readonly { key: string; row: CategoryInput }[],
+  parts: readonly P[],
+  partOf: (p: P) => { key: string; agency: string; payee: string; cents: number },
+): CategoryInput[] {
+  const grantKeys = new Set(
+    rows.filter((r) => r.row.category === "grants_to_organizations").map((r) => r.key),
+  );
+  const grants = new GrantPayees();
+  for (const p of parts) {
+    const { key, agency, payee, cents } = partOf(p);
+    if (grantKeys.has(key)) grants.add(key, agency, payee, cents);
+  }
+  return grants.split(rows);
+}
+
+/**
  * The grants file for a checkbook, from the collected rows; null when no year has any. Each
  * year's rows are apportioned to the checkbook file's "Grants to organizations" amount, so they
  * add up to it to the dollar; payees are named only by the payee ledger.

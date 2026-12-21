@@ -27,7 +27,9 @@ import {
   periodMonth,
 } from "../../pipeline/checkbooks/az-mesa/run.ts";
 import { hasRaw } from "../support/raw.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -75,8 +77,19 @@ describe("Mesa", () => {
       2026: 1_314_778_369,
     };
     for (const [fy, total] of Object.entries(portal))
-      expect(mesa.years.find((y) => y.fiscalYear === Number(fy))!.total, fy).toBe(total);
-    expect(mesa.years.find((y) => y.fiscalYear === 2025)!.paymentCount).toBe(90_917);
+      expect(
+        must(
+          mesa.years.find((y) => y.fiscalYear === Number(fy)),
+          "mesa.years.find(…)",
+        ).total,
+        fy,
+      ).toBe(total);
+    expect(
+      must(
+        mesa.years.find((y) => y.fiscalYear === 2025),
+        "mesa.years.find(…)",
+      ).paymentCount,
+    ).toBe(90_917);
   });
 
   it("sits in its documented bands against Census and the audited governmental funds", () => {
@@ -96,11 +109,16 @@ describe("Mesa", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y <= 2025));
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(MESA_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
+      expect(r.theirs).toBe(recordEntry(MESA_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000);
       expect(r.ratio).toBeGreaterThan(0.9);
       expect(r.ratio).toBeLessThan(1.3);
     }
-    expect(acfr.find((r) => r.fiscalYear === 2020)!.note).toMatch(/two July bond installments/);
+    expect(
+      must(
+        acfr.find((r) => r.fiscalYear === 2020),
+        "acfr.find(…)",
+      ).note,
+    ).toMatch(/two July bond installments/);
   });
 
   it("names departments and counts withheld names with payments to individuals", () => {
@@ -108,12 +126,21 @@ describe("Mesa", () => {
     expect(agencyName(" Water  Resources ")).toBe("Water Resources");
     for (const y of mesa.years) {
       expect(y.byAgency.some((a) => a.name === "Centralized Appropriations II")).toBe(true);
-      const log = mesa.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
-      const withheld = log.byReason.find((r) => r.reason === "state_redacted")!;
-      expect(withheld.amount).toBeGreaterThan(36_000_000);
-      expect(log.byReason.find((r) => r.reason === "person_like_name")!.payees).toBeGreaterThan(
-        1_500,
+      const log = must(
+        mesa.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "mesa.redactionLog.years.find(…)",
       );
+      const withheld = must(
+        log.byReason.find((r) => r.reason === "state_redacted"),
+        "log.byReason.find(…)",
+      );
+      expect(withheld.amount).toBeGreaterThan(36_000_000);
+      expect(
+        must(
+          log.byReason.find((r) => r.reason === "person_like_name"),
+          "log.byReason.find(…)",
+        ).payees,
+      ).toBeGreaterThan(1_500);
     }
     for (const y of mesa.years)
       if ("rows" in y.payees)
@@ -457,7 +484,10 @@ describe("Mesa categories", () => {
         .filter((s) => s.rule === "unmapped")
         .reduce((s, c) => s + Math.abs(c.amount), 0);
       expect(unmapped, `FY${y.fiscalYear}`).toBe(0);
-      const debt = y.byCategory.find((c) => c.category === "debt_payments")!.amount;
+      const debt = must(
+        y.byCategory.find((c) => c.category === "debt_payments"),
+        "y.byCategory.find(…)",
+      ).amount;
       expect(debt, `FY${y.fiscalYear}`).toBeGreaterThan(
         y.fiscalYear === 2019 ? 49_000_000 : 120_000_000,
       );
@@ -504,7 +534,7 @@ function cents(text: string): bigint {
   if (text === "") return 0n;
   const negative = text.startsWith("-");
   const [whole, frac = ""] = (negative ? text.slice(1) : text).split(".");
-  const value = BigInt(whole!) * 100n + BigInt((frac + "00").slice(0, 2));
+  const value = BigInt(must(whole, "whole")) * 100n + BigInt((frac + "00").slice(0, 2));
   return negative ? -value : value;
 }
 
@@ -512,9 +542,10 @@ const RAW = join(ROOT, MESA.rawDir);
 
 describe.runIf(hasRaw(RAW))("Mesa raw files", () => {
   it("match the manifest's sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "0446000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "0446000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBe(4 * YEARS.length + 1);
     for (const e of manifest.entries)
       expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
@@ -539,10 +570,15 @@ describe.runIf(hasRaw(RAW))("Mesa raw files", () => {
         }
         sums[name] = s;
       }
-      const y = mesa.years.find((x) => x.fiscalYear === fy)!;
+      const y = must(
+        mesa.years.find((x) => x.fiscalYear === fy),
+        "mesa.years.find(…)",
+      );
       for (const name of ["ledger", "payees", "monthly", "total"]) {
-        expect(Number((sums[name]!.cents + 50n) / 100n), `FY${fy} ${name}`).toBe(y.total);
-        expect(sums[name]!.records, `FY${fy} ${name} records`).toBe(y.paymentCount);
+        expect(Number((recordEntry(sums, name).cents + 50n) / 100n), `FY${fy} ${name}`).toBe(
+          y.total,
+        );
+        expect(recordEntry(sums, name).records, `FY${fy} ${name} records`).toBe(y.paymentCount);
       }
     }
   }, 60_000);

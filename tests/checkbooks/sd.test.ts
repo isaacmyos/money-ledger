@@ -2,7 +2,6 @@
 // comparisons, agency names, the reviewed names, and totals recomputed from the cached raw files
 // with this file's own small CSV reader (not the pipeline's).
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -21,9 +20,10 @@ import { sdFiscalYearOfDate } from "../../pipeline/checkbooks/sd/fetch.ts";
 import { sdAgencyName } from "../../pipeline/checkbooks/sd/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, firstOf, itemAt } from "../../shared/must.ts";
+import { capture, firstOf, itemAt, must, recordEntry } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const sd = validateCheckbookFile(
@@ -122,7 +122,10 @@ describe("South Dakota", () => {
         expect(a.originalNames).toHaveLength(1);
         expect(a.name).toBe(SD_AGENCY_NAMES[firstOf(a.originalNames)]);
       }
-    const fy2026 = sd.years.find((y) => y.fiscalYear === 2026)!;
+    const fy2026 = must(
+      sd.years.find((y) => y.fiscalYear === 2026),
+      "sd.years.find(…)",
+    );
     expect(fy2026.byAgency.slice(0, 3).map((a) => a.name)).toEqual([
       "Department of Transportation",
       "Department of Education",
@@ -173,7 +176,9 @@ describe("South Dakota", () => {
       expect(text).toMatch(/^\s+2025\s+2024\s+2023\s+2022\s+2021/m);
       const row = /Total Expenditures, as restated\s+([\d,]+)/.exec(text);
       expect(row).not.toBeNull();
-      expect(Number(capture(row!, 1).replace(/,/g, ""))).toBe(SD_ACFR_EXPENDITURES[2025]);
+      expect(Number(capture(must(row, "row"), 1).replace(/,/g, ""))).toBe(
+        SD_ACFR_EXPENDITURES[2025],
+      );
     },
   );
 
@@ -194,13 +199,17 @@ describe("South Dakota", () => {
   it.runIf(hasRaw(raw)).each(YEARS)(
     "FY%i: matches totals recomputed from the cached raw file, whose hash matches the manifest",
     async (fy) => {
-      const y = sd.years.find((x) => x.fiscalYear === fy)!;
+      const y = must(
+        sd.years.find((x) => x.fiscalYear === fy),
+        "sd.years.find(…)",
+      );
       const rel = `data/raw/checkbooks/46/fy${fy}/${SD_DETAIL_FILES[fy]}`;
-      const entry = manifest.entries.find((e) => e.path === rel)!;
-      expect(entry.url).toBe(sdFileUrl(SD_DETAIL_FILES[fy]!));
-      const hash = createHash("sha256");
-      for await (const chunk of createReadStream(join(ROOT, rel))) hash.update(chunk as Buffer);
-      expect(hash.digest("hex"), rel).toBe(entry.sha256);
+      const entry = must(
+        manifest.entries.find((e) => e.path === rel),
+        "manifest.entries.find(…)",
+      );
+      expect(entry.url).toBe(sdFileUrl(recordEntry(SD_DETAIL_FILES, fy)));
+      expect((await hashFile(join(ROOT, rel))).sha256, rel).toBe(entry.sha256);
 
       let total = 0;
       const byAgency = new Map<string, number>();
@@ -226,7 +235,7 @@ describe("South Dakota", () => {
       };
       for await (const chunk of createReadStream(join(ROOT, rel), { encoding: "utf8" })) {
         const lines = (rest + (chunk as string)).split("\n");
-        rest = lines.pop()!;
+        rest = must(lines.pop(), "lines.pop(…)");
         lines.forEach(take);
       }
       take(rest);

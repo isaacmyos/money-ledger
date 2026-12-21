@@ -4,27 +4,14 @@
 // total for the year, Census city-government general expenditure and the audited total expenses
 // of the primary government in the FY2024 ACFR, and writes data/checkbooks/0667000.json. Field
 // meanings are in config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { SF_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -46,12 +33,9 @@ import {
   yearDir,
   type SfYearData,
 } from "./fetch.ts";
-import { paced } from "../../lib/fetch/index.ts";
 import { must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `sf-vendor-payments-fy${fy}`;
 export const ACFR_SOURCE = "sf-acfr-fy2024";
@@ -150,7 +134,7 @@ function buildYear(d: SfYearData): Built {
       agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({
@@ -213,127 +197,6 @@ function buildYear(d: SfYearData): Built {
   return { year, redaction, portal: { cents: totalCents, records: d.total.records } };
 }
 
-async function main(): Promise<void> {
-  checkRules(SF_CATEGORY_RULES);
-  const options = runOptions(SF);
-  options.transport = paced(SF.crawlDelayMs);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = SF.firstYear; fy <= SF.lastYear; fy++) {
-    const d = await fetchSfYear(options, fy);
-    if (!options.offline) await saveManifest(SF, options.manifest);
-    const built = buildYear(d);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const check = sourceTotalCheck(
-      built.year,
-      centsToDollars(unitsToCents(d.total.units)),
-      paymentsSourceId(fy),
-    );
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The portal's own sum of vouchers_paid for fiscal_year '${fy}' with no grouping (${built.portal.records.toLocaleString("en-US")} records, the same count as the department and account query): ${d.receipts.total}`,
-    });
-    sources.push(
-      sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
-        id: paymentsSourceId(fy),
-        name: "San Francisco Controller's Office, Vendor Payments (Vouchers)",
-        dataset: `Vendor Payments (Vouchers) (DataSF n9pm-xkyq), fiscal_year '${fy}', vouchers_paid summed on the portal by department, character, object and nonprofit flag, City Grant Program payments by payee, by vendor, and in total (SoQL queries; the receipts give each URL)`,
-        url: SF.datasetUrl,
-        coversYear: fy,
-        terms: SF.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${built.portal.records.toLocaleString("en-US")} records`,
-    );
-  }
-
-  await fetchAcfr(options);
-  const acfr = acfrTotals(SF_ACFR.totalExpensesThousands, ACFR_SOURCE);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath(), {
-      id: ACFR_SOURCE,
-      name: "City and County of San Francisco, Annual Comprehensive Financial Report",
-      dataset: `FY2024 ACFR, Statistical Section, "Changes in Net Position, Last Ten Fiscal Years" (accrual basis), Total primary government expenses (governmental and business-type activities), FY2018-FY2024 (${SF_ACFR.pages}), in thousands: ${Object.entries(
-        SF_ACFR.totalExpensesThousands,
-      )
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: SF_ACFR.url,
-      coversYear: 2024,
-      terms: `Public record (City and County of San Francisco, Office of the Controller, ${SF_ACFR.pageUrl})`,
-    }),
-  );
-
-  reconciliation.push(
-    ...cityRatioChecks(SF.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.15,
-        explanation: CENSUS_JUSTIFICATION,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: 0.15,
-          explanation: ACFR_JUSTIFICATION,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: SF.placeId,
-    state: SF.state,
-    name: SF.name,
-    fiscalYearStartMonth: SF.fiscalYearStartMonth,
-    basis: `The San Francisco Controller's Office's Vendor Payments (Vouchers) dataset on DataSF (n9pm-xkyq), every record of fiscal years FY${SF.firstYear}-FY${SF.lastYear}, completed payments (vouchers_paid) summed on the portal.`,
-    coverage: {
-      firstYear: SF.firstYear,
-      lastYear: SF.lastYear,
-      latestCompleteYear: SF.lastYear,
-      missingYears: SF_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Completed payments (vouchers) to vendors and other payees recorded in the Controller's Vendor Payments dataset, by the City's fiscal year (July to June), from FY2018, with the paying department and the account charged.",
-          "The enterprise departments: the Airport, the Municipal Transportation Agency, the Public Utilities Commission (water, power and sewer), the Port and the public hospitals, with their construction and their revenue-bond principal and interest.",
-          "Payroll taxes, deferred compensation and other amounts withheld from pay or charged as the City's share, passed on to the tax deposit bank and plan administrators (recorded to liability accounts, never by person).",
-          "Payments of the fiduciary funds and component units the City's financial statements include: the Retirement System, the Health Service System's health plan premiums and claims, the Community College District, the County Education Office and the Successor Agency.",
-          "Grants to community-based organizations, aid payments (In-Home Supportive Services, CalWORKs, foster care), affordable-housing loans, refunds of taxes and fees, money held for others and passed on, and judgments and claims.",
-        ],
-        excludes: [
-          "Wages and salaries paid to employees: the dataset holds payments to vendors and other payees.",
-          "Payments the Controller removed to protect individuals, as the dataset's description says: payments to employees (reimbursements, garnishments), jury members and witnesses, some revenue refunds and judgments and claims, relocation and rehousing payments and a variety of human services payments.",
-          "Payments requested but not yet paid (pending vouchers and retainage).",
-          "Fiscal years before FY2018, published from the City's former accounting system with expenditure accounts only, and FY2027, still in progress.",
-          "Names of one-time payees, which the City publishes as 'Single Payment Payees' (tax refunds, claims, poll workers and other one-time payments): they are counted as payments not itemized by payee.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ca-san-francisco/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: SF_NOTES,
-  };
-  await writeOutputs(SF, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${SF.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
 const CENSUS_BAND = { min: 0.7, max: 1.2 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll, which is not in the vendor payments, and leaves out much of what the checkbook holds: payroll taxes and deferred compensation passed on, the Retirement System's and Health Service System's fiduciary payments, money held for others and passed on, refunds, loans and debt principal. The checkbook sits somewhat below Census.";
@@ -354,4 +217,88 @@ const SF_NOTES: string[] = [
   "Amounts are dollars with up to four decimals, summed exactly on the portal and rounded to the dollar once per figure; negative records (corrections) are netted.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: SF,
+    rules: SF_CATEGORY_RULES,
+    crawlDelayMs: SF.crawlDelayMs,
+    async year(fy, _data, ctx) {
+      const d = await fetchSfYear(ctx, fy);
+      const built = buildYear(d);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          unitsToCents(d.total.units),
+          `The portal's own sum of vouchers_paid for fiscal_year '${fy}' with no grouping (${built.portal.records.toLocaleString("en-US")} records, the same count as the department and account query): ${d.receipts.total}`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${yearDir(fy)}/`, {
+            id: paymentsSourceId(fy),
+            name: "San Francisco Controller's Office, Vendor Payments (Vouchers)",
+            dataset: `Vendor Payments (Vouchers) (DataSF n9pm-xkyq), fiscal_year '${fy}', vouchers_paid summed on the portal by department, character, object and nonprofit flag, City Grant Program payments by payee, by vendor, and in total (SoQL queries; the receipts give each URL)`,
+            url: SF.datasetUrl,
+            coversYear: fy,
+            terms: SF.terms,
+          }),
+        ],
+        log: `from ${built.portal.records.toLocaleString("en-US")} records`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await fetchAcfr(ctx);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath(), {
+            id: ACFR_SOURCE,
+            name: "City and County of San Francisco, Annual Comprehensive Financial Report",
+            dataset: `FY2024 ACFR, Statistical Section, "Changes in Net Position, Last Ten Fiscal Years" (accrual basis), Total primary government expenses (governmental and business-type activities), FY2018-FY2024 (${SF_ACFR.pages}), in thousands: ${Object.entries(
+              SF_ACFR.totalExpensesThousands,
+            )
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: SF_ACFR.url,
+            coversYear: 2024,
+            terms: `Public record (City and County of San Francisco, Office of the Controller, ${SF_ACFR.pageUrl})`,
+          }),
+        ],
+        checks: cityRatioChecks(SF.placeId, years, {
+          census: { ...CENSUS_BAND, maxDrift: 0.15, explanation: CENSUS_JUSTIFICATION },
+          acfr: {
+            totals: acfrTotals(SF_ACFR.totalExpensesThousands, ACFR_SOURCE),
+            band: { ...ACFR_BAND, maxDrift: 0.15, explanation: ACFR_JUSTIFICATION },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `The San Francisco Controller's Office's Vendor Payments (Vouchers) dataset on DataSF (n9pm-xkyq), every record of fiscal years FY${SF.firstYear}-FY${SF.lastYear}, completed payments (vouchers_paid) summed on the portal.`,
+      coverage: {
+        missingYears: SF_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Completed payments (vouchers) to vendors and other payees recorded in the Controller's Vendor Payments dataset, by the City's fiscal year (July to June), from FY2018, with the paying department and the account charged.",
+            "The enterprise departments: the Airport, the Municipal Transportation Agency, the Public Utilities Commission (water, power and sewer), the Port and the public hospitals, with their construction and their revenue-bond principal and interest.",
+            "Payroll taxes, deferred compensation and other amounts withheld from pay or charged as the City's share, passed on to the tax deposit bank and plan administrators (recorded to liability accounts, never by person).",
+            "Payments of the fiduciary funds and component units the City's financial statements include: the Retirement System, the Health Service System's health plan premiums and claims, the Community College District, the County Education Office and the Successor Agency.",
+            "Grants to community-based organizations, aid payments (In-Home Supportive Services, CalWORKs, foster care), affordable-housing loans, refunds of taxes and fees, money held for others and passed on, and judgments and claims.",
+          ],
+          excludes: [
+            "Wages and salaries paid to employees: the dataset holds payments to vendors and other payees.",
+            "Payments the Controller removed to protect individuals, as the dataset's description says: payments to employees (reimbursements, garnishments), jury members and witnesses, some revenue refunds and judgments and claims, relocation and rehousing payments and a variety of human services payments.",
+            "Payments requested but not yet paid (pending vouchers and retainage).",
+            "Fiscal years before FY2018, published from the City's former accounting system with expenditure accounts only, and FY2027, still in progress.",
+            "Names of one-time payees, which the City publishes as 'Single Payment Payees' (tax refunds, claims, poll workers and other one-time payments): they are counted as payments not itemized by payee.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ca-san-francisco/run.ts.`,
+        },
+      },
+      notes: SF_NOTES,
+    }),
+  });

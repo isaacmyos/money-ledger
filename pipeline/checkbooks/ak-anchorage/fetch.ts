@@ -18,15 +18,18 @@ import { join } from "node:path";
 import { cacheFile, type FetchContext, paced } from "../../lib/fetch/index.ts";
 import { ANC, itemMetadataUrl, layerInfoUrl } from "./config.ts";
 import { z } from "zod";
-import {
-  arcgisItemSummary,
-  arcgisLayerSummary,
-  arcgisStatsAnswer,
-  readArcgis,
-} from "../../lib/arcgis.ts";
+import { arcgisItemSummary, arcgisLayerSummary } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
-import { parseCents } from "../../lib/money.ts";
 import { firstOf } from "../../../shared/must.ts";
+import {
+  type StatSum,
+  type StatsRow,
+  readStats,
+  statSum,
+  statText,
+  statsPages,
+} from "../lib/arcgis.ts";
+import { yearRange } from "../lib/run-place.ts";
 
 /** Requests spaced ANC.minIntervalMs apart (the client's retries included). */
 const spaced = paced(ANC.minIntervalMs);
@@ -89,30 +92,11 @@ export const yearsPath = `${ANC.rawDir}/years.json`;
 const pagePath = (fy: number, kind: "ledger" | "payees", page: number) =>
   `${yearDir(fy)}${kind}-${String(page).padStart(3, "0")}.json`;
 
-type Row = Record<string, string | number | null>;
+/** The rows of a cached statistics answer, the group fields as the table spells them. */
+const stats = (path: string) => readStats(path, GROUP_FIELDS);
 
-/** The rows of a cached statistics answer; statistic fields lower-cased, group fields as named. */
-export function readStats(path: string): { rows: Row[]; exceeded: boolean } {
-  const json = readArcgis(path, arcgisStatsAnswer);
-  const rows = json.features.map((f) =>
-    Object.fromEntries(
-      Object.entries(f.attributes).map(([k, v]) => [GROUP_FIELDS.has(k) ? k : k.toLowerCase(), v]),
-    ),
-  );
-  return { rows, exceeded: json.exceededTransferLimit === true };
-}
-
-/** A sum the service computed in floating point, to the cent. */
-export const statCents = (v: string | number | null | undefined): number =>
-  parseCents(Number(v ?? 0).toFixed(2));
-
-const text = (v: string | number | null | undefined): string =>
-  typeof v === "string" ? v : v === null || v === undefined ? "" : String(v);
-
-export interface Sum {
-  lines: number;
-  cents: number;
-}
+/** A count and sum from the service's statistics. */
+export type Sum = StatSum;
 
 export interface LedgerGroup extends Sum {
   businessArea: string;
@@ -159,64 +143,54 @@ export interface AncFiles {
   layer: z.infer<typeof arcgisLayerSummary>;
 }
 
-const sumOf = (r: Row): Sum => ({ lines: Number(r.lines), cents: statCents(r.total) });
-
-/** Read every page of a grouped query; a page shorter than the maximum is the last. */
-async function pages<T>(
-  opts: FetchContext,
-  abs: (rel: string) => string,
-  urlOf: (page: number) => string,
-  pathOf: (page: number) => string,
+/** Every page of a grouped query; a page shorter than the maximum is the last. */
+const pages = <T>(
+  ctx: FetchContext,
+  url: (page: number) => string,
+  path: (page: number) => string,
   label: string,
-  read: (r: Row) => T,
-): Promise<{ groups: T[]; pages: number }> {
-  const groups: T[] = [];
-  for (let page = 1; ; page++) {
-    const path = pathOf(page);
-    await cacheFile(opts, urlOf(page), path, `${label} page ${page}`);
-    const { rows, exceeded } = readStats(abs(path));
-    groups.push(...rows.map(read));
-    if (rows.length < ANC.maxRecordCount && !exceeded) return { groups, pages: page };
-    if (page > 100) throw new Error(`${label}: more than 100 pages`);
-  }
-}
+  read: (r: StatsRow) => T,
+) =>
+  statsPages(
+    ctx,
+    { url, path, label, groupFields: GROUP_FIELDS, pageSize: ANC.maxRecordCount, maxPages: 100 },
+    read,
+  );
 
 async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> {
   const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   const totalPath = `${yearDir(fy)}total.json`;
   await cacheFile(opts, totalUrl(fy), totalPath, `Anchorage checkbook ${fy} total`);
-  const t = readStats(abs(totalPath)).rows;
+  const t = stats(abs(totalPath)).rows;
   if (t.length !== 1) throw new Error(`${totalPath}: expected one row`);
   const monthsPath = `${yearDir(fy)}months.json`;
   await cacheFile(opts, monthsUrl(fy), monthsPath, `Anchorage checkbook ${fy} by fiscal period`);
-  const m = readStats(abs(monthsPath));
+  const m = stats(abs(monthsPath));
   if (m.exceeded || m.rows.length > 16) throw new Error(`${monthsPath}: more than 16 periods`);
   const ledger = await pages(
     opts,
-    abs,
     (p) => ledgerPageUrl(fy, p),
     (p) => pagePath(fy, "ledger", p),
     `Anchorage checkbook ${fy} ledger`,
     (r) => ({
-      businessArea: text(r.Business_Area),
-      fund: text(r.Fund),
-      account: text(r.G_L_Account),
-      ...sumOf(r),
+      businessArea: statText(r.Business_Area),
+      fund: statText(r.Fund),
+      account: statText(r.G_L_Account),
+      ...statSum(r),
     }),
   );
   const payees = await pages(
     opts,
-    abs,
     (p) => payeePageUrl(fy, p),
     (p) => pagePath(fy, "payees", p),
     `Anchorage checkbook ${fy} payees`,
-    (r) => ({ vendor: text(r.Vendor_Name), ...sumOf(r) }),
+    (r) => ({ vendor: statText(r.Vendor_Name), ...statSum(r) }),
   );
   return {
     fiscalYear: fy,
-    table: sumOf(firstOf(t)),
-    months: m.rows.map((r) => ({ period: Number(r.Month_Fiscal_Period), ...sumOf(r) })),
+    table: statSum(firstOf(t)),
+    months: m.rows.map((r) => ({ period: Number(r.Month_Fiscal_Period), ...statSum(r) })),
     ledger: ledger.groups,
     payees: payees.groups,
     ledgerPages: ledger.pages,
@@ -240,13 +214,13 @@ export async function fetchAnc(options: FetchContext): Promise<AncFiles> {
   const item = readJson(abs(itemPath), arcgisItemSummary);
   if (item.id !== ANC.serviceItem) throw new Error(`${itemPath}: not item ${ANC.serviceItem}`);
   const layer = readJson(abs(layerPath), arcgisLayerSummary);
-  const y = readStats(abs(yearsPath));
+  const y = stats(abs(yearsPath));
   if (y.exceeded) throw new Error(`${yearsPath}: more groups than one page`);
   const files = y.rows.map((r) => ({
     fiscalYear: Number(r.Fiscal_Year),
-    duplicate: text(r.Duplicate),
-    sourceFile: text(r.SourceFile),
-    ...sumOf(r),
+    duplicate: statText(r.Duplicate),
+    sourceFile: statText(r.SourceFile),
+    ...statSum(r),
   }));
   const scopeRows = async (
     url: (page: number) => string,
@@ -257,11 +231,10 @@ export async function fetchAnc(options: FetchContext): Promise<AncFiles> {
     (
       await pages(
         opts,
-        abs,
         url,
         (p) => `${scopeDir}${name}-${String(p).padStart(3, "0")}.json`,
         label,
-        (r) => ({ fiscalYear: Number(r.Fiscal_Year), key: text(r[field]), ...sumOf(r) }),
+        (r) => ({ fiscalYear: Number(r.Fiscal_Year), key: statText(r[field]), ...statSum(r) }),
       )
     ).groups;
   const scopeGl = await scopeRows(
@@ -277,7 +250,7 @@ export async function fetchAnc(options: FetchContext): Promise<AncFiles> {
     "Anchorage checkbook vendor-named rows by year and fund",
   );
   const years: YearFiles[] = [];
-  for (let fy = ANC.firstYear; fy <= ANC.lastYear; fy++) {
+  for (const fy of yearRange(ANC.firstYear, ANC.lastYear)) {
     years.push(await fetchYear(options, fy));
     options.log?.(`${fy}: cached`);
   }
@@ -309,20 +282,18 @@ export async function fetchGrantPayees(
   if (accounts.length === 0) return [];
   const sorted = [...accounts].sort();
   const opts = { ...options, transport: spaced };
-  const abs = (rel: string) => join(options.repoRoot, rel);
   return (
     await pages(
       opts,
-      abs,
       (p) => grantPayeePageUrl(fy, sorted, p),
       (p) => `${ANC.rawDir}/grant-payees/fy${fy}/grant-payees-${String(p).padStart(3, "0")}.json`,
       `Anchorage checkbook ${fy} grant accounts by payee`,
       (r) => ({
-        businessArea: text(r.Business_Area),
-        fund: text(r.Fund),
-        account: text(r.G_L_Account),
-        vendor: text(r.Vendor_Name),
-        ...sumOf(r),
+        businessArea: statText(r.Business_Area),
+        fund: statText(r.Fund),
+        account: statText(r.G_L_Account),
+        vendor: statText(r.Vendor_Name),
+        ...statSum(r),
       }),
     )
   ).groups;

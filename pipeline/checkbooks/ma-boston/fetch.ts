@@ -11,7 +11,7 @@ import { BOS, BOS_ACFR, BOS_RESOURCES, type BosResource, resourceUrl } from "./c
 import { z } from "zod";
 import { readCkanRecords } from "../../lib/ckan.ts";
 import { parseCents } from "../../lib/money.ts";
-import { capture } from "../../../shared/must.ts";
+import { capture, must } from "../../../shared/must.ts";
 
 /** One distribution line of a voucher, with the three header styles mapped to one. */
 export interface BosLine {
@@ -81,7 +81,7 @@ export function enteredDate(text: string): string {
 export async function* bosLines(path: string, resource: BosResource): AsyncGenerator<BosLine> {
   let keys: Map<string, string> | null = null;
   const field = (r: Record<string, string>, key: string): string => {
-    const header = keys!.get(key);
+    const header = must(keys, "keys").get(key);
     if (header === undefined) throw new Error(`${path}: no ${key} column`);
     return r[header] ?? "";
   };

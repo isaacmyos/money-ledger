@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { MN } from "./config.ts";
+import { must } from "../../../shared/must.ts";
 
 const yearValues = z.array(z.number());
 const pageData = z.object({
@@ -55,7 +56,7 @@ export function jsLiteralToJson(literal: string): string {
   let out = "";
   let inString = false;
   for (let i = 0; i < literal.length; i++) {
-    const ch = literal[i]!;
+    const ch = must(literal[i], "character i of literal");
     if (inString) {
       out += ch;
       if (ch === "\\") out += literal[++i] ?? "";

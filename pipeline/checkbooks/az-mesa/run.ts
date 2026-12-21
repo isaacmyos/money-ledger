@@ -4,27 +4,15 @@
 // the year, Census city-government general expenditure and the audited governmental-funds
 // expenditures in the FY2025 ACFR, and writes data/checkbooks/0446000.json. Field meanings are in
 // config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { MESA_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -38,12 +26,9 @@ import {
   mesaPayeeType,
 } from "./config.ts";
 import { acfrRelPath, fetchAcfr, fetchMesaYear, yearDir, type MesaYearData } from "./fetch.ts";
-import { paced } from "../../lib/fetch/index.ts";
 import { firstOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `mesa-vendor-payments-fy${fy}`;
 export const ACFR_SOURCE = "mesa-acfr-fy2025";
@@ -133,7 +118,7 @@ function buildYear(d: MesaYearData): Built {
       agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.payee, cents: p.cents, stateType: mesaPayeeType(p.payee) })),
@@ -200,126 +185,6 @@ function buildYear(d: MesaYearData): Built {
   return { year, redaction, portal };
 }
 
-async function main(): Promise<void> {
-  checkRules(MESA_CATEGORY_RULES);
-  const options = runOptions(MESA);
-  options.transport = paced(MESA.crawlDelayMs);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = MESA.firstYear; fy <= MESA.lastYear; fy++) {
-    const d = await fetchMesaYear(options, fy);
-    if (!options.offline) await saveManifest(MESA, options.manifest);
-    const built = buildYear(d);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        built.portal.cents,
-        `The portal's own total for fiscal_year '${fiscalYearText(fy)}' (${built.portal.records.toLocaleString("en-US")} records, the same count as the department and account query), from its own SoQL sum: ${d.receipts.total}`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
-        id: paymentsSourceId(fy),
-        name: "City of Mesa, Vendor Payments",
-        dataset: `Vendor Payments (data.mesaaz.gov j7s9-qiuq), fiscal_year '${fiscalYearText(fy)}', summed on the portal by department, expense account and vendor, by vendor, by accounting period, and in total (SoQL queries; the receipts give each URL)`,
-        url: MESA.datasetUrl,
-        coversYear: fy,
-        terms: MESA.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${built.portal.records.toLocaleString("en-US")} records`,
-    );
-  }
-
-  await fetchAcfr(options);
-  const acfr = acfrTotals(MESA_ACFR.totalExpendituresThousands, ACFR_SOURCE);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath(), {
-      id: ACFR_SOURCE,
-      name: "City of Mesa, Annual Comprehensive Financial Report",
-      dataset: `FY2025 ACFR, Statistical Section, Table 4, "Changes in Fund Balance, Governmental Funds, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025 (${MESA_ACFR.pages}), in thousands: ${Object.entries(
-        MESA_ACFR.totalExpendituresThousands,
-      )
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: MESA_ACFR.url,
-      coversYear: 2025,
-      terms: `Public record (City of Mesa, Financial Services, ${MESA_ACFR.pageUrl}); City of Mesa web content is under Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States`,
-    }),
-  );
-
-  reconciliation.push(
-    ...cityRatioChecks(MESA.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.2,
-        explanation: CENSUS_JUSTIFICATION,
-        explainedYears: CENSUS_EXPLAINED,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: 0.2,
-          explanation: ACFR_JUSTIFICATION,
-          explainedYears: ACFR_EXPLAINED,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: MESA.placeId,
-    state: MESA.state,
-    name: MESA.name,
-    fiscalYearStartMonth: MESA.fiscalYearStartMonth,
-    basis: `The City of Mesa's Vendor Payments dataset on data.mesaaz.gov (j7s9-qiuq), every record of fiscal years FY${MESA.firstYear}-FY${MESA.lastYear}, summed on the portal.`,
-    coverage: {
-      firstYear: MESA.firstYear,
-      lastYear: MESA.lastYear,
-      latestCompleteYear: MESA.lastYear,
-      missingYears: MESA_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Payments to vendors recorded in the City's Vendor Payments dataset, by the City's fiscal year (July to June), from FY2016 (July 2015): checks and wires, with the department, fund and expense account that benefited.",
-          "Enterprise funds: the City's electric, gas, water, wastewater and solid waste utilities, the airport and transit, with their construction and their revenue-bond principal and interest.",
-          "Debt service on general obligation, utility revenue, highway revenue and special improvement district bonds, paid to the bond paying agents.",
-          "Employee and retiree health, dental and workers' compensation claims paid from the City's self-insurance funds, pension contributions paid by check to the Public Safety Personnel Retirement System, and amounts withheld from pay and passed on.",
-          "Housing Choice Voucher and other housing assistance, refunds of utility deposits and credit balances, and court surcharges and restitution passed on.",
-        ],
-        excludes: [
-          "Wages and salaries: the dataset holds payments to vendors, and its description says payments recorded as Personal Services are payroll-related benefits, not wages.",
-          "Payments to the Arizona State Retirement System and utility payments that are not made by check, which the dataset's description says are not recorded in it.",
-          "Fiscal years before FY2016 (the dataset starts in July 2015) and FY2027, still in progress.",
-          "Names the City redacted for confidentiality and safety ('REDACTED' with the expense name), and names of people paid refunds, restitution, reimbursements, assistance and settlements: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/az-mesa/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: MESA_NOTES,
-  };
-  await writeOutputs(MESA, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${MESA.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
 const CENSUS_BAND = { min: 0.75, max: 1.25 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll, which is not in the vendor payments, and leaves out what the checkbook holds beyond general spending: the electric and gas utilities' purchases and construction, debt principal, refunds and money collected for others. The two roughly offset.";
@@ -354,4 +219,97 @@ const MESA_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly on the portal; negative records (voids and corrections) are netted.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: MESA,
+    rules: MESA_CATEGORY_RULES,
+    crawlDelayMs: MESA.crawlDelayMs,
+    async year(fy, _data, ctx) {
+      const d = await fetchMesaYear(ctx, fy);
+      const built = buildYear(d);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          built.portal.cents,
+          `The portal's own total for fiscal_year '${fiscalYearText(fy)}' (${built.portal.records.toLocaleString("en-US")} records, the same count as the department and account query), from its own SoQL sum: ${d.receipts.total}`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${yearDir(fy)}/`, {
+            id: paymentsSourceId(fy),
+            name: "City of Mesa, Vendor Payments",
+            dataset: `Vendor Payments (data.mesaaz.gov j7s9-qiuq), fiscal_year '${fiscalYearText(fy)}', summed on the portal by department, expense account and vendor, by vendor, by accounting period, and in total (SoQL queries; the receipts give each URL)`,
+            url: MESA.datasetUrl,
+            coversYear: fy,
+            terms: MESA.terms,
+          }),
+        ],
+        log: `from ${built.portal.records.toLocaleString("en-US")} records`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await fetchAcfr(ctx);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath(), {
+            id: ACFR_SOURCE,
+            name: "City of Mesa, Annual Comprehensive Financial Report",
+            dataset: `FY2025 ACFR, Statistical Section, Table 4, "Changes in Fund Balance, Governmental Funds, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025 (${MESA_ACFR.pages}), in thousands: ${Object.entries(
+              MESA_ACFR.totalExpendituresThousands,
+            )
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: MESA_ACFR.url,
+            coversYear: 2025,
+            terms: `Public record (City of Mesa, Financial Services, ${MESA_ACFR.pageUrl}); City of Mesa web content is under Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States`,
+          }),
+        ],
+        checks: cityRatioChecks(MESA.placeId, years, {
+          census: {
+            ...CENSUS_BAND,
+            maxDrift: 0.2,
+            explanation: CENSUS_JUSTIFICATION,
+            explainedYears: CENSUS_EXPLAINED,
+          },
+          acfr: {
+            totals: acfrTotals(MESA_ACFR.totalExpendituresThousands, ACFR_SOURCE),
+            band: {
+              ...ACFR_BAND,
+              maxDrift: 0.2,
+              explanation: ACFR_JUSTIFICATION,
+              explainedYears: ACFR_EXPLAINED,
+            },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `The City of Mesa's Vendor Payments dataset on data.mesaaz.gov (j7s9-qiuq), every record of fiscal years FY${MESA.firstYear}-FY${MESA.lastYear}, summed on the portal.`,
+      coverage: {
+        missingYears: MESA_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Payments to vendors recorded in the City's Vendor Payments dataset, by the City's fiscal year (July to June), from FY2016 (July 2015): checks and wires, with the department, fund and expense account that benefited.",
+            "Enterprise funds: the City's electric, gas, water, wastewater and solid waste utilities, the airport and transit, with their construction and their revenue-bond principal and interest.",
+            "Debt service on general obligation, utility revenue, highway revenue and special improvement district bonds, paid to the bond paying agents.",
+            "Employee and retiree health, dental and workers' compensation claims paid from the City's self-insurance funds, pension contributions paid by check to the Public Safety Personnel Retirement System, and amounts withheld from pay and passed on.",
+            "Housing Choice Voucher and other housing assistance, refunds of utility deposits and credit balances, and court surcharges and restitution passed on.",
+          ],
+          excludes: [
+            "Wages and salaries: the dataset holds payments to vendors, and its description says payments recorded as Personal Services are payroll-related benefits, not wages.",
+            "Payments to the Arizona State Retirement System and utility payments that are not made by check, which the dataset's description says are not recorded in it.",
+            "Fiscal years before FY2016 (the dataset starts in July 2015) and FY2027, still in progress.",
+            "Names the City redacted for confidentiality and safety ('REDACTED' with the expense name), and names of people paid refunds, restitution, reimbursements, assistance and settlements: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/az-mesa/run.ts.`,
+        },
+      },
+      notes: MESA_NOTES,
+    }),
+  });

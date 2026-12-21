@@ -25,7 +25,9 @@ import { readTableTotal } from "../../pipeline/checkbooks/lib/arcgis.ts";
 import { agencyName, paymentMonth } from "../../pipeline/checkbooks/co-denver/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, itemAt } from "../../shared/must.ts";
+import { capture, itemAt, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -97,8 +99,8 @@ describe("Denver", () => {
       2024: [3_644_724_721, 149_799],
     };
     for (const y of den.years) {
-      expect(y.total, `${y.fiscalYear}`).toBe(byHand[y.fiscalYear]![0]);
-      expect(y.paymentCount, `${y.fiscalYear} lines`).toBe(byHand[y.fiscalYear]![1]);
+      expect(y.total, `${y.fiscalYear}`).toBe(recordEntry(byHand, y.fiscalYear)[0]);
+      expect(y.paymentCount, `${y.fiscalYear} lines`).toBe(recordEntry(byHand, y.fiscalYear)[1]);
     }
   });
 
@@ -117,7 +119,7 @@ describe("Denver", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS);
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(DEN_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
+      expect(r.theirs).toBe(recordEntry(DEN_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000);
       expect(r.ratio).toBeGreaterThan(0.85);
       expect(r.ratio).toBeLessThan(1.1);
     }
@@ -126,10 +128,18 @@ describe("Denver", () => {
   it("counts pension contributions passed on as pensions, and the bank's card payments once", () => {
     for (const y of den.years) {
       if (!Array.isArray(y.byCategory)) continue;
-      const pensions = y.byCategory.find((c) => c.category === "pensions")!;
+      const pensions = must(
+        y.byCategory.find((c) => c.category === "pensions"),
+        "y.byCategory.find(…)",
+      );
       expect(pensions.amount, `${y.fiscalYear}`).toBeGreaterThan(130_000_000);
       expect(pensions.stateCategories.some((s) => s.name === "DERP - Liability")).toBe(true);
-      expect(y.byCategory.find((c) => c.category === "other")!.amount).toBeLessThan(0.03 * y.total);
+      expect(
+        must(
+          y.byCategory.find((c) => c.category === "other"),
+          "y.byCategory.find(…)",
+        ).amount,
+      ).toBeLessThan(0.03 * y.total);
     }
   });
 
@@ -421,7 +431,7 @@ function splitCsv(line: string): string[] {
   let field = "";
   let quoted = false;
   for (let i = 0; i < line.length; i++) {
-    const ch = line[i]!;
+    const ch = must(line[i], "character i of line");
     if (quoted) {
       if (ch === '"' && line[i + 1] === '"') {
         field += '"';
@@ -459,8 +469,9 @@ describe("Denver raw files", () => {
       const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(itemAt(fields, amountAt));
       expect(m, line).not.toBeNull();
       lines += 1;
-      const c = BigInt(capture(m!, 2)) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
-      cents += m![1] ? -c : c;
+      const c =
+        BigInt(capture(must(m, "m"), 2)) * 100n + BigInt((must(m, "m")[3] ?? "").padEnd(2, "0"));
+      cents += must(m, "m")[1] ? -c : c;
     }
     return { lines, cents };
   }
@@ -485,9 +496,10 @@ describe("Denver raw files", () => {
   it.runIf(hasRaw(raw))(
     "has cached files that match the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "0820000.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "0820000.json"),
+        manifestSchema,
+      );
       expect(manifest.entries).toHaveLength(2 * Object.keys(DEN_TABLES).length + 1);
       for (const e of manifest.entries) {
         expect(e.path.startsWith(`${DEN.rawDir}/`)).toBe(true);
@@ -514,7 +526,10 @@ describe("Denver raw files", () => {
         { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] },
       );
       expect(text).toContain("Changes in Fund Balances of Governmental Funds");
-      const line = text.split("\n").find((l) => l.startsWith("Total Expenditures"))!;
+      const line = must(
+        text.split("\n").find((l) => l.startsWith("Total Expenditures")),
+        "text.split('\n').find(…)",
+      );
       for (const t of Object.values(DEN_ACFR.totalExpendituresThousands))
         expect(line, `${t}`).toContain(t.toLocaleString("en-US"));
     },

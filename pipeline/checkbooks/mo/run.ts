@@ -3,23 +3,15 @@
 // fiscal year), sums them by agency, category and vendor, checks each year against MAP's own
 // "Payments by Agency" page, compares the totals with Census and the State's FY2025 ACFR, and
 // writes data/checkbooks/29.json.
-import type { Source } from "../../../schema/types.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { centsToDollars } from "../lib/apportion.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { sourceTotalCheck, type RatioBand, internalChecks, ratioChecks } from "../lib/reconcile.ts";
+import { AgencyPayeeSums, buildPayees, type PayeeInput } from "../lib/privacy.ts";
+import { observedRatios, yearChecks, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { MO_CATEGORY_RULES, moPayeeType } from "./categories.ts";
@@ -32,9 +24,10 @@ import {
   moRows,
   parseAgencyPage,
 } from "./fetch.ts";
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
 const ACFR_SOURCE = "mo-acfr-fy2025";
 
 export const MO_CENSUS_BAND: RatioBand = {
@@ -68,7 +61,7 @@ interface YearData {
   grants: GrantPayees;
   payees: Map<string, number>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
-  pairs: Map<string, number>;
+  pairs: AgencyPayeeSums;
   page: { asOf: string; agencies: { name: string; cents: number }[] };
 }
 
@@ -107,7 +100,7 @@ async function readYear(
     ledger: new Map(),
     grants: new GrantPayees(),
     payees: new Map(),
-    pairs: new Map(),
+    pairs: new AgencyPayeeSums(),
     page: parseAgencyPage(readFileSync(join(REPO_ROOT, agencyPagePath(fy)), "utf8"), fy),
   };
   for await (const r of moRows(REPO_ROOT, fy)) {
@@ -134,8 +127,7 @@ async function readYear(
     if (isGrant(r.agency, r.category, r.detail, type))
       d.grants.add(key, r.agency, r.vendor, r.cents);
     d.payees.set(r.vendor, (d.payees.get(r.vendor) ?? 0) + r.cents);
-    const pair = `${r.agency}\u0000${r.vendor}`;
-    d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + r.cents);
+    d.pairs.add(r.agency, r.vendor, r.cents);
   }
   return d;
 }
@@ -167,7 +159,7 @@ function buildYear(d: YearData): {
       return { key, row: { code: r.detail, name, ...mapped, cents: r.cents } };
     }),
   );
-  checkUnmapped(`FY${fy}`, categories, d.totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, d.totalCents);
 
   const payeeInputs: PayeeInput[] = [...d.payees].map(([name, cents]) => ({ name, cents }));
   const payees = buildPayees(
@@ -176,10 +168,7 @@ function buildYear(d: YearData): {
     MO_PRIVACY,
     MO.topPayees,
     (s) => s,
-    [...d.pairs].map(([k, cents]) => {
-      const [agency = "", name = ""] = k.split("\u0000");
-      return { name, cents, agency };
-    }),
+    d.pairs.rows(),
   );
   printHeldForReview(fy, payees.heldForReview);
 
@@ -249,93 +238,61 @@ const SCOPE = {
   ],
 };
 
-async function main(): Promise<void> {
-  checkRules(MO_CATEGORY_RULES);
-  const options = runOptions(MO);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  const types = new Map<string, string>();
-  for (let fy = MO.firstYear; fy <= MO.lastYear; fy++) {
-    const data = await readYear(options, fy, types);
-    const { year, redaction, pageCents } = buildYear(data);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    reconciliation.push(sourceTotalCheck(year, centsToDollars(pageCents), sourceId(fy)));
-    sources.push(
-      sourceFromManifest(options.manifest, `${MO.rawDir}/fy${fy}/`, {
-        id: sourceId(fy),
-        name: "Missouri Office of Administration, Missouri Accountability Portal expenditures",
-        dataset: `Missouri Accountability Portal (MAP) Data Download "Expenditures ${fy}.txt" (pipe-delimited; each vendor's payments for fiscal year ${fy} by agency, category and detail, as of ${data.page.asOf}) and MAP's Payments by Agency page for fiscal year ${fy} (${agencyPageUrl(fy)}), summed as each figure's receipt says`,
-        url: MO.downloadPage,
-        coversYear: fy,
-        terms:
-          "Open record under the Missouri Sunshine Law (Chapter 610, RSMo), published by the Office of Administration on the Missouri Accountability Portal",
-      }),
-    );
-    console.log(`FY${fy}: $${year.total.toLocaleString("en-US")} (${data.lines} lines)`);
-  }
-
-  await cacheFile(options, MO_ACFR.url, MO_ACFR.path, "ACFR FY2025");
-  sources.push(
-    sourceFromManifest(options.manifest, MO_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "Missouri Office of Administration, Annual Comprehensive Financial Report FY2025",
-      dataset: `Statistical section, "Changes in Net Position, Fiscal Years 2016-2025" (printed pages ${MO_ACFR.printedPages}, PDF pages ${MO_ACFR.pdfPages}), row "Total Expenses" of Governmental Activities, FY2016-FY2025 (FY2024 as restated), in thousands`,
-      url: MO_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the State of Missouri",
-    }),
-  );
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, MO.fips), MO_CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(MO_ACFR_EXPENSES).map(([fy, thousands]) => [
-          Number(fy),
-          { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      MO_ACFR_BAND,
-    ),
-  );
-
-  const census = reconciliation.filter((r) => r.check === "census_ratio");
-  const ratios = census.map((r) => r.ratio ?? 0);
-  const observed = `Observed FY${census[0]?.fiscalYear}-FY${census.at(-1)?.fiscalYear}: ${Math.min(...ratios).toFixed(2)}-${Math.max(...ratios).toFixed(2)}.`;
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: MO.fips,
-    state: MO.postal,
-    name: MO.name,
-    fiscalYearStartMonth: MO.fiscalYearStartMonth,
-    basis: `Each vendor's yearly payments in the Missouri Accountability Portal's expenditure files (Expenditures ${MO.firstYear}.txt to Expenditures ${MO.lastYear}.txt, MAP Data Download), summed by fiscal year and checked against MAP's Payments by Agency pages.`,
-    coverage: {
-      firstYear: MO.firstYear,
-      lastYear: MO.lastYear,
-      latestCompleteYear: MO.lastYear,
-      missingYears: [],
-      scope: SCOPE,
-      censusRatioBand: {
-        min: MO_CENSUS_BAND.low,
-        max: MO_CENSUS_BAND.high,
-        justification: `${MO_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} ${observed} This is the band set in pipeline/checkbooks/mo/run.ts.`,
-      },
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: MO,
+    rules: MO_CATEGORY_RULES,
+    read: async () => new Map<string, string>(),
+    async year(fy, types, ctx) {
+      const data = await readYear(ctx, fy, types);
+      const { year, redaction, pageCents } = buildYear(data);
+      return {
+        year,
+        redaction,
+        checks: yearChecks(year, sourceId(fy), pageCents),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${MO.rawDir}/fy${fy}/`, {
+            id: sourceId(fy),
+            name: "Missouri Office of Administration, Missouri Accountability Portal expenditures",
+            dataset: `Missouri Accountability Portal (MAP) Data Download "Expenditures ${fy}.txt" (pipe-delimited; each vendor's payments for fiscal year ${fy} by agency, category and detail, as of ${data.page.asOf}) and MAP's Payments by Agency page for fiscal year ${fy} (${agencyPageUrl(fy)}), summed as each figure's receipt says`,
+            url: MO.downloadPage,
+            coversYear: fy,
+            terms:
+              "Open record under the Missouri Sunshine Law (Chapter 610, RSMo), published by the Office of Administration on the Missouri Accountability Portal",
+          }),
+        ],
+        log: `(${data.lines} lines)`,
+      };
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: NOTES,
-  };
-  await writeOutputs(MO, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${MO.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-await main();
+    async compare(years, _types, ctx) {
+      await cacheFile(ctx, MO_ACFR.url, MO_ACFR.path, "ACFR FY2025");
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, MO_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "Missouri Office of Administration, Annual Comprehensive Financial Report FY2025",
+            dataset: `Statistical section, "Changes in Net Position, Fiscal Years 2016-2025" (printed pages ${MO_ACFR.printedPages}, PDF pages ${MO_ACFR.pdfPages}), row "Total Expenses" of Governmental Activities, FY2016-FY2025 (FY2024 as restated), in thousands`,
+            url: MO_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record of the State of Missouri",
+          }),
+        ],
+        checks: stateRatioChecks(MO.fips, years, {
+          census: MO_CENSUS_BAND,
+          ledger: { totals: acfrTotals(MO_ACFR_EXPENSES, ACFR_SOURCE), band: MO_ACFR_BAND },
+        }),
+      };
+    },
+    describe: (_years, _data, checks) => ({
+      basis: `Each vendor's yearly payments in the Missouri Accountability Portal's expenditure files (Expenditures ${MO.firstYear}.txt to Expenditures ${MO.lastYear}.txt, MAP Data Download), summed by fiscal year and checked against MAP's Payments by Agency pages.`,
+      coverage: {
+        scope: SCOPE,
+        censusRatioBand: {
+          min: MO_CENSUS_BAND.low,
+          max: MO_CENSUS_BAND.high,
+          justification: `${MO_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} ${observedRatios(checks)} This is the band set in pipeline/checkbooks/mo/run.ts.`,
+        },
+      },
+      notes: NOTES,
+    }),
+  });

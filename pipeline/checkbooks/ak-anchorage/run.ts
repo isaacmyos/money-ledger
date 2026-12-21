@@ -21,31 +21,22 @@
 //   (the same rows as its year-to-date file) and 5,957 FY2026 rows. Only 'No' rows are read.
 // - SourceFile names the export each row came from: full-year files to FY2022, year-to-date files
 //   ("YTD") from FY2023. The change of scope between them is described in config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
+import type { CheckbookReconciliation, CheckbookYear } from "../../../schema/checkbook.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { censusScopeFor, censusStateSpending } from "../lib/census.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
-import { GrantPayees } from "../lib/grant-rows.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { splitGrantRows } from "../lib/grant-rows.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
-import {
-  checkbookManifestPath,
-  printHeldForReview,
-  REPO_ROOT,
-  runOptions,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { ratioChecks, sourceTotalCheck, type RatioBand, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import {
+  ratioList,
+  ratioChecks,
+  sourceTotalCheck,
+  type RatioBand,
+  internalChecks,
+} from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { ANC_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -79,14 +70,12 @@ import {
   yearsUrl,
   type AncFiles,
   type LedgerGroup,
-  type Sum,
   type YearFiles,
 } from "./fetch.ts";
 import { capture, entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { agencyRange, runCheckbookPlace, yearRange } from "../lib/run-place.ts";
+import { addStats, checkNoLicense } from "../lib/arcgis.ts";
 
 export const paymentsSourceId = (fy: number) => `anchorage-open-checkbook-${fy}`;
 export const YEARS_SOURCE = "anchorage-open-checkbook-years";
@@ -151,10 +140,6 @@ export function changeNote(prev: YearFiles, next: YearFiles, top = 5): string {
   const d = next.table.cents - prev.table.cents;
   return `From ${prev.fiscalYear} to ${next.fiscalYear} the total changed by ${signed(d)} (${((d / prev.table.cents) * 100).toFixed(0)}%); the accounts that moved most: ${changes.map((c) => `${c.k} ${signed(c.d)}`).join(", ")}.`;
 }
-const sumBy = (rows: readonly Sum[]): Sum => ({
-  lines: rows.reduce((s, r) => s + r.lines, 0),
-  cents: rows.reduce((s, r) => s + r.cents, 0),
-});
 
 interface Built {
   year: CheckbookYear;
@@ -178,9 +163,9 @@ function grantAccounts(y: YearFiles): string[] {
 function buildYear(y: YearFiles, grantRows: readonly GrantPayeeGroup[]): Built {
   const fy = y.fiscalYear;
   for (const [what, s] of [
-    ["ledger pages", sumBy(y.ledger)],
-    ["payee pages", sumBy(y.payees)],
-    ["months", sumBy(y.months)],
+    ["ledger pages", addStats(y.ledger)],
+    ["payee pages", addStats(y.payees)],
+    ["months", addStats(y.months)],
   ] as const)
     if (s.lines !== y.table.lines || s.cents !== y.table.cents)
       throw new Error(
@@ -212,14 +197,13 @@ function buildYear(y: YearFiles, grantRows: readonly GrantPayeeGroup[]): Built {
     rows.push({ key: ledgerKey(g), row: { code, name, ...categoryOf(g), cents: g.cents } });
   }
   // The grant rows by agency and payee (data/checkbooks/grants/); the categories still sum by code.
-  const grantKeys = new Set(
-    rows.filter((r) => r.row.category === "grants_to_organizations").map((r) => r.key),
-  );
-  const grants = new GrantPayees();
-  for (const g of grantRows)
-    if (grantKeys.has(ledgerKey(g))) grants.add(ledgerKey(g), g.businessArea, g.vendor, g.cents);
-  const categories: CategoryInput[] = grants.split(rows);
-  checkUnmapped(`${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
+  const categories: CategoryInput[] = splitGrantRows(rows, grantRows, (g) => ({
+    key: ledgerKey(g),
+    agency: g.businessArea,
+    payee: g.vendor,
+    cents: g.cents,
+  }));
+  checkUnmapped(`${fy}`, categories, totalCents, (c) => c.code);
 
   const built = buildPayees(
     y.payees.map((g) => ({ name: g.vendor, cents: g.cents, stateType: ancPayeeType(g.vendor) })),
@@ -303,7 +287,7 @@ export interface ScopeYear {
 /** Per year, from the cached scope queries: the figures that show which scope a year is in. */
 export function scopeYears(files: AncFiles): ScopeYear[] {
   const out: ScopeYear[] = [];
-  for (let fy = ANC.tableFirstYear; fy <= ANC.tableLastYear; fy++) {
+  for (const fy of yearRange(ANC.tableFirstYear, ANC.tableLastYear)) {
     const gl = files.scopeGl.filter((r) => r.fiscalYear === fy);
     const vf = files.scopeVendorFunds.filter((r) => r.fiscalYear === fy);
     const acct = (re: RegExp) =>
@@ -334,8 +318,12 @@ export function scopeYears(files: AncFiles): ScopeYear[] {
  */
 export function checkScope(files: AncFiles): { note: string; scope: ScopeYear[] } {
   const scope = scopeYears(files);
-  const at = (fy: number) => scope.find((s) => s.fiscalYear === fy)!;
-  for (let fy = ANC.firstYear; fy <= ANC.lastYear; fy++) {
+  const at = (fy: number) =>
+    must(
+      scope.find((s) => s.fiscalYear === fy),
+      "scope.find(…)",
+    );
+  for (const fy of yearRange(ANC.firstYear, ANC.lastYear)) {
     const s = at(fy);
     if (!s.sourceFile.includes(" YTD.")) throw new Error(`${fy}: not a year-to-date file`);
     if (Math.abs(s.capitalVendorNamed) > 100_000_000)
@@ -384,175 +372,156 @@ export const ANC_CENSUS_BAND: RatioBand = {
   explanation: `Expected gap: ${GAP}`,
 };
 
-async function main(): Promise<void> {
-  checkRules(ANC_CATEGORY_RULES);
-  const options = runOptions(ANC);
-  let files: AncFiles;
-  try {
-    files = await fetchAnc(options);
-  } finally {
-    // Keep what was downloaded even when a later step fails.
-    if (!options.offline)
-      await writeJsonIfChanged(checkbookManifestPath(ANC), sortedManifest(options.manifest));
-  }
-  if (
-    (files.item.licenseInfo ?? "").trim() !== "" ||
-    (files.item.accessInformation ?? "").trim() !== ""
-  )
-    throw new Error("The item now states a license or credit: check ANC.terms");
-  const { note: scopeNote } = checkScope(files);
-
-  const years: CheckbookYear[] = [];
-  const redactions: Built["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (const y of files.years) {
-    const fy = y.fiscalYear;
-    const built = buildYear(y, await fetchGrantPayees(options, fy, grantAccounts(y)));
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    // The table's sum by year, flag and source file (a separate query over the whole table).
-    const own = files.files.find((f) => f.fiscalYear === fy && f.duplicate === "No")!;
-    if (own.lines !== y.table.lines) throw new Error(`${fy}: the yearly rows disagree`);
-    const check = sourceTotalCheck(built.year, centsToDollars(own.cents), YEARS_SOURCE);
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The table's own count and sum of Amount by Fiscal_Year, Duplicate and SourceFile over the whole table, row Duplicate='No' ("${own.sourceFile}", ${own.lines.toLocaleString("en-US")} rows, the same count as the pages) (${yearsUrl}).`,
-    });
-    const copy = files.files.find((f) => f.fiscalYear === fy && f.duplicate === "Yes");
-    if (copy)
-      reconciliation.push({
-        check: "published_crosscheck",
-        fiscalYear: fy,
-        ours: built.year.total,
-        theirs: centsToDollars(copy.cents),
-        ratio: null,
-        status:
-          built.year.total === centsToDollars(copy.cents) && copy.lines === y.table.lines
-            ? "pass"
-            : "fail",
-        note: `The year's full-year file, kept in the same table with Duplicate='Yes' ("${copy.sourceFile}", ${copy.lines.toLocaleString("en-US")} rows), gives the same total: the rows read are the year once, and the flagged copy is left out (${yearsUrl}).`,
-        sourceId: YEARS_SOURCE,
-      });
-    sources.push(
-      sourceFromManifest(options.manifest, yearDir(fy), {
-        id: paymentsSourceId(fy),
-        name: "Municipality of Anchorage, Open Checkbook",
-        dataset: `Municipality of Anchorage, Anchorage Open Checkbook (${experiencePage}), expenditure table "${files.layer.name}" (${layerInfoUrl}; ArcGIS item ${ANC.serviceItem}), rows with Duplicate='No' and Fiscal_Year='${fy}': count and sum of Amount in all, by Month_Fiscal_Period, by Business_Area, Fund and G_L_Account (${y.ledgerPages} page${y.ledgerPages === 1 ? "" : "s"}) and by Vendor_Name (${y.payeePages} page${y.payeePages === 1 ? "" : "s"}), from the table's statistics queries`,
-        url: totalUrl(fy),
-        coversYear: fy,
-        terms: ANC.terms,
-      }),
-    );
-    console.log(
-      `${fy}: ${millions(y.table.cents)} from ${y.table.lines.toLocaleString("en-US")} rows`,
-    );
-  }
-  sources.push(
-    sourceFromManifest(options.manifest, yearsPath, {
-      id: YEARS_SOURCE,
-      name: "Municipality of Anchorage, Open Checkbook",
-      dataset: `Municipality of Anchorage, Anchorage Open Checkbook, expenditure table "${files.layer.name}" (ArcGIS item ${ANC.serviceItem}): count and sum of Amount by Fiscal_Year, Duplicate and SourceFile over the whole table, from the table's statistics query`,
-      url: yearsUrl,
-      coversYear: ANC.lastYear,
-      terms: ANC.terms,
-    }),
-  );
-  sources.push(
-    sourceFromManifest(options.manifest, scopeDir, {
-      id: SCOPE_SOURCE,
-      name: "Municipality of Anchorage, Open Checkbook",
-      dataset: `Municipality of Anchorage, Anchorage Open Checkbook, expenditure table "${files.layer.name}" (ArcGIS item ${ANC.serviceItem}), rows with Duplicate='No', ${ANC.tableFirstYear}-${ANC.tableLastYear}: count and sum of Amount by Fiscal_Year and G_L_Account (${scopeGlUrl(1)}), and by Fiscal_Year and Fund for rows with a vendor name (${scopeVendorFundsUrl(1)}), from the table's statistics queries`,
-      url: scopeGlUrl(1),
-      coversYear: ANC.lastYear,
-      terms: ANC.terms,
-    }),
-  );
-  const censusScope = censusScopeFor(REPO_ROOT, ANC.placeId);
-  const censusTotals = censusStateSpending(REPO_ROOT, ANC.placeId, censusScope);
-  // "Census shows no fall" in 2023 (the held-years note).
-  if (entryOf(censusTotals, 2023).amount < entryOf(censusTotals, 2022).amount)
-    throw new Error("Census general expenditure fell in 2023: check ANC_HELD_YEARS_NOTE");
-  const census = ratioChecks("census_ratio", years, censusTotals, ANC_CENSUS_BAND);
-  reconciliation.push(...census);
-  const ratioText = (rs: { fiscalYear: number; ratio: number | null }[]) =>
-    rs.map((r) => `${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
-  const counts = years.map((y) => y.byAgency.length);
-  const ruleCents = (fy: number, rule: string) =>
-    files.years
-      .find((y) => y.fiscalYear === fy)!
+/** "$12.3 million to $15.6 million a year": the range of one category rule's yearly dollars. */
+function ruleRange(files: AncFiles, years: readonly CheckbookYear[], rule: string): string {
+  const v = years.map((y) =>
+    must(
+      files.years.find((x) => x.fiscalYear === y.fiscalYear),
+      `FY${y.fiscalYear} in the files`,
+    )
       .ledger.filter((g) => categoryOf(g).rule === rule)
-      .reduce((s, g) => s + g.cents, 0);
-  const range = (rule: string) => {
-    const v = years.map((y) => ruleCents(y.fiscalYear, rule));
-    return `${millions(Math.min(...v))} to ${millions(Math.max(...v))} a year`;
-  };
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: ANC.placeId,
-    state: ANC.state,
-    name: ANC.name,
-    fiscalYearStartMonth: ANC.fiscalYearStartMonth,
-    basis: `Every row not marked duplicate of the Municipality of Anchorage Open Checkbook's non-payroll expenditure table (ArcGIS item ${ANC.serviceItem}, table 0) for ${ANC.firstYear}-${ANC.lastYear}, summed on the server by statistics queries and cached.`,
-    coverage: {
-      firstYear: ANC.firstYear,
-      lastYear: ANC.lastYear,
-      latestCompleteYear: ANC.lastYear,
-      missingYears: [],
-      scope: {
-        includes: [
-          `The Municipality of Anchorage's unaudited non-payroll expenditure as published in its Open Checkbook, by calendar year, ${ANC.firstYear} to ${ANC.lastYear}: each row is one month's total for one vendor in one fund, department and account, not a single payment (${Math.min(...counts)}-${Math.max(...counts)} departments a year).`,
-          `Rows with no vendor: the Municipality's contribution to the Anchorage School District (${range("anc-school-district")}), bond principal and interest, transfers between its funds, Police and Fire retirement benefits paid from trust funds, and accounting entries; they are shown as not itemized.`,
-          "Contracted and professional services, supplies, fuel, utilities and rentals, grants and donations to nonprofit organizations, the self-insured employee health plan's medical, pharmacy and dental claims, insurance premiums and workers' compensation claims.",
-          "Reversals and corrections, as negative amounts, and the year-end adjustment periods (counted with December).",
-        ],
-        excludes: [
-          "Payroll: wages and benefits are published in a separate table; only a few pay and benefit lines appear here.",
-          "Payments from capital project funds to contractors and other vendors, and balance-sheet postings, which the year-to-date exports used from 2023 do not hold.",
-          ANC_HELD_YEARS_NOTE,
-          ANC_PARTIAL_YEAR_NOTE,
-          "Single payments, check numbers and payment dates: the table gives monthly totals by vendor and account.",
-          "The Anchorage School District's own spending and the Municipality's component units, which keep their own books.",
-          "Names of people: payees whose names read as a person's are counted together as payments to individuals; the table records no payee type.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `Against Census city government general expenditure (data/places/0203000.json); the one year that overlaps gives ${ratioText(census)}. ${GAP} ${ANC_ACFR_NOTE} This is the band set in pipeline/checkbooks/ak-anchorage/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "The Municipality of Anchorage's fiscal year is the calendar year. Months are the table's accounting months; the year-end adjustment periods 13 to 16 are counted with December.",
-      "The Open Checkbook publishes unaudited general-ledger expenditure, summed by month, vendor, fund, department and account. A row is not a check or an invoice: a vendor paid several times in a month on one account has one row, and a row can hold reversals or be negative. Payee totals are sums of these rows.",
-      `About two thirds of the dollars carry no vendor name: the contribution to the Anchorage School District, debt service, transfers between funds, retirement benefits, claims and accounting entries. They are shown as not itemized under "${NO_VENDOR_LABEL}".`,
-      "Accounting entries that are not payments (pension and retiree health adjustments, lease and subscription right-to-use entries, capital asset contra accounts, amortization) are counted as other, with settlements and miscellaneous lines; transfers between the Municipality's own funds, its utilities' service assessments and dividends, and fleet rental charges between funds are counted as transfers between government accounts.",
-      `Some vendors appear under two spellings: a full name for invoices paid by the Municipality and an 18-character merchant name for purchase-card charges ("CHUGACH ELECTRIC A"); they are not combined.`,
-      ...files.years.slice(1).map((y, i) => changeNote(itemAt(files.years, i), y)),
-      ANC_HELD_YEARS_NOTE,
-      scopeNote,
-      ANC_PARTIAL_YEAR_NOTE,
-      ANC_ACFR_NOTE,
-      "The ArcGIS items state no license (checked December 14, 2026); the checkbook is a public record of the Municipality.",
-      'The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. A vendor name that joins a business and a person ("<name> DBA <trade name>", "<firm> LLC <name>") is read part by part and counted among individuals when a part reads as a person\'s name. Names among the largest payees that cannot be confirmed as organizations, among them a law office named for a person, are held back and counted with other payees. The rules err toward privacy, so some businesses are withheld too.',
-      "Amounts are dollars and cents, summed exactly: every year's rows and dollars equal the table's own count and sum for the year.",
-    ],
-  };
-  await writeOutputs(ANC, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${ANC.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
+      .reduce((s, g) => s + g.cents, 0),
   );
-  console.log(`Census ratios: ${ratioText(census)}`);
-  printRuleTotals(years);
-  if (process.argv.includes("--rules"))
-    for (const y of years)
-      for (const a of y.byAgency) console.log(`${y.fiscalYear}\tagency\t${a.name}\t${a.amount}`);
+  return `${millions(Math.min(...v))} to ${millions(Math.max(...v))} a year`;
 }
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: ANC,
+    rules: ANC_CATEGORY_RULES,
+    async read(ctx) {
+      const files = await fetchAnc(ctx);
+      checkNoLicense(files.item, "ANC.terms");
+      return {
+        files,
+        years: new Map(files.years.map((y) => [y.fiscalYear, y])),
+        scopeNote: checkScope(files).note,
+      };
+    },
+    async year(fy, { files, years }, ctx) {
+      const y = entryOf(years, fy);
+      const built = buildYear(y, await fetchGrantPayees(ctx, fy, grantAccounts(y)));
+      // The table's sum by year, flag and source file (a separate query over the whole table).
+      const own = must(
+        files.files.find((f) => f.fiscalYear === fy && f.duplicate === "No"),
+        `FY${fy}'s own file`,
+      );
+      if (own.lines !== y.table.lines) throw new Error(`${fy}: the yearly rows disagree`);
+      const check = sourceTotalCheck(built.year, centsToDollars(own.cents), YEARS_SOURCE);
+      // The year's full-year file, kept again in the same table, where there is one.
+      const copy = files.files.find((f) => f.fiscalYear === fy && f.duplicate === "Yes");
+      const crosschecks: CheckbookReconciliation[] =
+        copy === undefined
+          ? []
+          : [
+              {
+                check: "published_crosscheck",
+                fiscalYear: fy,
+                ours: built.year.total,
+                theirs: centsToDollars(copy.cents),
+                ratio: null,
+                status:
+                  built.year.total === centsToDollars(copy.cents) && copy.lines === y.table.lines
+                    ? "pass"
+                    : "fail",
+                note: `The year's full-year file, kept in the same table with Duplicate='Yes' ("${copy.sourceFile}", ${copy.lines.toLocaleString("en-US")} rows), gives the same total: the rows read are the year once, and the flagged copy is left out (${yearsUrl}).`,
+                sourceId: YEARS_SOURCE,
+              },
+            ];
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: [
+          ...internalChecks(built.year, paymentsSourceId(fy)),
+          {
+            ...check,
+            note: `${check.note} The table's own count and sum of Amount by Fiscal_Year, Duplicate and SourceFile over the whole table, row Duplicate='No' ("${own.sourceFile}", ${own.lines.toLocaleString("en-US")} rows, the same count as the pages) (${yearsUrl}).`,
+          },
+          ...crosschecks,
+        ],
+        sources: [
+          sourceFromManifest(ctx.manifest, yearDir(fy), {
+            id: paymentsSourceId(fy),
+            name: "Municipality of Anchorage, Open Checkbook",
+            dataset: `Municipality of Anchorage, Anchorage Open Checkbook (${experiencePage}), expenditure table "${files.layer.name}" (${layerInfoUrl}; ArcGIS item ${ANC.serviceItem}), rows with Duplicate='No' and Fiscal_Year='${fy}': count and sum of Amount in all, by Month_Fiscal_Period, by Business_Area, Fund and G_L_Account (${y.ledgerPages} page${y.ledgerPages === 1 ? "" : "s"}) and by Vendor_Name (${y.payeePages} page${y.payeePages === 1 ? "" : "s"}), from the table's statistics queries`,
+            url: totalUrl(fy),
+            coversYear: fy,
+            terms: ANC.terms,
+          }),
+        ],
+        log: `(${millions(y.table.cents)} from ${y.table.lines.toLocaleString("en-US")} rows)`,
+      };
+    },
+    compare(years, { files }, ctx) {
+      const censusScope = censusScopeFor(REPO_ROOT, ANC.placeId);
+      const censusTotals = censusStateSpending(REPO_ROOT, ANC.placeId, censusScope);
+      // "Census shows no fall" in 2023 (the held-years note).
+      if (entryOf(censusTotals, 2023).amount < entryOf(censusTotals, 2022).amount)
+        throw new Error("Census general expenditure fell in 2023: check ANC_HELD_YEARS_NOTE");
+      const checks = ratioChecks("census_ratio", years, censusTotals, ANC_CENSUS_BAND);
+      console.log(`Census ratios: ${ratioList(checks, "census_ratio", "")}`);
+      return {
+        checks,
+        sources: [
+          sourceFromManifest(ctx.manifest, yearsPath, {
+            id: YEARS_SOURCE,
+            name: "Municipality of Anchorage, Open Checkbook",
+            dataset: `Municipality of Anchorage, Anchorage Open Checkbook, expenditure table "${files.layer.name}" (ArcGIS item ${ANC.serviceItem}): count and sum of Amount by Fiscal_Year, Duplicate and SourceFile over the whole table, from the table's statistics query`,
+            url: yearsUrl,
+            coversYear: ANC.lastYear,
+            terms: ANC.terms,
+          }),
+          sourceFromManifest(ctx.manifest, scopeDir, {
+            id: SCOPE_SOURCE,
+            name: "Municipality of Anchorage, Open Checkbook",
+            dataset: `Municipality of Anchorage, Anchorage Open Checkbook, expenditure table "${files.layer.name}" (ArcGIS item ${ANC.serviceItem}), rows with Duplicate='No', ${ANC.tableFirstYear}-${ANC.tableLastYear}: count and sum of Amount by Fiscal_Year and G_L_Account (${scopeGlUrl(1)}), and by Fiscal_Year and Fund for rows with a vendor name (${scopeVendorFundsUrl(1)}), from the table's statistics queries`,
+            url: scopeGlUrl(1),
+            coversYear: ANC.lastYear,
+            terms: ANC.terms,
+          }),
+        ],
+      };
+    },
+    describe: (years, { files, scopeNote }, checks) => ({
+      basis: `Every row not marked duplicate of the Municipality of Anchorage Open Checkbook's non-payroll expenditure table (ArcGIS item ${ANC.serviceItem}, table 0) for ${ANC.firstYear}-${ANC.lastYear}, summed on the server by statistics queries and cached.`,
+      coverage: {
+        scope: {
+          includes: [
+            `The Municipality of Anchorage's unaudited non-payroll expenditure as published in its Open Checkbook, by calendar year, ${ANC.firstYear} to ${ANC.lastYear}: each row is one month's total for one vendor in one fund, department and account, not a single payment (${agencyRange(years)} departments a year).`,
+            `Rows with no vendor: the Municipality's contribution to the Anchorage School District (${ruleRange(files, years, "anc-school-district")}), bond principal and interest, transfers between its funds, Police and Fire retirement benefits paid from trust funds, and accounting entries; they are shown as not itemized.`,
+            "Contracted and professional services, supplies, fuel, utilities and rentals, grants and donations to nonprofit organizations, the self-insured employee health plan's medical, pharmacy and dental claims, insurance premiums and workers' compensation claims.",
+            "Reversals and corrections, as negative amounts, and the year-end adjustment periods (counted with December).",
+          ],
+          excludes: [
+            "Payroll: wages and benefits are published in a separate table; only a few pay and benefit lines appear here.",
+            "Payments from capital project funds to contractors and other vendors, and balance-sheet postings, which the year-to-date exports used from 2023 do not hold.",
+            ANC_HELD_YEARS_NOTE,
+            ANC_PARTIAL_YEAR_NOTE,
+            "Single payments, check numbers and payment dates: the table gives monthly totals by vendor and account.",
+            "The Anchorage School District's own spending and the Municipality's component units, which keep their own books.",
+            "Names of people: payees whose names read as a person's are counted together as payments to individuals; the table records no payee type.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `Against Census city government general expenditure (data/places/0203000.json); the one year that overlaps gives ${ratioList(checks, "census_ratio", "")}. ${GAP} ${ANC_ACFR_NOTE} This is the band set in pipeline/checkbooks/ak-anchorage/run.ts.`,
+        },
+      },
+      notes: [
+        "The Municipality of Anchorage's fiscal year is the calendar year. Months are the table's accounting months; the year-end adjustment periods 13 to 16 are counted with December.",
+        "The Open Checkbook publishes unaudited general-ledger expenditure, summed by month, vendor, fund, department and account. A row is not a check or an invoice: a vendor paid several times in a month on one account has one row, and a row can hold reversals or be negative. Payee totals are sums of these rows.",
+        `About two thirds of the dollars carry no vendor name: the contribution to the Anchorage School District, debt service, transfers between funds, retirement benefits, claims and accounting entries. They are shown as not itemized under "${NO_VENDOR_LABEL}".`,
+        "Accounting entries that are not payments (pension and retiree health adjustments, lease and subscription right-to-use entries, capital asset contra accounts, amortization) are counted as other, with settlements and miscellaneous lines; transfers between the Municipality's own funds, its utilities' service assessments and dividends, and fleet rental charges between funds are counted as transfers between government accounts.",
+        `Some vendors appear under two spellings: a full name for invoices paid by the Municipality and an 18-character merchant name for purchase-card charges ("CHUGACH ELECTRIC A"); they are not combined.`,
+        ...files.years.slice(1).map((y, i) => changeNote(itemAt(files.years, i), y)),
+        ANC_HELD_YEARS_NOTE,
+        scopeNote,
+        ANC_PARTIAL_YEAR_NOTE,
+        ANC_ACFR_NOTE,
+        "The ArcGIS items state no license (checked December 14, 2026); the checkbook is a public record of the Municipality.",
+        'The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. A vendor name that joins a business and a person ("<name> DBA <trade name>", "<firm> LLC <name>") is read part by part and counted among individuals when a part reads as a person\'s name. Names among the largest payees that cannot be confirmed as organizations, among them a law office named for a person, are held back and counted with other payees. The rules err toward privacy, so some businesses are withheld too.',
+        "Amounts are dollars and cents, summed exactly: every year's rows and dollars equal the table's own count and sum for the year.",
+      ],
+    }),
+  });

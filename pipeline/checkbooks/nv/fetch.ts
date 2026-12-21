@@ -2,6 +2,7 @@
 // a fiscal year, and sum the CSV by department, object code and payee, streaming one record at a
 // time. Every file goes through cacheFile, so `--offline` rebuilds from data/raw/checkbooks/32/
 // with verified sha256s.
+import { AgencyPayeeSums } from "../lib/privacy.ts";
 import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { CheckbookCategory } from "../../../schema/checkbook.ts";
@@ -43,7 +44,7 @@ export interface NvYearData {
   /** By payee name as recorded and the vendor type derived from its code (nvVendorType). */
   payees: Map<string, { name: string; type: string; cents: number }>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
-  pairs: Map<string, number>;
+  pairs: AgencyPayeeSums;
   /** By object code, object name and mapping rule. */
   categories: Map<string, NvCategoryRow>;
   /** The categories' grant rows by agency and payee (data/checkbooks/grants/). */
@@ -144,7 +145,7 @@ export async function fetchNvYear(options: FetchContext, fy: number): Promise<Nv
     noVendor: { rows: 0, cents: 0 },
     agencies: new Map(),
     payees: new Map(),
-    pairs: new Map(),
+    pairs: new AgencyPayeeSums(),
     categories: new Map(),
     grants: new GrantPayees(),
     summaryCents: nvSummaryTotalCents(readFileSync(join(options.repoRoot, summaryPath), "utf8")),
@@ -176,8 +177,7 @@ export async function fetchNvYear(options: FetchContext, fy: number): Promise<Nv
     const p = data.payees.get(pkey) ?? { name, type, cents: 0 };
     p.cents += cents;
     data.payees.set(pkey, p);
-    const pair = `${dept}\u0000${name}`;
-    data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
+    data.pairs.add(dept, name, cents);
 
     const code = nvCode(r["General Ledger Code"]);
     const glName = r["General Ledger Description"].trim();

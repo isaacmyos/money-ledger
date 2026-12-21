@@ -4,27 +4,15 @@
 // total for the year (by entry type, payment method and status), Census city-government general
 // expenditure and the audited governmental-funds expenditures in the City's Annual Comprehensive
 // Financial Report, and writes data/checkbooks/4459000.json. Field meanings are in config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { cityRatioChecks } from "../lib/city-ratios.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { PROVIDENCE_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -33,24 +21,15 @@ import {
   PROVIDENCE_AGENCY_NAMES,
   PROVIDENCE_MISSING_YEARS,
   PROVIDENCE_PRIVACY,
-  acfrReportFor,
   providenceCleanName,
   providencePayeeType,
 } from "./config.ts";
-import {
-  acfrRelPath,
-  fetchAcfrs,
-  fetchProvidenceYear,
-  yearDir,
-  type ProvidenceYearData,
-} from "./fetch.ts";
-import { paced } from "../../lib/fetch/index.ts";
-import { MONTHS } from "../../../shared/months.ts";
+import { fetchProvidenceYear, yearDir, type ProvidenceYearData } from "./fetch.ts";
+import { dateInWords } from "../../../shared/months.ts";
 import { capture, firstOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { acfrReportSources, acfrReportTotals, cacheAcfrReports } from "../lib/acfr.ts";
 
 export const paymentsSourceId = (fy: number) => `providence-expenditures-fy${fy}`;
 
@@ -91,13 +70,6 @@ export function payeeKind(raw: string): string {
 /** Calendar month of a fiscal period: 1 = July ... 12 = June. */
 export const periodMonth = (fy: number, period: number): string =>
   fiscalPeriodMonth(fy, period, PROVIDENCE.fiscalYearStartMonth);
-
-/** "2024-07-01" → "July 1, 2024": dates a reader sees are written in words. */
-export function dateInWords(iso: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) throw new Error(`Not an ISO date: ${iso}`);
-  return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
-}
 
 /** Entry types as published. */
 export const ENTRY_TYPES: Readonly<Record<string, string>> = {
@@ -179,7 +151,7 @@ function buildYear(d: ProvidenceYearData): Built {
       agency: r.service === "" ? NO_SERVICE : r.service,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({
@@ -258,134 +230,11 @@ function buildYear(d: ProvidenceYearData): Built {
   return { year, redaction, portal };
 }
 
-async function main(): Promise<void> {
-  checkRules(PROVIDENCE_CATEGORY_RULES);
-  const options = runOptions(PROVIDENCE);
-  options.transport = paced(PROVIDENCE.crawlDelayMs);
-  // Keep the crawl delay from any request made just before this run (robots.txt is read first).
-  if (!options.offline)
-    await new Promise((resolve) => setTimeout(resolve, PROVIDENCE.crawlDelayMs));
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = PROVIDENCE.firstYear; fy <= PROVIDENCE.lastYear; fy++) {
-    const d = await fetchProvidenceYear(options, fy);
-    if (!options.offline) await saveManifest(PROVIDENCE, options.manifest);
-    const built = buildYear(d);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        built.portal.cents,
-        `The portal's own total for fiscal_year ${fy}, summed by entry type, payment method and payment status (${built.portal.records.toLocaleString("en-US")} lines, the same count as the service, account and payee query), from its own SoQL sum: ${d.receipts.total}`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
-        id: paymentsSourceId(fy),
-        name: "City of Providence, Expenditures",
-        dataset: `City of Providence Expenditures (data.providenceri.gov u4ks-kiwa), fiscal_year ${fy}, summed on the portal by service, department, expense account and payee, by payee, by fiscal period, and by entry type, payment method and status (SoQL queries; the receipts give each URL; the invoice description is never read)`,
-        url: PROVIDENCE.datasetUrl,
-        coversYear: fy,
-        terms: PROVIDENCE.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${built.portal.records.toLocaleString("en-US")} lines`,
-    );
-  }
-
-  await fetchAcfrs(options);
-  if (!options.offline) await saveManifest(PROVIDENCE, options.manifest);
-  const acfr = acfrTotals(
-    PROVIDENCE_ACFR.totalExpendituresThousands,
-    (fy) => acfrReportFor(fy)!.id,
-  );
-  for (const r of PROVIDENCE_ACFR.reports)
-    sources.push(
-      sourceFromManifest(options.manifest, acfrRelPath(r.file), {
-        id: r.id,
-        name: "City of Providence, Annual Comprehensive Financial Report",
-        dataset: `${r.title}, ${r.table}, Total Expenditures, FY${r.years[0]}-FY${r.years[1]}, in thousands: ${Object.entries(
-          PROVIDENCE_ACFR.totalExpendituresThousands,
-        )
-          .filter(([fy]) => Number(fy) >= r.years[0] && Number(fy) <= r.years[1])
-          .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-          .join(", ")}`,
-        url: r.url,
-        coversYear: r.fiscalYear,
-        terms: `Public record (City of Providence, Controller's Office, Financial Reports, ${PROVIDENCE_ACFR.pageUrl})`,
-      }),
-    );
-
-  reconciliation.push(
-    ...cityRatioChecks(PROVIDENCE.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.1,
-        explanation: CENSUS_JUSTIFICATION,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: 0.1,
-          explanation: ACFR_JUSTIFICATION,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: PROVIDENCE.placeId,
-    state: PROVIDENCE.state,
-    name: PROVIDENCE.name,
-    fiscalYearStartMonth: PROVIDENCE.fiscalYearStartMonth,
-    basis: `The City of Providence Expenditures dataset on Providence Open Data (u4ks-kiwa), every line of fiscal years FY${PROVIDENCE.firstYear}-FY${PROVIDENCE.lastYear}, summed on the portal.`,
-    coverage: {
-      firstYear: PROVIDENCE.firstYear,
-      lastYear: PROVIDENCE.lastYear,
-      latestCompleteYear: PROVIDENCE.lastYear,
-      missingYears: PROVIDENCE_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Checks and electronic payments (Epayables) to vendors recorded in the City's financial system, by the City's fiscal year (July to June), from FY2017 (July 2016), with the service, department, expense account, fund and payee.",
-          "The Providence Public School District's vendor payments: tuition to charter schools, other districts and private special-education schools, student transportation, food service and custodial contracts.",
-          "Special funds: Community Development Block Grant and other grant programs, the retiree and active employee benefit funds (health plan premiums and fees), the Employees' Retirement Fund's annuity payments and rollovers, and the City's trust and revolving funds.",
-          "Claims and settlements, workers' compensation medical payments, election officials and police and fire details.",
-        ],
-        excludes: [
-          "Wages, salaries and the City's and schools' payroll: the dataset holds payments to vendors.",
-          "Most debt service, which the governmental funds pay outside this register (a few master-lease and debt lines are in it), and the City's monthly pension benefit payroll.",
-          "Fiscal years before FY2017 (the dataset starts in July 2016) and FY2027, still in progress.",
-          "Invoice descriptions, which can name people: they are never read.",
-          "Names of people paid claims, refunds, reimbursements, rollovers or fees: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ri-providence/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: PROVIDENCE_NOTES,
-  };
-  await writeOutputs(PROVIDENCE, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${PROVIDENCE.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  for (const r of reconciliation.filter((c) => c.ratio !== null))
-    console.log(`${r.check} FY${r.fiscalYear}: ${r.ratio} ${r.status}`);
-  printRuleTotals(years);
-}
+const ACFR_PUBLISHER = {
+  city: "City of Providence",
+  office: "Controller's Office, Financial Reports",
+  row: "Total Expenditures",
+};
 
 const CENSUS_BAND = { min: 0.15, max: 0.45 } as const;
 const CENSUS_JUSTIFICATION =
@@ -405,4 +254,82 @@ const PROVIDENCE_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly on the portal; negative lines (credits) are netted. Payee names are cut at 30 characters in the data.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: PROVIDENCE,
+    rules: PROVIDENCE_CATEGORY_RULES,
+    crawlDelayMs: PROVIDENCE.crawlDelayMs,
+    async year(fy, _data, ctx) {
+      const d = await fetchProvidenceYear(ctx, fy);
+      const built = buildYear(d);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          built.portal.cents,
+          `The portal's own total for fiscal_year ${fy}, summed by entry type, payment method and payment status (${built.portal.records.toLocaleString("en-US")} lines, the same count as the service, account and payee query), from its own SoQL sum: ${d.receipts.total}`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${yearDir(fy)}/`, {
+            id: paymentsSourceId(fy),
+            name: "City of Providence, Expenditures",
+            dataset: `City of Providence Expenditures (data.providenceri.gov u4ks-kiwa), fiscal_year ${fy}, summed on the portal by service, department, expense account and payee, by payee, by fiscal period, and by entry type, payment method and status (SoQL queries; the receipts give each URL; the invoice description is never read)`,
+            url: PROVIDENCE.datasetUrl,
+            coversYear: fy,
+            terms: PROVIDENCE.terms,
+          }),
+        ],
+        log: `from ${built.portal.records.toLocaleString("en-US")} lines`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await cacheAcfrReports(ctx, PROVIDENCE_ACFR, PROVIDENCE.rawDir, ACFR_PUBLISHER);
+      const checks = cityRatioChecks(PROVIDENCE.placeId, years, {
+        census: { ...CENSUS_BAND, maxDrift: 0.1, explanation: CENSUS_JUSTIFICATION },
+        acfr: {
+          totals: acfrReportTotals(PROVIDENCE_ACFR),
+          band: { ...ACFR_BAND, maxDrift: 0.1, explanation: ACFR_JUSTIFICATION },
+        },
+      });
+      for (const r of checks.filter((c) => c.ratio !== null))
+        console.log(`${r.check} FY${r.fiscalYear}: ${r.ratio} ${r.status}`);
+      return {
+        sources: acfrReportSources(
+          ctx.manifest,
+          PROVIDENCE_ACFR,
+          PROVIDENCE.rawDir,
+          ACFR_PUBLISHER,
+        ),
+        checks,
+      };
+    },
+    describe: () => ({
+      basis: `The City of Providence Expenditures dataset on Providence Open Data (u4ks-kiwa), every line of fiscal years FY${PROVIDENCE.firstYear}-FY${PROVIDENCE.lastYear}, summed on the portal.`,
+      coverage: {
+        missingYears: PROVIDENCE_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Checks and electronic payments (Epayables) to vendors recorded in the City's financial system, by the City's fiscal year (July to June), from FY2017 (July 2016), with the service, department, expense account, fund and payee.",
+            "The Providence Public School District's vendor payments: tuition to charter schools, other districts and private special-education schools, student transportation, food service and custodial contracts.",
+            "Special funds: Community Development Block Grant and other grant programs, the retiree and active employee benefit funds (health plan premiums and fees), the Employees' Retirement Fund's annuity payments and rollovers, and the City's trust and revolving funds.",
+            "Claims and settlements, workers' compensation medical payments, election officials and police and fire details.",
+          ],
+          excludes: [
+            "Wages, salaries and the City's and schools' payroll: the dataset holds payments to vendors.",
+            "Most debt service, which the governmental funds pay outside this register (a few master-lease and debt lines are in it), and the City's monthly pension benefit payroll.",
+            "Fiscal years before FY2017 (the dataset starts in July 2016) and FY2027, still in progress.",
+            "Invoice descriptions, which can name people: they are never read.",
+            "Names of people paid claims, refunds, reimbursements, rollovers or fees: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ri-providence/run.ts.`,
+        },
+      },
+      notes: PROVIDENCE_NOTES,
+    }),
+  });

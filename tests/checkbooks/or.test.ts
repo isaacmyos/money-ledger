@@ -13,7 +13,7 @@ import { OR_CATEGORY_RULES, orCodedRow } from "../../pipeline/checkbooks/or/cate
 import { OR_ACFR, OR_ACFR_EXPENSES } from "../../pipeline/checkbooks/or/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { firstOf, itemAt } from "../../shared/must.ts";
+import { firstOf, itemAt, must, recordEntry } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
 
@@ -49,8 +49,8 @@ describe("Oregon", () => {
     for (const r of [...of("census_ratio"), ...of("state_ledger_ratio")])
       expect(r.status).toBe("explained");
     for (const r of of("census_ratio")) {
-      expect(r.ratio!).toBeGreaterThanOrEqual(or.coverage.censusRatioBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(or.coverage.censusRatioBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(or.coverage.censusRatioBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(or.coverage.censusRatioBand.max);
     }
   });
 
@@ -78,20 +78,32 @@ describe("Oregon", () => {
     "reads the ACFR's ten-year expenses from the cached PDF",
     () => {
       const [first, last] = OR_ACFR.pdfPages.split("–");
-      const text = execFileSync("pdftotext", ["-f", first!, "-l", last!, "-layout", pdf, "-"], {
-        encoding: "utf8",
-      });
+      const text = execFileSync(
+        "pdftotext",
+        ["-f", must(first, "first"), "-l", must(last, "last"), "-layout", pdf, "-"],
+        {
+          encoding: "utf8",
+        },
+      );
       const numbers = (line: string) =>
         [...line.matchAll(/\d{1,3}(?:,\d{3})+/g)].map((m) => Number(m[0].replace(/,/g, "")));
       const lines = text.split("\n");
       // FY2025-FY2022 on the "Total primary government expenses" line; FY2021-FY2016 on the
       // facing page's line that follows "Total business-type activities expenses" there.
-      const recent = numbers(lines.find((l) => l.includes("Total primary government expenses"))!);
+      const recent = numbers(
+        must(
+          lines.find((l) => l.includes("Total primary government expenses")),
+          "lines.find(…)",
+        ),
+      );
       const page2 = itemAt(text.split("\f"), 1).split("\n");
-      const older = page2
-        .map(numbers)
-        .filter((n) => n.length === 6)
-        .find((n) => firstOf(n) > 40_000_000)!;
+      const older = must(
+        page2
+          .map(numbers)
+          .filter((n) => n.length === 6)
+          .find((n) => firstOf(n) > 40_000_000),
+        "page2 .map(numbers) .filter((n) => n.length === 6) .find(…)",
+      );
       const found = [...recent, ...older];
       expect(found).toEqual(
         [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016].map(
@@ -132,7 +144,7 @@ describe("Oregon", () => {
               : null;
           if (!column) continue;
           for await (const r of csvFileRecords(join(dir, f)))
-            if ((r[column] ?? "").trim() !== "") total += cents(r[column]!);
+            if ((r[column] ?? "").trim() !== "") total += cents(recordEntry(r, column));
         }
         expect(Math.round(total / 100)).toBe(y.total);
       }

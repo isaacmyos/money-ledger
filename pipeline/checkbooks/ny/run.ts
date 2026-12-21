@@ -3,19 +3,11 @@
 // (the first year published) to the latest complete fiscal year, checks each year's total against
 // the Comptroller's own search total, compares totals with Census and the State's ACFRs, and writes
 // data/checkbooks/36.json.
-import type { Source } from "../../../schema/types.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
 import { assembleYear } from "../lib/assemble.ts";
-import { checkRules, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { checkUnmapped } from "../lib/category-map.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { ratioChecks, yearChecks } from "../lib/reconcile.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { NY_CATEGORY_RULES, nyCategories } from "./categories.ts";
 import { NY, nyAcfrUrl, nyAgencyName, nyPrivacy } from "./config.ts";
@@ -31,9 +23,10 @@ import {
   readSummary,
   type NyYearData,
 } from "./fetch.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { stateRatioChecks } from "../lib/city-ratios.ts";
+import { entryOf } from "../../../shared/must.ts";
 
 const sourceId = (fy: number) => `ny-open-book-payments-fy${fy}`;
 const acfrSourceId = (fy: number) => `ny-osc-acfr-fy${fy}`;
@@ -43,18 +36,7 @@ function buildYear(d: NyYearData, summaryCents: number) {
   if (d.totalCents !== summaryCents)
     console.log(`FY${fy}: export ${d.totalCents} cents, search total ${summaryCents} cents`);
   const categories = nyCategories(d);
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * d.totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / d.totalCents).toFixed(4)} of dollars are in unmapped purposes: ${categories
-        .filter((c) => c.rule === UNMAPPED_RULE)
-        .sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents))
-        .slice(0, 10)
-        .map((c) => `${c.name} ${c.cents}`)
-        .join(", ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, d.totalCents, (c) => c.name);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.name, cents: p.cents, stateType: p.kind })),
@@ -100,121 +82,6 @@ function buildYear(d: NyYearData, summaryCents: number) {
   return { year, redaction };
 }
 
-async function main(): Promise<void> {
-  checkRules(NY_CATEGORY_RULES);
-  const options = runOptions(NY);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  const acfr = new Map<number, { amount: number; sourceId: string }>();
-
-  for (let fy = NY.firstYear; fy <= NY.lastYear; fy++) {
-    await fetchNyYear(options, fy);
-    await fetchNyAcfr(options, fy);
-  }
-  for (let fy = NY.firstYear; fy <= NY.lastYear; fy++) {
-    const data = await readNyYear(REPO_ROOT, fy);
-    const summary = readSummary(REPO_ROOT, fy);
-    const { year, redaction } = buildYear(data, summary.cents);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(
-      ...yearChecks(
-        year,
-        sourceId(fy),
-        summary.cents,
-        `The Comptroller's State Payments search, summary by agency, for payment dates ${fy - 1}-04-01 to ${fy}-03-31: "Total Amount" over ${summary.agencies} agency rows (${nySummaryUrl(fy)}, POST).`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${NY.rawDir}/fy${fy}.txt.zip`, {
-        id: sourceId(fy),
-        name: "New York State Office of the State Comptroller, Open Book New York State Payments",
-        dataset: `State Payments, entire fiscal year ${fy} export ("${nyExportFileName(fy)}", tab-delimited, ${data.payments.toLocaleString("en-US")} payments), summed as each figure's receipt says; the year's total checked against the State Payments search total`,
-        url: NY.checkbookUrl,
-        coversYear: fy,
-        terms:
-          "Public information published by the Office of the State Comptroller (Open Book New York)",
-      }),
-    );
-    const millions = acfrGovernmentalExpenditures(REPO_ROOT, fy);
-    acfr.set(fy, { amount: millions * 1_000_000, sourceId: acfrSourceId(fy) });
-    sources.push(
-      sourceFromManifest(options.manifest, nyAcfrPath(fy), {
-        id: acfrSourceId(fy),
-        name: `New York State Office of the State Comptroller, Annual Comprehensive Financial Report ${fy}`,
-        dataset: `Statement of Revenues, Expenditures and Changes in Fund Balances, Governmental Funds, year ended March 31, ${fy}: Total expenditures, Total column ($${millions.toLocaleString("en-US")} million)`,
-        url: nyAcfrUrl(fy),
-        coversYear: fy,
-        terms: "Public information published by the Office of the State Comptroller",
-      }),
-    );
-    console.log(
-      `FY${fy}: $${year.total.toLocaleString("en-US")} (ACFR $${millions.toLocaleString("en-US")}M)`,
-    );
-  }
-
-  const benefits = (fy: number) => {
-    const y = years.find((x) => x.fiscalYear === fy);
-    const cats = y && Array.isArray(y.byCategory) ? y.byCategory : [];
-    const dollars = cats
-      .flatMap((c) => c.stateCategories)
-      .filter((s) => s.rule === "ny-grants-unemployment-benefits")
-      .reduce((sum, s) => sum + s.amount, 0);
-    return `$${(dollars / 1e9).toFixed(1)} billion`;
-  };
-  const uiSurge = `the unemployment benefit run paid by the Labor Department rose from ${benefits(2020)} in fiscal 2020 to ${benefits(2021)} in fiscal 2021 (April 2020 to March 2021) and ${benefits(2022)} in fiscal 2022`;
-  const outsideMedicaidPayroll =
-    "Open Book's State Payments leave out payments made through other systems: state employee payroll and Medicaid payments to providers through eMedNY, and payments to people protected by statute";
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, NY.fips), {
-      low: NY_CENSUS_BAND.min,
-      high: NY_CENSUS_BAND.max,
-      maxDrift: 0.12,
-      explanation: `Expected gap: ${outsideMedicaidPayroll}. Census general expenditure counts both. The checkbook in turn includes tax refunds, unemployment benefits, employee and retiree health insurance, debt principal and money moved to state accounts and public authorities, which Census general expenditure leaves out or counts elsewhere.`,
-      explainedYears: {
-        2021: `In this checkbook ${uiSurge}. Census counts unemployment benefits as insurance trust expenditure, outside general expenditure, so the ratio rose for that year. The usual gap: ${outsideMedicaidPayroll}.`,
-      },
-    }),
-    ...ratioChecks("state_ledger_ratio", years, acfr, {
-      low: 0.5,
-      high: 0.85,
-      maxDrift: 0.15,
-      explanation: `Expected gap: the ACFR's governmental funds expenditures count payroll, fringe benefits and Medicaid on an accrual basis; ${outsideMedicaidPayroll}. The checkbook includes payments from funds outside the governmental funds (unemployment benefits, the health insurance fund) and tax refunds, which the ACFR nets against revenue.`,
-      explainedYears: {
-        2021: `In this checkbook ${uiSurge}. Unemployment benefits are paid from the Unemployment Insurance enterprise fund, outside the ACFR's governmental funds, so the ratio rose for that year.`,
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: NY.fips,
-    state: NY.postal,
-    name: NY.name,
-    fiscalYearStartMonth: NY.fiscalYearStartMonth,
-    basis: `Every payment in Open Book New York's State Payments "Entire Fiscal Year" exports (Office of the State Comptroller), FY${NY.firstYear}-FY${NY.lastYear}, summed by fiscal year; each year's total checked against the Comptroller's State Payments search.`,
-    coverage: {
-      firstYear: NY.firstYear,
-      lastYear: NY.lastYear,
-      latestCompleteYear: NY.lastYear,
-      missingYears: [],
-      scope: NY_SCOPE,
-      censusRatioBand: NY_CENSUS_BAND,
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: NY_NOTES,
-  };
-  await writeOutputs(NY, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${NY.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
 /** The checkbook-to-Census ratio declared in the file and used for the census_ratio checks. */
 export const NY_CENSUS_BAND = {
   min: 0.585,
@@ -251,4 +118,109 @@ export const NY_NOTES = [
   "Negative amounts (about 9,000 a year, under 0.1% of dollars) are corrections recorded by the Comptroller and are kept, as the Comptroller's own totals keep them. The export has no canceled or voided payments.",
 ];
 
-await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: NY,
+    rules: NY_CATEGORY_RULES,
+    async read(ctx) {
+      for (const fy of yearRange(NY.firstYear, NY.lastYear)) {
+        await fetchNyYear(ctx, fy);
+        await fetchNyAcfr(ctx, fy);
+      }
+      /** Each year's ACFR governmental funds expenditures, in millions. */
+      return new Map(
+        yearRange(NY.firstYear, NY.lastYear).map((fy) => [
+          fy,
+          acfrGovernmentalExpenditures(REPO_ROOT, fy),
+        ]),
+      );
+    },
+    async year(fy, acfr, ctx) {
+      const data = await readNyYear(REPO_ROOT, fy);
+      const summary = readSummary(REPO_ROOT, fy);
+      const { year, redaction } = buildYear(data, summary.cents);
+      const millions = entryOf(acfr, fy);
+      return {
+        year,
+        redaction,
+        checks: yearChecks(
+          year,
+          sourceId(fy),
+          summary.cents,
+          `The Comptroller's State Payments search, summary by agency, for payment dates ${fy - 1}-04-01 to ${fy}-03-31: "Total Amount" over ${summary.agencies} agency rows (${nySummaryUrl(fy)}, POST).`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${NY.rawDir}/fy${fy}.txt.zip`, {
+            id: sourceId(fy),
+            name: "New York State Office of the State Comptroller, Open Book New York State Payments",
+            dataset: `State Payments, entire fiscal year ${fy} export ("${nyExportFileName(fy)}", tab-delimited, ${data.payments.toLocaleString("en-US")} payments), summed as each figure's receipt says; the year's total checked against the State Payments search total`,
+            url: NY.checkbookUrl,
+            coversYear: fy,
+            terms:
+              "Public information published by the Office of the State Comptroller (Open Book New York)",
+          }),
+          sourceFromManifest(ctx.manifest, nyAcfrPath(fy), {
+            id: acfrSourceId(fy),
+            name: `New York State Office of the State Comptroller, Annual Comprehensive Financial Report ${fy}`,
+            dataset: `Statement of Revenues, Expenditures and Changes in Fund Balances, Governmental Funds, year ended March 31, ${fy}: Total expenditures, Total column ($${millions.toLocaleString("en-US")} million)`,
+            url: nyAcfrUrl(fy),
+            coversYear: fy,
+            terms: "Public information published by the Office of the State Comptroller",
+          }),
+        ],
+        log: `(ACFR $${millions.toLocaleString("en-US")}M)`,
+      };
+    },
+    compare(years, acfr) {
+      const benefits = (fy: number) => {
+        const y = years.find((x) => x.fiscalYear === fy);
+        const cats = y && Array.isArray(y.byCategory) ? y.byCategory : [];
+        const dollars = cats
+          .flatMap((c) => c.stateCategories)
+          .filter((s) => s.rule === "ny-grants-unemployment-benefits")
+          .reduce((sum, s) => sum + s.amount, 0);
+        return `$${(dollars / 1e9).toFixed(1)} billion`;
+      };
+      const uiSurge = `the unemployment benefit run paid by the Labor Department rose from ${benefits(2020)} in fiscal 2020 to ${benefits(2021)} in fiscal 2021 (April 2020 to March 2021) and ${benefits(2022)} in fiscal 2022`;
+      const outsideMedicaidPayroll =
+        "Open Book's State Payments leave out payments made through other systems: state employee payroll and Medicaid payments to providers through eMedNY, and payments to people protected by statute";
+      return {
+        checks: stateRatioChecks(NY.fips, years, {
+          census: {
+            low: NY_CENSUS_BAND.min,
+            high: NY_CENSUS_BAND.max,
+            maxDrift: 0.12,
+            explanation: `Expected gap: ${outsideMedicaidPayroll}. Census general expenditure counts both. The checkbook in turn includes tax refunds, unemployment benefits, employee and retiree health insurance, debt principal and money moved to state accounts and public authorities, which Census general expenditure leaves out or counts elsewhere.`,
+            explainedYears: {
+              2021: `In this checkbook ${uiSurge}. Census counts unemployment benefits as insurance trust expenditure, outside general expenditure, so the ratio rose for that year. The usual gap: ${outsideMedicaidPayroll}.`,
+            },
+          },
+          ledger: {
+            totals: new Map(
+              [...acfr].map(([fy, millions]) => [
+                fy,
+                { amount: millions * 1_000_000, sourceId: acfrSourceId(fy) },
+              ]),
+            ),
+            band: {
+              low: 0.5,
+              high: 0.85,
+              maxDrift: 0.15,
+              explanation: `Expected gap: the ACFR's governmental funds expenditures count payroll, fringe benefits and Medicaid on an accrual basis; ${outsideMedicaidPayroll}. The checkbook includes payments from funds outside the governmental funds (unemployment benefits, the health insurance fund) and tax refunds, which the ACFR nets against revenue.`,
+              explainedYears: {
+                2021: `In this checkbook ${uiSurge}. Unemployment benefits are paid from the Unemployment Insurance enterprise fund, outside the ACFR's governmental funds, so the ratio rose for that year.`,
+              },
+            },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `Every payment in Open Book New York's State Payments "Entire Fiscal Year" exports (Office of the State Comptroller), FY${NY.firstYear}-FY${NY.lastYear}, summed by fiscal year; each year's total checked against the Comptroller's State Payments search.`,
+      coverage: {
+        scope: NY_SCOPE,
+        censusRatioBand: NY_CENSUS_BAND,
+      },
+      notes: NY_NOTES,
+    }),
+  });

@@ -12,7 +12,7 @@ import { MO_CATEGORY_RULES, moPayeeType } from "../../pipeline/checkbooks/mo/cat
 import { MO_ACFR, MO_ACFR_EXPENSES } from "../../pipeline/checkbooks/mo/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, firstOf } from "../../shared/must.ts";
+import { capture, firstOf, must } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
 
@@ -59,7 +59,10 @@ describe("Missouri", () => {
       expect(y.payees.notItemized.labels).toContain("RECIPIENTS OF MEDICAL ASST");
       expect(y.payees.notItemized.labels).toContain("PROCUREMENT CARD PAYMENT");
       expect(y.payees.individuals.amount).toBeGreaterThan(0);
-      const log = mo.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const log = must(
+        mo.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "mo.redactionLog.years.find(…)",
+      );
       const reasons = log.byReason.map((r) => r.reason);
       expect(reasons).toContain("state_redacted");
       expect(reasons).toContain("person_like_name");
@@ -80,20 +83,34 @@ describe("Missouri", () => {
     "reads the ACFR's ten-year governmental expenses from the cached PDF",
     () => {
       const [first, last] = MO_ACFR.pdfPages.split("-");
-      const text = execFileSync("pdftotext", ["-f", first!, "-l", last!, "-layout", pdf, "-"], {
-        encoding: "utf8",
-      });
+      const text = execFileSync(
+        "pdftotext",
+        ["-f", must(first, "first"), "-l", must(last, "last"), "-layout", pdf, "-"],
+        {
+          encoding: "utf8",
+        },
+      );
       const numbers = (line: string) =>
         [...line.matchAll(/\d{1,3}(?:,\d{3})+/g)].map((m) => Number(m[0].replace(/,/g, "")));
       const [page1, page2] = text.split("\f");
       // FY2025-FY2022: the first "Total Expenses" line (governmental activities); FY2021-FY2016:
       // the facing page's first six-column line above $20 billion, the same row.
-      const recent = numbers(page1!.split("\n").find((l) => l.includes("Total Expenses"))!);
-      const older = page2!
-        .split("\n")
-        .map(numbers)
-        .filter((n) => n.length === 6)
-        .find((n) => firstOf(n) > 20_000_000)!;
+      const recent = numbers(
+        must(
+          must(page1, "page1")
+            .split("\n")
+            .find((l) => l.includes("Total Expenses")),
+          "must(page1, 'page1').split('\n').find(…)",
+        ),
+      );
+      const older = must(
+        must(page2, "page2")
+          .split("\n")
+          .map(numbers)
+          .filter((n) => n.length === 6)
+          .find((n) => firstOf(n) > 20_000_000),
+        "the figures line of page 2",
+      );
       expect([...recent, ...older]).toEqual(
         [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016].map(
           (fy) => MO_ACFR_EXPENSES[fy],
@@ -136,7 +153,7 @@ describe("Missouri", () => {
         for await (const chunk of createReadStream(join(ROOT, rel))) {
           hash.update(chunk as Buffer);
           const parts = (rest + (chunk as Buffer).toString("utf8")).split("\r\n");
-          rest = parts.pop()!;
+          rest = must(parts.pop(), "parts.pop(…)");
           parts.forEach(take);
         }
         take(rest);

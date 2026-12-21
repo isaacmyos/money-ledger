@@ -2,21 +2,12 @@
 // Reads YourMoney Agency Expenditures (data.nj.gov apet-rp2i) for FY2003 to the latest complete
 // fiscal year, summed on the server, compares it with Census and the State's FY2025 ACFR, and
 // writes data/checkbooks/34.json.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, checkUnmapped, mapCategory } from "../lib/category-map.ts";
-import { GrantPayees } from "../lib/grant-rows.ts";
-import { censusStateSpending } from "../lib/census.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { checkUnmapped, mapCategory } from "../lib/category-map.ts";
+import { splitGrantRows } from "../lib/grant-rows.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { sourceTotalCheck, type RatioBand, internalChecks, ratioChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { yearChecks, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile } from "../../lib/fetch/index.ts";
 import { NJ_CATEGORY_RULES, njCodedRow } from "./categories.ts";
@@ -38,9 +29,9 @@ import {
   type NjLedgerRow,
   type NjYearData,
 } from "./fetch.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { stateRatioChecks } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "nj-acfr-fy2025";
 
@@ -117,16 +108,15 @@ function buildYear(d: NjYearData, grantRows: readonly NjGrantPayeeRow[]) {
   if (d.total.throughDate !== expectedThrough)
     throw new Error(`FY${fy}: data runs through ${d.total.throughDate}, not ${expectedThrough}`);
 
-  // The grant rows by agency and payee (data/checkbooks/grants/); the categories still sum by code.
   const rows = ledgerCategories(d);
-  const grantKeys = new Set(
-    rows.filter((r) => r.row.category === "grants_to_organizations").map((r) => r.key),
-  );
-  const grants = new GrantPayees();
-  for (const g of grantRows)
-    if (grantKeys.has(keyOf(g))) grants.add(keyOf(g), g.agency, g.payee, g.cents);
-  const categories: CategoryInput[] = grants.split(rows);
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  // The grant rows by agency and payee (data/checkbooks/grants/); the categories still sum by code.
+  const categories: CategoryInput[] = splitGrantRows(rows, grantRows, (g) => ({
+    key: keyOf(g),
+    agency: g.agency,
+    payee: g.payee,
+    cents: g.cents,
+  }));
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.payee, cents: p.cents })),
@@ -172,100 +162,78 @@ function buildYear(d: NjYearData, grantRows: readonly NjGrantPayeeRow[]) {
   return { year, redaction };
 }
 
-async function main(): Promise<void> {
-  checkRules(NJ_CATEGORY_RULES);
-  const options = runOptions(NJ);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = NJ.firstYear; fy <= NJ.lastYear; fy++) {
-    const data = await fetchNjYear(options, fy);
-    const grantRows = await fetchNjGrantPayees(options, fy, grantDescs(data));
-    const { year, redaction } = buildYear(data, grantRows);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    reconciliation.push(sourceTotalCheck(year, centsToDollars(data.total.cents), sourceId(fy)));
-    sources.push(
-      sourceFromManifest(options.manifest, `${njYearDir(fy)}/`, {
-        id: sourceId(fy),
-        name: "New Jersey Office of Management and Budget, YourMoney Agency Expenditures",
-        dataset: `YourMoney Agency Expenditures (data.nj.gov ${NJ.dataset}), budget fiscal year ${fy} as of June 30, ${fy}: EXPENDED_AMT summed by the SoQL queries in each figure's receipt (obligations left out)`,
-        url: NJ.datasetUrl,
-        coversYear: fy,
-        terms:
-          "Open data published by the State of New Jersey on data.nj.gov; no license stated on the dataset, reused as a public record with attribution",
-      }),
-    );
-    console.log(`FY${fy}: $${year.total.toLocaleString("en-US")}`);
-  }
-
-  await cacheFile(options, NJ_ACFR.url, NJ_ACFR.path, "ACFR FY2025");
-  sources.push(
-    sourceFromManifest(options.manifest, NJ_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "New Jersey Office of Management and Budget, Annual Comprehensive Financial Report FY2025",
-      dataset: `Statistical section, "Changes in Net Position (Continued)" (printed pages 378-379, PDF pages ${NJ_ACFR.pdfPages.join("-")}), row "Total Primary Government: Expenses", FY2016-FY2025, in millions`,
-      url: NJ_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the State of New Jersey",
-    }),
-  );
-
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, NJ.fips), NJ_CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(NJ_ACFR_EXPENSES_MILLIONS).map(([fy, millions]) => [
-          Number(fy),
-          { amount: Math.round(millions * 10) * 100_000, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      NJ_ACFR_BAND,
-    ),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: NJ.fips,
-    state: NJ.postal,
-    name: NJ.name,
-    fiscalYearStartMonth: NJ.fiscalYearStartMonth,
-    basis: `Amounts expended in New Jersey's YourMoney Agency Expenditures (data.nj.gov ${NJ.dataset}), summed by budget fiscal year as of June 30: each payee's year-to-date total by agency, division, program, funding source and expenditure object; obligations left out.`,
-    coverage: {
-      firstYear: NJ.firstYear,
-      lastYear: NJ.lastYear,
-      latestCompleteYear: NJ.lastYear,
-      missingYears: [],
-      scope: NJ_COVERAGE_SCOPE,
-      censusRatioBand: {
-        min: NJ_CENSUS_BAND.low,
-        max: NJ_CENSUS_BAND.high,
-        justification:
-          "This checkbook holds nearly all of the state's own spending, including payroll, as Census does. It also holds the state's pension contributions, debt principal, unemployment, disability and family leave benefits paid from trust funds, lottery prizes and money moved between state funds, which Census general expenditure leaves out, and it leaves out what the state colleges and universities and the independent authorities spend from their own accounts. Observed FY2012-FY2024: 0.94-1.17, except FY2021 at 1.51, when pandemic unemployment benefits ($21.4 billion, against $1.9 billion in FY2019) sat outside Census general expenditure; that year is outside this band and listed as an exception. This is the band set in pipeline/checkbooks/nj/run.ts.",
-        exceptions: [
-          {
-            fiscalYear: 2021,
-            ratio: 1.51,
-            reason:
-              "Unemployment insurance benefits paid from the state's trust fund were $21.4 billion in FY2021 (against $1.9 billion in FY2019) with the federal pandemic programs; Census general expenditure leaves unemployment benefits out.",
-          },
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: NJ,
+    rules: NJ_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const data = await fetchNjYear(ctx, fy);
+      const grantRows = await fetchNjGrantPayees(ctx, fy, grantDescs(data));
+      const { year, redaction } = buildYear(data, grantRows);
+      return {
+        year,
+        redaction,
+        checks: yearChecks(year, sourceId(fy), data.total.cents),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${njYearDir(fy)}/`, {
+            id: sourceId(fy),
+            name: "New Jersey Office of Management and Budget, YourMoney Agency Expenditures",
+            dataset: `YourMoney Agency Expenditures (data.nj.gov ${NJ.dataset}), budget fiscal year ${fy} as of June 30, ${fy}: EXPENDED_AMT summed by the SoQL queries in each figure's receipt (obligations left out)`,
+            url: NJ.datasetUrl,
+            coversYear: fy,
+            terms:
+              "Open data published by the State of New Jersey on data.nj.gov; no license stated on the dataset, reused as a public record with attribution",
+          }),
         ],
-      },
+      };
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: NJ_NOTES,
-  };
-  await writeOutputs(NJ, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${NJ.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-await main();
+    async compare(years, _data, ctx) {
+      await cacheFile(ctx, NJ_ACFR.url, NJ_ACFR.path, "ACFR FY2025");
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, NJ_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "New Jersey Office of Management and Budget, Annual Comprehensive Financial Report FY2025",
+            dataset: `Statistical section, "Changes in Net Position (Continued)" (printed pages 378-379, PDF pages ${NJ_ACFR.pdfPages.join("-")}), row "Total Primary Government: Expenses", FY2016-FY2025, in millions`,
+            url: NJ_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record of the State of New Jersey",
+          }),
+        ],
+        checks: stateRatioChecks(NJ.fips, years, {
+          census: NJ_CENSUS_BAND,
+          ledger: {
+            // Printed in millions with one decimal.
+            totals: new Map(
+              Object.entries(NJ_ACFR_EXPENSES_MILLIONS).map(([fy, millions]) => [
+                Number(fy),
+                { amount: Math.round(millions * 10) * 100_000, sourceId: ACFR_SOURCE },
+              ]),
+            ),
+            band: NJ_ACFR_BAND,
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `Amounts expended in New Jersey's YourMoney Agency Expenditures (data.nj.gov ${NJ.dataset}), summed by budget fiscal year as of June 30: each payee's year-to-date total by agency, division, program, funding source and expenditure object; obligations left out.`,
+      coverage: {
+        scope: NJ_COVERAGE_SCOPE,
+        censusRatioBand: {
+          min: NJ_CENSUS_BAND.low,
+          max: NJ_CENSUS_BAND.high,
+          justification:
+            "This checkbook holds nearly all of the state's own spending, including payroll, as Census does. It also holds the state's pension contributions, debt principal, unemployment, disability and family leave benefits paid from trust funds, lottery prizes and money moved between state funds, which Census general expenditure leaves out, and it leaves out what the state colleges and universities and the independent authorities spend from their own accounts. Observed FY2012-FY2024: 0.94-1.17, except FY2021 at 1.51, when pandemic unemployment benefits ($21.4 billion, against $1.9 billion in FY2019) sat outside Census general expenditure; that year is outside this band and listed as an exception. This is the band set in pipeline/checkbooks/nj/run.ts.",
+          exceptions: [
+            {
+              fiscalYear: 2021,
+              ratio: 1.51,
+              reason:
+                "Unemployment insurance benefits paid from the state's trust fund were $21.4 billion in FY2021 (against $1.9 billion in FY2019) with the federal pandemic programs; Census general expenditure leaves unemployment benefits out.",
+            },
+          ],
+        },
+      },
+      notes: NJ_NOTES,
+    }),
+  });

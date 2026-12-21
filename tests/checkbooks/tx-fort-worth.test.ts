@@ -21,7 +21,6 @@ import { acfrRelPath } from "../../pipeline/checkbooks/tx-fort-worth/fetch.ts";
 import {
   ACFR_TOTALS_THOUSANDS,
   amountCents,
-  dateInWords,
   fiscalYearOf,
   fundName,
   printedCheck,
@@ -32,7 +31,10 @@ import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, firstOf, lastOf } from "../../shared/must.ts";
+import { capture, firstOf, lastOf, must, recordEntry } from "../../shared/must.ts";
+import { dateInWords } from "../../shared/months.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -93,7 +95,7 @@ describe("Fort Worth", () => {
     expect(ftw.coverage.sourceTotal?.kind).toBe("none");
     expect(ftw.reconciliation.filter((r) => r.check === "source_total")).toHaveLength(0);
     for (const y of ftw.years) {
-      const hand = BY_HAND[y.fiscalYear]!;
+      const hand = recordEntry(BY_HAND, y.fiscalYear);
       expect(y.total, `FY${y.fiscalYear}`).toBe(hand.dollars);
       expect(Math.round(hand.cents / 100)).toBe(hand.dollars);
       expect(y.paymentCount).toBe(hand.paid);
@@ -108,14 +110,22 @@ describe("Fort Worth", () => {
   it("checks each workbook against the row count and dates it prints", () => {
     // FY2023 onward print "CHECKBOOK USED FOR WEBSITE", the row count and the date range.
     for (const fy of [2023, 2024, 2025, 2026]) {
-      const note = ftw.years.find((y) => y.fiscalYear === fy)!.notes.join(" ");
-      expect(note).toContain(`prints its row count (${BY_HAND[fy]!.rows.toLocaleString("en-US")})`);
+      const note = must(
+        ftw.years.find((y) => y.fiscalYear === fy),
+        "ftw.years.find(…)",
+      ).notes.join(" ");
+      expect(note).toContain(
+        `prints its row count (${recordEntry(BY_HAND, fy).rows.toLocaleString("en-US")})`,
+      );
       expect(note).toContain(`October 1, ${fy - 1} to September 30, ${fy}`);
     }
     for (const fy of [2021, 2022])
-      expect(ftw.years.find((y) => y.fiscalYear === fy)!.notes.join(" ")).toContain(
-        "prints no row count",
-      );
+      expect(
+        must(
+          ftw.years.find((y) => y.fiscalYear === fy),
+          "ftw.years.find(…)",
+        ).notes.join(" "),
+      ).toContain("prints no row count");
     const sums = (printed: FtwYearSums["printed"], rows: number) =>
       ({ fiscalYear: 2024, printed, rows }) as FtwYearSums;
     expect(() =>
@@ -134,9 +144,9 @@ describe("Fort Worth", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual([2021, 2022, 2023, 2024, 2025]);
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(ACFR_TOTALS_THOUSANDS[r.fiscalYear]! * 1000);
-      expect(r.ratio!).toBeGreaterThan(1.1);
-      expect(r.ratio!).toBeLessThan(1.25);
+      expect(r.theirs).toBe(recordEntry(ACFR_TOTALS_THOUSANDS, r.fiscalYear) * 1000);
+      expect(r.ratio).toBeGreaterThan(1.1);
+      expect(r.ratio).toBeLessThan(1.25);
     }
     expect(ftw.coverage.censusRatioBand).toMatchObject({ min: 0.75, max: 1.2 });
   });
@@ -157,13 +167,21 @@ describe("Fort Worth", () => {
     });
     expect(classifyPayee("Doe, Jane", [], FTW_PRIVACY).bucket).toBe("individual");
     expect(classifyPayee("JOHN Q SMITH", [], FTW_PRIVACY).bucket).toBe("individual");
-    const fy2026 = ftw.redactionLog.years.find((y) => y.fiscalYear === 2026)!;
+    const fy2026 = must(
+      ftw.redactionLog.years.find((y) => y.fiscalYear === 2026),
+      "ftw.redactionLog.years.find(…)",
+    );
     expect(fy2026.byReason.find((r) => r.reason === "state_redacted")).toMatchObject({
       payees: 1,
       amount: 10_266_205,
     });
     for (const y of ftw.redactionLog.years)
-      expect(y.byReason.find((r) => r.reason === "person_like_name")!.payees).toBeGreaterThan(200);
+      expect(
+        must(
+          y.byReason.find((r) => r.reason === "person_like_name"),
+          "y.byReason.find(…)",
+        ).payees,
+      ).toBeGreaterThan(200);
     // Nonprofits named for the county are organizations, not public bodies.
     expect(classifyPayee("UNITED WAY OF TARRANT COUNTY", [], FTW_PRIVACY)).toMatchObject({
       bucket: "candidate",
@@ -201,14 +219,25 @@ describe("Fort Worth", () => {
       coversYear: number;
     }[];
     for (const fy of YEARS) {
-      const s = sources.find((x) => x.id === `fortworth-payment-register-${fy}`)!;
+      const s = must(
+        sources.find((x) => x.id === `fortworth-payment-register-${fy}`),
+        "sources.find(…)",
+      );
       expect(s.url).toBe(fileUrl(fy));
       expect(s.url.startsWith(`${FTW.host}/files/assets/public/`)).toBe(true);
       expect(s.coversYear).toBe(fy);
-      const y = ftw.years.find((x) => x.fiscalYear === fy)!;
+      const y = must(
+        ftw.years.find((x) => x.fiscalYear === fy),
+        "ftw.years.find(…)",
+      );
       expect(y.receipts.total.query).toContain(fileUrl(fy));
     }
-    expect(sources.find((x) => x.id === FTW_ACFR.id)!.url).toBe(FTW_ACFR.url);
+    expect(
+      must(
+        sources.find((x) => x.id === FTW_ACFR.id),
+        "sources.find(…)",
+      ).url,
+    ).toBe(FTW_ACFR.url);
   });
 });
 
@@ -600,13 +629,17 @@ async function* sheetRows(file: string, part: string): AsyncGenerator<string> {
 }
 
 describe.runIf(hasRaw(RAW))("Fort Worth raw files", () => {
-  const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "4827000.json")) as {
-    entries: { path: string; sha256: string }[];
-  };
+  const manifest = readJson(
+    join(ROOT, "data", "raw-manifests", "checkbooks", "4827000.json"),
+    manifestSchema,
+  );
 
   it("match the manifest's sha256", async () => {
     for (const rel of [...YEARS.map(fileRelPath), acfrRelPath]) {
-      const entry = manifest.entries.find((e) => e.path === rel)!;
+      const entry = must(
+        manifest.entries.find((e) => e.path === rel),
+        "manifest.entries.find(…)",
+      );
       expect(entry, rel).toBeDefined();
       expect((await hashFile(join(ROOT, rel))).sha256, rel).toBe(entry.sha256);
     }
@@ -641,7 +674,7 @@ describe.runIf(hasRaw(RAW))("Fort Worth raw files", () => {
         counts.paid += 1;
         counts.cents += Math.round(Number(cells.get("D")) * 100);
       }
-      const hand = BY_HAND[fy]!;
+      const hand = recordEntry(BY_HAND, fy);
       expect(counts).toEqual({
         rows: hand.rows,
         paid: hand.paid,
@@ -668,7 +701,10 @@ describe.runIf(hasRaw(RAW))("Fort Worth raw files", () => {
     const table = text.slice(start, start + 12_000);
     const numbers = (l: string) =>
       [...l.matchAll(/\d{1,3}(?:,\d{3})+/g)].map((m) => Number(m[0].replace(/,/g, "")));
-    const first = table.split("\n").find((l) => l.includes("Total Expenditures"))!;
+    const first = must(
+      table.split("\n").find((l) => l.includes("Total Expenditures")),
+      "table.split('\n').find(…)",
+    );
     const lines = table.split("\n");
     const second = lines
       .slice(lines.findIndex((l) => l.includes("Total Expenditures")) + 1)

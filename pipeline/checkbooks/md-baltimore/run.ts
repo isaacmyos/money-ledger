@@ -25,22 +25,16 @@
 // - 27 groups of rows repeat the same check, invoice, amount, cost center and spend category; each
 //   was loaded from a different daily file, and invoice numbers that a spreadsheet shortened
 //   ("2.022E+11") make some look alike. They are kept, as the table's own sums keep them.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
-import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { BAL_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -60,16 +54,14 @@ import {
   fetchAcfr,
   fetchCsv,
   fetchYearTotal,
-  saveManifest,
   totalRelPath,
   type TableTotal,
 } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
 import { capture, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { dateInWords } from "../../../shared/months.ts";
 
 export const paymentsSourceId = (fy: number) => `baltimore-open-checkbook-${fy}`;
 export const totalSourceId = (fy: number) => `baltimore-open-checkbook-total-${fy}`;
@@ -264,24 +256,6 @@ interface Built {
   redaction: ReturnType<typeof assembleYear>["redaction"];
 }
 
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-/** "August 10, 2022" for "2022-08-10". */
-export const dateInWords = (d: string) =>
-  `${MONTH_NAMES[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}`;
-
 /** Notes for single years. */
 const YEAR_NOTES: Readonly<Record<number, string>> = {
   2023: `The table starts with payments of ${BAL_FIRST_PAYMENT.words}, after the City moved its finances to Workday; payments of ${BAL_FIRST_PAYMENT.missing} are not published, so FY2023 holds about ten and a half months and is lower than the years after it.`,
@@ -318,7 +292,7 @@ export function buildYear(y: BalYearSums, total: TableTotal): Built {
       agency: r.agency || NO_AGENCY,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, y.cents, MAX_UNMAPPED_SHARE, (c) => `${c.code}/${c.name}`);
+  checkUnmapped(`FY${fy}`, categories, y.cents, (c) => `${c.code}/${c.name}`);
 
   const payees = buildPayees(
     [...y.payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -380,149 +354,6 @@ export function buildYear(y: BalYearSums, total: TableTotal): Built {
   return { year, redaction };
 }
 
-async function main(): Promise<void> {
-  checkRules(BAL_CATEGORY_RULES);
-  const options = runOptions(BAL);
-  const csvPath = await fetchCsv(options);
-  if (!options.offline) await saveManifest(options.manifest);
-  const sums = await sumTable(csvPath);
-  if (sums.firstDate !== BAL_FIRST_PAYMENT.date)
-    throw new Error(`The table starts on ${sums.firstDate}, not ${BAL_FIRST_PAYMENT.date}`);
-
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = BAL.firstYear; fy <= BAL.lastYear; fy++) {
-    const y = sums.years.get(fy);
-    if (!y) throw new Error(`FY${fy}: no rows`);
-    const total = await fetchYearTotal(options, fy);
-    if (!options.offline) await saveManifest(options.manifest);
-    const built = buildYear(y, total);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const check = sourceTotalCheck(built.year, centsToDollars(total.cents), totalSourceId(fy));
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The feature service's own count and sum of Payment_Amount_split for the payments dated in the year (${total.lines.toLocaleString("en-US")} rows, the same count as the download), by its statistics query.`,
-    });
-    sources.push(
-      sourceFromManifest(options.manifest, csvRelPath, {
-        id: paymentsSourceId(fy),
-        name: "City of Baltimore, Open Checkbook",
-        dataset: `Open Baltimore, "Open Checkbook FY2022 Through Present" (ArcGIS item ${BAL.item}, table OpenCheckbookFY2022_Through_Present/FeatureServer/0), CSV download of every row, rows with Payment_Date in FY${fy} (July 1, ${fy - 1} to June 30, ${fy}) summed; item page ${itemPage}`,
-        url: csvUrl,
-        coversYear: fy,
-        terms: BAL.terms,
-      }),
-      sourceFromManifest(options.manifest, totalRelPath(fy), {
-        id: totalSourceId(fy),
-        name: "City of Baltimore, Open Checkbook",
-        dataset: `Open Baltimore, "Open Checkbook FY2022 Through Present" (ArcGIS item ${BAL.item}), the feature service's own count and sum of Payment_Amount_split for payments dated July 1, ${fy - 1} to June 30, ${fy}, by its statistics query`,
-        url: totalUrl(fy),
-        coversYear: fy,
-        terms: BAL.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${y.lines.toLocaleString("en-US")} rows`,
-    );
-  }
-
-  await fetchAcfr(options);
-  if (!options.offline) await saveManifest(options.manifest);
-  const acfr = acfrTotals(BAL_ACFR.totalExpendituresThousands, BAL_ACFR.id);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath, {
-      id: BAL_ACFR.id,
-      name: "City of Baltimore, Annual Comprehensive Financial Report",
-      dataset: `${BAL_ACFR.title}, ${BAL_ACFR.table}, FY${BAL_ACFR.years[0]}-FY${BAL_ACFR.years[1]}, in thousands: ${Object.entries(
-        BAL_ACFR.totalExpendituresThousands,
-      )
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: BAL_ACFR.url,
-      coversYear: 2025,
-      terms: `Public record (City of Baltimore, Department of Finance, linked from ${BAL_ACFR.pageUrl})`,
-    }),
-  );
-
-  reconciliation.push(
-    ...cityRatioChecks(BAL.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: CENSUS_MAX_DRIFT,
-        explanation: CENSUS_JUSTIFICATION,
-        explainedYears: CENSUS_EXPLAINED,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: ACFR_MAX_DRIFT,
-          explanation: ACFR_JUSTIFICATION,
-          explainedYears: ACFR_EXPLAINED,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: BAL.placeId,
-    state: BAL.state,
-    name: BAL.name,
-    fiscalYearStartMonth: BAL.fiscalYearStartMonth,
-    basis: `Every row of Open Baltimore's "Open Checkbook FY2022 Through Present" table (ArcGIS item ${BAL.item}), as one CSV download, summed by payment date into fiscal years FY${BAL.firstYear}-FY${BAL.lastYear}.`,
-    coverage: {
-      firstYear: BAL.firstYear,
-      lastYear: BAL.lastYear,
-      latestCompleteYear: BAL.lastYear,
-      missingYears: BAL_MISSING_YEARS,
-      scope: {
-        includes: [
-          `Payments the City of Baltimore made to suppliers through its Workday financial system, one row per invoice paid, by payment date and fiscal year (July to June), from ${BAL_FIRST_PAYMENT.words} to June 30, 2026.`,
-          "Payments of every City agency and fund: the General Fund, the water, wastewater and stormwater utilities and their capital project funds, federal, state and American Rescue Plan Act grant funds, and internal service funds (fleet, buildings, risk management).",
-          "Grants and contracts with nonprofits and public bodies that run City-funded programs, housing and community development payments, and payments to Baltimore City Public Schools recorded in the checkbook.",
-          "Money that passes through the City's books: the State's share of property taxes, hotel tax and district surcharges collected for others, and amounts withheld from employees' pay and passed on to the Fire and Police Employees' Retirement System, unions and insurers.",
-        ],
-        excludes: [
-          "Payroll: salaries and wages of City employees are not in the table, which holds supplier payments only.",
-          `Payments of July 1, 2021 to ${BAL_FIRST_PAYMENT.missing.replace("July 1 to ", "")}: the table starts on ${BAL_FIRST_PAYMENT.words}, so FY2022 is missing and FY2023 lacks its first forty days.`,
-          "FY2020 and FY2021, which Open Baltimore publishes as general-ledger expense entries of the former financial system rather than payments, and fiscal years before FY2020, for which no checkbook is published.",
-          "FY2027 (July 2026 onward), which is still in progress.",
-          "Names of people paid by the City (jurors, claimants, contractors who are people, recipients of assistance): they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/md-baltimore/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "Baltimore's fiscal year runs from July 1 to June 30 and is named for the year it ends. The table has no fiscal year column: each payment is placed in the fiscal year of its payment date.",
-      `The table is the City's Open Checkbook from its Workday financial system, updated daily; the copy used was downloaded on December 14, 2026 (exported by the portal on December 13, 2026). Payments dated after June 30, 2026 (${sums.laterLines.toLocaleString("en-US")} rows, ${dollars(sums.laterCents)}) belong to FY2027, which is in progress, and are not used.`,
-      "Each row is one supplier invoice paid. The amount summed is Payment_Amount_split, the invoice's part of the payment; Payment_Amount repeats the whole check on each of its rows and is not summed.",
-      "Payroll is not in the table, and the City's contributions for pensions and health benefits are mostly paid with payroll; the checkbook is about a third of Census general expenditure and about half of the governmental funds' expenditures in the City's ACFR.",
-      "Some codes record money passing through the City's books rather than purchases: the State's share of property taxes, sent to the Comptroller of the Treasury ($41-61 million a year), hotel tax and special benefit district surcharges collected for others, and amounts withheld from pay and passed on (the largest, employee contributions to the Fire and Police Employees' Retirement System, $24-35 million a year). They are in the totals; the categories say what they are.",
-      "Payments to sub-contractors by the Health Department, the Office of Homeless Services, the American Rescue Plan Act office and other program offices pay the nonprofits and public bodies that run their programs, so they are counted as grants by payee, as the City's grant codes are; other agencies' sub-contractors (traffic cameras, transit) are counted as contractors.",
-      "The table has no entity type and no withheld-name label; its glossary says a supplier is 'a person or company billing the City'. People paid by the City appear by name in the source; they are counted only in payments to individuals, and the name detector errs toward privacy, so some companies named for a person are counted there too.",
-      "Amounts are dollars and cents, summed exactly; negative rows are netted.",
-    ],
-  };
-  await writeOutputs(BAL, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${BAL.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
 const CENSUS_BAND = { min: 0.2, max: 0.5 } as const;
 const CENSUS_MAX_DRIFT = 0.1;
 const CENSUS_JUSTIFICATION =
@@ -535,4 +366,123 @@ const ACFR_JUSTIFICATION =
   "Expected gap: the governmental funds' expenditures in the City's ACFR hold payroll and benefits (police, fire and general government), debt service and the City's payments for education ($417-423 million a year in FY2024-FY2025), which are mostly not supplier payments; the checkbook holds the water, wastewater and stormwater utilities' operating and capital payments, which are in the enterprise funds, outside the governmental funds, and money passed through to others. Payroll is the larger, so the checkbook sits at about half of the governmental funds.";
 const ACFR_EXPLAINED: Readonly<Record<number, string>> = {};
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: BAL,
+    rules: BAL_CATEGORY_RULES,
+    async read(ctx) {
+      const sums = await sumTable(await fetchCsv(ctx));
+      if (sums.firstDate !== BAL_FIRST_PAYMENT.date)
+        throw new Error(`The table starts on ${sums.firstDate}, not ${BAL_FIRST_PAYMENT.date}`);
+      return sums;
+    },
+    async year(fy, sums, ctx) {
+      const y = sums.years.get(fy);
+      if (!y) throw new Error(`FY${fy}: no rows`);
+      const total = await fetchYearTotal(ctx, fy);
+      const built = buildYear(y, total);
+      const check = sourceTotalCheck(built.year, centsToDollars(total.cents), totalSourceId(fy));
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: [
+          ...internalChecks(built.year, paymentsSourceId(fy)),
+          {
+            ...check,
+            note: `${check.note} The feature service's own count and sum of Payment_Amount_split for the payments dated in the year (${total.lines.toLocaleString("en-US")} rows, the same count as the download), by its statistics query.`,
+          },
+        ],
+        sources: [
+          sourceFromManifest(ctx.manifest, csvRelPath, {
+            id: paymentsSourceId(fy),
+            name: "City of Baltimore, Open Checkbook",
+            dataset: `Open Baltimore, "Open Checkbook FY2022 Through Present" (ArcGIS item ${BAL.item}, table OpenCheckbookFY2022_Through_Present/FeatureServer/0), CSV download of every row, rows with Payment_Date in FY${fy} (July 1, ${fy - 1} to June 30, ${fy}) summed; item page ${itemPage}`,
+            url: csvUrl,
+            coversYear: fy,
+            terms: BAL.terms,
+          }),
+          sourceFromManifest(ctx.manifest, totalRelPath(fy), {
+            id: totalSourceId(fy),
+            name: "City of Baltimore, Open Checkbook",
+            dataset: `Open Baltimore, "Open Checkbook FY2022 Through Present" (ArcGIS item ${BAL.item}), the feature service's own count and sum of Payment_Amount_split for payments dated July 1, ${fy - 1} to June 30, ${fy}, by its statistics query`,
+            url: totalUrl(fy),
+            coversYear: fy,
+            terms: BAL.terms,
+          }),
+        ],
+        log: `from ${y.lines.toLocaleString("en-US")} rows`,
+      };
+    },
+    async compare(years, _sums, ctx) {
+      await fetchAcfr(ctx);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath, {
+            id: BAL_ACFR.id,
+            name: "City of Baltimore, Annual Comprehensive Financial Report",
+            dataset: `${BAL_ACFR.title}, ${BAL_ACFR.table}, FY${BAL_ACFR.years[0]}-FY${BAL_ACFR.years[1]}, in thousands: ${Object.entries(
+              BAL_ACFR.totalExpendituresThousands,
+            )
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: BAL_ACFR.url,
+            coversYear: 2025,
+            terms: `Public record (City of Baltimore, Department of Finance, linked from ${BAL_ACFR.pageUrl})`,
+          }),
+        ],
+        checks: cityRatioChecks(BAL.placeId, years, {
+          census: {
+            ...CENSUS_BAND,
+            maxDrift: CENSUS_MAX_DRIFT,
+            explanation: CENSUS_JUSTIFICATION,
+            explainedYears: CENSUS_EXPLAINED,
+          },
+          acfr: {
+            totals: acfrTotals(BAL_ACFR.totalExpendituresThousands, BAL_ACFR.id),
+            band: {
+              ...ACFR_BAND,
+              maxDrift: ACFR_MAX_DRIFT,
+              explanation: ACFR_JUSTIFICATION,
+              explainedYears: ACFR_EXPLAINED,
+            },
+          },
+        }),
+      };
+    },
+    describe: (_years, sums) => ({
+      basis: `Every row of Open Baltimore's "Open Checkbook FY2022 Through Present" table (ArcGIS item ${BAL.item}), as one CSV download, summed by payment date into fiscal years FY${BAL.firstYear}-FY${BAL.lastYear}.`,
+      coverage: {
+        missingYears: BAL_MISSING_YEARS,
+        scope: {
+          includes: [
+            `Payments the City of Baltimore made to suppliers through its Workday financial system, one row per invoice paid, by payment date and fiscal year (July to June), from ${BAL_FIRST_PAYMENT.words} to June 30, 2026.`,
+            "Payments of every City agency and fund: the General Fund, the water, wastewater and stormwater utilities and their capital project funds, federal, state and American Rescue Plan Act grant funds, and internal service funds (fleet, buildings, risk management).",
+            "Grants and contracts with nonprofits and public bodies that run City-funded programs, housing and community development payments, and payments to Baltimore City Public Schools recorded in the checkbook.",
+            "Money that passes through the City's books: the State's share of property taxes, hotel tax and district surcharges collected for others, and amounts withheld from employees' pay and passed on to the Fire and Police Employees' Retirement System, unions and insurers.",
+          ],
+          excludes: [
+            "Payroll: salaries and wages of City employees are not in the table, which holds supplier payments only.",
+            `Payments of July 1, 2021 to ${BAL_FIRST_PAYMENT.missing.replace("July 1 to ", "")}: the table starts on ${BAL_FIRST_PAYMENT.words}, so FY2022 is missing and FY2023 lacks its first forty days.`,
+            "FY2020 and FY2021, which Open Baltimore publishes as general-ledger expense entries of the former financial system rather than payments, and fiscal years before FY2020, for which no checkbook is published.",
+            "FY2027 (July 2026 onward), which is still in progress.",
+            "Names of people paid by the City (jurors, claimants, contractors who are people, recipients of assistance): they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/md-baltimore/run.ts.`,
+        },
+      },
+      notes: [
+        "Baltimore's fiscal year runs from July 1 to June 30 and is named for the year it ends. The table has no fiscal year column: each payment is placed in the fiscal year of its payment date.",
+        `The table is the City's Open Checkbook from its Workday financial system, updated daily; the copy used was downloaded on December 14, 2026 (exported by the portal on December 13, 2026). Payments dated after June 30, 2026 (${sums.laterLines.toLocaleString("en-US")} rows, ${dollars(sums.laterCents)}) belong to FY2027, which is in progress, and are not used.`,
+        "Each row is one supplier invoice paid. The amount summed is Payment_Amount_split, the invoice's part of the payment; Payment_Amount repeats the whole check on each of its rows and is not summed.",
+        "Payroll is not in the table, and the City's contributions for pensions and health benefits are mostly paid with payroll; the checkbook is about a third of Census general expenditure and about half of the governmental funds' expenditures in the City's ACFR.",
+        "Some codes record money passing through the City's books rather than purchases: the State's share of property taxes, sent to the Comptroller of the Treasury ($41-61 million a year), hotel tax and special benefit district surcharges collected for others, and amounts withheld from pay and passed on (the largest, employee contributions to the Fire and Police Employees' Retirement System, $24-35 million a year). They are in the totals; the categories say what they are.",
+        "Payments to sub-contractors by the Health Department, the Office of Homeless Services, the American Rescue Plan Act office and other program offices pay the nonprofits and public bodies that run their programs, so they are counted as grants by payee, as the City's grant codes are; other agencies' sub-contractors (traffic cameras, transit) are counted as contractors.",
+        "The table has no entity type and no withheld-name label; its glossary says a supplier is 'a person or company billing the City'. People paid by the City appear by name in the source; they are counted only in payments to individuals, and the name detector errs toward privacy, so some companies named for a person are counted there too.",
+        "Amounts are dollars and cents, summed exactly; negative rows are netted.",
+      ],
+    }),
+  });

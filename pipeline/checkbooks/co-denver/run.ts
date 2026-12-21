@@ -21,28 +21,16 @@
 // - The City says confidential payments are left out, and personal data is removed. No entity type
 //   and no redaction label: people paid by the City (refunds, claims, reimbursements) appear by
 //   name, and the name detector counts them with payments to individuals.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DEN_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -60,9 +48,7 @@ import { acfrRelPath, fetchAcfr, fetchDenYear, yearDir, type DenYearFiles } from
 import { parseCents } from "../../lib/money.ts";
 import { capture, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `denver-checkbook-${fy}`;
 export const ACFR_SOURCE = "denver-acfr-2025";
@@ -257,7 +243,7 @@ function buildYear(files: DenYearFiles, sums: DenYearSums): Built {
       agency: r.dept,
     });
   }
-  checkUnmapped(`${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
+  checkUnmapped(`${fy}`, categories, totalCents, (c) => c.code);
 
   const payees = buildPayees(
     [...sums.payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -325,141 +311,110 @@ function buildYear(files: DenYearFiles, sums: DenYearSums): Built {
   return { year, redaction };
 }
 
-async function main(): Promise<void> {
-  checkRules(DEN_CATEGORY_RULES);
-  const options = runOptions(DEN);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = DEN.firstYear; fy <= DEN.lastYear; fy++) {
-    const files = await fetchDenYear(options, fy);
-    if (!options.offline) await saveManifest(DEN, options.manifest);
-    const sums = await sumYear(files);
-    const built = buildYear(files, sums);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        files.tableTotal.cents,
-        `The feature service's own count and sum of Amount for the same table (${files.tableTotal.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
-      ),
-    );
-    const t = must(DEN_TABLES[fy], `DEN_TABLES[${fy}]`);
-    sources.push(
-      sourceFromManifest(options.manifest, yearDir(fy), {
-        id: paymentsSourceId(fy),
-        name: "City and County of Denver, Checkbook",
-        dataset: `Denver Open Data, "${fy} Checkbook" (ArcGIS item ${t.item}, table ${t.service}/FeatureServer/${t.layer}), CSV download, every line summed; the table's own count and sum of Amount from its statistics query (${files.totalUrl}); item page ${itemPage(fy)}`,
-        url: files.csvUrl,
-        coversYear: fy,
-        terms: DEN.terms,
-      }),
-    );
-    console.log(
-      `${fy}: $${built.year.total.toLocaleString("en-US")} from ${sums.lines.toLocaleString("en-US")} lines`,
-    );
-  }
-
-  await fetchAcfr(options);
-  const acfr = acfrTotals(DEN_ACFR.totalExpendituresThousands, ACFR_SOURCE);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath(), {
-      id: ACFR_SOURCE,
-      name: "City and County of Denver, Annual Comprehensive Financial Report",
-      dataset: `2025 ACFR, Other Supplementary Schedules (statistical), "Changes in Fund Balances of Governmental Funds, Last 10 Fiscal Years", Total Expenditures (PDF page ${DEN_ACFR.pdfPage}, printed page ${DEN_ACFR.printedPage}), in thousands: ${Object.entries(
-        DEN_ACFR.totalExpendituresThousands,
-      )
-        .map(([fy, t]) => `${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: DEN_ACFR.url,
-      coversYear: 2025,
-      terms:
-        "Public record (City and County of Denver, Department of Finance, Controller's Office)",
-    }),
-  );
-
-  reconciliation.push(
-    ...cityRatioChecks(DEN.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.15,
-        explanation: CENSUS_JUSTIFICATION,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          min: 0.8,
-          max: 1.2,
-          maxDrift: 0.15,
-          explanation:
-            "Expected gap: the governmental funds' expenditures hold City payroll and bond principal and interest, which are not in the checkbook; the checkbook holds the airport's and the wastewater utility's payments (enterprise funds, outside the governmental funds) and pension and health contributions withheld from pay and passed on. The two roughly offset.",
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: DEN.placeId,
-    state: DEN.state,
-    name: DEN.name,
-    fiscalYearStartMonth: DEN.fiscalYearStartMonth,
-    basis: `Every line of the City and County of Denver's Checkbook tables on Denver Open Data (one ArcGIS feature service per calendar year), as CSV downloads, ${DEN.firstYear}-${DEN.lastYear}.`,
-    coverage: {
-      firstYear: DEN.firstYear,
-      lastYear: DEN.lastYear,
-      latestCompleteYear: DEN.lastYear,
-      missingYears: DEN_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Accounts payable payments the City and County of Denver made to vendors and others, as published in its yearly Checkbook tables, by calendar year (the City's fiscal year), from 2018.",
-          "Denver International Airport and the wastewater utility (enterprise funds), with their construction contracts.",
-          "Pension and health plan contributions withheld from pay or paid for employees and passed on to the retirement plans and insurers, and self-insured health claims.",
-          "Payments to Denver Health, the Denver Preschool Program, the Caring for Denver Foundation and other bodies that run City-funded programs, and sewer charges passed on to the regional wastewater district.",
-          "Payments to the bank for purchases on City procurement and travel cards, as one line per payment.",
-        ],
-        excludes: [
-          "Net pay to City employees: payroll is not in the Checkbook tables (only amounts withheld and benefit contributions are).",
-          "Payments the City treats as confidential: its disclaimer says they are excluded, and that personal data is removed from payment details.",
-          "Bond principal and interest, which do not appear in the tables apart from lease-purchase payments.",
-          "The individual purchases on procurement cards, published in separate datasets (only the card payments to the bank are counted).",
-          `Years before 2018, which are not published as Checkbook tables on the portal, and ${DEN_PARTIAL.year}, whose table held exactly ${DEN_PARTIAL.rows.toLocaleString("en-US")} rows, with payment dates from ${DEN_PARTIAL.dates}, on 2026-12-12, so it is not a complete year.`,
-          "Names of people paid refunds, claims, reimbursements and assistance: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/co-denver/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "Denver's fiscal year is the calendar year. Each year is one Checkbook table on Denver Open Data; its Year column holds that year on every line.",
-      "Each line is part of a payment: the amount charged to one expense category and department. Categories are the City's ExpenseCategory and ExpenseSubCategory names, which the tables cut to 30 characters; department names are cut to 40 characters, and the readable names here complete them.",
-      "Net pay to employees is not in the tables. Amounts withheld from pay and benefit contributions are, under Payroll Liabilities: contributions to the Denver Employees Retirement Plan (about $1.3 billion in 2018-2024) and the Fire and Police Pension Association are counted as pensions, and health, dental, life and disability premiums and health savings deposits as insurance.",
-      "The 2019 table has no payment dates, so that year has no months.",
-      "The City says payments it treats as confidential are not published. The tables have no entity type and no withheld-name label: people paid by the City appear by name, and are counted only in payments to individuals.",
-      "Payments to the bank for procurement and travel card purchases are counted once, as recorded; the card purchases themselves are in separate datasets and are not added.",
-      "The name detector errs toward privacy: it reads 'Rocky' (as in Rocky Mountain) as a given name, so some organizations (Rocky Mountain PBS and Rocky Mountain Pavement among them) are counted with payments to individuals, as are businesses named for a person (car dealerships, law firms) and candidates' campaign committees paid from the Fair Elections Fund. Payments to individuals are $7-20 million a year. A change to the shared detector is requested (docs/checkbooks-requests.md).",
-      "Amounts are dollars and cents, summed exactly; negative lines are netted.",
-    ],
-  };
-  await writeOutputs(DEN, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${DEN.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
 const CENSUS_BAND = { min: 0.45, max: 0.85 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll and bond interest, which are not in the checkbook, and Denver's whole consolidated city-county government; the checkbook holds what Census leaves out of general expenditure or counts as pay: pension and health contributions withheld from pay and passed on, the wastewater utility, and money held for others. Payroll is the larger part, so the checkbook sits well below Census: observed 2018-2022 0.58-0.61, 2023 0.69.";
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: DEN,
+    rules: DEN_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const files = await fetchDenYear(ctx, fy);
+      const sums = await sumYear(files);
+      const built = buildYear(files, sums);
+      const t = must(DEN_TABLES[fy], `DEN_TABLES[${fy}]`);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          files.tableTotal.cents,
+          `The feature service's own count and sum of Amount for the same table (${files.tableTotal.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, yearDir(fy), {
+            id: paymentsSourceId(fy),
+            name: "City and County of Denver, Checkbook",
+            dataset: `Denver Open Data, "${fy} Checkbook" (ArcGIS item ${t.item}, table ${t.service}/FeatureServer/${t.layer}), CSV download, every line summed; the table's own count and sum of Amount from its statistics query (${files.totalUrl}); item page ${itemPage(fy)}`,
+            url: files.csvUrl,
+            coversYear: fy,
+            terms: DEN.terms,
+          }),
+        ],
+        log: `from ${sums.lines.toLocaleString("en-US")} lines`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await fetchAcfr(ctx);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath(), {
+            id: ACFR_SOURCE,
+            name: "City and County of Denver, Annual Comprehensive Financial Report",
+            dataset: `2025 ACFR, Other Supplementary Schedules (statistical), "Changes in Fund Balances of Governmental Funds, Last 10 Fiscal Years", Total Expenditures (PDF page ${DEN_ACFR.pdfPage}, printed page ${DEN_ACFR.printedPage}), in thousands: ${Object.entries(
+              DEN_ACFR.totalExpendituresThousands,
+            )
+              .map(([fy, t]) => `${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: DEN_ACFR.url,
+            coversYear: 2025,
+            terms:
+              "Public record (City and County of Denver, Department of Finance, Controller's Office)",
+          }),
+        ],
+        checks: cityRatioChecks(DEN.placeId, years, {
+          census: { ...CENSUS_BAND, maxDrift: 0.15, explanation: CENSUS_JUSTIFICATION },
+          acfr: {
+            totals: acfrTotals(DEN_ACFR.totalExpendituresThousands, ACFR_SOURCE),
+            band: {
+              min: 0.8,
+              max: 1.2,
+              maxDrift: 0.15,
+              explanation:
+                "Expected gap: the governmental funds' expenditures hold City payroll and bond principal and interest, which are not in the checkbook; the checkbook holds the airport's and the wastewater utility's payments (enterprise funds, outside the governmental funds) and pension and health contributions withheld from pay and passed on. The two roughly offset.",
+            },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `Every line of the City and County of Denver's Checkbook tables on Denver Open Data (one ArcGIS feature service per calendar year), as CSV downloads, ${DEN.firstYear}-${DEN.lastYear}.`,
+      coverage: {
+        missingYears: DEN_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Accounts payable payments the City and County of Denver made to vendors and others, as published in its yearly Checkbook tables, by calendar year (the City's fiscal year), from 2018.",
+            "Denver International Airport and the wastewater utility (enterprise funds), with their construction contracts.",
+            "Pension and health plan contributions withheld from pay or paid for employees and passed on to the retirement plans and insurers, and self-insured health claims.",
+            "Payments to Denver Health, the Denver Preschool Program, the Caring for Denver Foundation and other bodies that run City-funded programs, and sewer charges passed on to the regional wastewater district.",
+            "Payments to the bank for purchases on City procurement and travel cards, as one line per payment.",
+          ],
+          excludes: [
+            "Net pay to City employees: payroll is not in the Checkbook tables (only amounts withheld and benefit contributions are).",
+            "Payments the City treats as confidential: its disclaimer says they are excluded, and that personal data is removed from payment details.",
+            "Bond principal and interest, which do not appear in the tables apart from lease-purchase payments.",
+            "The individual purchases on procurement cards, published in separate datasets (only the card payments to the bank are counted).",
+            `Years before 2018, which are not published as Checkbook tables on the portal, and ${DEN_PARTIAL.year}, whose table held exactly ${DEN_PARTIAL.rows.toLocaleString("en-US")} rows, with payment dates from ${DEN_PARTIAL.dates}, on 2026-12-12, so it is not a complete year.`,
+            "Names of people paid refunds, claims, reimbursements and assistance: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/co-denver/run.ts.`,
+        },
+      },
+      notes: [
+        "Denver's fiscal year is the calendar year. Each year is one Checkbook table on Denver Open Data; its Year column holds that year on every line.",
+        "Each line is part of a payment: the amount charged to one expense category and department. Categories are the City's ExpenseCategory and ExpenseSubCategory names, which the tables cut to 30 characters; department names are cut to 40 characters, and the readable names here complete them.",
+        "Net pay to employees is not in the tables. Amounts withheld from pay and benefit contributions are, under Payroll Liabilities: contributions to the Denver Employees Retirement Plan (about $1.3 billion in 2018-2024) and the Fire and Police Pension Association are counted as pensions, and health, dental, life and disability premiums and health savings deposits as insurance.",
+        "The 2019 table has no payment dates, so that year has no months.",
+        "The City says payments it treats as confidential are not published. The tables have no entity type and no withheld-name label: people paid by the City appear by name, and are counted only in payments to individuals.",
+        "Payments to the bank for procurement and travel card purchases are counted once, as recorded; the card purchases themselves are in separate datasets and are not added.",
+        "The name detector errs toward privacy: it reads 'Rocky' (as in Rocky Mountain) as a given name, so some organizations (Rocky Mountain PBS and Rocky Mountain Pavement among them) are counted with payments to individuals, as are businesses named for a person (car dealerships, law firms) and candidates' campaign committees paid from the Fair Elections Fund. Payments to individuals are $7-20 million a year. A change to the shared detector is requested (docs/checkbooks-requests.md).",
+        "Amounts are dollars and cents, summed exactly; negative lines are netted.",
+      ],
+    }),
+  });

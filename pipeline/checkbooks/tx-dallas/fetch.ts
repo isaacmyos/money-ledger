@@ -6,8 +6,8 @@
 // data/raw/checkbooks/4819000/ and streamed back, so --offline reproduces a run. Every request is
 // spaced by more than the portal's robots.txt crawl delay (one second).
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
-import { DALLAS, DALLAS_ACFR } from "./config.ts";
+import { type FetchContext } from "../../lib/fetch/index.ts";
+import { DALLAS } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
 
 export const yearWhere = (fy: number) => `fy = ${fy}`;
@@ -164,12 +164,4 @@ export async function fetchDallasYear(options: FetchContext, fy: number): Promis
       total: soqlUrl(q.total),
     },
   };
-}
-
-export const acfrRelPath = (file: string) => `${DALLAS.rawDir}/acfr/${file}`;
-
-/** Cache the financial report whose statistical section holds the governmental-fund totals. */
-export async function fetchAcfrs(options: FetchContext): Promise<void> {
-  for (const r of DALLAS_ACFR.reports)
-    await cacheFile(options, r.url, acfrRelPath(r.file), `City of Dallas ${r.title}`);
 }

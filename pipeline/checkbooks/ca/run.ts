@@ -5,23 +5,18 @@
 // the totals with the department files for three years, with Census and with the State
 // Controller's ACFR, and writes data/checkbooks/06.json.
 import { join } from "node:path";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
+import type { CheckbookReconciliation, CheckbookYear } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
 import { ratioChecks, sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { filesDigest } from "../lib/sources.ts";
 import { CA_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -40,10 +35,10 @@ import {
 } from "./config.ts";
 import { ensureAllAggregates, sidecarPath, sidecarSchema, type Sidecar } from "./fetch.ts";
 import { readJson } from "../../../shared/read-json.ts";
-import { entryOf, firstOf, must } from "../../../shared/must.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { entryOf, firstOf, matchGroup, must } from "../../../shared/must.ts";
+import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { acfrTotals } from "../lib/city-ratios.ts";
 
 const sourceId = (fy: number) => `ca-open-fiscal-fy${fy}`;
 const deptSourceId = (fy: number) => `ca-open-fiscal-department-files-fy${fy}`;
@@ -82,7 +77,7 @@ async function readSpending(fy: number, files: readonly RawFileEntry[]): Promise
     const side = sidecarOf(f);
     y.sidecarCents += side.cents;
     y.lines += side.lines;
-    const period = Number(/P(\d{2})\.csv$/.exec(side.file)![1]);
+    const period = Number(matchGroup(/P(\d{2})\.csv$/, side.file, 1));
     let fileCents = 0;
     for await (const r of csvFileRecords(join(REPO_ROOT, f.path))) {
       if (r.fiscal_year_begin !== String(fy - 1) || Number(r.accounting_period) !== period)
@@ -188,7 +183,7 @@ function buildYear(
     });
     return { code: c.code, name: c.name, ...mapped, cents: c.cents };
   });
-  checkUnmapped(`FY${fy}`, categories, y.totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, y.totalCents);
 
   // Vendor lines are payments with a vendor name; the rest of the year's spending (payroll,
   // accruals, journal entries, transfers and other entries without a vendor) is not itemized.
@@ -273,71 +268,15 @@ function fileSource(
   };
 }
 
-async function main(): Promise<void> {
-  checkRules(CA_CATEGORY_RULES);
-  const options = runOptions(CA);
-  const i = process.argv.indexOf("--concurrency");
-  const files = await ensureAllAggregates(options, i > 0 ? Number(process.argv[i + 1]) : 4);
+const TERMS = `Open FI$Cal terms of use (${CA.termsUrl}): public information of the State of California`;
 
-  const spending: SpendingYear[] = [];
-  for (let fy = CA.firstFileYear; fy <= CA.lastYear; fy++)
-    spending.push(await readSpending(fy, entryOf(files.spending, fy)));
-  const shown = spending.filter((y) => y.fiscalYear >= CA.firstYear);
-  const agencyName = agencyNamer(shown);
-
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  const terms = `Open FI$Cal terms of use (${CA.termsUrl}): public information of the State of California`;
-  for (const y of shown) {
-    const fy = y.fiscalYear;
-    const vendors = await readVendors(entryOf(files.vendor, fy));
-    const { year, redaction } = buildYear(
-      y,
-      vendors,
-      entryOf(files.spending, fy),
-      entryOf(files.vendor, fy),
-      agencyName,
-    );
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    sources.push(
-      fileSource(sourceId(fy), [...entryOf(files.spending, fy), ...entryOf(files.vendor, fy)], {
-        name: "California Department of FI$Cal, Open FI$Cal expenditure downloads",
-        dataset: `Monthly Spending Transaction Files and Monthly Vendor Transaction Files, fiscal year ${fy} (FY${fileYear(fy)}, periods P01 to P12), uploaded 2026-08-01; each file summed while streaming (pipeline/checkbooks/ca/fetch.ts)`,
-        url: CA.downloadPage,
-        coversYear: fy,
-        terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${year.total.toLocaleString("en-US")}, ${year.byAgency.length} departments, vendor lines ${((vendors.cents / y.totalCents) * 100).toFixed(1)}%`,
-    );
-  }
-
-  // The independent total: the same spending published again as one file per department.
-  for (const fy of CA.deptTotalYears) {
-    const dept = entryOf(files.dept, fy);
-    const cents = dept.reduce((s, e) => s + sidecarOf(e).cents, 0);
-    const year = years.find((y) => y.fiscalYear === fy)!;
-    reconciliation.push(sourceTotalCheck(year, centsToDollars(cents), deptSourceId(fy)));
-    sources.push(
-      fileSource(deptSourceId(fy), dept, {
-        name: "California Department of FI$Cal, Open FI$Cal department spending files",
-        dataset: `Department Spending Transaction Files for fiscal year ${fy} (FY${fileYear(fy)}): ${dept.length} files, one per department, every row's monetary_amount summed (the same spending published by department rather than by month)`,
-        url: CA.pointerPages.dept,
-        coversYear: fy,
-        terms,
-      }),
-    );
-  }
-
-  // Census general expenditure and the ACFR's governmental activities both leave out unemployment
-  // and disability insurance benefits, which this checkbook holds (the Employment Development
-  // Department's benefit lines, rule ca-edd-benefits). Both comparisons are made without them, so
-  // the pandemic years' benefit runs do not swamp the ratio; each note gives the amount.
+/**
+ * Census general expenditure and the ACFR's governmental activities both leave out unemployment
+ * and disability insurance benefits, which this checkbook holds (the Employment Development
+ * Department's benefit lines, rule ca-edd-benefits). Both comparisons are made without them, so
+ * the pandemic years' benefit runs do not swamp the ratio; each note gives the amount.
+ */
+function benefitFreeRatioChecks(years: readonly CheckbookYear[]): CheckbookReconciliation[] {
   const benefits = new Map(
     years.map((y) => [
       y.fiscalYear,
@@ -352,13 +291,16 @@ async function main(): Promise<void> {
   const comparable = years.map((y) => ({ ...y, total: y.total - entryOf(benefits, y.fiscalYear) }));
   const withBenefitsNote = (checks: CheckbookReconciliation[], why: string) =>
     checks.map((c) => {
-      const year = years.find((y) => y.fiscalYear === c.fiscalYear)!;
+      const year = must(
+        years.find((y) => y.fiscalYear === c.fiscalYear),
+        `FY${c.fiscalYear} among the years built`,
+      );
       return {
         ...c,
         note: `${c.note} Compared without the Employment Development Department's benefit payments ($${(entryOf(benefits, c.fiscalYear) / 1e9).toFixed(1)} billion of the checkbook's $${(year.total / 1e9).toFixed(1)} billion), since ${why}.`,
       };
     });
-  reconciliation.push(
+  return [
     ...withBenefitsNote(
       ratioChecks(
         "census_ratio",
@@ -372,73 +314,118 @@ async function main(): Promise<void> {
       ratioChecks(
         "state_ledger_ratio",
         comparable,
-        new Map(
-          Object.entries(CA_ACFR.governmentalExpenses).map(([fy, thousands]) => [
-            Number(fy),
-            { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-          ]),
-        ),
+        acfrTotals(CA_ACFR.governmentalExpenses, ACFR_SOURCE),
         CA_ACFR_BAND,
       ),
       "the ACFR reports the unemployment programs as business-type activities, outside governmental activities",
     ),
-  );
-  sources.push({
-    id: ACFR_SOURCE,
-    name: "California State Controller's Office, Annual Comprehensive Financial Report FY2025",
-    dataset: CA_ACFR.dataset,
-    url: CA_ACFR.url,
-    coversYear: 2025,
-    retrieved: CA_ACFR.retrieved,
-    sha256: CA_ACFR.sha256,
-    terms: "Public record of the State of California",
-  });
-
-  const early = spending.filter((y) => y.fiscalYear < CA.firstYear);
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: CA.fips,
-    state: CA.postal,
-    name: CA.name,
-    fiscalYearStartMonth: CA.fiscalYearStartMonth,
-    basis: `Every spending transaction in Open FI$Cal's monthly spending files (the Department of FI$Cal's expenditure downloads, uploaded 2026-08-01), summed by fiscal year from the files' own fiscal year and accounting period; payees from its monthly vendor files.`,
-    coverage: {
-      firstYear: CA.firstYear,
-      lastYear: CA.lastYear,
-      latestCompleteYear: CA.lastYear,
-      missingYears: [
-        ...[2015, 2016].map((fiscalYear) => ({
-          fiscalYear,
-          reason:
-            "Not published: Open FI$Cal's expenditure files start in July 2016 (fiscal year 2017), when departments began to move onto the FI$Cal accounting system.",
-        })),
-        ...early.map((y) => ({
-          fiscalYear: y.fiscalYear,
-          reason: `Published only for the ${y.agencies.size} departments then on FI$Cal ($${(y.totalCents / 1e11).toFixed(1)} billion in all), before Health Care Services, Education, Social Services and the other large departments moved onto the system in fiscal year 2020; not comparable with later years, so not shown.`,
-        })),
-        {
-          fiscalYear: CA.lastYear + 1,
-          reason:
-            "Not complete: the files for fiscal year 2026 end at period 11 (May 2026) as uploaded on 2026-08-01.",
-        },
-      ],
-      scope: CA_SCOPE,
-      censusRatioBand: {
-        min: CA_CENSUS_BAND.low,
-        max: CA_CENSUS_BAND.high,
-        justification: CA_CENSUS_BAND.explanation,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: CA_NOTES,
-  };
-  await writeOutputs(CA, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${CA.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
+  ];
 }
 
-await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: CA,
+    rules: CA_CATEGORY_RULES,
+    async read(ctx) {
+      const i = process.argv.indexOf("--concurrency");
+      const files = await ensureAllAggregates(ctx, i > 0 ? Number(process.argv[i + 1]) : 4);
+      const spending: SpendingYear[] = [];
+      for (const fy of yearRange(CA.firstFileYear, CA.lastYear))
+        spending.push(await readSpending(fy, entryOf(files.spending, fy)));
+      const shown = spending.filter((y) => y.fiscalYear >= CA.firstYear);
+      return {
+        files,
+        shown: new Map(shown.map((y) => [y.fiscalYear, y])),
+        early: spending.filter((y) => y.fiscalYear < CA.firstYear),
+        agencyName: agencyNamer(shown),
+      };
+    },
+    async year(fy, { files, shown, agencyName }) {
+      const y = entryOf(shown, fy);
+      const vendors = await readVendors(entryOf(files.vendor, fy));
+      const { year, redaction } = buildYear(
+        y,
+        vendors,
+        entryOf(files.spending, fy),
+        entryOf(files.vendor, fy),
+        agencyName,
+      );
+      return {
+        year,
+        redaction,
+        checks: internalChecks(year, sourceId(fy)),
+        sources: [
+          fileSource(sourceId(fy), [...entryOf(files.spending, fy), ...entryOf(files.vendor, fy)], {
+            name: "California Department of FI$Cal, Open FI$Cal expenditure downloads",
+            dataset: `Monthly Spending Transaction Files and Monthly Vendor Transaction Files, fiscal year ${fy} (FY${fileYear(fy)}, periods P01 to P12), uploaded 2026-08-01; each file summed while streaming (pipeline/checkbooks/ca/fetch.ts)`,
+            url: CA.downloadPage,
+            coversYear: fy,
+            terms: TERMS,
+          }),
+        ],
+        log: `${year.byAgency.length} departments, vendor lines ${((vendors.cents / y.totalCents) * 100).toFixed(1)}%`,
+      };
+    },
+    compare(years, { files }) {
+      // The independent total: the same spending published again as one file per department.
+      const deptChecks: CheckbookReconciliation[] = [];
+      const sources: Source[] = [];
+      for (const fy of CA.deptTotalYears) {
+        const dept = entryOf(files.dept, fy);
+        const cents = dept.reduce((s, e) => s + sidecarOf(e).cents, 0);
+        const year = must(
+          years.find((y) => y.fiscalYear === fy),
+          `FY${fy} among the years built`,
+        );
+        deptChecks.push(sourceTotalCheck(year, centsToDollars(cents), deptSourceId(fy)));
+        sources.push(
+          fileSource(deptSourceId(fy), dept, {
+            name: "California Department of FI$Cal, Open FI$Cal department spending files",
+            dataset: `Department Spending Transaction Files for fiscal year ${fy} (FY${fileYear(fy)}): ${dept.length} files, one per department, every row's monetary_amount summed (the same spending published by department rather than by month)`,
+            url: CA.pointerPages.dept,
+            coversYear: fy,
+            terms: TERMS,
+          }),
+        );
+      }
+      sources.push({
+        id: ACFR_SOURCE,
+        name: "California State Controller's Office, Annual Comprehensive Financial Report FY2025",
+        dataset: CA_ACFR.dataset,
+        url: CA_ACFR.url,
+        coversYear: 2025,
+        retrieved: CA_ACFR.retrieved,
+        sha256: CA_ACFR.sha256,
+        terms: "Public record of the State of California",
+      });
+      return { checks: [...deptChecks, ...benefitFreeRatioChecks(years)], sources };
+    },
+    describe: (_years, { early }) => ({
+      basis: `Every spending transaction in Open FI$Cal's monthly spending files (the Department of FI$Cal's expenditure downloads, uploaded 2026-08-01), summed by fiscal year from the files' own fiscal year and accounting period; payees from its monthly vendor files.`,
+      coverage: {
+        missingYears: [
+          ...[2015, 2016].map((fiscalYear) => ({
+            fiscalYear,
+            reason:
+              "Not published: Open FI$Cal's expenditure files start in July 2016 (fiscal year 2017), when departments began to move onto the FI$Cal accounting system.",
+          })),
+          ...early.map((y) => ({
+            fiscalYear: y.fiscalYear,
+            reason: `Published only for the ${y.agencies.size} departments then on FI$Cal ($${(y.totalCents / 1e11).toFixed(1)} billion in all), before Health Care Services, Education, Social Services and the other large departments moved onto the system in fiscal year 2020; not comparable with later years, so not shown.`,
+          })),
+          {
+            fiscalYear: CA.lastYear + 1,
+            reason:
+              "Not complete: the files for fiscal year 2026 end at period 11 (May 2026) as uploaded on 2026-08-01.",
+          },
+        ],
+        scope: CA_SCOPE,
+        censusRatioBand: {
+          min: CA_CENSUS_BAND.low,
+          max: CA_CENSUS_BAND.high,
+          justification: CA_CENSUS_BAND.explanation,
+        },
+      },
+      notes: CA_NOTES,
+    }),
+  });

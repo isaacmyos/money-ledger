@@ -15,6 +15,7 @@ import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { loadPlaces, placeFolder } from "../../pipeline/lib/places.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
+import { must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data", "checkbooks");
@@ -139,7 +140,10 @@ describe("checkbook files", () => {
         );
         for (const y of file.years) {
           if (!("rows" in y.payees)) continue;
-          const log = file.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+          const log = must(
+            file.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+            "file.redactionLog.years.find(…)",
+          );
           const people = log.byReason
             .filter((r) => r.reason !== "unverified_name_held")
             .reduce((s, r) => s + r.amount, 0);
@@ -208,11 +212,11 @@ describe("checkbook files", () => {
             `FY${c.fiscalYear} ratio ${ratio} is outside the band: list it`,
           ).toBeDefined();
           expect(
-            exception!.reason.trim().length,
+            must(exception, "exception").reason.trim().length,
             `FY${c.fiscalYear} reason`,
           ).toBeGreaterThanOrEqual(40);
           expect(
-            Math.abs(exception!.ratio - ratio),
+            Math.abs(must(exception, "exception").ratio - ratio),
             `FY${c.fiscalYear} listed ratio`,
           ).toBeLessThanOrEqual(0.01);
         }

@@ -28,18 +28,12 @@
 import { cityRatioChecks } from "../lib/city-ratios.ts";
 import { internalChecks } from "../lib/reconcile.ts";
 import { readFileSync } from "node:fs";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
-import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { MAN_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -47,22 +41,19 @@ import {
   isCityUnit,
   MAN,
   MAN_CHECK_PAGES,
-  MAN_FIRST_YEAR,
-  MAN_LAST_YEAR,
   MAN_PAGES,
+  type ManPage,
   MAN_PRIVACY,
   manAgencyName,
   manCleanName,
   pageRelPath,
   pageUrl,
 } from "./config.ts";
-import { fetchPage, saveManifest } from "./fetch.ts";
+import { fetchPage } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
-import { capture, entryOf, firstOf, itemAt } from "../../../shared/must.ts";
+import { capture, entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
 
 export const listSourceId = (fy: number) => `manchester-departmental-expenditures-${fy}`;
 export const CHECK_SOURCE_ID = "manchester-departmental-expenditures-2025-pages";
@@ -134,7 +125,7 @@ export function parseList(html: string, label: string): ManList {
     const c = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => cellText(capture(m, 1)));
     if (c.length !== 5) throw new Error(`${label}: row ${i + 1} has ${c.length} cells`);
     const department = firstOf(c);
-    let [description, vendor, vendorNumber] = [c[1]!, c[2]!, c[3]!];
+    let [description, vendor, vendorNumber] = [itemAt(c, 1), itemAt(c, 2), itemAt(c, 3)];
     if (vendorNumber === "" && /^\d{1,9}$/.test(vendor)) {
       [description, vendor, vendorNumber] = ["Not recorded", description, vendor];
       shifted += 1;
@@ -212,7 +203,7 @@ export function buildYear(fy: number, list: ManList): Built {
     });
     payeeCents.set(r.vendor, (payeeCents.get(r.vendor) ?? 0) + r.cents);
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.name);
+  checkUnmapped(`FY${fy}`, categories, totalCents, (c) => c.name);
 
   const payees = buildPayees(
     [...payeeCents.entries()].map(([name, cents]) => ({ name, cents })),
@@ -224,7 +215,7 @@ export function buildYear(fy: number, list: ManList): Built {
   );
   printHeldForReview(fy, payees.heldForReview);
 
-  const page = MAN_PAGES.find((p) => p.fiscalYear === fy)!;
+  const page = pageFor(fy);
   const receipt = (query: string, note?: string) => ({
     sourceId: listSourceId(fy),
     query,
@@ -335,153 +326,147 @@ const CENSUS_MAX_DRIFT = 0.1;
 const CENSUS_JUSTIFICATION =
   "The list holds only a vendor's yearly total within a department when it is $10,000 or more, so Census city-government general expenditure is three to four times larger. Census counts what the list leaves out: payroll and benefits of every City department, the Manchester School District's spending (about $270 million in FY2024, almost half of Census's figure; the district's payments are not in the list), and all smaller vendor amounts. The list holds some things Census leaves out of general expenditure: bond and loan principal, Manchester Water Works' purchases through FY2023 (Census counts the water utility apart), and payments between City departments. The checkbook sits between a sixth and a half of Census.";
 
-async function main(): Promise<void> {
-  checkRules(MAN_CATEGORY_RULES);
-  const options = runOptions(MAN);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  const lists = new Map<number, ManList>();
-  for (let fy = MAN_FIRST_YEAR; fy <= MAN_LAST_YEAR; fy++) {
-    const page = MAN_PAGES.find((p) => p.fiscalYear === fy)!;
-    const path = await fetchPage(options, page.key);
-    if (!options.offline) await saveManifest(options.manifest);
-    const list = readYearList(path, fy);
-    lists.set(fy, list);
-    const built = buildYear(fy, list);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, listSourceId(fy)));
-    sources.push(
-      sourceFromManifest(options.manifest, pageRelPath(page), {
-        id: listSourceId(fy),
-        name: "City of Manchester, Departmental Expenditures",
-        dataset: `Finance Department, "${page.title}" (fiscal year ${fy}, July 1, ${fy - 1} to June 30, ${fy}): accounts payable expenditures by vendor within department totaling $10,000 and above, every row of the page's table summed`,
-        url: pageUrl(page),
-        coversYear: fy,
-        terms:
-          "Public record, published by the City of Manchester on its website with no license attached; the page asks no terms to be accepted (read December 14, 2026)",
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${count(list.rows.length)} rows`,
-    );
-  }
-
-  // FY2025: the same rows, published again department by department and in the "Misc" list.
-  const checkLists: ManList[] = [];
-  for (const page of MAN_CHECK_PAGES) {
-    const path = await fetchPage(options, page.key);
-    if (!options.offline) await saveManifest(options.manifest);
-    const list = parseList(readFileSync(path, "utf8"), page.key);
-    if (list.intro !== "" && !list.intro.includes("$10,000 and above for fiscal year 2025."))
-      throw new Error(`${page.key}: scope "${list.intro}"`);
-    if (!list.title.startsWith("2025 ")) throw new Error(`${page.key}: heading "${list.title}"`);
-    checkLists.push(list);
-  }
-  const x = crossCheck(entryOf(lists, 2025), checkLists);
-  const y2025 = years.find((y) => y.fiscalYear === 2025)!;
-  const ours = Math.round(x.combinedCents / 100);
-  const theirs = Math.round(x.pageCents / 100);
-  const ok = x.matchedRows === x.pageRows && x.combinedCents === x.pageCents;
-  const uncovered = x.uncovered.map((u) => `${u.department} (${dollars(u.cents)})`).join(", ");
-  reconciliation.push({
-    check: "published_crosscheck",
-    fiscalYear: 2025,
-    ours,
-    theirs,
-    ratio: null,
-    status: ok ? "pass" : "fail",
-    note: ok
-      ? `The City publishes FY2025's rows a second time: ${x.pages} pages (each department's own list, and the "Misc" list of debt service and non-departmental accounts) with ${count(x.pageRows)} rows, every one of which is a row of the combined list, with the same department, description, vendor, number and amount. For the ${x.departments.length} departments they list, the combined list sums to the same amount to the cent. Not published separately: ${uncovered}, so the pages cover ${((100 * x.pageCents) / (y2025.total * 100)).toFixed(1)}% of the year's total.`
-      : `The departments' own FY2025 lists differ from the combined list: ${x.matchedRows} of ${x.pageRows} rows match, ${dollars(x.pageCents)} against ${dollars(x.combinedCents)}.`,
-    sourceId: CHECK_SOURCE_ID,
-  });
-  sources.push(
-    sourceFromManifest(options.manifest, `${CHECK_DIR}/`, {
-      id: CHECK_SOURCE_ID,
-      name: "City of Manchester, Departmental Expenditures",
-      dataset:
-        'The departments\' own "2025 Departmental Expenditures" pages and the "2025 Misc Expenditures" page (fiscal year 2025), every row of each table, compared row by row with the FY2025 combined list',
-      url: pageUrl(MAN_CHECK_PAGES.find((p) => p.key === "misc")!),
-      coversYear: 2025,
-      terms:
-        "Public record, published by the City of Manchester on its website with no license attached; the pages ask no terms to be accepted (read December 14, 2026)",
-    }),
+/** The City's page for a fiscal year's list. */
+const pageFor = (fy: number): ManPage =>
+  must(
+    MAN_PAGES.find((p) => p.fiscalYear === fy),
+    `the page for FY${fy}`,
   );
 
-  reconciliation.push(
-    ...cityRatioChecks(MAN.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: CENSUS_MAX_DRIFT,
-        explanation: CENSUS_JUSTIFICATION,
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: MAN.placeId,
-    state: MAN.state,
-    name: MAN.name,
-    fiscalYearStartMonth: MAN.fiscalYearStartMonth,
-    basis: `The City of Manchester's yearly "Combined Departmental Expenditures" lists for FY${MAN_FIRST_YEAR}-FY${MAN_LAST_YEAR} (${MAN.host}/Government/Departmental-Expenditures/), every row read and summed by department, description and vendor; FY2025 checked row by row against the departments' own lists.`,
-    coverage: {
-      firstYear: MAN_FIRST_YEAR,
-      lastYear: MAN_LAST_YEAR,
-      latestCompleteYear: MAN_LAST_YEAR,
-      missingYears: [],
-      sourceTotal: {
-        kind: "none",
-        reason:
-          "The City's lists print no total, row count or date range: each is a table of rows only. The yearly totals are summed by hand in tests/checkbooks/nh-manchester.test.ts, and FY2025 is checked against the departments' own lists, which publish the same rows again.",
-      },
-      scope: {
-        includes: [
-          "Accounts payable payments of the City of Manchester, as each vendor's yearly total within a department, listed only when that total is $10,000 or more: one row per department, description and vendor, fiscal years 2010 to 2025 (July to June).",
-          "Every City department that pays through accounts payable, including the airport (Aviation), the Environmental Protection Division (sewer and stormwater), the Highway Department, Facilities, Fleet, Police, Fire, Health, Parks, Planning and Community Development and the Welfare Department, and the citywide accounts: debt service, non-departmental expenses (insurance, workers' compensation, street lighting, the transit subsidy), civic contributions and the downtown special assessment.",
-          "Manchester Water Works' payments from FY2010 to FY2023.",
-          "Bond and loan principal and interest paid to The Depository Trust Company, banks and the State of New Hampshire's revolving loan funds.",
-          "Payments to other City departments and funds, the school district and the transit authority (charges for inspections, repairs, permits and police details, and the transit subsidy).",
-          "Purchasing-card purchases, listed by merchant, and card statements paid to the card issuer.",
-        ],
-        excludes: [
-          "Every amount of a vendor within a department that adds up to less than $10,000 in the year: the City lists only larger totals.",
-          "Dates: the lists give yearly totals by department, description and vendor, not payments, so there are no months and no payment counts.",
-          "Payroll: salaries and wages of City employees are not accounts payable.",
-          "The Manchester School District: the lists have no school department.",
-          "Manchester Water Works in FY2024 and FY2025: the lists for those years have no Water Works rows.",
-          "Fiscal years before 2010, which the City's website does not list, and fiscal year 2026, not posted when the lists were read (December 14, 2026).",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/nh-manchester/run.ts.`,
-      },
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: MAN,
+    rules: MAN_CATEGORY_RULES,
+    async read(ctx) {
+      const lists = new Map<number, ManList>();
+      for (const fy of yearRange(MAN.firstYear, MAN.lastYear))
+        lists.set(fy, readYearList(await fetchPage(ctx, pageFor(fy).key), fy));
+      return lists;
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "Manchester's fiscal year runs from July 1 to June 30 and is named for the year it ends.",
-      "What the City publishes is a list of payee-year totals, not a checkbook of payments: each row is one vendor's total for the year within one department and description, shown only when the vendor's total in the department is $10,000 or more. Smaller payees and smaller amounts are left out, so every total here is a small part of the City's spending, and a payee's total is the sum of its listed rows only.",
-      "The threshold and the wording of the list are the same in every year from FY2010 to FY2025, so each year has one scope. Manchester Water Works has rows through FY2023 and none in FY2024 and FY2025; trends across FY2023 and FY2024 include that change.",
-      "Categories are mapped from the row's Description, which is the account's name for most rows and a project's name for many capital rows, together with the department and the vendor. Payments to other City departments, the school district and the transit authority are counted as transfers between City accounts.",
-      'Purchasing-card purchases are listed under the merchant\'s name with a card prefix ("P-CARD", or "BMO" in some years), under the card issuer\'s vendor number; the prefix is removed so merchants group with their other spellings. Payments to the card issuer itself (Bank of America) are card statements that cover many purchases.',
-      "The City's budget books and audited annual reports (ACFRs) are posted under www.manchesternh.gov/Portals/, which the site's robots.txt disallows for all agents, so the lists could not be compared with the City's own audited figures; they are compared with Census.",
-      'The FY2025 jump comes from named construction rows, above all the Environmental Protection Division\'s "Cemetery Brook Drain Tunnel" ($26.6 million in FY2025).',
-      "People paid by the City appear by name in some rows; they are counted only in payments to individuals, and the name detector errs toward privacy, so some companies named for a person are counted there too.",
-    ],
-  };
-  await writeOutputs(MAN, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${MAN.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
-if (isMain(import.meta)) await main();
+    year(fy, lists, ctx) {
+      const list = entryOf(lists, fy);
+      const built = buildYear(fy, list);
+      const page = pageFor(fy);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: internalChecks(built.year, listSourceId(fy)),
+        sources: [
+          sourceFromManifest(ctx.manifest, pageRelPath(page), {
+            id: listSourceId(fy),
+            name: "City of Manchester, Departmental Expenditures",
+            dataset: `Finance Department, "${page.title}" (fiscal year ${fy}, July 1, ${fy - 1} to June 30, ${fy}): accounts payable expenditures by vendor within department totaling $10,000 and above, every row of the page's table summed`,
+            url: pageUrl(page),
+            coversYear: fy,
+            terms:
+              "Public record, published by the City of Manchester on its website with no license attached; the page asks no terms to be accepted (read December 14, 2026)",
+          }),
+        ],
+        log: `from ${count(list.rows.length)} rows`,
+      };
+    },
+    async compare(years, lists, ctx) {
+      // FY2025: the same rows, published again department by department and in the "Misc" list.
+      const checkLists: ManList[] = [];
+      for (const page of MAN_CHECK_PAGES) {
+        const list = parseList(readFileSync(await fetchPage(ctx, page.key), "utf8"), page.key);
+        if (list.intro !== "" && !list.intro.includes("$10,000 and above for fiscal year 2025."))
+          throw new Error(`${page.key}: scope "${list.intro}"`);
+        if (!list.title.startsWith("2025 "))
+          throw new Error(`${page.key}: heading "${list.title}"`);
+        checkLists.push(list);
+      }
+      const x = crossCheck(entryOf(lists, 2025), checkLists);
+      const y2025 = must(
+        years.find((y) => y.fiscalYear === 2025),
+        "FY2025 among the years built",
+      );
+      const ours = Math.round(x.combinedCents / 100);
+      const theirs = Math.round(x.pageCents / 100);
+      const ok = x.matchedRows === x.pageRows && x.combinedCents === x.pageCents;
+      const uncovered = x.uncovered.map((u) => `${u.department} (${dollars(u.cents)})`).join(", ");
+      return {
+        checks: [
+          {
+            check: "published_crosscheck",
+            fiscalYear: 2025,
+            ours,
+            theirs,
+            ratio: null,
+            status: ok ? "pass" : "fail",
+            note: ok
+              ? `The City publishes FY2025's rows a second time: ${x.pages} pages (each department's own list, and the "Misc" list of debt service and non-departmental accounts) with ${count(x.pageRows)} rows, every one of which is a row of the combined list, with the same department, description, vendor, number and amount. For the ${x.departments.length} departments they list, the combined list sums to the same amount to the cent. Not published separately: ${uncovered}, so the pages cover ${((100 * x.pageCents) / (y2025.total * 100)).toFixed(1)}% of the year's total.`
+              : `The departments' own FY2025 lists differ from the combined list: ${x.matchedRows} of ${x.pageRows} rows match, ${dollars(x.pageCents)} against ${dollars(x.combinedCents)}.`,
+            sourceId: CHECK_SOURCE_ID,
+          },
+          ...cityRatioChecks(MAN.placeId, years, {
+            census: {
+              ...CENSUS_BAND,
+              maxDrift: CENSUS_MAX_DRIFT,
+              explanation: CENSUS_JUSTIFICATION,
+            },
+          }),
+        ],
+        sources: [
+          sourceFromManifest(ctx.manifest, `${CHECK_DIR}/`, {
+            id: CHECK_SOURCE_ID,
+            name: "City of Manchester, Departmental Expenditures",
+            dataset:
+              'The departments\' own "2025 Departmental Expenditures" pages and the "2025 Misc Expenditures" page (fiscal year 2025), every row of each table, compared row by row with the FY2025 combined list',
+            url: pageUrl(
+              must(
+                MAN_CHECK_PAGES.find((p) => p.key === "misc"),
+                "the Misc page",
+              ),
+            ),
+            coversYear: 2025,
+            terms:
+              "Public record, published by the City of Manchester on its website with no license attached; the pages ask no terms to be accepted (read December 14, 2026)",
+          }),
+        ],
+      };
+    },
+    describe: () => ({
+      basis: `The City of Manchester's yearly "Combined Departmental Expenditures" lists for FY${MAN.firstYear}-FY${MAN.lastYear} (${MAN.host}/Government/Departmental-Expenditures/), every row read and summed by department, description and vendor; FY2025 checked row by row against the departments' own lists.`,
+      coverage: {
+        sourceTotal: {
+          kind: "none",
+          reason:
+            "The City's lists print no total, row count or date range: each is a table of rows only. The yearly totals are summed by hand in tests/checkbooks/nh-manchester.test.ts, and FY2025 is checked against the departments' own lists, which publish the same rows again.",
+        },
+        scope: {
+          includes: [
+            "Accounts payable payments of the City of Manchester, as each vendor's yearly total within a department, listed only when that total is $10,000 or more: one row per department, description and vendor, fiscal years 2010 to 2025 (July to June).",
+            "Every City department that pays through accounts payable, including the airport (Aviation), the Environmental Protection Division (sewer and stormwater), the Highway Department, Facilities, Fleet, Police, Fire, Health, Parks, Planning and Community Development and the Welfare Department, and the citywide accounts: debt service, non-departmental expenses (insurance, workers' compensation, street lighting, the transit subsidy), civic contributions and the downtown special assessment.",
+            "Manchester Water Works' payments from FY2010 to FY2023.",
+            "Bond and loan principal and interest paid to The Depository Trust Company, banks and the State of New Hampshire's revolving loan funds.",
+            "Payments to other City departments and funds, the school district and the transit authority (charges for inspections, repairs, permits and police details, and the transit subsidy).",
+            "Purchasing-card purchases, listed by merchant, and card statements paid to the card issuer.",
+          ],
+          excludes: [
+            "Every amount of a vendor within a department that adds up to less than $10,000 in the year: the City lists only larger totals.",
+            "Dates: the lists give yearly totals by department, description and vendor, not payments, so there are no months and no payment counts.",
+            "Payroll: salaries and wages of City employees are not accounts payable.",
+            "The Manchester School District: the lists have no school department.",
+            "Manchester Water Works in FY2024 and FY2025: the lists for those years have no Water Works rows.",
+            "Fiscal years before 2010, which the City's website does not list, and fiscal year 2026, not posted when the lists were read (December 14, 2026).",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/nh-manchester/run.ts.`,
+        },
+      },
+      notes: [
+        "Manchester's fiscal year runs from July 1 to June 30 and is named for the year it ends.",
+        "What the City publishes is a list of payee-year totals, not a checkbook of payments: each row is one vendor's total for the year within one department and description, shown only when the vendor's total in the department is $10,000 or more. Smaller payees and smaller amounts are left out, so every total here is a small part of the City's spending, and a payee's total is the sum of its listed rows only.",
+        "The threshold and the wording of the list are the same in every year from FY2010 to FY2025, so each year has one scope. Manchester Water Works has rows through FY2023 and none in FY2024 and FY2025; trends across FY2023 and FY2024 include that change.",
+        "Categories are mapped from the row's Description, which is the account's name for most rows and a project's name for many capital rows, together with the department and the vendor. Payments to other City departments, the school district and the transit authority are counted as transfers between City accounts.",
+        'Purchasing-card purchases are listed under the merchant\'s name with a card prefix ("P-CARD", or "BMO" in some years), under the card issuer\'s vendor number; the prefix is removed so merchants group with their other spellings. Payments to the card issuer itself (Bank of America) are card statements that cover many purchases.',
+        "The City's budget books and audited annual reports (ACFRs) are posted under www.manchesternh.gov/Portals/, which the site's robots.txt disallows for all agents, so the lists could not be compared with the City's own audited figures; they are compared with Census.",
+        'The FY2025 jump comes from named construction rows, above all the Environmental Protection Division\'s "Cemetery Brook Drain Tunnel" ($26.6 million in FY2025).',
+        "People paid by the City appear by name in some rows; they are counted only in payments to individuals, and the name detector errs toward privacy, so some companies named for a person are counted there too.",
+      ],
+    }),
+  });

@@ -21,7 +21,6 @@ import {
   agencyName,
   allocate,
   checkTotal,
-  dateInWords,
   payeeKind,
   spread,
 } from "../../pipeline/checkbooks/mo-kansas-city/run.ts";
@@ -29,6 +28,10 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
+import { must } from "../../shared/must.ts";
+import { dateInWords } from "../../shared/months.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -86,7 +89,12 @@ describe("Kansas City", () => {
       2026: 2_506_812_027,
     };
     for (const y of kc.years) expect(y.total, `FY${y.fiscalYear}`).toBe(expected[y.fiscalYear]);
-    expect(kc.years.find((y) => y.fiscalYear === 2025)!.paymentCount).toBe(30_243);
+    expect(
+      must(
+        kc.years.find((y) => y.fiscalYear === 2025),
+        "kc.years.find(…)",
+      ).paymentCount,
+    ).toBe(30_243);
   });
 
   it("sits in its documented band against Census, and has no ACFR check (the reports are behind a bot block)", () => {
@@ -98,7 +106,12 @@ describe("Kansas City", () => {
       expect(r.ratio).toBeGreaterThan(0.7);
       expect(r.ratio).toBeLessThan(1.0);
     }
-    expect(census.find((r) => r.fiscalYear === 2021)!.note).toMatch(/airport terminal/);
+    expect(
+      must(
+        census.find((r) => r.fiscalYear === 2021),
+        "census.find(…)",
+      ).note,
+    ).toMatch(/airport terminal/);
     expect(kc.reconciliation.some((r) => r.check === "state_ledger_ratio")).toBe(false);
     expect(kc.notes.some((n) => /Annual Comprehensive Financial Report.*Akamai/.test(n))).toBe(
       true,
@@ -110,10 +123,16 @@ describe("Kansas City", () => {
     expect(agencyName(" Snow And  Ice Removal ")).toBe("Snow And Ice Removal");
     for (const y of kc.years) {
       expect(y.byAgency.length).toBeGreaterThan(500);
-      const log = kc.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
-      expect(log.byReason.find((r) => r.reason === "person_like_name")!.payees).toBeGreaterThan(
-        2_000,
+      const log = must(
+        kc.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "kc.redactionLog.years.find(…)",
       );
+      expect(
+        must(
+          log.byReason.find((r) => r.reason === "person_like_name"),
+          "log.byReason.find(…)",
+        ).payees,
+      ).toBeGreaterThan(2_000);
       if (!("rows" in y.payees)) continue;
       expect(y.payees.individuals.amount).toBeGreaterThan(10_000_000);
       for (const r of y.payees.rows)
@@ -147,16 +166,16 @@ describe("Kansas City datasets and queries", () => {
 
   it("takes May-December from one dataset and January-April from the next", () => {
     const [early, late] = slicesOf(2020);
-    expect(early!.dataset.id).toBe("iq96-2r3h");
-    expect(late!.dataset.id).toBe("ump5-5ufb");
-    const q = sliceQueries(early!);
+    expect(must(early, "early").dataset.id).toBe("iq96-2r3h");
+    expect(must(late, "late").dataset.id).toBe("ump5-5ufb");
+    const q = sliceQueries(must(early, "early"));
     expect(q.ledger.where).toBe(
       "payment_date >= '2019-05-01T00:00:00' AND payment_date < '2020-01-01T00:00:00'",
     );
     expect(q.ledger.select).toContain("payment_amount AS check_total");
     expect(q.ledger.select).toContain("sum(sum_amount) AS line_sum");
-    expect(sliceQueries(late!).checks.select).toContain("sum_amount AS check_total");
-    expect(sliceQueries(late!).ledger.where).toBe(
+    expect(sliceQueries(must(late, "late")).checks.select).toContain("sum_amount AS check_total");
+    expect(sliceQueries(must(late, "late")).ledger.where).toBe(
       "payment_date >= '2020-01-01T00:00:00' AND payment_date < '2020-05-01T00:00:00'",
     );
     expect(dateInWords("2025-05-01")).toBe("May 1, 2025");
@@ -446,7 +465,11 @@ describe("Kansas City categories", () => {
         .filter((s) => s.rule === "unmapped")
         .reduce((s, c) => s + Math.abs(c.amount), 0);
       expect(unmapped, `FY${y.fiscalYear}`).toBe(0);
-      const share = (c: string) => cats.find((x) => x.category === c)!.amount / y.total;
+      const share = (c: string) =>
+        must(
+          cats.find((x) => x.category === c),
+          "cats.find(…)",
+        ).amount / y.total;
       expect(share("construction"), `FY${y.fiscalYear}`).toBeGreaterThan(0.18);
       expect(share("debt_payments"), `FY${y.fiscalYear}`).toBeGreaterThan(0.12);
       expect(share("pensions"), `FY${y.fiscalYear}`).toBeGreaterThan(0.05);
@@ -493,7 +516,7 @@ function cents(text: string): bigint {
   if (text === "") return 0n;
   const negative = text.startsWith("-");
   const [whole, frac = ""] = (negative ? text.slice(1) : text).split(".");
-  const value = BigInt(whole!) * 100n + BigInt((frac + "00").slice(0, 2));
+  const value = BigInt(must(whole, "whole")) * 100n + BigInt((frac + "00").slice(0, 2));
   return negative ? -value : value;
 }
 
@@ -514,9 +537,10 @@ const RAW = join(ROOT, KC.rawDir);
 
 describe.runIf(hasRaw(RAW))("Kansas City raw files", () => {
   it("match the manifest's sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "2938000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "2938000.json"),
+      manifestSchema,
+    );
     // Per year: ledger, checks and span for two slices, plus a second ledger page for May-December
     // of FY2017-FY2020 (over 50,000 groups); and the 11 dataset spans.
     expect(manifest.entries.length).toBe(6 * YEARS.length + 4 + KC_DATASETS.length);
@@ -528,14 +552,17 @@ describe.runIf(hasRaw(RAW))("Kansas City raw files", () => {
     for (const fy of YEARS) {
       const dir = join(RAW, `fy${fy}`);
       const files = readdirSync(dir).sort();
-      const y = kc.years.find((x) => x.fiscalYear === fy)!;
+      const y = must(
+        kc.years.find((x) => x.fiscalYear === fy),
+        "kc.years.find(…)",
+      );
       // Each payment once, at the smallest (in size) check total its rows carry.
       const smallest = new Map<string, bigint>();
       let checkRows = 0;
       for (const file of files.filter((f) => f.includes("-checks-p")))
         for await (const r of records(join(dir, file))) {
           const key = `${file.split("-checks-")[0]} ${r.payment_no}`;
-          const v = cents(r.check_total!);
+          const v = cents(must(r.check_total, "r.check_total"));
           const prev = smallest.get(key);
           const abs = (x: bigint) => (x < 0n ? -x : x);
           if (prev === undefined || abs(v) < abs(prev) || (abs(v) === abs(prev) && v < prev))
@@ -552,14 +579,14 @@ describe.runIf(hasRaw(RAW))("Kansas City raw files", () => {
       for (const file of files.filter((f) => f.includes("-span-p")))
         for await (const r of records(join(dir, file))) {
           spanRows += Number(r.line_count);
-          spanLines += cents(r.line_sum!);
+          spanLines += cents(must(r.line_sum, "r.line_sum"));
         }
       let ledgerRows = 0;
       let ledgerLines = 0n;
       for (const file of files.filter((f) => f.includes("-ledger-p")))
         for await (const r of records(join(dir, file))) {
           ledgerRows += Number(r.line_count);
-          ledgerLines += cents(r.line_sum!);
+          ledgerLines += cents(must(r.line_sum, "r.line_sum"));
         }
       expect(checkRows, `FY${fy} check rows`).toBe(spanRows);
       expect(ledgerRows, `FY${fy} ledger rows`).toBe(spanRows);

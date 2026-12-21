@@ -7,8 +7,8 @@
 // data/raw/checkbooks/4459000/ and streamed back, so --offline reproduces a run. Every request is
 // spaced by more than the portal's robots.txt crawl delay (one second).
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
-import { PROVIDENCE, PROVIDENCE_ACFR } from "./config.ts";
+import { type FetchContext } from "../../lib/fetch/index.ts";
+import { PROVIDENCE } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
 
 export const yearWhere = (fy: number) => `fiscal_year = ${fy}`;
@@ -166,12 +166,4 @@ export async function fetchProvidenceYear(
       total: soqlUrl(q.total),
     },
   };
-}
-
-export const acfrRelPath = (file: string) => `${PROVIDENCE.rawDir}/acfr/${file}`;
-
-/** Cache the financial report whose statistical section holds the governmental-fund totals. */
-export async function fetchAcfrs(options: FetchContext): Promise<void> {
-  for (const r of PROVIDENCE_ACFR.reports)
-    await cacheFile(options, r.url, acfrRelPath(r.file), `City of Providence ${r.title}`);
 }

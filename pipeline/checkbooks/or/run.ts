@@ -2,23 +2,14 @@
 // Reads the Agency Expenditures reports on data.oregon.gov (historical 38au-apzn for FY2014-FY2018,
 // current y9g9-xsxs from FY2019) and the Lottery's own report (anxj-teqh, from FY2019), compares
 // the totals with Census and the State's FY2025 ACFR, and writes data/checkbooks/41.json.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { checkUnmapped, mapCategory } from "../lib/category-map.ts";
 import { nameKey } from "../../../shared/names.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { classifyName } from "../lib/person.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { AgencyPayeeSums, buildPayees, type PayeeInput } from "../lib/privacy.ts";
+import { yearChecks, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile } from "../../lib/fetch/index.ts";
 import { OR_CATEGORY_RULES, orCodedRow } from "./categories.ts";
@@ -38,9 +29,9 @@ import {
 } from "./config.ts";
 import { fetchOrYear, orYearDir, type OrRow, type OrYearData } from "./fetch.ts";
 import { must } from "../../../shared/must.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "or-acfr-fy2025";
 
@@ -114,8 +105,7 @@ function buildYear(d: OrYearData) {
   // The grant rows by agency and payee (data/checkbooks/grants/).
   const grants = new GrantPayees();
   const payees = new Map<string, PayeeInput>();
-  const pairs = new Map<string, number>();
-  let unmapped = 0;
+  const pairs = new AgencyPayeeSums();
   for (const r of d.rows) {
     if (!r.agencyCode) throw new Error(`FY${fy}: a row has no agency number`);
     const known = agencyCodes.get(r.agency);
@@ -126,7 +116,6 @@ function buildYear(d: OrYearData) {
 
     const coded = orCodedRow(r);
     const mapped = mapCategory(OR_CATEGORY_RULES, coded);
-    if (mapped.rule === UNMAPPED_RULE) unmapped += Math.abs(r.cents);
     const code = r.expendClass || "(none)";
     const name = r.expendClassName || "(no class name)";
     const ck = `${code}\u0000${name}\u0000${mapped.rule}`;
@@ -140,14 +129,10 @@ function buildYear(d: OrYearData) {
     const p = payees.get(pk) ?? { name: vendor, cents: 0, stateType };
     p.cents += r.cents;
     payees.set(pk, p);
-    const pair = `${r.agency}\u0000${vendor}`;
-    pairs.set(pair, (pairs.get(pair) ?? 0) + r.cents);
+    pairs.add(r.agency, vendor, r.cents);
     if (mapped.category === "grants_to_organizations") grants.add(ck, r.agency, vendor, r.cents);
   }
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped classes`,
-    );
+  checkUnmapped(`FY${fy}`, [...categories.values()], totalCents);
 
   const payeeTotals = buildPayees(
     [...payees.values()],
@@ -156,10 +141,7 @@ function buildYear(d: OrYearData) {
     OR.topPayees,
     (s) => s,
     // Who each agency paid, for the payee ledger.
-    [...pairs].map(([k, cents]) => {
-      const [agency = "", name = ""] = k.split("\u0000");
-      return { name, cents, agency };
-    }),
+    pairs.rows(),
   );
   printHeldForReview(fy, payeeTotals.heldForReview);
 
@@ -222,91 +204,61 @@ function buildYear(d: OrYearData) {
   return { year, redaction, serverCents };
 }
 
-async function main(): Promise<void> {
-  checkRules(OR_CATEGORY_RULES);
-  const options = runOptions(OR);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = OR.firstYear; fy <= OR.lastYear; fy++) {
-    const data = await fetchOrYear(options, fy);
-    const { year, redaction, serverCents } = buildYear(data);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    reconciliation.push(sourceTotalCheck(year, centsToDollars(serverCents), sourceId(fy)));
-    const historical = fy < OR.currentFirstYear;
-    sources.push(
-      sourceFromManifest(options.manifest, `${orYearDir(fy)}/`, {
-        id: sourceId(fy),
-        name: "Oregon Department of Administrative Services, Agency Expenditures Multi-Year Report",
-        dataset: historical
-          ? `Historical Agency Expenditures – Multi-Year Report (2014 - 2018) (data.oregon.gov ${orSfmaDataset(fy)}), fiscal year ${fy}: every row, and its sum queried separately`
-          : `Agency Expenditures – Multi-Year Report (data.oregon.gov ${orSfmaDataset(fy)}) and Lottery Expenditures - Multi-Year Report (data.oregon.gov ${OR.lotteryDataset}), fiscal year ${fy}: every row of each, and their sums queried separately`,
-        url: historical ? OR.historicalUrl : OR.currentUrl,
-        coversYear: fy,
-        terms: OR.terms,
-      }),
-    );
-    console.log(`FY${fy}: $${year.total.toLocaleString("en-US")}`);
-  }
-
-  await cacheFile(options, OR_ACFR.url, OR_ACFR.path, "ACFR FY2025");
-  sources.push(
-    sourceFromManifest(options.manifest, OR_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "Oregon Department of Administrative Services, Annual Comprehensive Financial Report FY2025",
-      dataset: `Statistical section, Schedule 2 "Changes in Net Position, Last Ten Fiscal Years" (printed pages ${OR_ACFR.printedPages}, PDF pages ${OR_ACFR.pdfPages}), row "Total primary government expenses", FY2016–FY2025, in thousands`,
-      url: OR_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the State of Oregon",
-    }),
-  );
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, OR.fips), OR_CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(OR_ACFR_EXPENSES).map(([fy, thousands]) => [
-          Number(fy),
-          { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      OR_ACFR_BAND,
-    ),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: OR.fips,
-    state: OR.postal,
-    name: OR.name,
-    fiscalYearStartMonth: OR.fiscalYearStartMonth,
-    basis: `Each vendor's yearly payments in Oregon's Agency Expenditures reports (data.oregon.gov ${OR.historicalDataset} for FY2014-FY2018, ${OR.currentDataset} from FY2019) and the Lottery's report (${OR.lotteryDataset}, from FY2019), summed by fiscal year.`,
-    coverage: {
-      firstYear: OR.firstYear,
-      lastYear: OR.lastYear,
-      latestCompleteYear: OR.lastYear,
-      missingYears: [],
-      scope: OR_COVERAGE_SCOPE,
-      censusRatioBand: {
-        min: OR_CENSUS_BAND.low,
-        max: OR_CENSUS_BAND.high,
-        justification: `${OR_CENSUS_BAND.explanation} Observed FY2014-FY2024: 0.60-0.69. This is the band set in pipeline/checkbooks/or/run.ts.`,
-      },
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: OR,
+    rules: OR_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const data = await fetchOrYear(ctx, fy);
+      const { year, redaction, serverCents } = buildYear(data);
+      const historical = fy < OR.currentFirstYear;
+      return {
+        year,
+        redaction,
+        checks: yearChecks(year, sourceId(fy), serverCents),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${orYearDir(fy)}/`, {
+            id: sourceId(fy),
+            name: "Oregon Department of Administrative Services, Agency Expenditures Multi-Year Report",
+            dataset: historical
+              ? `Historical Agency Expenditures – Multi-Year Report (2014 - 2018) (data.oregon.gov ${orSfmaDataset(fy)}), fiscal year ${fy}: every row, and its sum queried separately`
+              : `Agency Expenditures – Multi-Year Report (data.oregon.gov ${orSfmaDataset(fy)}) and Lottery Expenditures - Multi-Year Report (data.oregon.gov ${OR.lotteryDataset}), fiscal year ${fy}: every row of each, and their sums queried separately`,
+            url: historical ? OR.historicalUrl : OR.currentUrl,
+            coversYear: fy,
+            terms: OR.terms,
+          }),
+        ],
+      };
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: OR_NOTES,
-  };
-  await writeOutputs(OR, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${OR.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-await main();
+    async compare(years, _data, ctx) {
+      await cacheFile(ctx, OR_ACFR.url, OR_ACFR.path, "ACFR FY2025");
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, OR_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "Oregon Department of Administrative Services, Annual Comprehensive Financial Report FY2025",
+            dataset: `Statistical section, Schedule 2 "Changes in Net Position, Last Ten Fiscal Years" (printed pages ${OR_ACFR.printedPages}, PDF pages ${OR_ACFR.pdfPages}), row "Total primary government expenses", FY2016–FY2025, in thousands`,
+            url: OR_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record of the State of Oregon",
+          }),
+        ],
+        checks: stateRatioChecks(OR.fips, years, {
+          census: OR_CENSUS_BAND,
+          ledger: { totals: acfrTotals(OR_ACFR_EXPENSES, ACFR_SOURCE), band: OR_ACFR_BAND },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `Each vendor's yearly payments in Oregon's Agency Expenditures reports (data.oregon.gov ${OR.historicalDataset} for FY2014-FY2018, ${OR.currentDataset} from FY2019) and the Lottery's report (${OR.lotteryDataset}, from FY2019), summed by fiscal year.`,
+      coverage: {
+        scope: OR_COVERAGE_SCOPE,
+        censusRatioBand: {
+          min: OR_CENSUS_BAND.low,
+          max: OR_CENSUS_BAND.high,
+          justification: `${OR_CENSUS_BAND.explanation} Observed FY2014-FY2024: 0.60-0.69. This is the band set in pipeline/checkbooks/or/run.ts.`,
+        },
+      },
+      notes: OR_NOTES,
+    }),
+  });

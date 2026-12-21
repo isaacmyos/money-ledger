@@ -4,27 +4,15 @@
 // belong to, checks each year against the portal's own datastore total, Census city-government
 // general expenditure and the audited governmental-funds expenditures, and writes
 // data/checkbooks/4835000.json. Field meanings are in config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars, millions } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { HOU_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -46,11 +34,9 @@ import {
   yearDir,
   type HouYearFiles,
 } from "./fetch.ts";
-import { firstOf, itemAt } from "../../../shared/must.ts";
+import { addAt, firstOf, itemAt } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `houston-checkbook-fy${fy}`;
 export const ACFR_SOURCE = "houston-acfr-fy2025";
@@ -99,7 +85,7 @@ export function prorate(cents: number, weights: readonly number[]): number[] {
   let largest = 0;
   for (let i = 1; i < weights.length; i++)
     if (Math.abs(itemAt(weights, i)) > Math.abs(itemAt(weights, largest))) largest = i;
-  parts[largest]! += cents - parts.reduce((s, p) => s + p, 0);
+  addAt(parts, largest, cents - parts.reduce((s, p) => s + p, 0));
   return parts;
 }
 
@@ -282,7 +268,7 @@ function buildYear(files: HouYearFiles, sums: HouYearSums): Built {
       agency: r.dept,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
+  checkUnmapped(`FY${fy}`, categories, totalCents, (c) => c.code);
 
   const payees = buildPayees(
     [...sums.payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -340,142 +326,109 @@ function buildYear(files: HouYearFiles, sums: HouYearSums): Built {
   return { year, redaction, portal };
 }
 
-async function main(): Promise<void> {
-  checkRules(HOU_CATEGORY_RULES);
-  const options = runOptions(HOU);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = HOU.firstYear; fy <= HOU.lastYear; fy++) {
-    const files = await fetchHouYear(options, fy);
-    // Keep what is downloaded so far: a connection lost later in the run then costs one file.
-    if (!options.offline) await saveManifest(HOU, options.manifest);
-    const sums = await sumYear(files);
-    const built = buildYear(files, sums);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        built.portal.cents,
-        `The portal's datastore total for the same resource (${built.portal.lines.toLocaleString("en-US")} lines, the same count as the file), summed by its own SQL query.`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, yearDir(fy), {
-        id: paymentsSourceId(fy),
-        name: "City of Houston, Checkbook",
-        dataset: `Checkbook (data.houstontx.gov checkbook), "Checkbook ${fy}" CSV (resource ${files.resourceId}), every line summed; the portal's total for the year from its datastore (${files.totalUrl})`,
-        url: files.csvUrl,
-        coversYear: fy,
-        terms: HOU.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${sums.lines.toLocaleString("en-US")} lines; vendor-account lines ${millions(sums.clearing.cents)} (unmatched ${millions(sums.clearing.unmatched)})`,
-    );
-  }
-
-  await fetchAcfr(options);
-  const acfr = acfrTotals(HOU_ACFR.totalExpendituresThousands, ACFR_SOURCE);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath(), {
-      id: ACFR_SOURCE,
-      name: "City of Houston, Annual Comprehensive Financial Report",
-      dataset: `FY2025 ACFR, Statistical Section, "Changes in Fund Balances in Governmental Funds, Last Ten Fiscal Years", Total expenditures, FY2016-FY2025 (PDF pages ${acfrPage(2016)}-${acfrPage(2025)}, printed pages 260-261), in thousands: ${Object.entries(
-        HOU_ACFR.totalExpendituresThousands,
-      )
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: HOU_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record (City of Houston, Office of the City Controller)",
-    }),
-  );
-
-  const censusExplanation = CENSUS_JUSTIFICATION;
-  reconciliation.push(
-    ...cityRatioChecks(HOU.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.2,
-        explanation: censusExplanation,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          min: 1.2,
-          max: 1.7,
-          maxDrift: 0.2,
-          explanation:
-            "Expected gap: the checkbook holds the water and sewer system's, the airports' and the convention facilities' payments (enterprise funds, outside the governmental funds), and their revenue-bond principal and interest; the governmental funds' expenditures hold City payroll, which is not in the checkbook.",
-          explainedYears: {
-            2018: "FY2018: the City issued $1,005 million of Pension Obligation Bonds on December 22, 2017, to fund part of the police and municipal pension systems' unfunded liability ($750 million and $250 million, FY2018 CAFR, notes on long-term debt and pensions); the governmental funds' FY2018 expenditures include the contribution (public safety $2,249 million against $1,502 million in FY2019, retiree benefits $167 million against $11 million), and the checkbook does not (its pension contributions stay at their usual $0.5 billion). Otherwise the gap is the usual one: enterprise-fund payments in the checkbook, payroll outside it.",
-          },
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: HOU.placeId,
-    state: HOU.state,
-    name: HOU.name,
-    fiscalYearStartMonth: HOU.fiscalYearStartMonth,
-    basis: `Every line of the City of Houston's Checkbook CSVs on data.houstontx.gov (dataset checkbook), one file per fiscal year, FY${HOU.firstYear}-FY${HOU.lastYear}.`,
-    coverage: {
-      firstYear: HOU.firstYear,
-      lastYear: HOU.lastYear,
-      latestCompleteYear: HOU.lastYear,
-      missingYears: HOU_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Payments City departments make to vendors, contractors, grantees and others, as published in the Checkbook dataset, by the fiscal year of the file (July to June), from FY2018 (July 2017).",
-          "Enterprise funds: the water and sewer system (Houston Public Works), the Houston Airport System and the convention and entertainment facilities, with their construction contracts and revenue-bond principal and interest.",
-          "Contributions to the City's three pension systems, payroll deductions passed on to banks, insurers and unions, and employee health plan claims and premiums.",
-          "Payments to tax increment reinvestment zones, school districts, municipal utility districts and other public bodies, and refunds of fees and water bills.",
-        ],
-        excludes: [
-          "Net pay to City employees: payroll is not in the Checkbook dataset (only the amounts withheld from pay and passed on, and benefit contributions, are).",
-          "Fiscal years before FY2018: the portal says it holds checkbook information from 2018 to the present.",
-          "FY2027 (July 2026 to June 2027), still in progress.",
-          "Payee names the City does not publish: lines recorded as '*' and under its one-time vendor labels are shown as not itemized.",
-          "Names of people paid refunds, garnishments, reimbursements, settlements and small contracts: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/tx-houston/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "The City's fiscal year runs July to June and is named for the year it ends: FY2025 is July 2024 to June 2025. Each year is one file of the Checkbook dataset; every line's Clearing Date falls in that year.",
-      "Each line is a line of a payment document: the invoice lines it paid, with the City's GL account. Vendor-account lines (GL 211010 and 101061) net against the invoice lines they belong to (retainage withheld, or the part of an invoice paid before), so the lines of a year add up to what was paid. For the department and category figures they are folded into their invoice's expense lines in proportion.",
-      "Net pay to employees is not in the Checkbook dataset; the amounts withheld from pay and passed on (taxes, deferred compensation, insurance, union dues), pension contributions and health plan claims are, under their payable accounts.",
-      "Payments to tax increment reinvestment zones and their redevelopment authorities, and to school districts, are recorded by the Mayor's Office under the account Management Consulting Services; they are counted as aid to local governments and aid to schools.",
-      "The City publishes some lines with the payee '*' (mostly Houston Police Department purchases of technology, wireless service and vehicle leases) and others under collective one-time vendor labels; both are shown as not itemized.",
-      "People are listed by name as payees in the City's data (refunds, garnishments, reimbursements and settlements); they are counted only in payments to individuals.",
-      "The name detector reads 'Houston' as a given name, so some organizations whose names hold it are counted with payments to individuals. The largest is the Houston Waterworks Team, paid for engineering services by Houston Public Works: about $60 million in FY2018, $92 million in FY2019, $293 million in FY2020, $460 million in FY2021, $297 million in FY2022, $248 million in FY2023, $170 million in FY2024, $55 million in FY2025 and $30 million in FY2026. Public bodies are read the same way and counted there too: nine tax increment zones' redevelopment authorities (among them Upper Kirby, Southwest Houston, Lake Houston, and the Fourth, Fifth and Old Sixth Ward authorities), Humble ISD, Weston MUD and the Harris-Galveston Subsidence District, $16-127 million a year; their payments are still counted as aid to local governments and schools in the categories. Changes to the shared detector are requested (docs/checkbooks-requests.md).",
-      "Amounts are dollars and cents, summed exactly; negative lines are netted.",
-    ],
-  };
-  await writeOutputs(HOU, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${HOU.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
 const CENSUS_BAND = { min: 0.8, max: 1.3 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll, which is not in the checkbook; the checkbook holds what Census leaves out of general expenditure or counts as pay: the water and sewer utility, debt principal and short-term note repayments, payroll withholdings passed on, and refunds. The two roughly offset. Observed FY2018-FY2023: 1.09-1.21; FY2024: 0.95, the year Census's fire spending rose from $0.51 billion to $1.20 billion while checkbook payments rose 1%. The drift allowed from the usual ratio is 0.2 for that year.";
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: HOU,
+    rules: HOU_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const files = await fetchHouYear(ctx, fy);
+      const sums = await sumYear(files);
+      const built = buildYear(files, sums);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          built.portal.cents,
+          `The portal's datastore total for the same resource (${built.portal.lines.toLocaleString("en-US")} lines, the same count as the file), summed by its own SQL query.`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, yearDir(fy), {
+            id: paymentsSourceId(fy),
+            name: "City of Houston, Checkbook",
+            dataset: `Checkbook (data.houstontx.gov checkbook), "Checkbook ${fy}" CSV (resource ${files.resourceId}), every line summed; the portal's total for the year from its datastore (${files.totalUrl})`,
+            url: files.csvUrl,
+            coversYear: fy,
+            terms: HOU.terms,
+          }),
+        ],
+        log: `from ${sums.lines.toLocaleString("en-US")} lines; vendor-account lines ${millions(sums.clearing.cents)} (unmatched ${millions(sums.clearing.unmatched)})`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await fetchAcfr(ctx);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath(), {
+            id: ACFR_SOURCE,
+            name: "City of Houston, Annual Comprehensive Financial Report",
+            dataset: `FY2025 ACFR, Statistical Section, "Changes in Fund Balances in Governmental Funds, Last Ten Fiscal Years", Total expenditures, FY2016-FY2025 (PDF pages ${acfrPage(2016)}-${acfrPage(2025)}, printed pages 260-261), in thousands: ${Object.entries(
+              HOU_ACFR.totalExpendituresThousands,
+            )
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: HOU_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record (City of Houston, Office of the City Controller)",
+          }),
+        ],
+        checks: cityRatioChecks(HOU.placeId, years, {
+          census: { ...CENSUS_BAND, maxDrift: 0.2, explanation: CENSUS_JUSTIFICATION },
+          acfr: {
+            totals: acfrTotals(HOU_ACFR.totalExpendituresThousands, ACFR_SOURCE),
+            band: {
+              min: 1.2,
+              max: 1.7,
+              maxDrift: 0.2,
+              explanation:
+                "Expected gap: the checkbook holds the water and sewer system's, the airports' and the convention facilities' payments (enterprise funds, outside the governmental funds), and their revenue-bond principal and interest; the governmental funds' expenditures hold City payroll, which is not in the checkbook.",
+              explainedYears: {
+                2018: "FY2018: the City issued $1,005 million of Pension Obligation Bonds on December 22, 2017, to fund part of the police and municipal pension systems' unfunded liability ($750 million and $250 million, FY2018 CAFR, notes on long-term debt and pensions); the governmental funds' FY2018 expenditures include the contribution (public safety $2,249 million against $1,502 million in FY2019, retiree benefits $167 million against $11 million), and the checkbook does not (its pension contributions stay at their usual $0.5 billion). Otherwise the gap is the usual one: enterprise-fund payments in the checkbook, payroll outside it.",
+              },
+            },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `Every line of the City of Houston's Checkbook CSVs on data.houstontx.gov (dataset checkbook), one file per fiscal year, FY${HOU.firstYear}-FY${HOU.lastYear}.`,
+      coverage: {
+        missingYears: HOU_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Payments City departments make to vendors, contractors, grantees and others, as published in the Checkbook dataset, by the fiscal year of the file (July to June), from FY2018 (July 2017).",
+            "Enterprise funds: the water and sewer system (Houston Public Works), the Houston Airport System and the convention and entertainment facilities, with their construction contracts and revenue-bond principal and interest.",
+            "Contributions to the City's three pension systems, payroll deductions passed on to banks, insurers and unions, and employee health plan claims and premiums.",
+            "Payments to tax increment reinvestment zones, school districts, municipal utility districts and other public bodies, and refunds of fees and water bills.",
+          ],
+          excludes: [
+            "Net pay to City employees: payroll is not in the Checkbook dataset (only the amounts withheld from pay and passed on, and benefit contributions, are).",
+            "Fiscal years before FY2018: the portal says it holds checkbook information from 2018 to the present.",
+            "FY2027 (July 2026 to June 2027), still in progress.",
+            "Payee names the City does not publish: lines recorded as '*' and under its one-time vendor labels are shown as not itemized.",
+            "Names of people paid refunds, garnishments, reimbursements, settlements and small contracts: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/tx-houston/run.ts.`,
+        },
+      },
+      notes: [
+        "The City's fiscal year runs July to June and is named for the year it ends: FY2025 is July 2024 to June 2025. Each year is one file of the Checkbook dataset; every line's Clearing Date falls in that year.",
+        "Each line is a line of a payment document: the invoice lines it paid, with the City's GL account. Vendor-account lines (GL 211010 and 101061) net against the invoice lines they belong to (retainage withheld, or the part of an invoice paid before), so the lines of a year add up to what was paid. For the department and category figures they are folded into their invoice's expense lines in proportion.",
+        "Net pay to employees is not in the Checkbook dataset; the amounts withheld from pay and passed on (taxes, deferred compensation, insurance, union dues), pension contributions and health plan claims are, under their payable accounts.",
+        "Payments to tax increment reinvestment zones and their redevelopment authorities, and to school districts, are recorded by the Mayor's Office under the account Management Consulting Services; they are counted as aid to local governments and aid to schools.",
+        "The City publishes some lines with the payee '*' (mostly Houston Police Department purchases of technology, wireless service and vehicle leases) and others under collective one-time vendor labels; both are shown as not itemized.",
+        "People are listed by name as payees in the City's data (refunds, garnishments, reimbursements and settlements); they are counted only in payments to individuals.",
+        "The name detector reads 'Houston' as a given name, so some organizations whose names hold it are counted with payments to individuals. The largest is the Houston Waterworks Team, paid for engineering services by Houston Public Works: about $60 million in FY2018, $92 million in FY2019, $293 million in FY2020, $460 million in FY2021, $297 million in FY2022, $248 million in FY2023, $170 million in FY2024, $55 million in FY2025 and $30 million in FY2026. Public bodies are read the same way and counted there too: nine tax increment zones' redevelopment authorities (among them Upper Kirby, Southwest Houston, Lake Houston, and the Fourth, Fifth and Old Sixth Ward authorities), Humble ISD, Weston MUD and the Harris-Galveston Subsidence District, $16-127 million a year; their payments are still counted as aid to local governments and schools in the categories. Changes to the shared detector are requested (docs/checkbooks-requests.md).",
+        "Amounts are dollars and cents, summed exactly; negative lines are netted.",
+      ],
+    }),
+  });

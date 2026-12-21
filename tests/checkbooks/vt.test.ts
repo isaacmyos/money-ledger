@@ -15,7 +15,9 @@ import {
 } from "../../pipeline/checkbooks/vt/categories.ts";
 import { VT_PRIVACY, visionPersonForm } from "../../pipeline/checkbooks/vt/config.ts";
 import { hasRaw } from "../support/raw.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, must } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -39,12 +41,16 @@ describe("Vermont", () => {
   });
 
   it("says FY2020 lacks most departments' October-December 2019 payments", () => {
-    const fy2020 = vt.years.find((y) => y.fiscalYear === 2020)!;
+    const fy2020 = must(
+      vt.years.find((y) => y.fiscalYear === 2020),
+      "vt.years.find(…)",
+    );
     expect(fy2020.notes.join(" ")).toContain("October to December 2019");
     expect(vt.coverage.scope.excludes.join(" ")).toContain("October-December 2019");
-    const census = vt.reconciliation.find(
-      (r) => r.check === "census_ratio" && r.fiscalYear === 2020,
-    )!;
+    const census = must(
+      vt.reconciliation.find((r) => r.check === "census_ratio" && r.fiscalYear === 2020),
+      "vt.reconciliation.find(…)",
+    );
     expect(census.note).toContain("October to December 2019");
   });
 
@@ -119,9 +125,10 @@ describe("Vermont", () => {
   it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "50.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "50.json"),
+        manifestSchema,
+      );
       for (const e of manifest.entries)
         expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       // Our own reader (not the pipeline's): a small CSV parser for Socrata's quoted fields,
@@ -132,7 +139,7 @@ describe("Vermont", () => {
         let cell = "";
         let quoted = false;
         for (let i = 0; i < text.length; i++) {
-          const c = text[i]!;
+          const c = must(text[i], "character i of text");
           if (quoted) {
             if (c === '"' && text[i + 1] === '"') {
               cell += '"';
@@ -154,13 +161,13 @@ describe("Vermont", () => {
         return rows;
       };
       const mills = (text: string): bigint => {
-        const m = /^(-?)(\d*)(?:\.(\d{0,3}))?$/.exec(text.trim())!;
+        const m = must(/^(-?)(\d*)(?:\.(\d{0,3}))?$/.exec(text.trim()), "a match");
         const v = BigInt(m[2] || "0") * 1000n + BigInt((m[3] ?? "").padEnd(3, "0"));
         return m[1] ? -v : v;
       };
       const sumFile = (path: string) => {
         const [header, ...rows] = records(readFileSync(path, "utf8"));
-        const col = header!.indexOf("amount");
+        const col = must(header, "header").indexOf("amount");
         expect(col, path).toBeGreaterThanOrEqual(0);
         return rows.reduce((s, r) => s + mills(itemAt(r, col)), 0n);
       };

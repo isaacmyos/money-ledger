@@ -14,25 +14,13 @@
 // accounting entries that net to zero, such as construction paid from bond money held by a
 // trustee, or credits to revenue accounts).
 import { cityRatioChecks } from "../lib/city-ratios.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { KC_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -52,13 +40,10 @@ import {
   type LedgerRow,
   type SliceData,
 } from "./fetch.ts";
-import { paced } from "../../lib/fetch/index.ts";
-import { MONTHS } from "../../../shared/months.ts";
-import { firstOf, itemAt } from "../../../shared/must.ts";
+import { dateInWords } from "../../../shared/months.ts";
+import { firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `kansascity-vendor-payments-fy${fy}`;
 export const SPANS_SOURCE_ID = "kansascity-vendor-payments-datasets";
@@ -112,7 +97,7 @@ export function spread(residual: number, weights: readonly number[]): number[] {
     .sort((a, b) => (b.rem > a.rem ? 1 : b.rem < a.rem ? -1 : a.i - b.i));
   for (const { i } of order) {
     if (left === 0n) break;
-    base[i]! += 1n;
+    base[i] = itemAt(base, i) + 1n;
     left -= 1n;
   }
   return base.map((x) => Number(x * sign));
@@ -165,13 +150,6 @@ export function paymentsOf(d: SliceData): Payment[] {
     });
   }
   return out;
-}
-
-/** "2024-10-01" → "October 1, 2024": dates a reader sees are written in words. */
-export function dateInWords(iso: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) throw new Error(`Not an ISO date: ${iso}`);
-  return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
 }
 
 const count = (n: number) => n.toLocaleString("en-US");
@@ -302,7 +280,7 @@ function buildYear(fy: number, slices: SliceData[]): Built {
     }
   }
 
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     [...payeeCents].map(([name, cents]) => ({ name, cents, stateType: null })),
@@ -325,12 +303,12 @@ function buildYear(fy: number, slices: SliceData[]): Built {
     .map(([m, c]) => `${METHOD_NAMES[m] ?? m} ${millions(c)}`)
     .join(", ");
   const notes: string[] = [
-    `${count(paymentCount)} payments on ${count(rows)} published rows, paid from ${dateInWords(first)} to ${dateInWords(last)}: May to December from the ${early!.slice.dataset.calendarYear} dataset (${early!.slice.dataset.id}) and January to April from the ${late!.slice.dataset.calendarYear} dataset (${late!.slice.dataset.id}). Agency counts are rows.`,
+    `${count(paymentCount)} payments on ${count(rows)} published rows, paid from ${dateInWords(first)} to ${dateInWords(last)}: May to December from the ${must(early, "early").slice.dataset.calendarYear} dataset (${must(early, "early").slice.dataset.id}) and January to April from the ${must(late, "late").slice.dataset.calendarYear} dataset (${must(late, "late").slice.dataset.id}). Agency counts are rows.`,
     `By how they were paid: ${methodText}.`,
     `The total is the sum of each payment's check total. The rows' own amounts add up to ${millions(lineCents)}; for ${count(adjusted)} payments whose rows do not add up to the check (${millions(adjustedCents)} in all, mostly the City's contributions to its retirement systems and payments to the Tax Increment Financing Commission), the difference is spread over the payment's rows in proportion to their amounts.`,
     `${count(zeroChecks)} payments carry a check total of $0 while their rows do not (rows that net to zero, such as construction paid from bond money held by a trustee and offset against the trustee's cash, with ${millions(zeroChecksPositiveLines)} of positive rows): they add nothing to any figure.`,
   ];
-  const ledgerReceipt = `${early!.receipts.ledger} and ${late!.receipts.ledger}`;
+  const ledgerReceipt = `${must(early, "early").receipts.ledger} and ${must(late, "late").receipts.ledger}`;
   const { year, redaction } = assembleYear({
     fiscalYear: fy,
     startMonth: KC.fiscalYearStartMonth,
@@ -346,7 +324,7 @@ function buildYear(fy: number, slices: SliceData[]): Built {
     monthly: [...monthCents].map(([month, cents]) => ({ month, cents })),
     receipts: {
       total: receipt(
-        `${early!.receipts.checks} and ${late!.receipts.checks}`,
+        `${must(early, "early").receipts.checks} and ${must(late, "late").receipts.checks}`,
         "Summed by payment and check total; each payment counts once, at its check total (the smallest of the values its rows carry).",
       ),
       byAgency: receipt(
@@ -373,126 +351,6 @@ const METHOD_NAMES: Readonly<Record<string, string>> = {
   CHK: "check",
   WIR: "wire",
 };
-
-async function main(): Promise<void> {
-  checkRules(KC_CATEGORY_RULES);
-  const options = runOptions(KC);
-  options.transport = paced(KC.crawlDelayMs);
-  // Keep the crawl delay from any request made just before this run (robots.txt is read first).
-  if (!options.offline) await new Promise((resolve) => setTimeout(resolve, KC.crawlDelayMs));
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-
-  // Each dataset holds only its own calendar year.
-  const spans = await fetchDatasetSpans(options);
-  for (const s of spans)
-    if (
-      !s.first.startsWith(String(s.dataset.calendarYear)) ||
-      !s.last.startsWith(String(s.dataset.calendarYear))
-    )
-      throw new Error(`${s.dataset.id}: payments from ${s.first} to ${s.last}`);
-  sources.push(
-    sourceFromManifest(options.manifest, `${datasetSpanDir}/`, {
-      id: SPANS_SOURCE_ID,
-      name: "City of Kansas City, Missouri, Vendor Payments",
-      dataset: `Vendor Payments Calendar Year 2016-2026 (data.kcmo.org ${KC_DATASETS.map((d) => d.id).join(", ")}): each dataset's row count and first and last payment dates, ${spans.map((s) => `${s.dataset.calendarYear} ${count(s.lines)} rows`).join(", ")}`,
-      url: `https://${KC.domain}/browse?q=vendor+payments`,
-      coversYear: KC.lastYear,
-      terms: KC.terms,
-    }),
-  );
-  if (!options.offline) await saveManifest(KC, options.manifest);
-
-  for (let fy = KC.firstYear; fy <= KC.lastYear; fy++) {
-    const slices: SliceData[] = [];
-    for (const s of slicesOf(fy)) slices.push(await fetchSlice(options, fy, s));
-    if (!options.offline) await saveManifest(KC, options.manifest);
-    const built = buildYear(fy, slices);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        built.checksCents,
-        `The check totals read by a separate query (each payment and the check totals its rows carry; the same payments and rows as the ledger query): ${slices.map((d) => d.receipts.checks).join(" and ")}`,
-      ),
-    );
-    const [early, late] = slices;
-    sources.push(
-      sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
-        id: paymentsSourceId(fy),
-        name: "City of Kansas City, Missouri, Vendor Payments",
-        dataset: `Vendor Payments Calendar Year ${early!.slice.dataset.calendarYear} (data.kcmo.org ${early!.slice.dataset.id}), payments of May to December, and Calendar Year ${late!.slice.dataset.calendarYear} (${late!.slice.dataset.id}), payments of January to April: summed on the portal by payment, fund, cost center, account and check total, by payment and check total, and in all (SoQL queries; the receipts give each URL)`,
-        url: datasetUrl(late!.slice.dataset.id),
-        coversYear: fy,
-        terms: KC.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${count(built.year.paymentCount ?? 0)} payments`,
-    );
-  }
-
-  reconciliation.push(
-    ...cityRatioChecks(KC.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.15,
-        explanation: CENSUS_JUSTIFICATION,
-        explainedYears: CENSUS_EXPLAINED,
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: KC.placeId,
-    state: KC.state,
-    name: KC.name,
-    fiscalYearStartMonth: KC.fiscalYearStartMonth,
-    basis: `The City of Kansas City, Missouri's Vendor Payments Calendar Year datasets on data.kcmo.org (2016-2026), every payment of fiscal years FY${KC.firstYear}-FY${KC.lastYear} (May to April), summed on the portal.`,
-    agencyUnit: KC_AGENCY_UNIT,
-    coverage: {
-      firstYear: KC.firstYear,
-      lastYear: KC.lastYear,
-      latestCompleteYear: KC.lastYear,
-      missingYears: KC_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Checks, electronic (ACH) payments and wires to payees recorded in the City's Vendor Payments datasets, which the Finance Department publishes under Ordinance 970032, by the City's fiscal year (May to April), from FY2017 (May 2016).",
-          "Enterprise departments: Aviation (Kansas City International Airport), Water Services, and the convention and parking facilities, with their construction and equipment.",
-          "Payroll withholdings and contributions sent on: federal and state income tax, FICA, deferred compensation, insurance withholdings, and the City's and employees' contributions to its retirement systems.",
-          "Debt service paid to bond trustees and paying agents, lease-purchase payments, and money sent to trustees and escrow agents.",
-          "Pass-through money and contracts with outside agencies: the Kansas City Area Transportation Authority, Truman Medical Centers (University Health), the Convention and Visitors Bureau, the Streetcar Authority, the Tax Increment Financing Commission and nonprofits.",
-        ],
-        excludes: [
-          "Net pay to City employees: the datasets list payments to payees, and wages appear only as amounts sent to banks, tax authorities and plans.",
-          "Spending paid directly by bond trustees, such as most construction of the new airport terminal: the City records those payments with a check total of $0, so they add nothing here.",
-          "Fiscal years before FY2017 (the datasets start in January 2016) and FY2027, still in progress.",
-          "Names of people paid refunds, reimbursements, settlements and small contracts: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/mo-kansas-city/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: KC_NOTES,
-  };
-  await writeOutputs(KC, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${KC.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
 
 const CENSUS_BAND = { min: 0.65, max: 1.1 } as const;
 const CENSUS_JUSTIFICATION =
@@ -524,4 +382,95 @@ const KC_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly on the portal; negative rows (credits) are netted.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: KC,
+    rules: KC_CATEGORY_RULES,
+    crawlDelayMs: KC.crawlDelayMs,
+    async read(ctx) {
+      // Each dataset holds only its own calendar year.
+      const spans = await fetchDatasetSpans(ctx);
+      for (const s of spans)
+        if (
+          !s.first.startsWith(String(s.dataset.calendarYear)) ||
+          !s.last.startsWith(String(s.dataset.calendarYear))
+        )
+          throw new Error(`${s.dataset.id}: payments from ${s.first} to ${s.last}`);
+      return spans;
+    },
+    async year(fy, _spans, ctx) {
+      const slices: SliceData[] = [];
+      for (const s of slicesOf(fy)) slices.push(await fetchSlice(ctx, fy, s));
+      const built = buildYear(fy, slices);
+      const [early, late] = [itemAt(slices, 0), itemAt(slices, 1)];
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          built.checksCents,
+          `The check totals read by a separate query (each payment and the check totals its rows carry; the same payments and rows as the ledger query): ${slices.map((d) => d.receipts.checks).join(" and ")}`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${yearDir(fy)}/`, {
+            id: paymentsSourceId(fy),
+            name: "City of Kansas City, Missouri, Vendor Payments",
+            dataset: `Vendor Payments Calendar Year ${early.slice.dataset.calendarYear} (data.kcmo.org ${early.slice.dataset.id}), payments of May to December, and Calendar Year ${late.slice.dataset.calendarYear} (${late.slice.dataset.id}), payments of January to April: summed on the portal by payment, fund, cost center, account and check total, by payment and check total, and in all (SoQL queries; the receipts give each URL)`,
+            url: datasetUrl(late.slice.dataset.id),
+            coversYear: fy,
+            terms: KC.terms,
+          }),
+        ],
+        log: `from ${count(built.year.paymentCount ?? 0)} payments`,
+      };
+    },
+    compare: (years, spans, ctx) => ({
+      sources: [
+        sourceFromManifest(ctx.manifest, `${datasetSpanDir}/`, {
+          id: SPANS_SOURCE_ID,
+          name: "City of Kansas City, Missouri, Vendor Payments",
+          dataset: `Vendor Payments Calendar Year 2016-2026 (data.kcmo.org ${KC_DATASETS.map((d) => d.id).join(", ")}): each dataset's row count and first and last payment dates, ${spans.map((s) => `${s.dataset.calendarYear} ${count(s.lines)} rows`).join(", ")}`,
+          url: `https://${KC.domain}/browse?q=vendor+payments`,
+          coversYear: KC.lastYear,
+          terms: KC.terms,
+        }),
+      ],
+      checks: cityRatioChecks(KC.placeId, years, {
+        census: {
+          ...CENSUS_BAND,
+          maxDrift: 0.15,
+          explanation: CENSUS_JUSTIFICATION,
+          explainedYears: CENSUS_EXPLAINED,
+        },
+      }),
+    }),
+    describe: () => ({
+      basis: `The City of Kansas City, Missouri's Vendor Payments Calendar Year datasets on data.kcmo.org (2016-2026), every payment of fiscal years FY${KC.firstYear}-FY${KC.lastYear} (May to April), summed on the portal.`,
+      agencyUnit: KC_AGENCY_UNIT,
+      coverage: {
+        missingYears: KC_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Checks, electronic (ACH) payments and wires to payees recorded in the City's Vendor Payments datasets, which the Finance Department publishes under Ordinance 970032, by the City's fiscal year (May to April), from FY2017 (May 2016).",
+            "Enterprise departments: Aviation (Kansas City International Airport), Water Services, and the convention and parking facilities, with their construction and equipment.",
+            "Payroll withholdings and contributions sent on: federal and state income tax, FICA, deferred compensation, insurance withholdings, and the City's and employees' contributions to its retirement systems.",
+            "Debt service paid to bond trustees and paying agents, lease-purchase payments, and money sent to trustees and escrow agents.",
+            "Pass-through money and contracts with outside agencies: the Kansas City Area Transportation Authority, Truman Medical Centers (University Health), the Convention and Visitors Bureau, the Streetcar Authority, the Tax Increment Financing Commission and nonprofits.",
+          ],
+          excludes: [
+            "Net pay to City employees: the datasets list payments to payees, and wages appear only as amounts sent to banks, tax authorities and plans.",
+            "Spending paid directly by bond trustees, such as most construction of the new airport terminal: the City records those payments with a check total of $0, so they add nothing here.",
+            "Fiscal years before FY2017 (the datasets start in January 2016) and FY2027, still in progress.",
+            "Names of people paid refunds, reimbursements, settlements and small contracts: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/mo-kansas-city/run.ts.`,
+        },
+      },
+      notes: KC_NOTES,
+    }),
+  });

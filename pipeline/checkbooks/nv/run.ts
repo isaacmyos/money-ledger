@@ -4,21 +4,13 @@
 // published; sums them by department, object code and payee; checks each year's total against the
 // Statewide Expenditure Summary's own total; compares the years with Census and the FY2024 ACFR;
 // and writes data/checkbooks/32.json.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
 import { assembleYear } from "../lib/assemble.ts";
-import { checkRules } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { checkUnmapped } from "../lib/category-map.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
 import { nameKey } from "../../../shared/names.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { ratioList, internalChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile } from "../../lib/fetch/index.ts";
 import { NV_CATEGORY_RULES } from "./categories.ts";
@@ -38,15 +30,13 @@ import {
   nvSummaryPath,
 } from "./config.ts";
 import { fetchNvYear, type NvYearData } from "./fetch.ts";
-import { must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
+import { agencyRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "nv-controller-acfr-fy2024";
 const sourceId = (fy: number) => `nv-openbudget-expenditures-fy${fy}`;
 const summarySourceId = (fy: number) => `nv-openbudget-summary-fy${fy}`;
-
-/** Largest share of unmapped dollars allowed in a year (docs/checkbooks-adding-a-state.md). */
-const MAX_UNMAPPED_SHARE = 0.001;
 
 /** A readable agency name for the state's department label. */
 export function nvAgencyName(label: string): string {
@@ -90,21 +80,12 @@ function buildYear(d: NvYearData) {
     NV.topPayees,
     (s) => s,
     // Who each agency paid, for the payee ledger.
-    [...d.pairs].map(([k, cents]) => {
-      const [agency = "", name = ""] = k.split("\u0000");
-      return { name, cents, agency };
-    }),
+    d.pairs.rows(),
   );
   printHeldForReview(fy, payees.heldForReview);
 
   const categories = [...d.categories.values()];
-  const unmapped = categories
-    .filter((c) => c.rule === "unmapped")
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  for (const c of categories.filter((x) => x.rule === "unmapped"))
-    console.log(`FY${fy} unmapped: ${c.code} | ${c.name}: ${millions(c.cents)}`);
-  if (unmapped > d.totalCents * MAX_UNMAPPED_SHARE)
-    throw new Error(`FY${fy}: unmapped codes hold ${millions(unmapped)}`);
+  checkUnmapped(`FY${fy}`, categories, d.totalCents);
 
   const url = d.csv.url;
   const receipt = (query: string, note?: string) => ({
@@ -160,131 +141,95 @@ function buildYear(d: NvYearData) {
   return { year, redaction };
 }
 
-async function main(): Promise<void> {
-  checkRules(NV_CATEGORY_RULES);
-  const options = runOptions(NV);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = NV.firstYear; fy <= NV.lastYear; fy++) {
-    const d = await fetchNvYear(options, fy);
-    const { year, redaction } = buildYear(d);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    reconciliation.push(
-      sourceTotalCheck(year, Math.round(d.summaryCents / 100), summarySourceId(fy)),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, nvCsvPath(fy), {
-        id: sourceId(fy),
-        name: "Nevada Department of Administration, Budget Division, Nevada Open Budget expenditures",
-        dataset: `Total Year to Date Expenditures, Fiscal Year ${fy} (${d.csv.url}), the Bulk CSV Expense Download linked from ${NV.page}, downloaded on December 14, 2026: each vendor's total for the fiscal year by function, department, division, budget account, category and general ledger code`,
-        url: NV.page,
-        coversYear: fy,
-        terms: NV.terms,
-      }),
-      sourceFromManifest(options.manifest, nvSummaryPath(fy), {
-        id: summarySourceId(fy),
-        name: "Nevada Department of Administration, Budget Division, Nevada Open Budget statewide expenditure summary",
-        dataset: `Statewide Expenditure Summary by Function, Fiscal Year ${fy} (${d.summary.url}), as served on December 14, 2026: the "expTotalAmount" of the grid's "totals" record`,
-        url: d.summary.url,
-        coversYear: fy,
-        terms: NV.terms,
-      }),
-    );
-    console.log(`FY${fy}: $${year.total.toLocaleString("en-US")}`);
-  }
-
-  await cacheFile(options, NV_ACFR.url, NV_ACFR.path, "Nevada ACFR FY2024");
-  sources.push(
-    sourceFromManifest(options.manifest, NV_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "Nevada State Controller, Annual Comprehensive Financial Report",
-      dataset: `State of Nevada FY2024 ACFR, statistical section, "Table 4 - Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years" (PDF page ${NV_ACFR.pdfPage}, printed page ${NV_ACFR.printedPage}), row "Total expenditures", in thousands (modified accrual basis)`,
-      url: NV_ACFR.page,
-      coversYear: 2024,
-      terms: "Public record of the State of Nevada",
-    }),
-  );
-
-  const census = ratioChecks(
-    "census_ratio",
-    years,
-    censusStateSpending(REPO_ROOT, NV.fips),
-    NV_CENSUS_BAND,
-  );
-  const acfr = ratioChecks(
-    "state_ledger_ratio",
-    years,
-    new Map(
-      Object.entries(NV_ACFR_EXPENDITURES).map(([fy, thousands]) => [
-        Number(fy),
-        { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-      ]),
-    ),
-    NV_ACFR_BAND,
-  );
-  reconciliation.push(...census, ...acfr);
-  const ratios = (rs: CheckbookReconciliation[]) =>
-    rs.map((r) => `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
-  console.log(`Census: ${ratios(census)}`);
-  console.log(`ACFR: ${ratios(acfr)}`);
-  const counts = years.map((y) => y.byAgency.length);
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: NV.fips,
-    state: NV.postal,
-    name: NV.name,
-    fiscalYearStartMonth: NV.fiscalYearStartMonth,
-    basis: `Nevada Open Budget's yearly expenditure files (Bulk CSV Expense Download on ${NV.page}), FY${NV.firstYear}-FY${NV.lastYear}: each vendor's yearly total by department, budget account and object code, summed by department, object code and payee from the cached files.`,
-    coverage: {
-      firstYear: NV.firstYear,
-      lastYear: NV.lastYear,
-      latestCompleteYear: NV.lastYear,
-      missingYears: [],
-      scope: {
-        includes: [
-          `Every row of Open Budget's yearly expenditure files for FY${NV.firstYear}-FY${NV.lastYear}: the state's actual expenditures as yearly totals by vendor (payee name) and account (department, budget account, category and general ledger object code), for ${Math.min(...counts)}-${Math.max(...counts)} departments a year. These are payee-year totals, not individual payments.`,
-          "Payroll, employer benefit costs, debt service, Medicaid claims and transfers between budget accounts, which the files record with no vendor named; they are shown as not itemized.",
-          "The Treasurer's college savings and prepaid tuition trusts, the Public Employees' Benefits Program's health plan claims, and the state's payments to the Nevada System of Higher Education's institutions.",
-          "Refunds, reversals and corrections recorded as negative amounts, as published.",
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: NV,
+    rules: NV_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const d = await fetchNvYear(ctx, fy);
+      const { year, redaction } = buildYear(d);
+      return {
+        year,
+        redaction,
+        checks: [
+          ...internalChecks(year, sourceId(fy)),
+          sourceTotalCheck(year, Math.round(d.summaryCents / 100), summarySourceId(fy)),
         ],
-        excludes: [
-          NV_HELD_YEARS_NOTE,
-          `${NV_PARTIAL_YEAR_NOTE} Fiscal years before FY2006 are not published as files.`,
-          "Payment dates, payment counts and individual payments: the files give each vendor's yearly total per account, so there are no months.",
-          "Spending the universities and colleges make from their own funds, and the Public Employees' Retirement System's pension benefits, which are not paid through the state's accounting system.",
-          'Names of people: payees whose names read as a person\'s, the state\'s own employees (vendor codes starting with "A") and the state\'s generic "STATE EMPLOYEE" payee are counted together as payments to individuals.',
+        sources: [
+          sourceFromManifest(ctx.manifest, nvCsvPath(fy), {
+            id: sourceId(fy),
+            name: "Nevada Department of Administration, Budget Division, Nevada Open Budget expenditures",
+            dataset: `Total Year to Date Expenditures, Fiscal Year ${fy} (${d.csv.url}), the Bulk CSV Expense Download linked from ${NV.page}, downloaded on December 14, 2026: each vendor's total for the fiscal year by function, department, division, budget account, category and general ledger code`,
+            url: NV.page,
+            coversYear: fy,
+            terms: NV.terms,
+          }),
+          sourceFromManifest(ctx.manifest, nvSummaryPath(fy), {
+            id: summarySourceId(fy),
+            name: "Nevada Department of Administration, Budget Division, Nevada Open Budget statewide expenditure summary",
+            dataset: `Statewide Expenditure Summary by Function, Fiscal Year ${fy} (${d.summary.url}), as served on December 14, 2026: the "expTotalAmount" of the grid's "totals" record`,
+            url: d.summary.url,
+            coversYear: fy,
+            terms: NV.terms,
+          }),
         ],
-      },
-      censusRatioBand: {
-        min: NV_CENSUS_BAND.low,
-        max: NV_CENSUS_BAND.high,
-        justification: `A full ledger, so near Census: ${CHECKBOOK_GAP} Census ratios: ${ratios(census)}; ACFR ratios: ${ratios(acfr)}. ${CENSUS_FY2022} This is the band set in pipeline/checkbooks/nv/run.ts.`,
-      },
+      };
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "Nevada Open Budget's yearly expenditure files list the state's actual expenditures as each vendor's total for the fiscal year in each budget account, budget category and general ledger (object) code. They are payee-year totals by vendor and account, not individual payments, so there are no dates, months or payment counts. Fiscal years are July to June.",
-      `The files are the whole expenditure ledger, so about half of the dollars (49-60% a year, counting the pooled vendors below) carry no vendor name: payroll, employer benefit costs, Medicaid claims, debt service, transfers between budget accounts and adjustments. They are shown as not itemized under "${NV_NO_VENDOR_LABEL}", with the accounting system's pooled vendors ("Intragovernmental", "EXPENDITURE OFFSET", "VENDOR FOR DRUG CO REBATES", "VENDOR FOR PAYROLL OVERPAYMENT", "Vendor for Refunds").`,
-      "Each year's total equals the total of Open Budget's Statewide Expenditure Summary by Function for the same year, to the cent (the source_total check).",
-      `The files record no payee type. Vendor codes are masked, but those starting with "A" are used for the state's own employees (travel and per diem reimbursements, uniform allowances, pay adjustments), so every payee with such a code is counted among individuals unless its name reads as a public body; FY2006-FY2008 pool employee reimbursements under the generic payee ${NV_WITHHELD_LABELS.map((l) => `"${l}"`).join(", ")}, also counted among individuals. Other people are found by their names (pipeline/checkbooks/lib/person.ts). The detector errs toward privacy, so some organizations are counted among individuals, among them sole proprietors doing business under a trade name, construction and engineering firms named for their founders, and a few districts and nonprofits whose names hold a given name.`,
-      "Budget account 1093, the Treasurer's Nevada College Savings Program, pays out redemptions from savings plan accounts (9807 PRINCIPAL REDEEMED) and plan fees: $0.2 billion in FY2008, rising to $3.0 billion in FY2024. They are trust fund payments for account owners, counted under Other.",
-      "Payments to the Public Employees' Benefits Program appear twice: as the agencies' group insurance contributions (5500 GROUP INSURANCE) and the program's pass-through of them between its own accounts (9186 and 9172, shown as transfers), and again as the claims the program pays (insurance and claims). Medicaid likewise appears as transfers to the Medicaid account and as the provider payments made from it.",
-      NV_HELD_YEARS_NOTE,
-      `Nevada Open Budget offers the files from FY2006. ${NV_PARTIAL_YEAR_NOTE}`,
-    ],
-  };
-  await writeOutputs(NV, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${NV.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-if (isMain(import.meta)) await main();
+    async compare(years, _data, ctx) {
+      await cacheFile(ctx, NV_ACFR.url, NV_ACFR.path, "Nevada ACFR FY2024");
+      const checks = stateRatioChecks(NV.fips, years, {
+        census: NV_CENSUS_BAND,
+        ledger: { totals: acfrTotals(NV_ACFR_EXPENDITURES, ACFR_SOURCE), band: NV_ACFR_BAND },
+      });
+      console.log(`Census: ${ratioList(checks, "census_ratio")}`);
+      console.log(`ACFR: ${ratioList(checks, "state_ledger_ratio")}`);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, NV_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "Nevada State Controller, Annual Comprehensive Financial Report",
+            dataset: `State of Nevada FY2024 ACFR, statistical section, "Table 4 - Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years" (PDF page ${NV_ACFR.pdfPage}, printed page ${NV_ACFR.printedPage}), row "Total expenditures", in thousands (modified accrual basis)`,
+            url: NV_ACFR.page,
+            coversYear: 2024,
+            terms: "Public record of the State of Nevada",
+          }),
+        ],
+        checks,
+      };
+    },
+    describe: (years, _data, checks) => ({
+      basis: `Nevada Open Budget's yearly expenditure files (Bulk CSV Expense Download on ${NV.page}), FY${NV.firstYear}-FY${NV.lastYear}: each vendor's yearly total by department, budget account and object code, summed by department, object code and payee from the cached files.`,
+      coverage: {
+        scope: {
+          includes: [
+            `Every row of Open Budget's yearly expenditure files for FY${NV.firstYear}-FY${NV.lastYear}: the state's actual expenditures as yearly totals by vendor (payee name) and account (department, budget account, category and general ledger object code), for ${agencyRange(years)} departments a year. These are payee-year totals, not individual payments.`,
+            "Payroll, employer benefit costs, debt service, Medicaid claims and transfers between budget accounts, which the files record with no vendor named; they are shown as not itemized.",
+            "The Treasurer's college savings and prepaid tuition trusts, the Public Employees' Benefits Program's health plan claims, and the state's payments to the Nevada System of Higher Education's institutions.",
+            "Refunds, reversals and corrections recorded as negative amounts, as published.",
+          ],
+          excludes: [
+            NV_HELD_YEARS_NOTE,
+            `${NV_PARTIAL_YEAR_NOTE} Fiscal years before FY2006 are not published as files.`,
+            "Payment dates, payment counts and individual payments: the files give each vendor's yearly total per account, so there are no months.",
+            "Spending the universities and colleges make from their own funds, and the Public Employees' Retirement System's pension benefits, which are not paid through the state's accounting system.",
+            'Names of people: payees whose names read as a person\'s, the state\'s own employees (vendor codes starting with "A") and the state\'s generic "STATE EMPLOYEE" payee are counted together as payments to individuals.',
+          ],
+        },
+        censusRatioBand: {
+          min: NV_CENSUS_BAND.low,
+          max: NV_CENSUS_BAND.high,
+          justification: `A full ledger, so near Census: ${CHECKBOOK_GAP} Census ratios: ${ratioList(checks, "census_ratio")}; ACFR ratios: ${ratioList(checks, "state_ledger_ratio")}. ${CENSUS_FY2022} This is the band set in pipeline/checkbooks/nv/run.ts.`,
+        },
+      },
+      notes: [
+        "Nevada Open Budget's yearly expenditure files list the state's actual expenditures as each vendor's total for the fiscal year in each budget account, budget category and general ledger (object) code. They are payee-year totals by vendor and account, not individual payments, so there are no dates, months or payment counts. Fiscal years are July to June.",
+        `The files are the whole expenditure ledger, so about half of the dollars (49-60% a year, counting the pooled vendors below) carry no vendor name: payroll, employer benefit costs, Medicaid claims, debt service, transfers between budget accounts and adjustments. They are shown as not itemized under "${NV_NO_VENDOR_LABEL}", with the accounting system's pooled vendors ("Intragovernmental", "EXPENDITURE OFFSET", "VENDOR FOR DRUG CO REBATES", "VENDOR FOR PAYROLL OVERPAYMENT", "Vendor for Refunds").`,
+        "Each year's total equals the total of Open Budget's Statewide Expenditure Summary by Function for the same year, to the cent (the source_total check).",
+        `The files record no payee type. Vendor codes are masked, but those starting with "A" are used for the state's own employees (travel and per diem reimbursements, uniform allowances, pay adjustments), so every payee with such a code is counted among individuals unless its name reads as a public body; FY2006-FY2008 pool employee reimbursements under the generic payee ${NV_WITHHELD_LABELS.map((l) => `"${l}"`).join(", ")}, also counted among individuals. Other people are found by their names (pipeline/checkbooks/lib/person.ts). The detector errs toward privacy, so some organizations are counted among individuals, among them sole proprietors doing business under a trade name, construction and engineering firms named for their founders, and a few districts and nonprofits whose names hold a given name.`,
+        "Budget account 1093, the Treasurer's Nevada College Savings Program, pays out redemptions from savings plan accounts (9807 PRINCIPAL REDEEMED) and plan fees: $0.2 billion in FY2008, rising to $3.0 billion in FY2024. They are trust fund payments for account owners, counted under Other.",
+        "Payments to the Public Employees' Benefits Program appear twice: as the agencies' group insurance contributions (5500 GROUP INSURANCE) and the program's pass-through of them between its own accounts (9186 and 9172, shown as transfers), and again as the claims the program pays (insurance and claims). Medicaid likewise appears as transfers to the Medicaid account and as the provider payments made from it.",
+        NV_HELD_YEARS_NOTE,
+        `Nevada Open Budget offers the files from FY2006. ${NV_PARTIAL_YEAR_NOTE}`,
+      ],
+    }),
+  });

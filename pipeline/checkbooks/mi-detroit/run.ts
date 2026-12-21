@@ -27,28 +27,15 @@
 //   names ("Taxpayer", "Employee", "Poll Worker"): see DET_REDACTED_LABELS.
 // - FY2021 holds only the November and December 2020 periods, so it is left out.
 import { cityRatioChecks } from "../lib/city-ratios.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DET_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -69,9 +56,7 @@ import { fetchDetroit, type DetFiles } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
 import { entryOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace, yearRange } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `detroit-checkbook-fy${fy}`;
 
@@ -210,7 +195,7 @@ export async function sumFile(path: string): Promise<{
 }> {
   const years = new Map<number, DetYearSums>();
   const others = new Map<number, { lines: number; cents: number }>();
-  for (let fy = DET.firstYear; fy <= DET.lastYear; fy++) years.set(fy, emptySums());
+  for (const fy of yearRange(DET.firstYear, DET.lastYear)) years.set(fy, emptySums());
   for await (const l of detLines(path)) {
     if (l.status !== "CLEARED" && l.status !== "NEGOTIABLE")
       throw new Error(`FY${l.fiscalYear}: status "${l.status}"`);
@@ -295,13 +280,7 @@ function buildYear(fy: number, files: DetFiles, sums: DetYearSums): Built {
       agency: r.agency,
     });
   }
-  checkUnmapped(
-    `FY${fy}`,
-    categories,
-    totalCents,
-    MAX_UNMAPPED_SHARE,
-    (c) => `${c.code}/${c.name}`,
-  );
+  checkUnmapped(`FY${fy}`, categories, totalCents, (c) => `${c.code}/${c.name}`);
 
   const payees = buildPayees(
     [...sums.payees.entries()].flatMap(([name, p]) =>
@@ -367,116 +346,88 @@ const CENSUS_BAND = { min: 0.5, max: 0.95 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll (salaries and wages are not in the checkbook, which the City says excludes payroll and benefits expenses, though it holds health premiums and amounts withheld from pay) and leaves out the water and sewer utility; the checkbook holds what Census leaves out of general expenditure: property taxes collected for the school district, Wayne County, the Library and tax-increment authorities and passed on (about $420 million a year), the water and sewer department's payments, and refunds. Payroll is the larger part, so the checkbook sits below Census: observed FY2018-FY2020 0.69-0.78.";
 
-async function main(): Promise<void> {
-  checkRules(DET_CATEGORY_RULES);
-  const options = runOptions(DET);
-  const files = await fetchDetroit(options);
-  if (!options.offline) await saveManifest(DET, options.manifest);
-  const { years: sumsByYear, others } = await sumFile(files.csvPath);
-
-  // The table holds FY2018-FY2021 and nothing else; FY2021 is the partial year left out.
-  for (const fy of files.tableTotals.keys())
-    if (!sumsByYear.has(fy) && fy !== DET_PARTIAL.year)
-      throw new Error(`FY${fy} is in the table but not built or listed as partial`);
-  const partial = others.get(DET_PARTIAL.year);
-  if (others.size !== 1 || partial?.lines !== DET_PARTIAL.lines)
-    throw new Error(`Unexpected years outside the build: ${[...others.keys()].join(", ")}`);
-  if (files.tableTotals.get(DET_PARTIAL.year)?.lines !== partial.lines)
-    throw new Error(`FY${DET_PARTIAL.year}: line count differs from the table's`);
-
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = DET.firstYear; fy <= DET.lastYear; fy++) {
-    const sums = entryOf(sumsByYear, fy);
-    const built = buildYear(fy, files, sums);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const table = entryOf(files.tableTotals, fy);
-    const check = sourceTotalCheck(built.year, centsToDollars(table.cents), paymentsSourceId(fy));
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The feature service's own count and sum of invoice_payment_dist_amount for fiscal_year ${fy} (${table.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
-    });
-    sources.push(
-      sourceFromManifest(options.manifest, `${DET.rawDir}/`, {
-        id: paymentsSourceId(fy),
-        name: "City of Detroit, Open Checkbook Payments",
-        dataset: `City of Detroit open data portal, "${files.item.title}" (ArcGIS item ${DET.item}, table Vendor_Spending/FeatureServer/${DET.layer}, last edited ${new Date(files.item.modified).toISOString().slice(0, 10)}), CSV export from the Hub download API (the portal's link ${portalDownloadUrl} redirects there), rows with fiscal_year=${fy} summed; the table's own count and sum by fiscal_year from its statistics query (${totalsUrl}); item metadata ${itemPage}`,
-        url: csvUrl,
-        coversYear: fy,
-        terms: DET.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${sums.lines.toLocaleString("en-US")} lines`,
-    );
-  }
-
-  reconciliation.push(
-    ...cityRatioChecks(DET.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.15,
-        explanation: CENSUS_JUSTIFICATION,
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: DET.placeId,
-    state: DET.state,
-    name: DET.name,
-    fiscalYearStartMonth: DET.fiscalYearStartMonth,
-    basis: `Every line of the City of Detroit's "Open Checkbook Payments" table on its open data portal (ArcGIS item ${DET.item}), as a CSV export, FY${DET.firstYear}-FY${DET.lastYear}.`,
-    coverage: {
-      firstYear: DET.firstYear,
-      lastYear: DET.lastYear,
-      latestCompleteYear: DET.lastYear,
-      missingYears: DET_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Payments the City of Detroit made to vendors, suppliers and individuals, as published in its Open Checkbook Payments table, by the City's fiscal year (July to June), FY2018 to FY2020: one line per invoice distribution paid.",
-          "Property taxes the City collects for other governments and passes on (the Detroit Public Schools Community District, Wayne County, the State, the Detroit Public Library, the Downtown Development Authority and other tax-increment authorities), and to its own funds, recorded under the Pass Through Payments agency.",
-          "The Water and Sewerage Department, the Department of Transportation (buses) and the other enterprise departments.",
-          "Employee and retiree health, prescription, life and dental premiums, and amounts withheld from pay and passed on (union dues, voluntary insurance, garnishments).",
-          "Refunds of taxes, fees and fines, and settlements of claims and lawsuits.",
-        ],
-        excludes: [
-          "City payroll: the item's description says the data does not include City payroll and benefits expenses (it does hold benefit premiums paid to insurers and amounts withheld from pay).",
-          "Years before FY2018, which the City does not publish as payments on its portal.",
-          `FY${DET_PARTIAL.year}, whose lines in the table (${DET_PARTIAL.lines.toLocaleString("en-US")}, ${DET_PARTIAL.dollars}) cover only the ${DET_PARTIAL.periods} accounting periods; the table was last edited on ${new Date(files.item.modified).toISOString().slice(0, 10)} and not since, and nothing after it is published on the portal.`,
-          "Names of people paid refunds, claims, reimbursements, pay advances, poll worker and juror fees and other payments: the City records many under labels such as 'Taxpayer', 'Employee' or 'Poll Worker', and they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/mi-detroit/run.ts.`,
-      },
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: DET,
+    rules: DET_CATEGORY_RULES,
+    async read(ctx) {
+      const files = await fetchDetroit(ctx);
+      const { years: sumsByYear, others } = await sumFile(files.csvPath);
+      // The table holds FY2018-FY2021 and nothing else; FY2021 is the partial year left out.
+      for (const fy of files.tableTotals.keys())
+        if (!sumsByYear.has(fy) && fy !== DET_PARTIAL.year)
+          throw new Error(`FY${fy} is in the table but not built or listed as partial`);
+      const partial = others.get(DET_PARTIAL.year);
+      if (others.size !== 1 || partial?.lines !== DET_PARTIAL.lines)
+        throw new Error(`Unexpected years outside the build: ${[...others.keys()].join(", ")}`);
+      if (files.tableTotals.get(DET_PARTIAL.year)?.lines !== partial.lines)
+        throw new Error(`FY${DET_PARTIAL.year}: line count differs from the table's`);
+      return { files, sumsByYear };
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "Detroit's fiscal year runs from July 1 to June 30 and is named for the year it ends (FY2020 is July 2019 to June 2020). Each line carries its fiscal year.",
-      "Each line is one invoice distribution paid: the amount charged to one object and agency. Categories are the City's object names (object_desc) within its object groups (object_desc_shorthand).",
-      "About a third of each year's dollars are property taxes passed on under the Pass Through Payments agency: to the Detroit Public Schools Community District (aid to schools), to Wayne County, the State, the Library and tax-increment authorities (aid to local governments), and to the City's own General Fund, Debt Service Fund and solid waste fund (transfers between City accounts).",
-      "Every line is marked CLEARED or NEGOTIABLE (issued and not yet cleared when the table was loaded); the table has no voided or canceled status. Negative lines are netted.",
-      "The City records many payments to people under labels in place of their names ('Taxpayer', 'Employee', 'Employee Cost', 'Poll Worker', 'Juror', 'Payee', 'Refunds' and others), and marks other people as party type PERSON or as vendor types such as ADVANCE PAY and POLL WORKER. All of them are counted only in payments to individuals, with people found by the name detector.",
-      "The ACFR check is unavailable: the City's Annual Comprehensive Financial Reports are published only on detroitmi.gov, which answers automated requests with a Cloudflare bot challenge (HTTP 403, robots.txt included), so no state_ledger_ratio check is made. The open data portal's index of financial reports links only to detroitmi.gov.",
-      "Amounts are dollars and cents, summed exactly.",
-    ],
-  };
-  await writeOutputs(DET, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${DET.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
-if (isMain(import.meta)) await main();
+    year(fy, { files, sumsByYear }, ctx) {
+      const sums = entryOf(sumsByYear, fy);
+      const built = buildYear(fy, files, sums);
+      const table = entryOf(files.tableTotals, fy);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          table.cents,
+          `The feature service's own count and sum of invoice_payment_dist_amount for fiscal_year ${fy} (${table.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${DET.rawDir}/`, {
+            id: paymentsSourceId(fy),
+            name: "City of Detroit, Open Checkbook Payments",
+            dataset: `City of Detroit open data portal, "${files.item.title}" (ArcGIS item ${DET.item}, table Vendor_Spending/FeatureServer/${DET.layer}, last edited ${new Date(files.item.modified).toISOString().slice(0, 10)}), CSV export from the Hub download API (the portal's link ${portalDownloadUrl} redirects there), rows with fiscal_year=${fy} summed; the table's own count and sum by fiscal_year from its statistics query (${totalsUrl}); item metadata ${itemPage}`,
+            url: csvUrl,
+            coversYear: fy,
+            terms: DET.terms,
+          }),
+        ],
+        log: `from ${sums.lines.toLocaleString("en-US")} lines`,
+      };
+    },
+    compare: (years) => ({
+      checks: cityRatioChecks(DET.placeId, years, {
+        census: { ...CENSUS_BAND, maxDrift: 0.15, explanation: CENSUS_JUSTIFICATION },
+      }),
+    }),
+    describe: (_years, { files }) => ({
+      basis: `Every line of the City of Detroit's "Open Checkbook Payments" table on its open data portal (ArcGIS item ${DET.item}), as a CSV export, FY${DET.firstYear}-FY${DET.lastYear}.`,
+      coverage: {
+        missingYears: DET_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Payments the City of Detroit made to vendors, suppliers and individuals, as published in its Open Checkbook Payments table, by the City's fiscal year (July to June), FY2018 to FY2020: one line per invoice distribution paid.",
+            "Property taxes the City collects for other governments and passes on (the Detroit Public Schools Community District, Wayne County, the State, the Detroit Public Library, the Downtown Development Authority and other tax-increment authorities), and to its own funds, recorded under the Pass Through Payments agency.",
+            "The Water and Sewerage Department, the Department of Transportation (buses) and the other enterprise departments.",
+            "Employee and retiree health, prescription, life and dental premiums, and amounts withheld from pay and passed on (union dues, voluntary insurance, garnishments).",
+            "Refunds of taxes, fees and fines, and settlements of claims and lawsuits.",
+          ],
+          excludes: [
+            "City payroll: the item's description says the data does not include City payroll and benefits expenses (it does hold benefit premiums paid to insurers and amounts withheld from pay).",
+            "Years before FY2018, which the City does not publish as payments on its portal.",
+            `FY${DET_PARTIAL.year}, whose lines in the table (${DET_PARTIAL.lines.toLocaleString("en-US")}, ${DET_PARTIAL.dollars}) cover only the ${DET_PARTIAL.periods} accounting periods; the table was last edited on ${new Date(files.item.modified).toISOString().slice(0, 10)} and not since, and nothing after it is published on the portal.`,
+            "Names of people paid refunds, claims, reimbursements, pay advances, poll worker and juror fees and other payments: the City records many under labels such as 'Taxpayer', 'Employee' or 'Poll Worker', and they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/mi-detroit/run.ts.`,
+        },
+      },
+      notes: [
+        "Detroit's fiscal year runs from July 1 to June 30 and is named for the year it ends (FY2020 is July 2019 to June 2020). Each line carries its fiscal year.",
+        "Each line is one invoice distribution paid: the amount charged to one object and agency. Categories are the City's object names (object_desc) within its object groups (object_desc_shorthand).",
+        "About a third of each year's dollars are property taxes passed on under the Pass Through Payments agency: to the Detroit Public Schools Community District (aid to schools), to Wayne County, the State, the Library and tax-increment authorities (aid to local governments), and to the City's own General Fund, Debt Service Fund and solid waste fund (transfers between City accounts).",
+        "Every line is marked CLEARED or NEGOTIABLE (issued and not yet cleared when the table was loaded); the table has no voided or canceled status. Negative lines are netted.",
+        "The City records many payments to people under labels in place of their names ('Taxpayer', 'Employee', 'Employee Cost', 'Poll Worker', 'Juror', 'Payee', 'Refunds' and others), and marks other people as party type PERSON or as vendor types such as ADVANCE PAY and POLL WORKER. All of them are counted only in payments to individuals, with people found by the name detector.",
+        "The ACFR check is unavailable: the City's Annual Comprehensive Financial Reports are published only on detroitmi.gov, which answers automated requests with a Cloudflare bot challenge (HTTP 403, robots.txt included), so no state_ledger_ratio check is made. The open data portal's index of financial reports links only to detroitmi.gov.",
+        "Amounts are dollars and cents, summed exactly.",
+      ],
+    }),
+  });

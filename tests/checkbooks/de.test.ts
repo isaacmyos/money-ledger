@@ -14,7 +14,9 @@ import { DE_ACFR, DE_ACFR_EXPENDITURES, DE_PRIVACY } from "../../pipeline/checkb
 import { parseMills } from "../../pipeline/checkbooks/de/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, must } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -80,8 +82,14 @@ describe("Delaware", () => {
       const people = log.byReason.find((r) => r.reason === "person_like_name");
       expect(people?.payees ?? 0, `FY${log.fiscalYear}`).toBeGreaterThan(10_000);
     }
-    const fy2025 = de.redactionLog.years.find((y) => y.fiscalYear === 2025)!;
-    const redacted = fy2025.byReason.find((r) => r.reason === "state_redacted")!;
+    const fy2025 = must(
+      de.redactionLog.years.find((y) => y.fiscalYear === 2025),
+      "de.redactionLog.years.find(…)",
+    );
+    const redacted = must(
+      fy2025.byReason.find((r) => r.reason === "state_redacted"),
+      "fy2025.byReason.find(…)",
+    );
     expect(redacted.amount).toBeGreaterThan(100_000_000); // confidential settlements
   });
 
@@ -101,9 +109,10 @@ describe("Delaware", () => {
   it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "10.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "10.json"),
+        manifestSchema,
+      );
       for (const e of manifest.entries)
         expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       // Our own reader (not the pipeline's): a small CSV parser for Socrata's quoted fields,
@@ -123,7 +132,7 @@ describe("Delaware", () => {
           row = [];
         };
         for (let i = 0; i < text.length; i++) {
-          const c = text[i]!;
+          const c = must(text[i], "character i of text");
           if (quoted) {
             if (c === '"' && text[i + 1] === '"') {
               cell += '"';
@@ -140,7 +149,7 @@ describe("Delaware", () => {
       };
       const sumFile = (path: string) => {
         const [header, ...rows] = records(readFileSync(path, "utf8"));
-        const col = header!.indexOf("amount");
+        const col = must(header, "header").indexOf("amount");
         expect(col, path).toBeGreaterThanOrEqual(0);
         return rows.reduce((s, r) => s + BigInt(parseMills(itemAt(r, col))), 0n);
       };
@@ -167,7 +176,10 @@ describe("Delaware", () => {
         encoding: "utf8",
       });
       expect(text).toContain("Changes in Fund Balances, Governmental Funds");
-      const line = text.split("\n").find((l) => /^\s*Total Expenditures\s/.test(l))!;
+      const line = must(
+        text.split("\n").find((l) => /^\s*Total Expenditures\s/.test(l)),
+        "text.split('\n').find(…)",
+      );
       const values = [...line.matchAll(/[\d,]{6,}/g)].map((m) => Number(m[0].replace(/,/g, "")));
       expect(values).toEqual(
         Object.entries(DE_ACFR_EXPENDITURES)

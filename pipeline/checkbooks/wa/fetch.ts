@@ -20,6 +20,7 @@ import {
 } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
 import { isMain } from "../../lib/cli.ts";
+import { must } from "../../../shared/must.ts";
 
 export async function cacheWaBiennium(options: FetchContext, firstFy: number): Promise<void> {
   const code = bienniumCode(firstFy);
@@ -102,7 +103,7 @@ export async function* waRows(repoRoot: string, firstFy: number): AsyncGenerator
       index = headerIndex(cells);
       continue;
     }
-    const get = (c: Column) => cells[index![c]] ?? "";
+    const get = (c: Column) => cells[must(index, "index")[c]] ?? "";
     const fy = Number(get("fy").trim());
     const fmonth = Number(get("fmonth").trim());
     if (fiscalYearOfMonth(firstFy, fmonth) !== fy)

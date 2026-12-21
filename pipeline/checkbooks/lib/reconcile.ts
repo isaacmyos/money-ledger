@@ -9,7 +9,7 @@ import {
   type CheckbookYear,
   type ReconciliationCheck,
 } from "../../../schema/checkbook.ts";
-import { entryOf, itemAt } from "../../../shared/must.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 import { centsToDollars } from "./apportion.ts";
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
@@ -113,16 +113,17 @@ export function sourceTotalCheck(
 
 /**
  * A year's internal checks, then its total against the source's own total in cents, the check's
- * note saying what that total is (`about`).
+ * note saying what that total is (`about`) where the source total needs saying.
  */
 export function yearChecks(
   y: CheckbookYear,
   sourceId: string,
   sourceCents: number,
-  about: string,
+  about?: string,
 ): CheckbookReconciliation[] {
   const check = sourceTotalCheck(y, centsToDollars(sourceCents), sourceId);
-  return [...internalChecks(y, sourceId), { ...check, note: `${check.note} ${about}` }];
+  const note = about === undefined ? check.note : `${check.note} ${about}`;
+  return [...internalChecks(y, sourceId), { ...check, note }];
 }
 
 export interface RatioBand {
@@ -175,3 +176,32 @@ export function ratioChecks(
     };
   });
 }
+
+/** "0.66-0.74": the lowest and highest ratio of one comparison, as a justification quotes them. */
+export function ratioRange(
+  checks: readonly CheckbookReconciliation[],
+  check: ReconciliationCheck = "census_ratio",
+): string {
+  const ratios = checks.filter((r) => r.check === check).map((r) => must(r.ratio, "r.ratio"));
+  return `${Math.min(...ratios).toFixed(2)}-${Math.max(...ratios).toFixed(2)}`;
+}
+
+/** "Observed FY2016-FY2024: 0.91-1.02.": the years and range of one comparison's ratios. */
+export function observedRatios(
+  checks: readonly CheckbookReconciliation[],
+  check: ReconciliationCheck = "census_ratio",
+): string {
+  const years = checks.filter((r) => r.check === check).map((r) => r.fiscalYear);
+  return `Observed FY${firstOf(years)}-FY${lastOf(years)}: ${ratioRange(checks, check)}.`;
+}
+
+/** "FY2016 0.98, FY2017 1.01": each year's ratio in one comparison, its year after `prefix`. */
+export const ratioList = (
+  checks: readonly CheckbookReconciliation[],
+  check: ReconciliationCheck,
+  prefix = "FY",
+): string =>
+  checks
+    .filter((r) => r.check === check)
+    .map((r) => `${prefix}${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`)
+    .join(", ");

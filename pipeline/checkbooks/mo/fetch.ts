@@ -15,7 +15,7 @@ import { cacheFile, type FetchContext, nodeFetch, type Transport } from "../../l
 import { requestHeaders } from "../../lib/useragent.ts";
 import { MO } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
-import { capture, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { capture, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 
 /** The manifest URL of a year's file: the download page plus the postback's event target. */
 export const fileUrl = (fy: number) => `${MO.downloadPage}#EXP_${fy}`;
@@ -119,7 +119,7 @@ export async function* crlfRecords(path: string): AsyncGenerator<string> {
   let rest = "";
   for await (const chunk of createReadStream(path, { encoding: "utf8", highWaterMark: 1 << 20 })) {
     const parts = (rest + (chunk as string)).split("\r\n");
-    rest = parts.pop()!;
+    rest = must(parts.pop(), "parts.pop(…)");
     for (const p of parts) yield p;
   }
   if (rest !== "") yield rest;

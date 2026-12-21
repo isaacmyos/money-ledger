@@ -4,20 +4,14 @@
 // contract's department and type and the budget ordinances for department numbers, and writes
 // data/checkbooks/1714000.json. Field meanings and their checks are in config.ts.
 import { cityRatioChecks } from "../lib/city-ratios.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { CHI_CATEGORY_RULES, DV, NOT_LISTED } from "./categories.ts";
 import {
@@ -45,9 +39,7 @@ import {
 } from "./fetch.ts";
 import { capture, firstOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `chicago-payments-fy${fy}`;
 export const acfrSourceId = (fy: number) => `chicago-acfr-fy${fy}`;
@@ -170,7 +162,7 @@ function buildYear(
       agency: dept.label,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
+  checkUnmapped(`FY${fy}`, categories, totalCents, (c) => c.code);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.payee, cents: p.cents })),
@@ -239,173 +231,160 @@ function buildYear(
   return { year, redaction, sourceCents, departmentFrom };
 }
 
-async function main(): Promise<void> {
-  checkRules(CHI_CATEGORY_RULES);
-  const options = runOptions(CHI);
-  const { contracts, receipt: contractsReceipt } = await fetchContracts(options);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = CHI.firstYear; fy <= CHI.lastYear; fy++) {
-    const budget = await fetchBudgetDepartments(options, fy);
-    const namesFrom = CHI_BUDGET_NAMES_FROM[fy];
-    if (namesFrom !== undefined) {
-      const named = await fetchBudgetDepartments(options, namesFrom);
-      for (const no of budget.departments.keys()) {
-        const name = named.departments.get(no);
-        if (!name)
-          throw new Error(`Budget ${fy}: department ${no} is not in the ${namesFrom} ordinance`);
-        budget.departments.set(no, name);
+/** The note for the years whose ACFR could not be read, if any. */
+const acfrNote = (acfrMissing: readonly number[]): string[] =>
+  acfrMissing.length === 0
+    ? []
+    : [
+        `No comparison with the City's audited financial statements (ACFR) for ${acfrMissing.join(", ")}: the City publishes its ACFRs on chicago.gov, but the site did not serve the PDFs to our pipeline, and we do not use copies from sites whose robots.txt disallows automated access.`,
+      ];
+
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: CHI,
+    rules: CHI_CATEGORY_RULES,
+    async read(ctx) {
+      const contracts = await fetchContracts(ctx);
+      const acfrReports = await fetchAcfrReports(ctx);
+      return {
+        contracts,
+        acfrReports,
+        acfrMissing: acfrReports.filter((r) => r.path === null).map((r) => r.fiscalYear),
+      };
+    },
+    async year(fy, { contracts }, ctx) {
+      const budget = await fetchBudgetDepartments(ctx, fy);
+      const namesFrom = CHI_BUDGET_NAMES_FROM[fy];
+      if (namesFrom !== undefined) {
+        const named = await fetchBudgetDepartments(ctx, namesFrom);
+        for (const no of budget.departments.keys()) {
+          const name = named.departments.get(no);
+          if (!name)
+            throw new Error(`Budget ${fy}: department ${no} is not in the ${namesFrom} ordinance`);
+          budget.departments.set(no, name);
+        }
+        budget.receipt = `${budget.receipt}, named from ${named.receipt}`;
       }
-      budget.receipt = `${budget.receipt}, named from ${named.receipt}`;
-    }
-    const data = await fetchChiYear(options, fy);
-    const built = buildYear(data, contracts, budget.departments, budget.receipt, contractsReceipt);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    reconciliation.push(
-      sourceTotalCheck(built.year, centsToDollars(built.sourceCents), paymentsSourceId(fy)),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${CHI.rawDir}/fy${fy}/`, {
-        id: paymentsSourceId(fy),
-        name: "City of Chicago, Payments",
-        dataset: `Payments (data.cityofchicago.org ${CHI.dataset}), checks dated in ${fy}, summed by the SoQL queries in each figure's receipt`,
-        url: CHI.datasetUrl,
-        coversYear: fy,
-        terms: CHI.terms,
-      }),
-      sourceFromManifest(options.manifest, `${CHI.rawDir}/budget/departments-fy${fy}`, {
-        id: budgetSourceId(fy),
-        name: "City of Chicago, Budget Ordinance - Appropriations",
-        dataset: `${fy} Budget Ordinance - Appropriations (data.cityofchicago.org ${CHI_BUDGET_DATASETS[fy]}): department numbers and names (query: ${budget.receipt})`,
-        url: `https://data.cityofchicago.org/d/${CHI_BUDGET_DATASETS[fy]}`,
-        coversYear: fy,
-        terms: CHI.terms,
-      }),
-    );
-    const from = built.departmentFrom;
-    const share = (c: number) => `${((100 * c) / built.sourceCents).toFixed(1)}%`;
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")}; department from payment ${share(from.payment)}, contract ${share(from.contract)}, voucher ${share(from.voucher)}, none ${share(from.none)}`,
-    );
-  }
-  sources.push(
-    sourceFromManifest(options.manifest, `${CHI.rawDir}/contracts/`, {
-      id: CONTRACTS_SOURCE,
-      name: "City of Chicago, Contracts",
-      dataset: `Contracts (data.cityofchicago.org ${CHI.contractsDataset}): department and contract type of each contract number (query: ${contractsReceipt})`,
-      url: CHI.contractsUrl,
-      coversYear: CHI.lastYear,
-      terms: CHI.terms,
-    }),
-  );
-
-  const acfr = new Map<number, { amount: number; sourceId: string }>();
-  const acfrMissing: number[] = [];
-  for (const report of await fetchAcfrReports(options)) {
-    const fy = report.fiscalYear;
-    const r = must(CHI_ACFR[fy], `CHI_ACFR[${fy}]`);
-    if (report.path === null) {
-      acfrMissing.push(fy);
-      continue;
-    }
-    checkAcfrTotal(fy, report.path);
-    acfr.set(fy, { amount: r.totalExpendituresThousands * 1000, sourceId: acfrSourceId(fy) });
-    sources.push(
-      sourceFromManifest(options.manifest, acfrRawPath(fy), {
-        id: acfrSourceId(fy),
-        name: "City of Chicago, Annual Comprehensive Financial Report",
-        dataset: `Annual Comprehensive Financial Report for the year ended December 31, ${fy}, published by the Comptroller on chicago.gov (${r.page}): Statement of Revenues, Expenditures and Changes in Fund Balances, Governmental Funds (Exhibit 4), Total Governmental Funds column, Total Expenditures, $${r.totalExpendituresThousands.toLocaleString("en-US")} thousand`,
-        url: r.url,
-        coversYear: fy,
-        terms: "Public record of the City of Chicago",
-      }),
-    );
-  }
-  const acfrNote =
-    acfrMissing.length === 0
-      ? []
-      : [
-          `No comparison with the City's audited financial statements (ACFR) for ${acfrMissing.join(", ")}: the City publishes its ACFRs on chicago.gov, but the site did not serve the PDFs to our pipeline, and we do not use copies from sites whose robots.txt disallows automated access.`,
-        ];
-
-  reconciliation.push(
-    ...cityRatioChecks(CHI.placeId, years, {
-      census: {
-        min: 0.5,
-        max: 0.9,
-        maxDrift: 0.1,
-        explanation:
-          "Expected gap: Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes.",
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          min: 0.65,
-          max: 1.0,
-          maxDrift: 0.1,
-          explanation:
-            "Expected gap: the audited governmental funds' expenditures include City payroll, which is paid outside the Payments dataset; the Payments dataset includes the airports, water and sewer enterprise funds (outside governmental funds) and payroll deductions forwarded to third parties.",
+      const data = await fetchChiYear(ctx, fy);
+      const built = buildYear(
+        data,
+        contracts.contracts,
+        budget.departments,
+        budget.receipt,
+        contracts.receipt,
+      );
+      const from = built.departmentFrom;
+      const share = (c: number) => `${((100 * c) / built.sourceCents).toFixed(1)}%`;
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(built.year, paymentsSourceId(fy), built.sourceCents),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${CHI.rawDir}/fy${fy}/`, {
+            id: paymentsSourceId(fy),
+            name: "City of Chicago, Payments",
+            dataset: `Payments (data.cityofchicago.org ${CHI.dataset}), checks dated in ${fy}, summed by the SoQL queries in each figure's receipt`,
+            url: CHI.datasetUrl,
+            coversYear: fy,
+            terms: CHI.terms,
+          }),
+          sourceFromManifest(ctx.manifest, `${CHI.rawDir}/budget/departments-fy${fy}`, {
+            id: budgetSourceId(fy),
+            name: "City of Chicago, Budget Ordinance - Appropriations",
+            dataset: `${fy} Budget Ordinance - Appropriations (data.cityofchicago.org ${CHI_BUDGET_DATASETS[fy]}): department numbers and names (query: ${budget.receipt})`,
+            url: `https://data.cityofchicago.org/d/${CHI_BUDGET_DATASETS[fy]}`,
+            coversYear: fy,
+            terms: CHI.terms,
+          }),
+        ],
+        log: `department from payment ${share(from.payment)}, contract ${share(from.contract)}, voucher ${share(from.voucher)}, none ${share(from.none)}`,
+      };
+    },
+    compare(years, { contracts, acfrReports }, ctx) {
+      const acfr = new Map<number, { amount: number; sourceId: string }>();
+      const sources: Source[] = [
+        sourceFromManifest(ctx.manifest, `${CHI.rawDir}/contracts/`, {
+          id: CONTRACTS_SOURCE,
+          name: "City of Chicago, Contracts",
+          dataset: `Contracts (data.cityofchicago.org ${CHI.contractsDataset}): department and contract type of each contract number (query: ${contracts.receipt})`,
+          url: CHI.contractsUrl,
+          coversYear: CHI.lastYear,
+          terms: CHI.terms,
+        }),
+      ];
+      for (const report of acfrReports) {
+        const fy = report.fiscalYear;
+        const r = must(CHI_ACFR[fy], `CHI_ACFR[${fy}]`);
+        if (report.path === null) continue;
+        checkAcfrTotal(fy, report.path);
+        acfr.set(fy, { amount: r.totalExpendituresThousands * 1000, sourceId: acfrSourceId(fy) });
+        sources.push(
+          sourceFromManifest(ctx.manifest, acfrRawPath(fy), {
+            id: acfrSourceId(fy),
+            name: "City of Chicago, Annual Comprehensive Financial Report",
+            dataset: `Annual Comprehensive Financial Report for the year ended December 31, ${fy}, published by the Comptroller on chicago.gov (${r.page}): Statement of Revenues, Expenditures and Changes in Fund Balances, Governmental Funds (Exhibit 4), Total Governmental Funds column, Total Expenditures, $${r.totalExpendituresThousands.toLocaleString("en-US")} thousand`,
+            url: r.url,
+            coversYear: fy,
+            terms: "Public record of the City of Chicago",
+          }),
+        );
+      }
+      return {
+        sources,
+        checks: cityRatioChecks(CHI.placeId, years, {
+          census: {
+            min: 0.5,
+            max: 0.9,
+            maxDrift: 0.1,
+            explanation:
+              "Expected gap: Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes.",
+          },
+          acfr: {
+            totals: acfr,
+            band: {
+              min: 0.65,
+              max: 1.0,
+              maxDrift: 0.1,
+              explanation:
+                "Expected gap: the audited governmental funds' expenditures include City payroll, which is paid outside the Payments dataset; the Payments dataset includes the airports, water and sewer enterprise funds (outside governmental funds) and payroll deductions forwarded to third parties.",
+            },
+          },
+        }),
+      };
+    },
+    describe: (_years, { acfrMissing }) => ({
+      basis: `Payments in the City of Chicago's Payments dataset (data.cityofchicago.org ${CHI.dataset}), by the year of the check date, with each contract's department and type from the Contracts dataset (${CHI.contractsDataset}).`,
+      coverage: {
+        missingYears: CHI_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Payments in the City's Payments dataset, by the year of the check date (the City's fiscal year is the calendar year), from 2022: contract payments and direct vouchers.",
+            "Direct vouchers: debt service, pension contributions, utilities, third-party payroll, court and legal settlements, refunds and small purchases.",
+            "Payroll deductions the City forwards (deferred compensation, credit unions, union dues) and its contributions to the four City pension funds.",
+            "The airports and the water and sewer enterprise funds.",
+          ],
+          excludes: [
+            "City payroll, which is paid outside the Payments dataset.",
+            "2015 to 2021: the dataset holds no direct vouchers before 2022, about half of what the City paid in 2022-2025, so a total for those years would not be comparable.",
+            "A department for direct vouchers, which the dataset does not record.",
+            "Names of people paid refunds, settlements and reimbursements: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: 0.5,
+          max: 0.9,
+          justification:
+            "Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes. Observed 2022-2023: 0.65-0.67. This is the band set in pipeline/checkbooks/il-chicago/run.ts.",
         },
       },
+      notes: [
+        "The City's fiscal year is the calendar year; a payment is counted in the year of its check date.",
+        "City payroll is not in the Payments dataset. Payroll deductions the City forwards (deferred compensation, credit unions, union dues) and its contributions to the four City pension funds are.",
+        "Direct vouchers are payments without a contract: debt service, pension contributions, utilities, third-party payroll, court and legal settlements, refunds and small purchases. The dataset records no department for them; the department is taken from the voucher number where it has one.",
+        "The Payments dataset has no expense code. Categories come from each contract's type in the Contracts dataset and, for direct vouchers and ordinance agreements, from what the payee is (an employee health plan, a pension fund, a bond trustee, another government).",
+        "Refunds, settlements and reimbursements are paid to people by name in the City's data; they are counted only in payments to individuals.",
+        "Payments to other governments (the CTA, the Park District, Cook County's offices, the Board of Education) are listed as payments; the records do not say what for.",
+        ...acfrNote(acfrMissing),
+      ],
     }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: CHI.placeId,
-    state: CHI.state,
-    name: CHI.name,
-    fiscalYearStartMonth: CHI.fiscalYearStartMonth,
-    basis: `Payments in the City of Chicago's Payments dataset (data.cityofchicago.org ${CHI.dataset}), by the year of the check date, with each contract's department and type from the Contracts dataset (${CHI.contractsDataset}).`,
-    coverage: {
-      firstYear: CHI.firstYear,
-      lastYear: CHI.lastYear,
-      latestCompleteYear: CHI.lastYear,
-      missingYears: CHI_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Payments in the City's Payments dataset, by the year of the check date (the City's fiscal year is the calendar year), from 2022: contract payments and direct vouchers.",
-          "Direct vouchers: debt service, pension contributions, utilities, third-party payroll, court and legal settlements, refunds and small purchases.",
-          "Payroll deductions the City forwards (deferred compensation, credit unions, union dues) and its contributions to the four City pension funds.",
-          "The airports and the water and sewer enterprise funds.",
-        ],
-        excludes: [
-          "City payroll, which is paid outside the Payments dataset.",
-          "2015 to 2021: the dataset holds no direct vouchers before 2022, about half of what the City paid in 2022-2025, so a total for those years would not be comparable.",
-          "A department for direct vouchers, which the dataset does not record.",
-          "Names of people paid refunds, settlements and reimbursements: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: 0.5,
-        max: 0.9,
-        justification:
-          "Census general expenditure counts City payroll, which is paid outside the Payments dataset, and leaves out the water and sewer utilities, debt principal, the City's contributions to its own pension funds and payroll deductions forwarded to third parties, which the Payments dataset includes. Observed 2022-2023: 0.65-0.67. This is the band set in pipeline/checkbooks/il-chicago/run.ts.",
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "The City's fiscal year is the calendar year; a payment is counted in the year of its check date.",
-      "City payroll is not in the Payments dataset. Payroll deductions the City forwards (deferred compensation, credit unions, union dues) and its contributions to the four City pension funds are.",
-      "Direct vouchers are payments without a contract: debt service, pension contributions, utilities, third-party payroll, court and legal settlements, refunds and small purchases. The dataset records no department for them; the department is taken from the voucher number where it has one.",
-      "The Payments dataset has no expense code. Categories come from each contract's type in the Contracts dataset and, for direct vouchers and ordinance agreements, from what the payee is (an employee health plan, a pension fund, a bond trustee, another government).",
-      "Refunds, settlements and reimbursements are paid to people by name in the City's data; they are counted only in payments to individuals.",
-      "Payments to other governments (the CTA, the Park District, Cook County's offices, the Board of Education) are listed as payments; the records do not say what for.",
-      ...acfrNote,
-    ],
-  };
-  await writeOutputs(CHI, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${CHI.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
-if (isMain(import.meta)) await main();
+  });

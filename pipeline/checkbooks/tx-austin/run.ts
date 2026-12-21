@@ -4,27 +4,16 @@
 // the year (by check status), Census city-government general expenditure and the audited
 // governmental-funds expenditures in the City's annual financial reports, and writes
 // data/checkbooks/4805000.json. Field meanings are in config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { acfrReportSources, acfrReportTotals, cacheAcfrReports } from "../lib/acfr.ts";
+import { cityRatioChecks } from "../lib/city-ratios.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { AUSTIN_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -33,18 +22,14 @@ import {
   AUSTIN_AGENCY_NAMES,
   AUSTIN_MISSING_YEARS,
   AUSTIN_PRIVACY,
-  acfrReportFor,
   austinCleanName,
   austinPayeeType,
 } from "./config.ts";
-import { acfrRelPath, fetchAcfrs, fetchAustinYear, yearDir, type AustinYearData } from "./fetch.ts";
-import { paced } from "../../lib/fetch/index.ts";
-import { MONTHS } from "../../../shared/months.ts";
-import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { fetchAustinYear, yearDir, type AustinYearData } from "./fetch.ts";
+import { dateInWords } from "../../../shared/months.ts";
+import { entryOf, firstOf, isOneOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `austin-echeckbook-fy${fy}`;
 
@@ -74,13 +59,6 @@ export function payeeKind(raw: string): string {
 export const periodMonth = (fy: number, period: number): string =>
   fiscalPeriodMonth(fy, period, AUSTIN.fiscalYearStartMonth);
 
-/** "2024-10-01" → "October 1, 2024": dates a reader sees are written in words. */
-export function dateInWords(iso: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) throw new Error(`Not an ISO date: ${iso}`);
-  return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
-}
-
 interface Built {
   year: CheckbookYear;
   redaction: ReturnType<typeof assembleYear>["redaction"];
@@ -95,9 +73,7 @@ function buildYear(d: AustinYearData): Built {
   // The portal's own total: one fiscal-year label, summed by check status.
   if (
     d.total.length === 0 ||
-    d.total.some(
-      (t) => t.label !== String(fy) || !(CHECK_STATUSES as readonly string[]).includes(t.status),
-    )
+    d.total.some((t) => t.label !== String(fy) || !isOneOf(CHECK_STATUSES, t.status))
   )
     throw new Error(`FY${fy}: the total query returned ${JSON.stringify(d.total)}`);
   const byStatus = new Map(d.total.map((t) => [t.status, t.cents]));
@@ -154,7 +130,7 @@ function buildYear(d: AustinYearData): Built {
       agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.payee, cents: p.cents, stateType: austinPayeeType(p.payee) })),
@@ -218,131 +194,15 @@ function buildYear(d: AustinYearData): Built {
   return { year, redaction, portal };
 }
 
-async function main(): Promise<void> {
-  checkRules(AUSTIN_CATEGORY_RULES);
-  const options = runOptions(AUSTIN);
-  options.transport = paced(AUSTIN.crawlDelayMs);
-  // Keep the crawl delay from any request made just before this run (robots.txt is read first).
-  if (!options.offline) await new Promise((resolve) => setTimeout(resolve, AUSTIN.crawlDelayMs));
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = AUSTIN.firstYear; fy <= AUSTIN.lastYear; fy++) {
-    const d = await fetchAustinYear(options, fy);
-    if (!options.offline) await saveManifest(AUSTIN, options.manifest);
-    const built = buildYear(d);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        built.portal.cents,
-        `The portal's own total for fy_dc '${fy}', summed by check status (${built.portal.records.toLocaleString("en-US")} lines, the same count as the department, object and payee query), from its own SoQL sum: ${d.receipts.total}`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
-        id: paymentsSourceId(fy),
-        name: "City of Austin, Austin Finance Online eCheckbook",
-        dataset: `Austin Finance Online eCheckbook (data.austintexas.gov 8c6z-qnmj), fy_dc '${fy}', summed on the portal by department, object and payee, by payee, by accounting period, and by check status (SoQL queries; the receipts give each URL)`,
-        url: AUSTIN.datasetUrl,
-        coversYear: fy,
-        terms: AUSTIN.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${built.portal.records.toLocaleString("en-US")} lines`,
-    );
-  }
-
-  await fetchAcfrs(options);
-  const acfr = acfrTotals(AUSTIN_ACFR.totalExpendituresThousands, (fy) => acfrReportFor(fy)!.id);
-  for (const r of AUSTIN_ACFR.reports)
-    sources.push(
-      sourceFromManifest(options.manifest, acfrRelPath(r.file), {
-        id: r.id,
-        name: "City of Austin, Annual Comprehensive Financial Report",
-        dataset: `${r.title}, ${r.table}, Total expenditures, FY${r.years[0]}-FY${r.years[1]}, in thousands: ${Object.entries(
-          AUSTIN_ACFR.totalExpendituresThousands,
-        )
-          .filter(([fy]) => Number(fy) >= r.years[0] && Number(fy) <= r.years[1])
-          .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-          .join(", ")}`,
-        url: r.url,
-        coversYear: r.fiscalYear,
-        terms: `Public record (City of Austin, Financial Services, ${AUSTIN_ACFR.pageUrl})`,
-      }),
-    );
-
-  reconciliation.push(
-    ...cityRatioChecks(AUSTIN.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.15,
-        explanation: CENSUS_JUSTIFICATION,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: 0.15,
-          explanation: ACFR_JUSTIFICATION,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: AUSTIN.placeId,
-    state: AUSTIN.state,
-    name: AUSTIN.name,
-    fiscalYearStartMonth: AUSTIN.fiscalYearStartMonth,
-    basis: `The City of Austin's Austin Finance Online eCheckbook dataset on data.austintexas.gov (8c6z-qnmj), every line of fiscal years FY${AUSTIN.firstYear}-FY${AUSTIN.lastYear}, summed on the portal.`,
-    coverage: {
-      firstYear: AUSTIN.firstYear,
-      lastYear: AUSTIN.lastYear,
-      latestCompleteYear: AUSTIN.lastYear,
-      missingYears: AUSTIN_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Checks and electronic payments to vendors recorded in the City's eCheckbook, by the City's fiscal year (October to September), from FY2009 (October 2008): paid, outstanding and escheated, with the department, fund and object charged.",
-          "Enterprise departments: Austin Energy, Austin Water, Aviation, the Convention Center and Austin Resource Recovery, with their construction, land and equipment.",
-          "Debt service on general obligation, revenue and other bonds and commercial paper, paid to the paying agents and trustees, and deposits to defease debt.",
-          "Grants to nonprofits and public bodies, economic development incentive payments, housing loans, utility rebates, and payments to the Austin Transit Partnership.",
-          "Purchasing card payments, recorded as one payment a month to the card bank, and fuel and parts bought for inventory.",
-        ],
-        excludes: [
-          "Wages, salaries and the City's payroll: the dataset holds payments to vendors only.",
-          "Certain Austin Energy payments, which the dataset's description says are left out as competitive matters under Texas Government Code section 552.133 and City Council Resolution 20051201-002 (fuel and purchased power do not appear).",
-          "Fiscal years before FY2009 (the dataset starts in October 2008) and FY2027, still in progress.",
-          "Names of people paid refunds, rebates, reimbursements, assistance and settlements, and of firms paid for a named person: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/tx-austin/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: AUSTIN_NOTES,
-  };
-  await writeOutputs(AUSTIN, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${AUSTIN.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
 const CENSUS_BAND = { min: 0.6, max: 1.1 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll, which is not in the vendor payments, and Austin Energy's fuel and purchased power are left out of both; the checkbook holds what general expenditure leaves out: Austin Energy's and Austin Water's purchases and construction, debt principal and housing loans. Payroll is the larger, so the checkbook sits below Census.";
+
+const ACFR_PUBLISHER = {
+  city: "City of Austin",
+  office: "Financial Services",
+  row: "Total expenditures",
+};
 
 const ACFR_BAND = { min: 1.0, max: 1.5 } as const;
 const ACFR_JUSTIFICATION =
@@ -360,4 +220,74 @@ const AUSTIN_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly on the portal; negative lines (credits) are netted.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: AUSTIN,
+    rules: AUSTIN_CATEGORY_RULES,
+    crawlDelayMs: AUSTIN.crawlDelayMs,
+    async year(fy, _data, ctx) {
+      const d = await fetchAustinYear(ctx, fy);
+      const built = buildYear(d);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          built.portal.cents,
+          `The portal's own total for fy_dc '${fy}', summed by check status (${built.portal.records.toLocaleString("en-US")} lines, the same count as the department, object and payee query), from its own SoQL sum: ${d.receipts.total}`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${yearDir(fy)}/`, {
+            id: paymentsSourceId(fy),
+            name: "City of Austin, Austin Finance Online eCheckbook",
+            dataset: `Austin Finance Online eCheckbook (data.austintexas.gov 8c6z-qnmj), fy_dc '${fy}', summed on the portal by department, object and payee, by payee, by accounting period, and by check status (SoQL queries; the receipts give each URL)`,
+            url: AUSTIN.datasetUrl,
+            coversYear: fy,
+            terms: AUSTIN.terms,
+          }),
+        ],
+        log: `from ${built.portal.records.toLocaleString("en-US")} lines`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await cacheAcfrReports(ctx, AUSTIN_ACFR, AUSTIN.rawDir, ACFR_PUBLISHER);
+      return {
+        sources: acfrReportSources(ctx.manifest, AUSTIN_ACFR, AUSTIN.rawDir, ACFR_PUBLISHER),
+        checks: cityRatioChecks(AUSTIN.placeId, years, {
+          census: { ...CENSUS_BAND, maxDrift: 0.15, explanation: CENSUS_JUSTIFICATION },
+          acfr: {
+            totals: acfrReportTotals(AUSTIN_ACFR),
+            band: { ...ACFR_BAND, maxDrift: 0.15, explanation: ACFR_JUSTIFICATION },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `The City of Austin's Austin Finance Online eCheckbook dataset on data.austintexas.gov (8c6z-qnmj), every line of fiscal years FY${AUSTIN.firstYear}-FY${AUSTIN.lastYear}, summed on the portal.`,
+      coverage: {
+        missingYears: AUSTIN_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Checks and electronic payments to vendors recorded in the City's eCheckbook, by the City's fiscal year (October to September), from FY2009 (October 2008): paid, outstanding and escheated, with the department, fund and object charged.",
+            "Enterprise departments: Austin Energy, Austin Water, Aviation, the Convention Center and Austin Resource Recovery, with their construction, land and equipment.",
+            "Debt service on general obligation, revenue and other bonds and commercial paper, paid to the paying agents and trustees, and deposits to defease debt.",
+            "Grants to nonprofits and public bodies, economic development incentive payments, housing loans, utility rebates, and payments to the Austin Transit Partnership.",
+            "Purchasing card payments, recorded as one payment a month to the card bank, and fuel and parts bought for inventory.",
+          ],
+          excludes: [
+            "Wages, salaries and the City's payroll: the dataset holds payments to vendors only.",
+            "Certain Austin Energy payments, which the dataset's description says are left out as competitive matters under Texas Government Code section 552.133 and City Council Resolution 20051201-002 (fuel and purchased power do not appear).",
+            "Fiscal years before FY2009 (the dataset starts in October 2008) and FY2027, still in progress.",
+            "Names of people paid refunds, rebates, reimbursements, assistance and settlements, and of firms paid for a named person: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/tx-austin/run.ts.`,
+        },
+      },
+      notes: AUSTIN_NOTES,
+    }),
+  });

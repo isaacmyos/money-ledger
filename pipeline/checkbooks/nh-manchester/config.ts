@@ -20,6 +20,9 @@ export const MAN = {
   name: "Manchester",
   /** Fiscal year July 1 to June 30, named for the year it ends. */
   fiscalYearStartMonth: 7,
+  /** The first yearly list the City links, and the latest complete year. */
+  firstYear: 2010,
+  lastYear: 2025,
   host: "https://www.manchesternh.gov",
   /** Raw files: data/raw/checkbooks/<placeId>/ (not committed). */
   rawDir: "data/raw/checkbooks/3345140",
@@ -45,9 +48,6 @@ export const MAN_PAGES: readonly ManPage[] = [
     title: `${fy} Combined Departmental Expenditures`,
   })),
 ];
-
-export const MAN_FIRST_YEAR = 2010;
-export const MAN_LAST_YEAR = 2025;
 
 /**
  * The departments' own FY2025 lists ("Departmental Expenditures" under each department's pages)

@@ -58,7 +58,7 @@ Write `pipeline/checkbooks/<st>/categories.ts`: an ordered list of `CategoryRule
 - **Grant accounts need more than the code.** Split them by program (`program` regex) and by payee type (`payeeType` regex): schools (agency is the education department, or a school program) → `aid_to_schools`; payee is governmental → `aid_to_local_governments`; payee is a person or withheld → `aid_to_individuals`; cash, food, rent, child care, foster care, scholarships → `aid_to_individuals`; otherwise `grants_to_organizations`.
 - **Transfers.** A payment to another state agency or fund, which spends it again, is `transfers_within_government`, with a note. Do not drop it: the checkbook total includes it.
 - **Typical codes:** salaries, wages, travel, training → `agency_operations` (counted, never by person); health insurance, workers' compensation, liability insurance → `insurance_and_claims`; principal, interest, loans → `debt_payments`; land, buildings, highways, bridges, capital equipment → `construction`; professional, legal, engineering, consulting, IT services, temporary staff → `contractors_and_it`; supplies, rent, utilities, vehicles, telecom, postage, fees, repairs → `agency_operations`; settlements, refunds, unclaimed property → `other`.
-- **Coverage.** Unmapped codes fall to `other` under rule `unmapped`; the run must fail above 0.1% of a year's dollars (`MAX_UNMAPPED_SHARE`). List every code with its yearly dollars before writing rules, and check the 30 largest codes by hand.
+- **Coverage.** Unmapped codes fall to `other` under rule `unmapped`; the run must fail above 0.1% of a year's dollars (`checkUnmapped` in `lib/category-map.ts`). List every code with its yearly dollars before writing rules, and check the 30 largest codes by hand.
 - **Keep the state's own category.** Every mapped row keeps its code, name and rule id (`stateCategories`).
 
 ### 5. Privacy
@@ -75,7 +75,7 @@ Then look at the redaction log: a year with no `person_like_name` or no `state_f
 
 ### 6. Build the year and reconcile
 
-Write `pipeline/checkbooks/<st>/run.ts` from `ct/run.ts`: for each year, `buildPayees` → `assembleYear` → `internalChecks` + `sourceTotalCheck`; then `ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, fips), band)` (a city calls `cityRatioChecks` in `lib/city-ratios.ts`, which makes both comparisons), and `state_ledger_ratio` against the state's own expense ledger or ACFR total when one is published as data; then `writeOutputs`.
+Write `pipeline/checkbooks/<st>/run.ts` from `ct/run.ts`: it calls `runCheckbookPlace` (`lib/run-place.ts`) with the place's settings and three functions. `year` builds one year: `buildPayees` → `assembleYear` → `internalChecks` + `sourceTotalCheck`. `compare` sets the years against outside totals: `stateRatioChecks` (`lib/city-ratios.ts`) makes `census_ratio` against Census and `state_ledger_ratio` against the state's own expense ledger or ACFR total when one is published as data (a city calls `cityRatioChecks`, which makes both comparisons). `describe` gives the file's basis, coverage and notes. The runner reads the cache, loops the years, logs each total, assembles the file and calls `writeOutputs`.
 
 Declare coverage in the file (required; the schema refuses a file without it). In `coverage`, next to the years:
 

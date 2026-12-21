@@ -174,6 +174,23 @@ function spellingsByAmount(g: Group): string[] {
     .map(([s]) => s);
 }
 
+/** What each agency paid each payee: buildPayees's `pairs`, summed row by row. */
+export class AgencyPayeeSums {
+  readonly #sums = new Map<string, { name: string; cents: number; agency: string }>();
+
+  add(agency: string, name: string, cents: number): void {
+    const key = `${agency}\u0000${name}`;
+    const sum = this.#sums.get(key);
+    if (sum) sum.cents += cents;
+    else this.#sums.set(key, { name, cents, agency });
+  }
+
+  /** One row per agency and payee, in the order first seen. */
+  rows(): PayeeInput[] {
+    return [...this.#sums.values()].map((s) => ({ ...s }));
+  }
+}
+
 /**
  * Sum payees by normalized name, withhold people, and list the `topN` largest verified
  * organizations. `totalCents` is the year's checkbook total; payees the source does not itemize
@@ -226,8 +243,12 @@ export function buildPayees(
       notItemizedLabels.add(bulk.label);
       status.set(g.key, "bulk");
     } else {
-      const cls = classes[0] as Extract<PayeeClass, { bucket: "candidate" }>;
-      const verified = classes.every((c) => c.bucket === "candidate" && c.verified);
+      // Neither a person nor a bulk line: every spelling is a candidate.
+      const named = classes.filter(
+        (c): c is Extract<PayeeClass, { bucket: "candidate" }> => c.bucket === "candidate",
+      );
+      const cls = firstOf(named);
+      const verified = named.length === classes.length && named.every((c) => c.verified);
       candidates.push({ g, cls: { ...cls, verified } });
     }
   }

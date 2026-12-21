@@ -108,9 +108,6 @@ export const AUSTIN_ACFR = {
 } as const;
 
 /** The ACFR report whose table holds a fiscal year. */
-export const acfrReportFor = (fy: number) =>
-  AUSTIN_ACFR.reports.find((r) => fy >= r.years[0] && fy <= r.years[1]);
-
 /** FY2008 and earlier are not in the dataset; the recipe asks for FY2015 on, and we have more. */
 export const AUSTIN_MISSING_YEARS: { fiscalYear: number; reason: string }[] = [];
 
@@ -197,7 +194,7 @@ export const AUSTIN_PRIVACY: PrivacyConfig = {
       "APPLEONE",
     ].map(nameKey),
   ),
-  knownGovernments: new Set(([] as string[]).map(nameKey)),
+  knownGovernments: new Set(new Array<string>().map(nameKey)),
   cleanName: austinCleanName,
 };
 

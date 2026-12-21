@@ -26,7 +26,9 @@ import {
   fiscalMonths,
 } from "../../pipeline/checkbooks/dc/run.ts";
 import { hasRaw } from "../support/raw.ts";
-import { entryOf, firstOf, lastOf } from "../../shared/must.ts";
+import { entryOf, firstOf, lastOf, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -88,7 +90,7 @@ describe("District of Columbia", () => {
 
   it("matches yearly totals and line counts summed by hand", () => {
     for (const y of dc.years) {
-      const hand = BY_HAND[y.fiscalYear]!;
+      const hand = recordEntry(BY_HAND, y.fiscalYear);
       expect(y.total, `${y.fiscalYear}`).toBe(Math.round(hand.cents / 100));
       expect(y.paymentCount, `${y.fiscalYear}`).toBe(hand.lines);
     }
@@ -99,9 +101,9 @@ describe("District of Columbia", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS);
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(DC_ACFR_EXPENDITURES[r.fiscalYear]! * 1000);
-      expect(r.ratio!).toBeGreaterThan(0.55);
-      expect(r.ratio!).toBeLessThan(0.7);
+      expect(r.theirs).toBe(recordEntry(DC_ACFR_EXPENDITURES, r.fiscalYear) * 1000);
+      expect(r.ratio).toBeGreaterThan(0.55);
+      expect(r.ratio).toBeLessThan(0.7);
     }
     // Census publishes the District only as state and local combined: the shared check compares
     // with that record (census.ts), and every check's note says so; recomputed from the place file.
@@ -124,15 +126,22 @@ describe("District of Columbia", () => {
     expect(checks.map((r) => r.fiscalYear)).toEqual(YEARS);
     const band = dc.coverage.censusRatioBand;
     for (const y of dc.years) {
-      const census = place.records.find(
-        (r) => r.scope === "state_and_local" && r.fiscalYear === y.fiscalYear,
-      )!.spending.total.amount!;
+      const census = must(
+        must(
+          place.records.find((r) => r.scope === "state_and_local" && r.fiscalYear === y.fiscalYear),
+          "place.records.find(…)",
+        ).spending.total.amount,
+        "the state and local record",
+      );
       expect(entryOf(shared, y.fiscalYear).amount).toBe(census);
       const ratio = y.total / census;
       expect(ratio).toBeGreaterThanOrEqual(band.min);
       expect(ratio).toBeLessThanOrEqual(band.max);
       expect(band.justification).toContain(`FY${y.fiscalYear} ${ratio.toFixed(2)}`);
-      const check = checks.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const check = must(
+        checks.find((r) => r.fiscalYear === y.fiscalYear),
+        "checks.find(…)",
+      );
       expect(check.status).toBe("explained");
       expect(check.theirs).toBe(census);
       expect(check.sourceId).toBe(entryOf(shared, y.fiscalYear).sourceId);
@@ -200,8 +209,11 @@ describe("District of Columbia", () => {
     for (const y of dc.years) {
       if (!("rows" in y.payees)) continue;
       expect(y.payees.rows).toHaveLength(DC.topPayees);
-      expect(y.payees.individuals.payees!).toBeGreaterThan(5_000);
-      const log = dc.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      expect(y.payees.individuals.payees).toBeGreaterThan(5_000);
+      const log = must(
+        dc.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "dc.redactionLog.years.find(…)",
+      );
       expect(log.byReason.map((r) => r.reason)).toContain("person_like_name");
     }
   });
@@ -527,8 +539,8 @@ describe.runIf(hasRaw(RAW))("District of Columbia raw files", () => {
           cents += Math.round(r.TOTAL * 100);
         }
       });
-      expect(lines, `FY${fy} lines`).toBe(BY_HAND[fy]!.lines);
-      expect(cents, `FY${fy} cents`).toBe(BY_HAND[fy]!.cents);
+      expect(lines, `FY${fy} lines`).toBe(recordEntry(BY_HAND, fy).lines);
+      expect(cents, `FY${fy} cents`).toBe(recordEntry(BY_HAND, fy).cents);
       const total = firstOf(
         (
           read(join(dir, "total.json")) as {
@@ -542,9 +554,10 @@ describe.runIf(hasRaw(RAW))("District of Columbia raw files", () => {
   }, 60_000);
 
   it("match the manifest's sha256 for every cached file", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "11.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "11.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBeGreaterThan(100);
     for (const e of manifest.entries) {
       const path = join(ROOT, e.path);

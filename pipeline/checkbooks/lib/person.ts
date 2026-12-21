@@ -9,7 +9,7 @@
 import { join } from "node:path";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
-import { firstOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { capture, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 export type NameKind = "person" | "organization" | "unknown";
 export interface NameVerdict {
@@ -350,7 +350,7 @@ function joinSpelledLegalForm(name: string): string {
   const upper = name.toUpperCase().trim();
   const m = SPELLED_FORM_AT_END.exec(upper);
   if (!m) return name;
-  const [, before, sep, form] = m as unknown as [string, string, string, string];
+  const [before, sep, form] = [capture(m, 1), capture(m, 2), capture(m, 3)];
   const letters = form.replace(/[^A-Z]/g, "");
   // "SMITH,JOHN,L.P." (LAST,FIRST,MIDDLE with no spaces): that comma separates a person's names.
   const comma = sep.includes(",") && !/,\S/.test(before);

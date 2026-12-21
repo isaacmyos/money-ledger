@@ -3,7 +3,6 @@
 // generic payee labels and reviewed names, and totals recomputed from the cached raw files with
 // this file's own small CSV reader (not the pipeline's).
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -25,9 +24,10 @@ import { ncAmountCents, ncLedgerCents } from "../../pipeline/checkbooks/nc/fetch
 import { ncAgencyName } from "../../pipeline/checkbooks/nc/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, firstOf, itemAt } from "../../shared/must.ts";
+import { capture, firstOf, itemAt, must, recordEntry } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nc = validateCheckbookFile(
@@ -325,11 +325,12 @@ describe("North Carolina", () => {
     }
     // Vendor payments are a part of the same budget codes' actual expenditures.
     for (const r of of("published_crosscheck")) {
-      expect(r.ratio!).toBeGreaterThan(0.1);
-      expect(r.ratio!).toBeLessThan(0.3);
+      expect(r.ratio).toBeGreaterThan(0.1);
+      expect(r.ratio).toBeLessThan(0.3);
     }
     const acfr = of("state_ledger_ratio");
-    for (const r of acfr) expect(r.theirs).toBe(NC_ACFR_EXPENDITURES[r.fiscalYear]! * 1000);
+    for (const r of acfr)
+      expect(r.theirs).toBe(recordEntry(NC_ACFR_EXPENDITURES, r.fiscalYear) * 1000);
     expect(acfr.map((r) => r.ratio)).toEqual([0.2187, 0.1817, 0.1492, 0.1326]);
     expect(of("census_ratio").map((r) => r.ratio)).toEqual([0.1911, 0.1622, 0.1325, 0.1195]);
     expect(nc.reconciliation.some((r) => r.status === "fail")).toBe(false);
@@ -346,8 +347,14 @@ describe("North Carolina", () => {
     );
     expect(() => ncAgencyName("DEPARTMENT OF NOTHING")).toThrow(/no name/);
     expect(() => ncAgencyName("_Not Specified_ (NOTHING - GENERAL FUND)")).toThrow(/department/);
-    const fy2023 = nc.years.find((y) => y.fiscalYear === 2023)!;
-    const dhhs = fy2023.byAgency.find((a) => a.name === "Department of Health and Human Services")!;
+    const fy2023 = must(
+      nc.years.find((y) => y.fiscalYear === 2023),
+      "nc.years.find(…)",
+    );
+    const dhhs = must(
+      fy2023.byAgency.find((a) => a.name === "Department of Health and Human Services"),
+      "fy2023.byAgency.find(…)",
+    );
     expect(dhhs.originalNames).toEqual(
       expect.arrayContaining(["CENTRAL ADMINISTRATION", "DEPARTMENT OF HEALTH AND HUMAN SERVICES"]),
     );
@@ -427,8 +434,8 @@ describe("North Carolina", () => {
       const row1 = /Total expenditures\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)/.exec(first);
       expect(row1).not.toBeNull();
       const n = (s: string) => Number(s.replace(/,/g, ""));
-      expect(n(capture(row1!, 3))).toBe(NC_ACFR_EXPENDITURES[2023]);
-      expect(n(capture(row1!, 4))).toBe(NC_ACFR_EXPENDITURES[2022]);
+      expect(n(capture(must(row1, "row1"), 3))).toBe(NC_ACFR_EXPENDITURES[2023]);
+      expect(n(capture(must(row1, "row1"), 4))).toBe(NC_ACFR_EXPENDITURES[2022]);
       // The continuation page prints figures without row labels: match the whole "Total
       // expenditures" row for FY2021-FY2016.
       const second = page(357);
@@ -447,7 +454,7 @@ describe("North Carolina", () => {
     let cur = "";
     let quoted = false;
     for (let i = 0; i < line.length; i++) {
-      const ch = line[i]!;
+      const ch = must(line[i], "character i of line");
       if (quoted) {
         if (ch === '"' && line[i + 1] === '"') {
           cur += '"';
@@ -478,12 +485,16 @@ describe("North Carolina", () => {
     async (fy, { skip }) => {
       const rel = ncVendorPath(fy);
       if (!hasRaw(join(ROOT, rel))) skip();
-      const y = nc.years.find((x) => x.fiscalYear === fy)!;
-      const entry = manifest.entries.find((e) => e.path === rel)!;
-      expect(entry.url).toBe(NC_VENDOR_FILES[fy]!.url);
-      const hash = createHash("sha256");
-      for await (const chunk of createReadStream(join(ROOT, rel))) hash.update(chunk as Buffer);
-      expect(hash.digest("hex"), rel).toBe(entry.sha256);
+      const y = must(
+        nc.years.find((x) => x.fiscalYear === fy),
+        "nc.years.find(…)",
+      );
+      const entry = must(
+        manifest.entries.find((e) => e.path === rel),
+        "manifest.entries.find(…)",
+      );
+      expect(entry.url).toBe(recordEntry(NC_VENDOR_FILES, fy).url);
+      expect((await hashFile(join(ROOT, rel))).sha256, rel).toBe(entry.sha256);
 
       let total = 0;
       const byAgency = new Map<string, number>();
@@ -509,7 +520,7 @@ describe("North Carolina", () => {
       };
       for await (const chunk of createReadStream(join(ROOT, rel), { encoding: "utf8" })) {
         const lines = (rest + (chunk as string)).split("\n");
-        rest = lines.pop()!;
+        rest = must(lines.pop(), "lines.pop(…)");
         lines.forEach(take);
       }
       take(rest);

@@ -12,7 +12,6 @@ import { AUSTIN_CATEGORY_RULES } from "../../pipeline/checkbooks/tx-austin/categ
 import {
   AUSTIN,
   AUSTIN_ACFR,
-  acfrReportFor,
   austinCleanName,
   austinOnBehalfOfPerson,
 } from "../../pipeline/checkbooks/tx-austin/config.ts";
@@ -20,7 +19,6 @@ import { austinQueries } from "../../pipeline/checkbooks/tx-austin/fetch.ts";
 import {
   NO_DEPARTMENT,
   agencyName,
-  dateInWords,
   payeeKind,
   periodMonth,
 } from "../../pipeline/checkbooks/tx-austin/run.ts";
@@ -28,7 +26,11 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, must, recordEntry } from "../../shared/must.ts";
+import { acfrReportFor } from "../../pipeline/checkbooks/lib/acfr.ts";
+import { dateInWords } from "../../shared/months.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -79,8 +81,19 @@ describe("Austin", () => {
       2026: 4_024_967_415,
     };
     for (const [fy, total] of Object.entries(portal))
-      expect(austin.years.find((y) => y.fiscalYear === Number(fy))!.total, fy).toBe(total);
-    expect(austin.years.find((y) => y.fiscalYear === 2025)!.paymentCount).toBe(117_560);
+      expect(
+        must(
+          austin.years.find((y) => y.fiscalYear === Number(fy)),
+          "austin.years.find(…)",
+        ).total,
+        fy,
+      ).toBe(total);
+    expect(
+      must(
+        austin.years.find((y) => y.fiscalYear === 2025),
+        "austin.years.find(…)",
+      ).paymentCount,
+    ).toBe(117_560);
   });
 
   it("sits in its documented bands against Census and the audited governmental funds", () => {
@@ -98,14 +111,16 @@ describe("Austin", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y <= 2024));
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(AUSTIN_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
-      expect(r.sourceId).toBe(acfrReportFor(r.fiscalYear)!.id);
+      expect(r.theirs).toBe(
+        recordEntry(AUSTIN_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000,
+      );
+      expect(r.sourceId).toBe(must(acfrReportFor(AUSTIN_ACFR, r.fiscalYear), "report").id);
       expect(r.ratio).toBeGreaterThan(1.1);
       expect(r.ratio).toBeLessThan(1.45);
     }
-    expect(acfrReportFor(2014)!.id).toBe("austin-acfr-fy2014");
-    expect(acfrReportFor(2015)!.id).toBe("austin-acfr-fy2024");
-    expect(acfrReportFor(2025)).toBeUndefined();
+    expect(acfrReportFor(AUSTIN_ACFR, 2014)?.id).toBe("austin-acfr-fy2014");
+    expect(acfrReportFor(AUSTIN_ACFR, 2015)?.id).toBe("austin-acfr-fy2024");
+    expect(acfrReportFor(AUSTIN_ACFR, 2025)).toBeUndefined();
   });
 
   it("names departments and counts people only as payments to individuals", () => {
@@ -113,12 +128,21 @@ describe("Austin", () => {
     expect(agencyName(" Austin  Energy ")).toBe("Austin Energy");
     for (const y of austin.years) {
       expect(y.byAgency.some((a) => a.name === "Austin Energy")).toBe(true);
-      const log = austin.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
-      expect(log.byReason.find((r) => r.reason === "person_like_name")!.payees).toBeGreaterThan(
-        3_000,
+      const log = must(
+        austin.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "austin.redactionLog.years.find(…)",
       );
       expect(
-        log.byReason.find((r) => r.reason === "state_flag_individual")!.payees,
+        must(
+          log.byReason.find((r) => r.reason === "person_like_name"),
+          "log.byReason.find(…)",
+        ).payees,
+      ).toBeGreaterThan(3_000);
+      expect(
+        must(
+          log.byReason.find((r) => r.reason === "state_flag_individual"),
+          "log.byReason.find(…)",
+        ).payees,
       ).toBeGreaterThan(30);
       if (!("rows" in y.payees)) continue;
       for (const r of y.payees.rows)
@@ -437,7 +461,11 @@ describe("Austin categories", () => {
         .filter((s) => s.rule === "unmapped")
         .reduce((s, c) => s + Math.abs(c.amount), 0);
       expect(unmapped, `FY${y.fiscalYear}`).toBe(0);
-      const share = (c: string) => cats.find((x) => x.category === c)!.amount / y.total;
+      const share = (c: string) =>
+        must(
+          cats.find((x) => x.category === c),
+          "cats.find(…)",
+        ).amount / y.total;
       expect(share("debt_payments"), `FY${y.fiscalYear}`).toBeGreaterThan(0.2);
       expect(share("construction"), `FY${y.fiscalYear}`).toBeGreaterThan(0.18);
       if (y.fiscalYear >= 2021)
@@ -485,7 +513,7 @@ function cents(text: string): bigint {
   if (text === "") return 0n;
   const negative = text.startsWith("-");
   const [whole, frac = ""] = (negative ? text.slice(1) : text).split(".");
-  const value = BigInt(whole!) * 100n + BigInt((frac + "00").slice(0, 2));
+  const value = BigInt(must(whole, "whole")) * 100n + BigInt((frac + "00").slice(0, 2));
   return negative ? -value : value;
 }
 
@@ -494,9 +522,10 @@ const QUERIES = ["ledger", "payees", "monthly", "total"];
 
 describe.runIf(hasRaw(RAW))("Austin raw files", () => {
   it("match the manifest's sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "4805000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "4805000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBe(QUERIES.length * YEARS.length + 2);
     for (const e of manifest.entries)
       expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
@@ -506,7 +535,10 @@ describe.runIf(hasRaw(RAW))("Austin raw files", () => {
     for (const fy of YEARS) {
       const dir = join(RAW, `fy${fy}`);
       const files = readdirSync(dir);
-      const y = austin.years.find((x) => x.fiscalYear === fy)!;
+      const y = must(
+        austin.years.find((x) => x.fiscalYear === fy),
+        "austin.years.find(…)",
+      );
       for (const name of QUERIES) {
         const s = { cents: 0n, records: 0 };
         for (const file of files.filter((f) => f.startsWith(`${name}-p`)).sort()) {

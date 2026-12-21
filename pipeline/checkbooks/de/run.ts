@@ -3,21 +3,14 @@
 // complete fiscal year, summed on the server; checks each year's total against the Expenditure
 // Details dataset (7bip-nb4g, FY2021 on), Census and the FY2025 ACFR; and writes
 // data/checkbooks/10.json.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookReconciliation, CheckbookYear } from "../../../schema/checkbook.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, checkUnmapped, mapCategory } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { checkUnmapped, mapCategory } from "../lib/category-map.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { sourceTotalCheck, internalChecks, ratioChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile } from "../../lib/fetch/index.ts";
 import { DE_CATEGORY_RULES, dePayeeType } from "./categories.ts";
@@ -37,9 +30,9 @@ import {
   millsToCents,
   type DeYearData,
 } from "./fetch.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { stateRatioChecks, acfrTotals } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "de-dof-acfr-fy2025";
 const DETAIL_SOURCE = "de-checkbook-expenditure-details";
@@ -124,7 +117,7 @@ function buildYear(d: DeYearData) {
       agency: r.department,
     })),
   ];
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.vendor, cents: millsToCents(p.mills) })),
@@ -198,130 +191,96 @@ function detailCrosscheck(y: CheckbookYear, theirsMills: number): CheckbookRecon
   };
 }
 
-async function main(): Promise<void> {
-  checkRules(DE_CATEGORY_RULES);
-  const options = runOptions(DE);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = DE.firstYear; fy <= DE.lastYear; fy++) {
-    const data = await fetchDeYear(options, fy);
-    const { year, redaction } = buildYear(data);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    reconciliation.push(
-      sourceTotalCheck(year, centsToDollars(millsToCents(data.total.mills)), sourceId(fy)),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${deYearDir(fy)}/`, {
-        id: sourceId(fy),
-        name: "Delaware Department of Finance, State of Delaware Checkbook",
-        dataset: `State of Delaware Checkbook (data.delaware.gov ${DE.dataset}), fiscal year ${fy}, summed by the SoQL queries in each figure's receipt; every payment, negative corrections included`,
-        url: DE.datasetUrl,
-        coversYear: fy,
-        terms: DE.terms,
-      }),
-    );
-    console.log(`FY${fy}: $${year.total.toLocaleString("en-US")}`);
-  }
-
-  const detail = await fetchDeDetailTotals(options);
-  sources.push(
-    sourceFromManifest(options.manifest, `${DE.rawDir}/details/`, {
-      id: DETAIL_SOURCE,
-      name: "Delaware Department of Finance, Delaware Checkbook Expenditure Details",
-      dataset: `Delaware Checkbook Expenditure Details (data.delaware.gov ${DE.detailDataset}): payments summed by fiscal year (query: ${detail.receipt})`,
-      url: DE.detailUrl,
-      coversYear: DE.lastYear,
-      terms: DE.terms,
-    }),
-  );
-  for (const y of years) {
-    const theirs = detail.byYear.get(y.fiscalYear);
-    if (theirs !== undefined) reconciliation.push(detailCrosscheck(y, theirs));
-  }
-
-  await cacheFile(options, DE_ACFR.url, DE_ACFR.path, "ACFR FY2025");
-  sources.push(
-    sourceFromManifest(options.manifest, DE_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "Delaware Department of Finance, Annual Comprehensive Financial Report",
-      dataset: `FY2025 ACFR, statistical section, "Changes in Fund Balances, Governmental Funds - Last Ten Fiscal Years" (printed page ${DE_ACFR.printedPage}, PDF page ${DE_ACFR.pdfPage}), row "Total Expenditures", FY2016-FY2025, in thousands`,
-      url: DE_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the State of Delaware",
-    }),
-  );
-
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, DE.fips), CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(DE_ACFR_EXPENDITURES).map(([fy, thousands]) => [
-          Number(fy),
-          { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      ACFR_BAND,
-    ),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: DE.fips,
-    state: DE.postal,
-    name: DE.name,
-    fiscalYearStartMonth: DE.fiscalYearStartMonth,
-    basis: `Payments in the State of Delaware Checkbook (data.delaware.gov ${DE.dataset}), summed by fiscal year on the server; every payment, negative corrections included.`,
-    coverage: {
-      firstYear: DE.firstYear,
-      lastYear: DE.lastYear,
-      latestCompleteYear: DE.lastYear,
-      missingYears: [],
-      scope: {
-        includes: [
-          "Every payment in the State of Delaware Checkbook from FY2015 (the first year published) to FY2026, by every department, including refunds and corrections recorded as negative amounts.",
-          "State payroll, recorded as one bulk line ('EMPLOYEE COMPENSATION') per payment run, and employer pension, health and other benefit payments ('OTHER EMPLOYMENT COSTS BENEFITS'), not by employee.",
-          "Everything Delaware's school districts and charter schools pay through the state's accounting system, from state, federal and local funds.",
-          "Delaware Technical Community College's payments, and money sent to the University of Delaware and Delaware State University.",
-          "Medicaid payments through the fiscal agent, the state employee health plan's payments to insurers and pharmacy managers, pension and retiree health trust money sent for investment, and money passed between state accounts.",
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: DE,
+    rules: DE_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const data = await fetchDeYear(ctx, fy);
+      const { year, redaction } = buildYear(data);
+      return {
+        year,
+        redaction,
+        checks: yearChecks(year, sourceId(fy), millsToCents(data.total.mills)),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${deYearDir(fy)}/`, {
+            id: sourceId(fy),
+            name: "Delaware Department of Finance, State of Delaware Checkbook",
+            dataset: `State of Delaware Checkbook (data.delaware.gov ${DE.dataset}), fiscal year ${fy}, summed by the SoQL queries in each figure's receipt; every payment, negative corrections included`,
+            url: DE.datasetUrl,
+            coversYear: fy,
+            terms: DE.terms,
+          }),
         ],
-        excludes: [
-          "Pension benefits paid to retirees, which the checkbook does not record.",
-          "Most general obligation debt service, which is not recorded in the checkbook.",
-          "The University of Delaware's and Delaware State University's own spending, except what the checkbook pays to or for them.",
-          "FY2027, which is in progress.",
-          "Names of people and of payees the state withholds (confidential settlements): they are counted together as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.low,
-        max: CENSUS_BAND.high,
-        justification: `${CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} Observed FY2015-FY2024: 1.10-1.15. This is the band set in pipeline/checkbooks/de/run.ts.`,
-      },
+      };
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "Delaware's checkbook includes payroll, as bulk lines ('EMPLOYEE COMPENSATION' and 'OTHER EMPLOYMENT COSTS BENEFITS') shown as not itemized; no employee is named.",
-      "Delaware's school districts and charter schools pay through the state's accounting system, as divisions of the Department of Education, so their payments (teachers, buses, buildings, from state, federal and local funds) are in this checkbook and counted as aid to schools.",
-      "Medicaid is paid through the state's fiscal agent (Gainwell Technologies, earlier HP Enterprise Services and DXC Technology), so the agent appears as the largest payee; the money pays for care.",
-      "The state employee health plan's payments to insurers and pharmacy managers are in the checkbook, and so are agencies' employer premium payments into the plan: employee health costs can be counted twice.",
-      "'INVESTMENTS' (about $0.8 billion in FY2025) is pension and retiree health trust money sent to the trusts' custodian bank for investment; it is shown with transfers between state accounts.",
-      "The dataset records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts); confidential settlements are recorded as 'SETTLEMENT PAYMENT' and counted with payments to individuals.",
-      "Grants are split by who received them, read from the payee's name: a county, city or town; a state unit or public corporation; a university; a person; or an organization.",
-    ],
-  };
-  await writeOutputs(DE, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${DE.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-await main();
+    async compare(years, _data, ctx) {
+      const detail = await fetchDeDetailTotals(ctx);
+      await cacheFile(ctx, DE_ACFR.url, DE_ACFR.path, "ACFR FY2025");
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, `${DE.rawDir}/details/`, {
+            id: DETAIL_SOURCE,
+            name: "Delaware Department of Finance, Delaware Checkbook Expenditure Details",
+            dataset: `Delaware Checkbook Expenditure Details (data.delaware.gov ${DE.detailDataset}): payments summed by fiscal year (query: ${detail.receipt})`,
+            url: DE.detailUrl,
+            coversYear: DE.lastYear,
+            terms: DE.terms,
+          }),
+          sourceFromManifest(ctx.manifest, DE_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "Delaware Department of Finance, Annual Comprehensive Financial Report",
+            dataset: `FY2025 ACFR, statistical section, "Changes in Fund Balances, Governmental Funds - Last Ten Fiscal Years" (printed page ${DE_ACFR.printedPage}, PDF page ${DE_ACFR.pdfPage}), row "Total Expenditures", FY2016-FY2025, in thousands`,
+            url: DE_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record of the State of Delaware",
+          }),
+        ],
+        checks: [
+          ...years.flatMap((y) => {
+            const theirs = detail.byYear.get(y.fiscalYear);
+            return theirs === undefined ? [] : [detailCrosscheck(y, theirs)];
+          }),
+          ...stateRatioChecks(DE.fips, years, {
+            census: CENSUS_BAND,
+            ledger: { totals: acfrTotals(DE_ACFR_EXPENDITURES, ACFR_SOURCE), band: ACFR_BAND },
+          }),
+        ],
+      };
+    },
+    describe: () => ({
+      basis: `Payments in the State of Delaware Checkbook (data.delaware.gov ${DE.dataset}), summed by fiscal year on the server; every payment, negative corrections included.`,
+      coverage: {
+        scope: {
+          includes: [
+            "Every payment in the State of Delaware Checkbook from FY2015 (the first year published) to FY2026, by every department, including refunds and corrections recorded as negative amounts.",
+            "State payroll, recorded as one bulk line ('EMPLOYEE COMPENSATION') per payment run, and employer pension, health and other benefit payments ('OTHER EMPLOYMENT COSTS BENEFITS'), not by employee.",
+            "Everything Delaware's school districts and charter schools pay through the state's accounting system, from state, federal and local funds.",
+            "Delaware Technical Community College's payments, and money sent to the University of Delaware and Delaware State University.",
+            "Medicaid payments through the fiscal agent, the state employee health plan's payments to insurers and pharmacy managers, pension and retiree health trust money sent for investment, and money passed between state accounts.",
+          ],
+          excludes: [
+            "Pension benefits paid to retirees, which the checkbook does not record.",
+            "Most general obligation debt service, which is not recorded in the checkbook.",
+            "The University of Delaware's and Delaware State University's own spending, except what the checkbook pays to or for them.",
+            "FY2027, which is in progress.",
+            "Names of people and of payees the state withholds (confidential settlements): they are counted together as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.low,
+          max: CENSUS_BAND.high,
+          justification: `${CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} Observed FY2015-FY2024: 1.10-1.15. This is the band set in pipeline/checkbooks/de/run.ts.`,
+        },
+      },
+      notes: [
+        "Delaware's checkbook includes payroll, as bulk lines ('EMPLOYEE COMPENSATION' and 'OTHER EMPLOYMENT COSTS BENEFITS') shown as not itemized; no employee is named.",
+        "Delaware's school districts and charter schools pay through the state's accounting system, as divisions of the Department of Education, so their payments (teachers, buses, buildings, from state, federal and local funds) are in this checkbook and counted as aid to schools.",
+        "Medicaid is paid through the state's fiscal agent (Gainwell Technologies, earlier HP Enterprise Services and DXC Technology), so the agent appears as the largest payee; the money pays for care.",
+        "The state employee health plan's payments to insurers and pharmacy managers are in the checkbook, and so are agencies' employer premium payments into the plan: employee health costs can be counted twice.",
+        "'INVESTMENTS' (about $0.8 billion in FY2025) is pension and retiree health trust money sent to the trusts' custodian bank for investment; it is shown with transfers between state accounts.",
+        "The dataset records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts); confidential settlements are recorded as 'SETTLEMENT PAYMENT' and counted with payments to individuals.",
+        "Grants are split by who received them, read from the payee's name: a county, city or town; a state unit or public corporation; a university; a person; or an organization.",
+      ],
+    }),
+  });

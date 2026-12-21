@@ -16,31 +16,22 @@
 // - EXPENDITURE_ACTIVITY_TYPE is the account the line was charged to (471 names, no codes), and
 //   FUND_TYPE the fund. VENDOR is the payee; the table records no payee type.
 // - FY2027 (July 2026 onward) is in progress and left out.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { censusScopeFor, censusStateSpending } from "../lib/census.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { GrantPayees } from "../lib/grant-rows.ts";
+import { checkUnmapped, mapCategory } from "../lib/category-map.ts";
+import { splitGrantRows } from "../lib/grant-rows.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
-import {
-  checkbookManifestPath,
-  printHeldForReview,
-  REPO_ROOT,
-  runOptions,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { ratioChecks, sourceTotalCheck, type RatioBand, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import {
+  ratioList,
+  ratioChecks,
+  sourceTotalCheck,
+  type RatioBand,
+  internalChecks,
+} from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { LV_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -71,14 +62,13 @@ import {
   type GrantPayeeGroup,
   type LedgerGroup,
   type LvFiles,
-  type Sum,
   type YearFiles,
 } from "./fetch.ts";
 import { entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { agencyRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { acfrTotals } from "../lib/city-ratios.ts";
+import { addStats, checkNoLicense } from "../lib/arcgis.ts";
 
 export const paymentsSourceId = (fy: number) => `lasvegas-open-checkbook-fy${fy}`;
 export const COPIES_SOURCE = "lasvegas-open-checkbook-copies";
@@ -106,10 +96,6 @@ export const fiscalMonths = (fy: number): string[] =>
   Array.from({ length: 12 }, (_, i) => fiscalPeriodMonth(fy, i + 1, LV.fiscalYearStartMonth));
 
 const millions = (cents: number) => `$${(cents / 1e8).toFixed(1)} million`;
-const sumBy = (rows: readonly Sum[]): Sum => ({
-  lines: rows.reduce((s, r) => s + r.lines, 0),
-  cents: rows.reduce((s, r) => s + r.cents, 0),
-});
 
 interface Built {
   year: CheckbookYear;
@@ -133,9 +119,9 @@ function grantActivities(y: YearFiles): string[] {
 function buildYear(y: YearFiles, grantRows: readonly GrantPayeeGroup[]): Built {
   const fy = y.fiscalYear;
   for (const [what, s] of [
-    ["ledger pages", sumBy(y.ledger)],
-    ["payee pages", sumBy(y.payees)],
-    ["fiscal months", sumBy(y.months)],
+    ["ledger pages", addStats(y.ledger)],
+    ["payee pages", addStats(y.payees)],
+    ["fiscal months", addStats(y.months)],
   ] as const)
     if (s.lines !== y.table.lines || s.cents !== y.table.cents)
       throw new Error(
@@ -171,22 +157,13 @@ function buildYear(y: YearFiles, grantRows: readonly GrantPayeeGroup[]): Built {
     });
   }
   // The grant rows by agency and payee (data/checkbooks/grants/); the categories still sum by code.
-  const grantKeys = new Set(
-    rows.filter((r) => r.row.category === "grants_to_organizations").map((r) => r.key),
-  );
-  const grants = new GrantPayees();
-  for (const g of grantRows)
-    if (grantKeys.has(ledgerKey(g))) grants.add(ledgerKey(g), g.department, g.vendor, g.cents);
-  const categories: CategoryInput[] = grants.split(rows);
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + c.cents, 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are unmapped: ${[
-        ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.code)),
-      ].join("; ")}`,
-    );
+  const categories: CategoryInput[] = splitGrantRows(rows, grantRows, (g) => ({
+    key: ledgerKey(g),
+    agency: g.department,
+    payee: g.vendor,
+    cents: g.cents,
+  }));
+  checkUnmapped(`FY${fy}`, categories, totalCents, (c) => c.code);
 
   const built = buildPayees(
     y.payees.map((g) => ({ name: g.vendor, cents: g.cents })),
@@ -262,11 +239,13 @@ export function checkCopies(files: LvFiles): string {
     throw new Error("The copy before the newest does not end right before it");
   const [latest, ...previous] = files.loads;
   for (const fy of files.years.map((y) => y.fiscalYear)) {
-    const mine = latest!.byYear.get(fy);
+    const mine = must(latest, "latest").byYear.get(fy);
     for (const p of previous) {
       const theirs = p.byYear.get(fy);
       if (!mine || !theirs || mine.lines !== theirs.lines || mine.cents !== theirs.cents)
-        throw new Error(`FY${fy}: copies ${latest!.range.first} and ${p.range.first} differ`);
+        throw new Error(
+          `FY${fy}: copies ${must(latest, "latest").range.first} and ${p.range.first} differ`,
+        );
     }
   }
   const copySize = LATEST_LOAD.last - LATEST_LOAD.first + 1;
@@ -293,178 +272,147 @@ export const LV_CENSUS_BAND: RatioBand = {
   explanation: `Expected gap: Census city government general expenditure counts payroll, debt interest and capital outlay, while ${GAP}`,
 };
 
-async function main(): Promise<void> {
-  checkRules(LV_CATEGORY_RULES);
-  const options = runOptions(LV);
-  let files: LvFiles;
-  try {
-    files = await fetchLv(options);
-  } finally {
-    // Keep what was downloaded even when a later step fails.
-    if (!options.offline)
-      await writeJsonIfChanged(checkbookManifestPath(LV), sortedManifest(options.manifest));
-  }
-  if (
-    (files.item.licenseInfo ?? "").trim() !== "" ||
-    (files.item.accessInformation ?? "").trim() !== ""
-  )
-    throw new Error("The item now states a license or credit: check LV.terms");
-  const copies = checkCopies(files);
-
-  const years: CheckbookYear[] = [];
-  const redactions: Built["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  const latest = firstOf(files.loads);
-  const previous = itemAt(files.loads, 1);
-  for (const y of files.years) {
-    const fy = y.fiscalYear;
-    const built = buildYear(y, await fetchGrantPayees(options, fy, grantActivities(y)));
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    // The copy's sum by fiscal year (a separate query, grouped by FISCAL_YEAR) is the source total.
-    const own = entryOf(latest.byYear, fy);
-    if (own.lines !== y.table.lines || own.cents !== y.table.cents)
-      throw new Error(`FY${fy}: the copy's yearly sums disagree with its year total`);
-    const check = sourceTotalCheck(built.year, centsToDollars(own.cents), paymentsSourceId(fy));
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The table's own count and sum of TRANSACTION_AMOUNT over the newest copy (OBJECTID ${LATEST_LOAD.first} to ${LATEST_LOAD.last}) by FISCAL_YEAR (${own.lines.toLocaleString("en-US")} lines, the same count as the pages), by a statistics query grouped by year (${loadUrl(LATEST_LOAD)}).`,
-    });
-    const prior = entryOf(previous.byYear, fy);
-    reconciliation.push({
-      check: "published_crosscheck",
-      fiscalYear: fy,
-      ours: built.year.total,
-      theirs: centsToDollars(prior.cents),
-      ratio: null,
-      status: built.year.total === centsToDollars(prior.cents) ? "pass" : "fail",
-      note: `The copy of the checkbook before the newest one in the same table (OBJECTID ${PREVIOUS_LOADS[0].first} to ${PREVIOUS_LOADS[0].last}) gives the same total (${prior.lines.toLocaleString("en-US")} lines), so the copy read is whole and read once (${loadUrl(PREVIOUS_LOADS[0])}).`,
-      sourceId: COPIES_SOURCE,
-    });
-    sources.push(
-      sourceFromManifest(options.manifest, yearDir(fy), {
-        id: paymentsSourceId(fy),
-        name: "City of Las Vegas, Open Checkbook",
-        dataset: `City of Las Vegas open data, "${files.item.title.trim()}" (ArcGIS item ${LV.item}, ${itemPage}; table "${files.layer.name}", ${layerInfoUrl}), the newest copy of the checkbook in the table (OBJECTID ${LATEST_LOAD.first} to ${LATEST_LOAD.last}), rows with FISCAL_YEAR='${fy}': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (${y.ledgerPages} page${y.ledgerPages === 1 ? "" : "s"}) and by VENDOR (${y.payeePages} pages), from the table's statistics queries`,
-        url: totalUrl(fy),
-        coversYear: fy,
-        terms: LV.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: ${millions(y.table.cents)} from ${y.table.lines.toLocaleString("en-US")} lines`,
-    );
-  }
-  sources.push(
-    sourceFromManifest(options.manifest, `${LV.rawDir}/loads/`, {
-      id: COPIES_SOURCE,
-      name: "City of Las Vegas, Open Checkbook",
-      dataset: `City of Las Vegas open data, "${files.item.title.trim()}" (ArcGIS item ${LV.item}): count and sum of TRANSACTION_AMOUNT by FISCAL_YEAR for the newest copy of the checkbook in the table (OBJECTID ${LATEST_LOAD.first} to ${LATEST_LOAD.last}) and the two copies before it (${PREVIOUS_LOADS.map((r) => `${r.first} to ${r.last}`).join("; ")}), from the table's statistics queries; with the table's row count and OBJECTID range (${extentUrl}) and the OBJECTIDs of rows dated December 10, 2026 or later around the newest copy's start, in the same cache`,
-      url: loadUrl(LATEST_LOAD),
-      coversYear: LV.lastYear,
-      terms: LV.terms,
-    }),
+/** "$1.2 million to $3.4 million": the range of the room taxes paid on to other bodies. */
+function roomTaxRange(files: LvFiles, years: readonly CheckbookYear[]): string {
+  const v = years.map((y) =>
+    must(
+      files.years.find((x) => x.fiscalYear === y.fiscalYear),
+      `FY${y.fiscalYear} in the files`,
+    )
+      .ledger.filter((g) => categoryOf(g).rule === "lv-room-taxes-for-others")
+      .reduce((s, g) => s + g.cents, 0),
   );
-  sources.push(
-    sourceFromManifest(options.manifest, LV_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "City of Las Vegas, Annual Comprehensive Financial Report",
-      dataset: `City of Las Vegas, Nevada, Annual Comprehensive Financial Report for the fiscal year ended June 30, 2025, statistical section, "Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years" (PDF page ${LV_ACFR.pdfPage}, printed page ${LV_ACFR.printedPage}), row "Total expenditures", in thousands (modified accrual basis)`,
-      url: LV_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the City of Las Vegas, Nevada",
-    }),
-  );
-  const acfr = ratioChecks(
-    "state_ledger_ratio",
-    years,
-    new Map(
-      Object.entries(LV_ACFR_EXPENDITURES).map(([fy, thousands]) => [
-        Number(fy),
-        { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-      ]),
-    ),
-    LV_ACFR_BAND,
-  );
-  reconciliation.push(...acfr);
-  const censusScope = censusScopeFor(REPO_ROOT, LV.placeId);
-  const census = ratioChecks(
-    "census_ratio",
-    years,
-    censusStateSpending(REPO_ROOT, LV.placeId, censusScope),
-    LV_CENSUS_BAND,
-  );
-  reconciliation.push(...census);
-  const ratioText = (rs: { fiscalYear: number; ratio: number | null }[]) =>
-    rs.map((r) => `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
-  const counts = years.map((y) => y.byAgency.length);
-  const sumRule = (fy: number, rule: string) =>
-    files.years
-      .find((y) => y.fiscalYear === fy)!
-      .ledger.filter((g) => categoryOf(g).rule === rule)
-      .reduce((s, g) => s + g.cents, 0);
-  const roomTaxes = years.map((y) => sumRule(y.fiscalYear, "lv-room-taxes-for-others"));
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: LV.placeId,
-    state: LV.state,
-    name: LV.name,
-    fiscalYearStartMonth: LV.fiscalYearStartMonth,
-    basis: `Every line of the newest copy of the City of Las Vegas Open Checkbook table (ArcGIS item ${LV.item}) for FY${LV.firstYear}-FY${LV.lastYear}, summed on the server by statistics queries and cached.`,
-    coverage: {
-      firstYear: LV.firstYear,
-      lastYear: LV.lastYear,
-      latestCompleteYear: LV.lastYear,
-      missingYears: LV_MISSING_YEARS,
-      scope: {
-        includes: [
-          `Payments the City of Las Vegas made to vendors and other payees from all its funds, as published in its Open Checkbook, by the City's fiscal year (July to June), FY${LV.firstYear} to FY${LV.lastYear}: one line per payment line, from ${Math.min(...counts)}-${Math.max(...counts)} departments a year.`,
-          "Construction and capital purchases, contracted and professional services, utilities, supplies and repairs, purchasing-card bills (as payments to the card bank), and federal housing and community development grants paid to the organizations that carry them out.",
-          "Employee health, dental, vision and life insurance premiums and self-insured health, workers' compensation and heart-lung claims, paid from the City's internal service funds, and amounts withheld from pay and paid on for employees (union dues, retirement, child support).",
-          `Room taxes the City collects and pays on to other bodies (${millions(Math.min(...roomTaxes))} to ${millions(Math.max(...roomTaxes))} a year), court assessments paid on to the State, refunds and returned deposits.`,
-        ],
-        excludes: [
-          "City payroll: no wage or salary payments appear, apart from a few small lines (accrued payroll, hourly wages).",
-          "Bond principal and interest on the City's bonds: the debt service funds' lines hold only interest on the Redevelopment Agency's tax increment notes and paying-agent fees.",
-          "Transfers between the City's funds, apart from a few small lines named for transfers (counted as other).",
-          `Fiscal years before FY${LV.firstYear}, which the table does not hold, and FY2027, which is in progress.`,
-          "Voided and reversed payments: every published amount is above zero, so the checkbook shows payments as made.",
-          "Names of people: payees whose names read as a person's are counted together as payments to individuals; the table records no payee type.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `Against Census city government general expenditure (data/places/3240000.json). The checkbook's ratios are ${ratioText(census)}, inside this band: ${GAP} ACFR ratios: ${ratioText(acfr)}. This is the band set in pipeline/checkbooks/nv-las-vegas/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "The City of Las Vegas's fiscal year runs from July 1 to June 30 and is named for the year it ends (FY2026 is July 2025 to June 2026). Each line carries its fiscal year and accounting period; months here are the periods (period 1 is July).",
-      copies,
-      `The item on the City's open data site states no license (checked December 14, 2026); the checkbook is a public record of the City.`,
-      "The table has no numeric account code: categories are mapped from each line's expenditure activity type (the account it was charged to) and, for non-capital project spending, its fund (pipeline/checkbooks/nv-las-vegas/categories.ts). Room taxes, court assessments and other money the City collects for other governments and pays on, refunds and returned deposits, settlements and lines recorded only as miscellaneous are counted as other.",
-      "Department names are the City's, with capitals fixed; the table spells some departments two ways (combined here) and cuts some names short.",
-      "Medical services are mostly the contracted medical care of people held in the City's detention center (Department of Public Safety), counted as people's medical care.",
-      "The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. Among them are employees reimbursed for mileage and expenses, people refunded deposits, fees and bail, and people paid settlements; the detector errs toward privacy, so some organizations named for a person are counted among individuals too.",
-      "Amounts are dollars and cents, summed exactly: every year's lines and dollars equal the copy's own count and sum, and the copy before it.",
-    ],
-  };
-  await writeOutputs(LV, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${LV.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  console.log(`Census ratios: ${ratioText(census)}; ACFR ratios: ${ratioText(acfr)}`);
-  printRuleTotals(years);
-  if (process.argv.includes("--rules"))
-    for (const y of years)
-      for (const a of y.byAgency) console.log(`${y.fiscalYear}\tagency\t${a.name}\t${a.amount}`);
+  return `${millions(Math.min(...v))} to ${millions(Math.max(...v))}`;
 }
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: LV,
+    rules: LV_CATEGORY_RULES,
+    async read(ctx) {
+      const files = await fetchLv(ctx);
+      checkNoLicense(files.item, "LV.terms");
+      return {
+        files,
+        years: new Map(files.years.map((y) => [y.fiscalYear, y])),
+        copies: checkCopies(files),
+      };
+    },
+    async year(fy, { files, years }, ctx) {
+      const y = entryOf(years, fy);
+      const built = buildYear(y, await fetchGrantPayees(ctx, fy, grantActivities(y)));
+      // The copy's sum by fiscal year (a separate query, grouped by FISCAL_YEAR) is the source total.
+      const own = entryOf(firstOf(files.loads).byYear, fy);
+      if (own.lines !== y.table.lines || own.cents !== y.table.cents)
+        throw new Error(`FY${fy}: the copy's yearly sums disagree with its year total`);
+      const check = sourceTotalCheck(built.year, centsToDollars(own.cents), paymentsSourceId(fy));
+      const prior = entryOf(itemAt(files.loads, 1).byYear, fy);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: [
+          ...internalChecks(built.year, paymentsSourceId(fy)),
+          {
+            ...check,
+            note: `${check.note} The table's own count and sum of TRANSACTION_AMOUNT over the newest copy (OBJECTID ${LATEST_LOAD.first} to ${LATEST_LOAD.last}) by FISCAL_YEAR (${own.lines.toLocaleString("en-US")} lines, the same count as the pages), by a statistics query grouped by year (${loadUrl(LATEST_LOAD)}).`,
+          },
+          {
+            check: "published_crosscheck",
+            fiscalYear: fy,
+            ours: built.year.total,
+            theirs: centsToDollars(prior.cents),
+            ratio: null,
+            status: built.year.total === centsToDollars(prior.cents) ? "pass" : "fail",
+            note: `The copy of the checkbook before the newest one in the same table (OBJECTID ${PREVIOUS_LOADS[0].first} to ${PREVIOUS_LOADS[0].last}) gives the same total (${prior.lines.toLocaleString("en-US")} lines), so the copy read is whole and read once (${loadUrl(PREVIOUS_LOADS[0])}).`,
+            sourceId: COPIES_SOURCE,
+          },
+        ],
+        sources: [
+          sourceFromManifest(ctx.manifest, yearDir(fy), {
+            id: paymentsSourceId(fy),
+            name: "City of Las Vegas, Open Checkbook",
+            dataset: `City of Las Vegas open data, "${files.item.title.trim()}" (ArcGIS item ${LV.item}, ${itemPage}; table "${files.layer.name}", ${layerInfoUrl}), the newest copy of the checkbook in the table (OBJECTID ${LATEST_LOAD.first} to ${LATEST_LOAD.last}), rows with FISCAL_YEAR='${fy}': count and sum of TRANSACTION_AMOUNT in all, by FISCAL_MONTH, by DEPARTMENT, EXPENDITURE_ACTIVITY_TYPE and FUND_TYPE (${y.ledgerPages} page${y.ledgerPages === 1 ? "" : "s"}) and by VENDOR (${y.payeePages} pages), from the table's statistics queries`,
+            url: totalUrl(fy),
+            coversYear: fy,
+            terms: LV.terms,
+          }),
+        ],
+        log: `(${millions(y.table.cents)} from ${y.table.lines.toLocaleString("en-US")} lines)`,
+      };
+    },
+    compare(years, { files }, ctx) {
+      const acfr = ratioChecks(
+        "state_ledger_ratio",
+        years,
+        acfrTotals(LV_ACFR_EXPENDITURES, ACFR_SOURCE),
+        LV_ACFR_BAND,
+      );
+      const census = ratioChecks(
+        "census_ratio",
+        years,
+        censusStateSpending(REPO_ROOT, LV.placeId, censusScopeFor(REPO_ROOT, LV.placeId)),
+        LV_CENSUS_BAND,
+      );
+      console.log(
+        `Census ratios: ${ratioList(census, "census_ratio")}; ACFR ratios: ${ratioList(acfr, "state_ledger_ratio")}`,
+      );
+      return {
+        checks: [...acfr, ...census],
+        sources: [
+          sourceFromManifest(ctx.manifest, `${LV.rawDir}/loads/`, {
+            id: COPIES_SOURCE,
+            name: "City of Las Vegas, Open Checkbook",
+            dataset: `City of Las Vegas open data, "${files.item.title.trim()}" (ArcGIS item ${LV.item}): count and sum of TRANSACTION_AMOUNT by FISCAL_YEAR for the newest copy of the checkbook in the table (OBJECTID ${LATEST_LOAD.first} to ${LATEST_LOAD.last}) and the two copies before it (${PREVIOUS_LOADS.map((r) => `${r.first} to ${r.last}`).join("; ")}), from the table's statistics queries; with the table's row count and OBJECTID range (${extentUrl}) and the OBJECTIDs of rows dated December 10, 2026 or later around the newest copy's start, in the same cache`,
+            url: loadUrl(LATEST_LOAD),
+            coversYear: LV.lastYear,
+            terms: LV.terms,
+          }),
+          sourceFromManifest(ctx.manifest, LV_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "City of Las Vegas, Annual Comprehensive Financial Report",
+            dataset: `City of Las Vegas, Nevada, Annual Comprehensive Financial Report for the fiscal year ended June 30, 2025, statistical section, "Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years" (PDF page ${LV_ACFR.pdfPage}, printed page ${LV_ACFR.printedPage}), row "Total expenditures", in thousands (modified accrual basis)`,
+            url: LV_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record of the City of Las Vegas, Nevada",
+          }),
+        ],
+      };
+    },
+    describe: (years, { files, copies }, checks) => ({
+      basis: `Every line of the newest copy of the City of Las Vegas Open Checkbook table (ArcGIS item ${LV.item}) for FY${LV.firstYear}-FY${LV.lastYear}, summed on the server by statistics queries and cached.`,
+      coverage: {
+        missingYears: LV_MISSING_YEARS,
+        scope: {
+          includes: [
+            `Payments the City of Las Vegas made to vendors and other payees from all its funds, as published in its Open Checkbook, by the City's fiscal year (July to June), FY${LV.firstYear} to FY${LV.lastYear}: one line per payment line, from ${agencyRange(years)} departments a year.`,
+            "Construction and capital purchases, contracted and professional services, utilities, supplies and repairs, purchasing-card bills (as payments to the card bank), and federal housing and community development grants paid to the organizations that carry them out.",
+            "Employee health, dental, vision and life insurance premiums and self-insured health, workers' compensation and heart-lung claims, paid from the City's internal service funds, and amounts withheld from pay and paid on for employees (union dues, retirement, child support).",
+            `Room taxes the City collects and pays on to other bodies (${roomTaxRange(files, years)} a year), court assessments paid on to the State, refunds and returned deposits.`,
+          ],
+          excludes: [
+            "City payroll: no wage or salary payments appear, apart from a few small lines (accrued payroll, hourly wages).",
+            "Bond principal and interest on the City's bonds: the debt service funds' lines hold only interest on the Redevelopment Agency's tax increment notes and paying-agent fees.",
+            "Transfers between the City's funds, apart from a few small lines named for transfers (counted as other).",
+            `Fiscal years before FY${LV.firstYear}, which the table does not hold, and FY2027, which is in progress.`,
+            "Voided and reversed payments: every published amount is above zero, so the checkbook shows payments as made.",
+            "Names of people: payees whose names read as a person's are counted together as payments to individuals; the table records no payee type.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `Against Census city government general expenditure (data/places/3240000.json). The checkbook's ratios are ${ratioList(checks, "census_ratio")}, inside this band: ${GAP} ACFR ratios: ${ratioList(checks, "state_ledger_ratio")}. This is the band set in pipeline/checkbooks/nv-las-vegas/run.ts.`,
+        },
+      },
+      notes: [
+        "The City of Las Vegas's fiscal year runs from July 1 to June 30 and is named for the year it ends (FY2026 is July 2025 to June 2026). Each line carries its fiscal year and accounting period; months here are the periods (period 1 is July).",
+        copies,
+        `The item on the City's open data site states no license (checked December 14, 2026); the checkbook is a public record of the City.`,
+        "The table has no numeric account code: categories are mapped from each line's expenditure activity type (the account it was charged to) and, for non-capital project spending, its fund (pipeline/checkbooks/nv-las-vegas/categories.ts). Room taxes, court assessments and other money the City collects for other governments and pays on, refunds and returned deposits, settlements and lines recorded only as miscellaneous are counted as other.",
+        "Department names are the City's, with capitals fixed; the table spells some departments two ways (combined here) and cuts some names short.",
+        "Medical services are mostly the contracted medical care of people held in the City's detention center (Department of Public Safety), counted as people's medical care.",
+        "The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. Among them are employees reimbursed for mileage and expenses, people refunded deposits, fees and bail, and people paid settlements; the detector errs toward privacy, so some organizations named for a person are counted among individuals too.",
+        "Amounts are dollars and cents, summed exactly: every year's lines and dollars equal the copy's own count and sum, and the copy before it.",
+      ],
+    }),
+  });

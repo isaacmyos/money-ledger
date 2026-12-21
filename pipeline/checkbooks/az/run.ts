@@ -4,22 +4,16 @@
 // agencies, categories, payees and months. Compares each year with the portal's own explorer
 // totals, with Census and with the ACFR, and writes data/checkbooks/04.json.
 import { join } from "node:path";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
+import type { CheckbookReconciliation, CheckbookYear } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { sourceTotalCheck, internalChecks, ratioChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
 import { filesDigest } from "../lib/sources.ts";
 import { cacheFile } from "../../lib/fetch/index.ts";
 import { AZ_CATEGORY_RULES } from "./categories.ts";
@@ -39,11 +33,11 @@ import {
   EMPTY_PAYEE_LABEL,
 } from "./config.ts";
 import { ensureAll, type AzFile, type Sidecar } from "./fetch.ts";
-import { firstOf, must } from "../../../shared/must.ts";
+import { entryOf, firstOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
+import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
 /** Largest gap allowed between a year's total and the explorer's, as a share of the total. */
 export const EXPLORER_TOLERANCE = 0.0001;
 
@@ -211,7 +205,7 @@ function fileList(y: YearData): string {
 function buildYear(y: YearData) {
   const fy = y.fiscalYear;
   const categories = categoryInputs(y);
-  checkUnmapped(`FY${fy}`, categories, y.totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, y.totalCents);
   if (y.months.size !== 12) throw new Error(`FY${fy}: ${y.months.size} months`);
 
   const payees = buildPayees(
@@ -321,116 +315,89 @@ export function explorerCheck(y: CheckbookYear): CheckbookReconciliation | null 
   };
 }
 
-async function main(): Promise<void> {
-  checkRules(AZ_CATEGORY_RULES);
-  const options = runOptions(AZ);
-  const all = await ensureAll(options);
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: AZ,
+    rules: AZ_CATEGORY_RULES,
+    async read(ctx) {
+      const all = await ensureAll(ctx);
+      const data = new Map<number, YearData>();
+      for (const fy of yearRange(AZ.firstYear, AZ.lastYear)) {
+        const files = all.filter((f) => f.file.fiscalYear === fy);
+        if (files.length === 0) throw new Error(`FY${fy}: no files`);
+        data.set(fy, await readYear(fy, files));
+      }
+      const lookup = codeLookup([...data.values()]);
+      for (const y of data.values()) fillCodes(y, lookup);
 
-  const data: YearData[] = [];
-  for (let fy = AZ.firstYear; fy <= AZ.lastYear; fy++) {
-    const files = all.filter((f) => f.file.fiscalYear === fy);
-    if (files.length === 0) throw new Error(`FY${fy}: no files`);
-    data.push(await readYear(fy, files));
-  }
-  const lookup = codeLookup(data);
-  for (const y of data) fillCodes(y, lookup);
-
-  // The ACFR the comparison figures were read from (see AZ_ACFR).
-  const acfr = await cacheFile(
-    options,
-    AZ_ACFR.url,
-    `${AZ.rawDir}/acfr/acfr-fy2024.pdf`,
-    AZ_ACFR.label,
-  );
-  if (acfr.sha256 !== AZ_ACFR.sha256)
-    throw new Error(
-      `The ACFR at ${AZ_ACFR.url} changed (sha256 ${acfr.sha256}); read its figures again`,
-    );
-
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (const y of data) {
-    const { year, redaction } = buildYear(y);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(y.fiscalYear)));
-    const cross = explorerCheck(year);
-    if (cross) reconciliation.push(cross);
-    sources.push(fileSource(y));
-    console.log(
-      `FY${y.fiscalYear}: $${year.total.toLocaleString("en-US")}, ${year.byAgency.length} agencies, ${y.lines} lines${cross ? `, explorer gap $${(cross.ours - cross.theirs).toLocaleString("en-US")}` : ""}`,
-    );
-  }
-
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, AZ.fips), AZ_CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(AZ_ACFR.governmentalExpenses).map(([fy, thousands]) => [
-          Number(fy),
-          { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      AZ_ACFR_BAND,
-    ),
-  );
-  sources.push(
-    {
-      id: EXPLORER_SOURCE,
-      name: "Arizona Department of Administration, General Accounting Office, Arizona Financial Transparency Portal explorer",
-      dataset: AZ_EXPLORER.dataset,
-      url: AZ.explorer,
-      coversYear: AZ.lastYear,
-      retrieved: AZ_EXPLORER.retrieved,
-      sha256: null,
-      terms: AZ_TERMS,
+      // The ACFR the comparison figures were read from (see AZ_ACFR).
+      const acfr = await cacheFile(
+        ctx,
+        AZ_ACFR.url,
+        `${AZ.rawDir}/acfr/acfr-fy2024.pdf`,
+        AZ_ACFR.label,
+      );
+      if (acfr.sha256 !== AZ_ACFR.sha256)
+        throw new Error(
+          `The ACFR at ${AZ_ACFR.url} changed (sha256 ${acfr.sha256}); read its figures again`,
+        );
+      return { years: data, acfr };
     },
-    {
-      id: ACFR_SOURCE,
-      name: "Arizona Department of Administration, General Accounting Office, Annual Comprehensive Financial Report FY2024",
-      dataset: AZ_ACFR.dataset,
-      url: AZ_ACFR.url,
-      coversYear: 2024,
-      retrieved: acfr.retrieved,
-      sha256: acfr.sha256,
-      terms: "Public record of the State of Arizona",
+    year(fy, data) {
+      const y = entryOf(data.years, fy);
+      const { year, redaction } = buildYear(y);
+      const cross = explorerCheck(year);
+      return {
+        year,
+        redaction,
+        checks: [...internalChecks(year, sourceId(fy)), ...(cross ? [cross] : [])],
+        sources: [fileSource(y)],
+        log: `${year.byAgency.length} agencies, ${y.lines} lines${cross ? `, explorer gap $${(cross.ours - cross.theirs).toLocaleString("en-US")}` : ""}`,
+      };
     },
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: AZ.fips,
-    state: AZ.postal,
-    name: AZ.name,
-    fiscalYearStartMonth: AZ.fiscalYearStartMonth,
-    basis:
-      "Every expenditure transaction (transaction_type EX) in the Arizona Financial Transparency Portal's Fiscal Year Downloads for FY2017-FY2026 (the state accounting system AFIS), summed by the files' own fiscal year; payees by payee_customer_vendor_name.",
-    coverage: {
-      firstYear: AZ.firstYear,
-      lastYear: AZ.lastYear,
-      latestCompleteYear: AZ.lastYear,
-      missingYears: AZ_MISSING_YEARS,
-      scope: AZ_SCOPE,
-      censusRatioBand: {
-        min: AZ_CENSUS_BAND.low,
-        max: AZ_CENSUS_BAND.high,
-        justification: AZ_CENSUS_BAND.explanation,
+    compare: (years, { acfr }) => ({
+      checks: stateRatioChecks(AZ.fips, years, {
+        census: AZ_CENSUS_BAND,
+        ledger: {
+          totals: acfrTotals(AZ_ACFR.governmentalExpenses, ACFR_SOURCE),
+          band: AZ_ACFR_BAND,
+        },
+      }),
+      sources: [
+        {
+          id: EXPLORER_SOURCE,
+          name: "Arizona Department of Administration, General Accounting Office, Arizona Financial Transparency Portal explorer",
+          dataset: AZ_EXPLORER.dataset,
+          url: AZ.explorer,
+          coversYear: AZ.lastYear,
+          retrieved: AZ_EXPLORER.retrieved,
+          sha256: null,
+          terms: AZ_TERMS,
+        },
+        {
+          id: ACFR_SOURCE,
+          name: "Arizona Department of Administration, General Accounting Office, Annual Comprehensive Financial Report FY2024",
+          dataset: AZ_ACFR.dataset,
+          url: AZ_ACFR.url,
+          coversYear: 2024,
+          retrieved: acfr.retrieved,
+          sha256: acfr.sha256,
+          terms: "Public record of the State of Arizona",
+        },
+      ],
+    }),
+    describe: () => ({
+      basis:
+        "Every expenditure transaction (transaction_type EX) in the Arizona Financial Transparency Portal's Fiscal Year Downloads for FY2017-FY2026 (the state accounting system AFIS), summed by the files' own fiscal year; payees by payee_customer_vendor_name.",
+      coverage: {
+        missingYears: AZ_MISSING_YEARS,
+        scope: AZ_SCOPE,
+        censusRatioBand: {
+          min: AZ_CENSUS_BAND.low,
+          max: AZ_CENSUS_BAND.high,
+          justification: AZ_CENSUS_BAND.explanation,
+        },
       },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: AZ_NOTES,
-  };
-  await writeOutputs(AZ, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${AZ.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-if (isMain(import.meta)) await main();
+      notes: AZ_NOTES,
+    }),
+  });

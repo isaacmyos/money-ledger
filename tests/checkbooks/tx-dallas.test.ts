@@ -14,7 +14,6 @@ import {
   DALLAS_ACFR,
   EMPLOYEE_TYPE,
   ON_BEHALF_TYPE,
-  acfrReportFor,
   dallasCleanName,
   dallasOnBehalfOfPerson,
   dallasPayeeType,
@@ -24,7 +23,6 @@ import { dallasQueries } from "../../pipeline/checkbooks/tx-dallas/fetch.ts";
 import {
   NO_DEPARTMENT,
   agencyName,
-  dateInWords,
   payeeKind,
   periodMonth,
 } from "../../pipeline/checkbooks/tx-dallas/run.ts";
@@ -32,7 +30,11 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, must, recordEntry } from "../../shared/must.ts";
+import { acfrReportFor } from "../../pipeline/checkbooks/lib/acfr.ts";
+import { dateInWords } from "../../shared/months.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -84,7 +86,13 @@ describe("Dallas", () => {
       2026: 2_125_103_654,
     };
     for (const [fy, total] of Object.entries(portal))
-      expect(dallas.years.find((y) => y.fiscalYear === Number(fy))!.total, fy).toBe(total);
+      expect(
+        must(
+          dallas.years.find((y) => y.fiscalYear === Number(fy)),
+          "dallas.years.find(…)",
+        ).total,
+        fy,
+      ).toBe(total);
   });
 
   it("sits in its documented bands against Census and the audited governmental funds", () => {
@@ -102,13 +110,15 @@ describe("Dallas", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y <= 2024));
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(DALLAS_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
-      expect(r.sourceId).toBe(acfrReportFor(r.fiscalYear)!.id);
+      expect(r.theirs).toBe(
+        recordEntry(DALLAS_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000,
+      );
+      expect(r.sourceId).toBe(must(acfrReportFor(DALLAS_ACFR, r.fiscalYear), "report").id);
       expect(r.ratio).toBeGreaterThan(0.5);
       expect(r.ratio).toBeLessThan(0.7);
     }
-    expect(acfrReportFor(2016)!.id).toBe("dallas-acfr-fy2024");
-    expect(acfrReportFor(2025)).toBeUndefined();
+    expect(acfrReportFor(DALLAS_ACFR, 2016)?.id).toBe("dallas-acfr-fy2024");
+    expect(acfrReportFor(DALLAS_ACFR, 2025)).toBeUndefined();
   });
 
   it("names departments and counts people only as payments to individuals", () => {
@@ -118,12 +128,21 @@ describe("Dallas", () => {
     expect(agencyName("Aviation")).toBe("Aviation");
     for (const y of dallas.years) {
       expect(y.byAgency.some((a) => a.name === "Dallas Water Utilities")).toBe(true);
-      const log = dallas.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
-      expect(log.byReason.find((r) => r.reason === "person_like_name")!.payees).toBeGreaterThan(
-        1_000,
+      const log = must(
+        dallas.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "dallas.redactionLog.years.find(…)",
       );
       expect(
-        log.byReason.find((r) => r.reason === "state_flag_individual")!.payees,
+        must(
+          log.byReason.find((r) => r.reason === "person_like_name"),
+          "log.byReason.find(…)",
+        ).payees,
+      ).toBeGreaterThan(1_000);
+      expect(
+        must(
+          log.byReason.find((r) => r.reason === "state_flag_individual"),
+          "log.byReason.find(…)",
+        ).payees,
       ).toBeGreaterThan(300);
       if (!("rows" in y.payees)) continue;
       for (const r of y.payees.rows)
@@ -180,8 +199,8 @@ describe("Dallas payees (invented names)", () => {
       ["ZEPHYR PROPERTIES C/O JANE QUIMBY", "VS0000000001"],
     ];
     for (const [name, code] of person) {
-      expect(dallasOnBehalfOfPerson(name!, code), name).toBe(true);
-      expect(dallasPayeeType(name!, code!), name).toBe(ON_BEHALF_TYPE);
+      expect(dallasOnBehalfOfPerson(must(name, "name"), code), name).toBe(true);
+      expect(dallasPayeeType(must(name, "name"), must(code, "code")), name).toBe(ON_BEHALF_TYPE);
     }
     const organization = [
       ["ZEPHYR BRIDGE & ROAD, L.P.", "505455"],
@@ -190,7 +209,7 @@ describe("Dallas payees (invented names)", () => {
       ["QUILL & ZEPHYR INC", "MVORM001"],
     ];
     for (const [name, code] of organization)
-      expect(dallasOnBehalfOfPerson(name!, code), name).toBe(false);
+      expect(dallasOnBehalfOfPerson(must(name, "name"), code), name).toBe(false);
   });
 });
 
@@ -263,7 +282,11 @@ describe("Dallas categories", () => {
     for (const y of dallas.years) {
       const cats = y.byCategory;
       if (!Array.isArray(cats)) continue;
-      const amount = (c: string) => cats.find((x) => x.category === c)!.amount;
+      const amount = (c: string) =>
+        must(
+          cats.find((x) => x.category === c),
+          "cats.find(…)",
+        ).amount;
       for (const c of cats)
         for (const s of c.stateCategories)
           expect(s.rule, `${s.code} ${s.name}`).not.toBe("unmapped");
@@ -286,7 +309,7 @@ function csvRows(text: string): string[][] {
   let field = "";
   let quoted = false;
   for (let i = 0; i < text.length; i++) {
-    const ch = text[i]!;
+    const ch = must(text[i], "character i of text");
     if (quoted) {
       if (ch === '"' && text[i + 1] === '"') {
         field += '"';
@@ -316,7 +339,7 @@ function cents(text: string): bigint {
   if (text === "") return 0n;
   const negative = text.startsWith("-");
   const [whole, frac = ""] = (negative ? text.slice(1) : text).split(".");
-  const value = BigInt(whole!) * 100n + BigInt((frac + "00").slice(0, 2));
+  const value = BigInt(must(whole, "whole")) * 100n + BigInt((frac + "00").slice(0, 2));
   return negative ? -value : value;
 }
 
@@ -325,9 +348,10 @@ const QUERIES = ["ledger", "payees", "monthly", "total"];
 
 describe.runIf(hasRaw(RAW))("Dallas raw files", () => {
   it("match the manifest's sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "4819000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "4819000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBe(QUERIES.length * YEARS.length + 1);
     for (const e of manifest.entries)
       expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
@@ -337,13 +361,16 @@ describe.runIf(hasRaw(RAW))("Dallas raw files", () => {
     for (const fy of YEARS) {
       const dir = join(RAW, `fy${fy}`);
       const files = readdirSync(dir);
-      const y = dallas.years.find((x) => x.fiscalYear === fy)!;
+      const y = must(
+        dallas.years.find((x) => x.fiscalYear === fy),
+        "dallas.years.find(…)",
+      );
       for (const name of QUERIES) {
         const s = { cents: 0n, records: 0 };
         for (const file of files.filter((f) => f.startsWith(`${name}-p`)).sort()) {
           const [header, ...rows] = csvRows(readFileSync(join(dir, file), "utf8"));
-          const amount = header!.indexOf("total_amount");
-          const records = header!.indexOf("records");
+          const amount = must(header, "header").indexOf("total_amount");
+          const records = must(header, "header").indexOf("records");
           for (const r of rows) {
             s.cents += cents(itemAt(r, amount));
             s.records += Number(r[records]);

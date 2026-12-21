@@ -1,7 +1,7 @@
-// The comparisons every city checkbook makes: each complete year against Census city-government
-// general expenditure (census_ratio) and, where the city's ACFR was read, against its governmental
-// funds' total expenditures (state_ledger_ratio). Each city's run.ts keeps its own bands and the
-// reasons for them; this is the shared plumbing.
+// The comparisons every checkbook makes: each complete year against Census general expenditure
+// (census_ratio; the city government's for a city, the state government's for a state) and, where
+// the place's ACFR or ledger was read, against its own published total (state_ledger_ratio). Each
+// place's run.ts keeps its own bands and the reasons for them; this is the shared plumbing.
 import type { CheckbookReconciliation, CheckbookYear } from "../../../schema/checkbook.ts";
 import { censusStateSpending } from "./census.ts";
 import { REPO_ROOT } from "./output.ts";
@@ -48,6 +48,21 @@ export function cityRatioChecks(
     ...ratioChecks("census_ratio", years, census, ratioBand(bands.census)),
     ...(bands.acfr
       ? ratioChecks("state_ledger_ratio", years, bands.acfr.totals, ratioBand(bands.acfr.band))
+      : []),
+  ];
+}
+
+/** A state's comparisons: Census state-government general expenditure, then its own ledger. */
+export function stateRatioChecks(
+  fips: string,
+  years: readonly CheckbookYear[],
+  bands: { census: RatioBand; ledger?: { totals: Totals; band: RatioBand } },
+  repoRoot: string = REPO_ROOT,
+): CheckbookReconciliation[] {
+  return [
+    ...ratioChecks("census_ratio", years, censusStateSpending(repoRoot, fips), bands.census),
+    ...(bands.ledger
+      ? ratioChecks("state_ledger_ratio", years, bands.ledger.totals, bands.ledger.band)
       : []),
   ];
 }

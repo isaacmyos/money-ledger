@@ -26,6 +26,7 @@ import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 import { must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
+import { yearRange } from "../lib/run-place.ts";
 
 const COUNT = {
   statisticType: "count",
@@ -269,7 +270,7 @@ export const saveManifest = (manifest: FetchContext["manifest"]) =>
 async function main(): Promise<void> {
   const options = runOptions(SAC);
   await fetchItem(options);
-  for (let fy = SAC.firstYear; fy <= SAC.lastYear; fy++) {
+  for (const fy of yearRange(SAC.firstYear, SAC.lastYear)) {
     const d = await fetchSacYear(options, fy);
     if (!options.offline) await saveManifest(options.manifest);
     console.log(

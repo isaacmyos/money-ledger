@@ -1,6 +1,7 @@
 // North Carolina: cache OpenBudget's vendor payment and budget files for a fiscal year and sum
 // them, streaming one record at a time. Every file goes through cacheFile, so `--offline` rebuilds
 // from data/raw/checkbooks/37/ with verified sha256s.
+import { AgencyPayeeSums } from "../lib/privacy.ts";
 import { join } from "node:path";
 import { mapCategory } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
@@ -41,7 +42,7 @@ export interface NcYearData {
   /** By payee name as recorded. */
   vendors: Map<string, number>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
-  pairs: Map<string, number>;
+  pairs: AgencyPayeeSums;
   /** By account title, account group and mapped category. */
   categories: Map<string, NcCategoryRow>;
   /** The categories' grant rows by agency and payee (data/checkbooks/grants/). */
@@ -87,7 +88,7 @@ export async function fetchNcYear(options: FetchContext, fy: number): Promise<Nc
     residueRows: 0,
     agencies: new Map(),
     vendors: new Map(),
-    pairs: new Map(),
+    pairs: new AgencyPayeeSums(),
     categories: new Map(),
     grants: new GrantPayees(),
     budgetCodes: new Map(),
@@ -115,8 +116,7 @@ export async function fetchNcYear(options: FetchContext, fy: number): Promise<Nc
     data.agencies.set(agency, (data.agencies.get(agency) ?? 0) + cents);
     const vendor = must(r.vendor, "r.vendor");
     data.vendors.set(vendor, (data.vendors.get(vendor) ?? 0) + cents);
-    const pair = `${agency}\u0000${vendor}`;
-    data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
+    data.pairs.add(agency, vendor, cents);
     data.budgetCodes.set(budgetCode, (data.budgetCodes.get(budgetCode) ?? 0) + cents);
 
     const code = must(r.account_description, "r.account_description").trim();

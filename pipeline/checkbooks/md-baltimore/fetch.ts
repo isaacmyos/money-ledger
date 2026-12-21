@@ -22,6 +22,7 @@ import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { BAL, BAL_ACFR, csvUrl, totalUrl } from "./config.ts";
 import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
 import { isMain } from "../../lib/cli.ts";
+import { yearRange } from "../lib/run-place.ts";
 
 export type { TableTotal };
 
@@ -70,7 +71,7 @@ async function main(): Promise<void> {
   const options = runOptions(BAL);
   await fetchCsv(options);
   if (!options.offline) await saveManifest(options.manifest);
-  for (let fy = BAL.firstYear; fy <= BAL.lastYear; fy++) {
+  for (const fy of yearRange(BAL.firstYear, BAL.lastYear)) {
     const t = await fetchYearTotal(options, fy);
     console.log(`FY${fy}: table ${t.lines} lines, $${(t.cents / 100).toFixed(2)}`);
   }

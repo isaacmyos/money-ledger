@@ -293,7 +293,7 @@ export function acfrGovernmentalExpenditures(repoRoot: string, fy: number): numb
   const year = /Year Ended March 31,\s*(\d{4})/.exec(section);
   if (Number(year?.[1]) !== fy) throw new Error(`ACFR FY${fy}: statement is for ${year?.[1]}`);
   const line = /Total expenditures[ .…]*([^\n]*)/.exec(section);
-  const last = line?.[1]!.trim().split(/\s+/).at(-1) ?? "";
+  const last = line?.[1]?.trim().split(/\s+/).at(-1) ?? "";
   if (!/^[\d,]+$/.test(last)) throw new Error(`ACFR FY${fy}: no total expenditures (${line?.[0]})`);
   return Number(last.replace(/,/g, ""));
 }

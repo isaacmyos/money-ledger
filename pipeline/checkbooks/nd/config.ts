@@ -25,7 +25,7 @@
 import { classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { nameKey } from "../../../shared/names.ts";
-import { capture } from "../../../shared/must.ts";
+import { capture, must } from "../../../shared/must.ts";
 
 export const ND = {
   st: "nd",
@@ -240,7 +240,10 @@ export function ndDisplayName(spelling: string): string {
   const m = /^([^,]+),\s*(.+)$/.exec(spelling);
   if (!m) return spelling;
   const [, head, tail] = m;
-  if (/ OF$/i.test(tail!) || /^(ND|NORTH DAKOTA|STATE|NATL|US|UNITED STATES)$/i.test(tail!))
+  if (
+    / OF$/i.test(must(tail, "tail")) ||
+    /^(ND|NORTH DAKOTA|STATE|NATL|US|UNITED STATES)$/i.test(must(tail, "tail"))
+  )
     return `${tail} ${head}`;
   return spelling;
 }

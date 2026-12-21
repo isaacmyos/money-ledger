@@ -23,7 +23,9 @@ import {
 } from "../../pipeline/checkbooks/md/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture } from "../../shared/must.ts";
+import { capture, must } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -104,8 +106,14 @@ describe("Maryland", () => {
       "Department of Natural Resources (Capital)",
     );
     expect(mdAgencyName("STATE HIGHWAY ADMIN")).toBe("State Highway Administration");
-    const fy2023 = md.years.find((y) => y.fiscalYear === 2023)!;
-    const health = fy2023.byAgency.find((a) => a.name === "Maryland Department of Health")!;
+    const fy2023 = must(
+      md.years.find((y) => y.fiscalYear === 2023),
+      "md.years.find(…)",
+    );
+    const health = must(
+      fy2023.byAgency.find((a) => a.name === "Maryland Department of Health"),
+      "fy2023.byAgency.find(…)",
+    );
     expect(health.originalNames).toEqual(
       expect.arrayContaining([
         "MARYLAND DEPARTMENT OF HEALTH",
@@ -118,9 +126,10 @@ describe("Maryland", () => {
   it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "24.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "24.json"),
+        manifestSchema,
+      );
       for (const e of manifest.entries)
         expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       // Our own reader: every query ends each line with "<amount>","<rows>".
@@ -157,7 +166,10 @@ describe("Maryland", () => {
         { encoding: "utf8" },
       );
       expect(text).toContain("Changes in Net Position");
-      const line = text.split("\n").find((l) => /^\s*Expenses \.+/.test(l))!;
+      const line = must(
+        text.split("\n").find((l) => /^\s*Expenses \.+/.test(l)),
+        "text.split('\n').find(…)",
+      );
       const values = [...line.matchAll(/[\d,]{6,}/g)].map((m) => Number(m[0].replace(/,/g, "")));
       expect(values).toEqual(
         Object.entries(MD_ACFR_EXPENSES)

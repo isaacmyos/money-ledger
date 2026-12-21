@@ -4,27 +4,15 @@
 // total for the year (by payment document type), Census city-government general expenditure and the
 // audited governmental-funds expenditures in the City's Annual Comprehensive Financial Report, and
 // writes data/checkbooks/4819000.json. Field meanings are in config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { cityRatioChecks } from "../lib/city-ratios.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DALLAS_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -33,18 +21,15 @@ import {
   DALLAS_AGENCY_NAMES,
   DALLAS_MISSING_YEARS,
   DALLAS_PRIVACY,
-  acfrReportFor,
   dallasCleanName,
   dallasPayeeType,
 } from "./config.ts";
-import { acfrRelPath, fetchAcfrs, fetchDallasYear, yearDir, type DallasYearData } from "./fetch.ts";
-import { paced } from "../../lib/fetch/index.ts";
-import { MONTHS } from "../../../shared/months.ts";
+import { fetchDallasYear, yearDir, type DallasYearData } from "./fetch.ts";
+import { dateInWords } from "../../../shared/months.ts";
 import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { acfrReportSources, acfrReportTotals, cacheAcfrReports } from "../lib/acfr.ts";
 
 export const paymentsSourceId = (fy: number) => `dallas-vendor-payments-fy${fy}`;
 
@@ -79,13 +64,6 @@ export function payeeKind(raw: string, vcode: string): string {
  *  counted in September. */
 export const periodMonth = (fy: number, period: number): string =>
   fiscalPeriodMonth(fy, Math.min(period, 12), DALLAS.fiscalYearStartMonth);
-
-/** "2024-10-01" → "October 1, 2024": dates a reader sees are written in words. */
-export function dateInWords(iso: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-  if (!m) throw new Error(`Not an ISO date: ${iso}`);
-  return `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}`;
-}
 
 interface Built {
   year: CheckbookYear;
@@ -161,7 +139,7 @@ function buildYear(d: DallasYearData): Built {
       agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({
@@ -245,128 +223,11 @@ function buildYear(d: DallasYearData): Built {
   return { year, redaction, portal };
 }
 
-async function main(): Promise<void> {
-  checkRules(DALLAS_CATEGORY_RULES);
-  const options = runOptions(DALLAS);
-  options.transport = paced(DALLAS.crawlDelayMs);
-  // Keep the crawl delay from any request made just before this run (robots.txt is read first).
-  if (!options.offline) await new Promise((resolve) => setTimeout(resolve, DALLAS.crawlDelayMs));
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = DALLAS.firstYear; fy <= DALLAS.lastYear; fy++) {
-    const d = await fetchDallasYear(options, fy);
-    if (!options.offline) await saveManifest(DALLAS, options.manifest);
-    const built = buildYear(d);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        built.portal.cents,
-        `The portal's own total for fy ${fy}, summed by payment document type (${built.portal.records.toLocaleString("en-US")} lines, the same count as the department, object and payee query), from its own SoQL sum: ${d.receipts.total}`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
-        id: paymentsSourceId(fy),
-        name: "City of Dallas, Vendor Payments",
-        dataset: `Vendor Payments for Fiscal Year 2019 - Present (www.dallasopendata.com x5ih-idh7), fy ${fy}, summed on the portal by department, object and payee, by payee, by fiscal month, and by payment document type (SoQL queries; the receipts give each URL)`,
-        url: DALLAS.datasetUrl,
-        coversYear: fy,
-        terms: DALLAS.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${built.portal.records.toLocaleString("en-US")} lines`,
-    );
-  }
-
-  await fetchAcfrs(options);
-  if (!options.offline) await saveManifest(DALLAS, options.manifest);
-  const acfr = acfrTotals(DALLAS_ACFR.totalExpendituresThousands, (fy) => acfrReportFor(fy)!.id);
-  for (const r of DALLAS_ACFR.reports)
-    sources.push(
-      sourceFromManifest(options.manifest, acfrRelPath(r.file), {
-        id: r.id,
-        name: "City of Dallas, Annual Comprehensive Financial Report",
-        dataset: `${r.title}, ${r.table}, Total expenditures, FY${r.years[0]}-FY${r.years[1]}, in thousands: ${Object.entries(
-          DALLAS_ACFR.totalExpendituresThousands,
-        )
-          .filter(([fy]) => Number(fy) >= r.years[0] && Number(fy) <= r.years[1])
-          .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-          .join(", ")}`,
-        url: r.url,
-        coversYear: r.fiscalYear,
-        terms: `Public record (City of Dallas, Financial Transparency, ${DALLAS_ACFR.pageUrl})`,
-      }),
-    );
-
-  reconciliation.push(
-    ...cityRatioChecks(DALLAS.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.15,
-        explanation: CENSUS_JUSTIFICATION,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: 0.15,
-          explanation: ACFR_JUSTIFICATION,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: DALLAS.placeId,
-    state: DALLAS.state,
-    name: DALLAS.name,
-    fiscalYearStartMonth: DALLAS.fiscalYearStartMonth,
-    basis: `The City of Dallas's Vendor Payments dataset on Dallas OpenData (x5ih-idh7), every line of fiscal years FY${DALLAS.firstYear}-FY${DALLAS.lastYear}, summed on the portal.`,
-    coverage: {
-      firstYear: DALLAS.firstYear,
-      lastYear: DALLAS.lastYear,
-      latestCompleteYear: DALLAS.lastYear,
-      missingYears: DALLAS_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Checks, electronic funds transfers and manual disbursements to vendors recorded in the City's financial system, by the City's fiscal year (October to September), from FY2016 (October 2015), with the department, fund, object and payee.",
-          "Enterprise departments: Dallas Water Utilities, Aviation, Convention and Event Services, Sanitation Services and Stormwater Drainage Management, with their construction, land and equipment.",
-          "Economic development grants and incentives, housing loans and assistance, Public Improvement District payments, and payments to the appraisal districts and Dallas Area Rapid Transit.",
-          "Employee reimbursements and purchasing-card purchases, and employee and retiree insurance premiums paid to insurers.",
-        ],
-        excludes: [
-          "Wages, salaries and the City's payroll: the dataset holds payments to vendors only.",
-          "Transactions the dataset's description says are withheld because vendors must stay anonymous.",
-          "Most debt service and the City's contributions to its pension systems, which are paid by wire; the City publishes wire payments separately, for FY2024 and FY2025 only and without payees, and they are not included.",
-          "Fiscal years before FY2016 (the dataset starts in October 2015) and FY2027, still in progress.",
-          "Names of people paid reimbursements, refunds, claims and settlements, of purchasing-card holders, and of firms paid for a named person: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/tx-dallas/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: DALLAS_NOTES,
-  };
-  await writeOutputs(DALLAS, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${DALLAS.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
+const ACFR_PUBLISHER = {
+  city: "City of Dallas",
+  office: "Financial Transparency",
+  row: "Total expenditures",
+};
 
 const CENSUS_BAND = { min: 0.2, max: 0.5 } as const;
 const CENSUS_JUSTIFICATION =
@@ -387,4 +248,75 @@ const DALLAS_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly on the portal; negative lines (credits and reversals) are netted.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: DALLAS,
+    rules: DALLAS_CATEGORY_RULES,
+    crawlDelayMs: DALLAS.crawlDelayMs,
+    async year(fy, _data, ctx) {
+      const d = await fetchDallasYear(ctx, fy);
+      const built = buildYear(d);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          built.portal.cents,
+          `The portal's own total for fy ${fy}, summed by payment document type (${built.portal.records.toLocaleString("en-US")} lines, the same count as the department, object and payee query), from its own SoQL sum: ${d.receipts.total}`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${yearDir(fy)}/`, {
+            id: paymentsSourceId(fy),
+            name: "City of Dallas, Vendor Payments",
+            dataset: `Vendor Payments for Fiscal Year 2019 - Present (www.dallasopendata.com x5ih-idh7), fy ${fy}, summed on the portal by department, object and payee, by payee, by fiscal month, and by payment document type (SoQL queries; the receipts give each URL)`,
+            url: DALLAS.datasetUrl,
+            coversYear: fy,
+            terms: DALLAS.terms,
+          }),
+        ],
+        log: `from ${built.portal.records.toLocaleString("en-US")} lines`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await cacheAcfrReports(ctx, DALLAS_ACFR, DALLAS.rawDir, ACFR_PUBLISHER);
+      const checks = cityRatioChecks(DALLAS.placeId, years, {
+        census: { ...CENSUS_BAND, maxDrift: 0.15, explanation: CENSUS_JUSTIFICATION },
+        acfr: {
+          totals: acfrReportTotals(DALLAS_ACFR),
+          band: { ...ACFR_BAND, maxDrift: 0.15, explanation: ACFR_JUSTIFICATION },
+        },
+      });
+      return {
+        sources: acfrReportSources(ctx.manifest, DALLAS_ACFR, DALLAS.rawDir, ACFR_PUBLISHER),
+        checks,
+      };
+    },
+    describe: () => ({
+      basis: `The City of Dallas's Vendor Payments dataset on Dallas OpenData (x5ih-idh7), every line of fiscal years FY${DALLAS.firstYear}-FY${DALLAS.lastYear}, summed on the portal.`,
+      coverage: {
+        missingYears: DALLAS_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Checks, electronic funds transfers and manual disbursements to vendors recorded in the City's financial system, by the City's fiscal year (October to September), from FY2016 (October 2015), with the department, fund, object and payee.",
+            "Enterprise departments: Dallas Water Utilities, Aviation, Convention and Event Services, Sanitation Services and Stormwater Drainage Management, with their construction, land and equipment.",
+            "Economic development grants and incentives, housing loans and assistance, Public Improvement District payments, and payments to the appraisal districts and Dallas Area Rapid Transit.",
+            "Employee reimbursements and purchasing-card purchases, and employee and retiree insurance premiums paid to insurers.",
+          ],
+          excludes: [
+            "Wages, salaries and the City's payroll: the dataset holds payments to vendors only.",
+            "Transactions the dataset's description says are withheld because vendors must stay anonymous.",
+            "Most debt service and the City's contributions to its pension systems, which are paid by wire; the City publishes wire payments separately, for FY2024 and FY2025 only and without payees, and they are not included.",
+            "Fiscal years before FY2016 (the dataset starts in October 2015) and FY2027, still in progress.",
+            "Names of people paid reimbursements, refunds, claims and settlements, of purchasing-card holders, and of firms paid for a named person: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/tx-dallas/run.ts.`,
+        },
+      },
+      notes: DALLAS_NOTES,
+    }),
+  });

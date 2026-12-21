@@ -35,7 +35,9 @@ import {
   fiscalMonths,
 } from "../../pipeline/checkbooks/nv-las-vegas/run.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, LV.rawDir);
@@ -118,7 +120,7 @@ describe("Las Vegas", () => {
 
   it("matches yearly totals and line counts read by hand", () => {
     for (const y of lv.years) {
-      const hand = BY_HAND[y.fiscalYear]!;
+      const hand = recordEntry(BY_HAND, y.fiscalYear);
       expect(y.total, `${y.fiscalYear}`).toBe(Math.round(hand.cents / 100));
       expect(y.paymentCount, `${y.fiscalYear}`).toBe(hand.lines);
     }
@@ -129,9 +131,9 @@ describe("Las Vegas", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y >= 2016 && y <= 2025));
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(LV_ACFR_EXPENDITURES[r.fiscalYear]! * 1000);
-      expect(r.ratio!).toBeGreaterThan(0.3);
-      expect(r.ratio!).toBeLessThan(0.55);
+      expect(r.theirs).toBe(recordEntry(LV_ACFR_EXPENDITURES, r.fiscalYear) * 1000);
+      expect(r.ratio).toBeGreaterThan(0.3);
+      expect(r.ratio).toBeLessThan(0.55);
     }
     expect(censusScopeFor(ROOT, "3240000")).toBe("city_government");
     const census = lv.reconciliation.filter((r) => r.check === "census_ratio");
@@ -139,9 +141,11 @@ describe("Las Vegas", () => {
     const band = lv.coverage.censusRatioBand;
     for (const r of census) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(band.min);
-      expect(r.ratio!).toBeLessThanOrEqual(band.max);
-      expect(band.justification).toContain(`FY${r.fiscalYear} ${r.ratio!.toFixed(2)}`);
+      expect(r.ratio).toBeGreaterThanOrEqual(band.min);
+      expect(r.ratio).toBeLessThanOrEqual(band.max);
+      expect(band.justification).toContain(
+        `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`,
+      );
     }
   });
 
@@ -198,8 +202,11 @@ describe("Las Vegas", () => {
       expect(y.payees.rows.some((r) => ONE_TIME_LABEL.test(r.name))).toBe(false);
       expect(y.payees.notItemized.labels.length).toBeGreaterThan(0);
       expect(y.payees.notItemized.labels.every((l) => ONE_TIME_LABEL.test(l))).toBe(true);
-      expect(y.payees.individuals.payees!).toBeGreaterThan(500);
-      const log = lv.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      expect(y.payees.individuals.payees).toBeGreaterThan(500);
+      const log = must(
+        lv.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "lv.redactionLog.years.find(…)",
+      );
       expect(log.byReason.map((r) => r.reason)).toContain("person_like_name");
     }
   });
@@ -455,8 +462,8 @@ describe.runIf(hasRaw(RAW))("Las Vegas raw recompute", () => {
             lines += Number(r.lines ?? r.LINES);
             total += cents(r.total ?? r.TOTAL);
           }
-        expect(lines, `${y.fiscalYear} ${kind}`).toBe(BY_HAND[y.fiscalYear]!.lines);
-        expect(total, `${y.fiscalYear} ${kind}`).toBe(BY_HAND[y.fiscalYear]!.cents);
+        expect(lines, `${y.fiscalYear} ${kind}`).toBe(recordEntry(BY_HAND, y.fiscalYear).lines);
+        expect(total, `${y.fiscalYear} ${kind}`).toBe(recordEntry(BY_HAND, y.fiscalYear).cents);
       }
     }
     const loads = readdirSync(join(RAW, "loads")).map((f) =>
@@ -472,9 +479,10 @@ describe.runIf(hasRaw(RAW))("Las Vegas raw recompute", () => {
   }, 60_000);
 
   it("holds the cached files the manifest lists, with their sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "3240000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "3240000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBeGreaterThan(60);
     for (const e of manifest.entries)
       expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
@@ -497,7 +505,10 @@ describe.runIf(hasRaw(RAW))("Las Vegas raw recompute", () => {
         { encoding: "utf8" },
       );
       expect(page).toContain("CHANGES IN FUND BALANCES OF GOVERNMENTAL FUNDS");
-      const line = page.split("\n").find((l) => l.startsWith("Total expenditures"))!;
+      const line = must(
+        page.split("\n").find((l) => l.startsWith("Total expenditures")),
+        "page.split('\n').find(…)",
+      );
       const values = [...line.matchAll(/[\d,]{5,}/g)].map((m) => Number(m[0].replace(/,/g, "")));
       expect(values).toEqual(Object.values(LV_ACFR_EXPENDITURES));
     },

@@ -21,13 +21,12 @@ import {
   yearWhere,
 } from "../../pipeline/checkbooks/ca-sacramento/config.ts";
 import { sacQueries } from "../../pipeline/checkbooks/ca-sacramento/fetch.ts";
-import {
-  PENSION_PAYEE,
-  dateInWords,
-  fiscalMonths,
-} from "../../pipeline/checkbooks/ca-sacramento/run.ts";
+import { PENSION_PAYEE, fiscalMonths } from "../../pipeline/checkbooks/ca-sacramento/run.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, recordEntry } from "../../shared/must.ts";
+import { dateInWords } from "../../shared/months.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, SAC.rawDir);
@@ -82,8 +81,10 @@ describe("Sacramento", () => {
     expect(totals.map((r) => r.fiscalYear)).toEqual(YEARS);
     expect(totals.every((r) => r.status === "pass" && r.ours === r.theirs)).toBe(true);
     for (const y of sac.years) {
-      expect(y.total, `FY${y.fiscalYear}`).toBe(SERVICE_TOTALS[y.fiscalYear]!.dollars);
-      expect(y.paymentCount, `FY${y.fiscalYear}`).toBe(SERVICE_TOTALS[y.fiscalYear]!.checks);
+      expect(y.total, `FY${y.fiscalYear}`).toBe(recordEntry(SERVICE_TOTALS, y.fiscalYear).dollars);
+      expect(y.paymentCount, `FY${y.fiscalYear}`).toBe(
+        recordEntry(SERVICE_TOTALS, y.fiscalYear).checks,
+      );
     }
     const sums = sac.reconciliation.filter((r) =>
       ["category_sum", "agency_sum", "payee_sum", "monthly_sum"].includes(r.check),
@@ -109,7 +110,7 @@ describe("Sacramento", () => {
     for (const r of acfr) {
       expect(r.status).toBe("explained");
       expect(r.sourceId).toBe("sacramento-acfr-fy2025");
-      expect(r.theirs).toBe(SAC_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
+      expect(r.theirs).toBe(recordEntry(SAC_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000);
       expect(r.ratio).toBeGreaterThan(0.45);
       expect(r.ratio).toBeLessThan(0.6);
     }
@@ -203,9 +204,10 @@ const cents = (v: string | number | null | undefined) => Math.round(Number(v ?? 
 
 describe.runIf(hasRaw(RAW))("Sacramento raw files", () => {
   it("match the manifest's sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "0664000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "0664000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.some((e) => e.path.endsWith(SAC_ACFR.file))).toBe(true);
     for (const e of manifest.entries)
       expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);

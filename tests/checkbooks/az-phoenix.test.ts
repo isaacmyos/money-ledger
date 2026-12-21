@@ -29,7 +29,9 @@ import { agencyName, fiscalYearOf } from "../../pipeline/checkbooks/az-phoenix/r
 import { testDir } from "../support/temp.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, entryOf } from "../../shared/must.ts";
+import { capture, entryOf, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -102,8 +104,10 @@ describe("Phoenix", () => {
 
   it("matches yearly totals and line counts summed by hand from the CSVs", () => {
     for (const y of phx.years) {
-      expect(y.total, `${y.fiscalYear}`).toBe(BY_HAND[y.fiscalYear]!.total);
-      expect(y.paymentCount, `${y.fiscalYear} lines`).toBe(BY_HAND[y.fiscalYear]!.lines);
+      expect(y.total, `${y.fiscalYear}`).toBe(recordEntry(BY_HAND, y.fiscalYear).total);
+      expect(y.paymentCount, `${y.fiscalYear} lines`).toBe(
+        recordEntry(BY_HAND, y.fiscalYear).lines,
+      );
     }
   });
 
@@ -123,7 +127,7 @@ describe("Phoenix", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y >= 2016 && y <= 2025));
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(PHX_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
+      expect(r.theirs).toBe(recordEntry(PHX_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000);
       expect(r.ratio).toBeGreaterThan(0.85);
       expect(r.ratio).toBeLessThan(1.25);
       if (r.fiscalYear === 2019) expect(r.note).toMatch(/flat/);
@@ -133,8 +137,10 @@ describe("Phoenix", () => {
   it("counts withheld restitution payees and named people only as individuals", () => {
     const log = phx.redactionLog.years;
     const withheld = (fy: number) =>
-      log.find((y) => y.fiscalYear === fy)!.byReason.find((r) => r.reason === "state_redacted")
-        ?.amount ?? 0;
+      must(
+        log.find((y) => y.fiscalYear === fy),
+        "log.find(…)",
+      ).byReason.find((r) => r.reason === "state_redacted")?.amount ?? 0;
     expect(withheld(2015)).toBeGreaterThan(400_000);
     expect(withheld(2016)).toBeGreaterThan(30_000);
     for (const y of log) {
@@ -395,9 +401,7 @@ describe("Phoenix categories", () => {
 describe("Phoenix raw files", () => {
   const raw = join(ROOT, PHX.rawDir);
   const manifest = () =>
-    read(join(ROOT, "data", "raw-manifests", "checkbooks", "0455000.json")) as {
-      entries: { path: string; sha256: string; url: string }[];
-    };
+    readJson(join(ROOT, "data", "raw-manifests", "checkbooks", "0455000.json"), manifestSchema);
 
   /** This test's own reader: the first field (a date) and the last (the amount), by shape. */
   async function recount(path: string, byYear: Map<number, { lines: number; cents: bigint }>) {

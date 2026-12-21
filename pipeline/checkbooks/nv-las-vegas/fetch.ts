@@ -30,15 +30,18 @@ import {
   layerInfoUrl,
 } from "./config.ts";
 import { z } from "zod";
-import {
-  arcgisItemSummary,
-  arcgisLayerSummary,
-  arcgisStatsAnswer,
-  readArcgis,
-} from "../../lib/arcgis.ts";
+import { arcgisItemSummary, arcgisLayerSummary, readArcgis } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
-import { parseCents } from "../../lib/money.ts";
 import { firstOf } from "../../../shared/must.ts";
+import {
+  type StatSum,
+  type StatsRow,
+  readStats,
+  statSum,
+  statText,
+  statsPages,
+} from "../lib/arcgis.ts";
+import { yearRange } from "../lib/run-place.ts";
 
 /** Requests spaced LV.minIntervalMs apart (the client's retries included). */
 const spaced = paced(LV.minIntervalMs);
@@ -104,30 +107,11 @@ const pagePath = (fy: number, kind: "ledger" | "payees", page: number) =>
   `${yearDir(fy)}${kind}-${String(page).padStart(3, "0")}.json`;
 const loadPath = (r: ObjectIdRange) => `${LV.rawDir}/loads/${r.first}-${r.last}.json`;
 
-type Row = Record<string, string | number | null>;
+/** The rows of a cached statistics answer, the group fields as the table spells them. */
+const stats = (path: string) => readStats(path, GROUP_FIELDS);
 
-/** The rows of a cached statistics answer; statistic fields lower-cased, group fields as named. */
-export function readStats(path: string): { rows: Row[]; exceeded: boolean } {
-  const json = readArcgis(path, arcgisStatsAnswer);
-  const rows = json.features.map((f) =>
-    Object.fromEntries(
-      Object.entries(f.attributes).map(([k, v]) => [GROUP_FIELDS.has(k) ? k : k.toLowerCase(), v]),
-    ),
-  );
-  return { rows, exceeded: json.exceededTransferLimit === true };
-}
-
-/** A sum the service computed in floating point, to the cent. */
-export const statCents = (v: string | number | null | undefined): number =>
-  parseCents(Number(v ?? 0).toFixed(2));
-
-const text = (v: string | number | null | undefined): string =>
-  typeof v === "string" ? v : v === null || v === undefined ? "" : String(v);
-
-export interface Sum {
-  lines: number;
-  cents: number;
-}
+/** A count and sum from the service's statistics. */
+export type Sum = StatSum;
 
 export interface LedgerGroup extends Sum {
   department: string;
@@ -165,53 +149,51 @@ export interface LvFiles {
   layer: z.infer<typeof arcgisLayerSummary>;
 }
 
-const sumOf = (r: Row): Sum => ({ lines: Number(r.lines), cents: statCents(r.total) });
-
-/** Read every page of a grouped query; a page shorter than the maximum is the last. */
-async function pages<T>(
-  opts: FetchContext,
-  abs: (rel: string) => string,
+/** Every page of a year's grouped query; a page shorter than the maximum is the last. */
+const pages = <T>(
+  ctx: FetchContext,
   fy: number,
   kind: "ledger" | "payees",
-  read: (r: Row) => T,
-): Promise<{ groups: T[]; pages: number }> {
-  const groups: T[] = [];
-  for (let page = 1; ; page++) {
-    const url = kind === "ledger" ? ledgerPageUrl(fy, page) : payeePageUrl(fy, page);
-    const path = pagePath(fy, kind, page);
-    await cacheFile(opts, url, path, `Las Vegas checkbook FY${fy} ${kind} page ${page}`);
-    const { rows, exceeded } = readStats(abs(path));
-    groups.push(...rows.map(read));
-    if (rows.length < LV.maxRecordCount && !exceeded) return { groups, pages: page };
-    if (page > 200) throw new Error(`FY${fy} ${kind}: more than 200 pages`);
-  }
-}
+  read: (r: StatsRow) => T,
+) =>
+  statsPages(
+    ctx,
+    {
+      url: (page) => (kind === "ledger" ? ledgerPageUrl(fy, page) : payeePageUrl(fy, page)),
+      path: (page) => pagePath(fy, kind, page),
+      label: `Las Vegas checkbook FY${fy} ${kind}`,
+      groupFields: GROUP_FIELDS,
+      pageSize: LV.maxRecordCount,
+      maxPages: 200,
+    },
+    read,
+  );
 
 async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> {
   const opts = { ...options, transport: spaced };
   const abs = (rel: string) => join(options.repoRoot, rel);
   const totalPath = `${yearDir(fy)}total.json`;
   await cacheFile(opts, totalUrl(fy), totalPath, `Las Vegas checkbook FY${fy} total`);
-  const t = readStats(abs(totalPath)).rows;
+  const t = stats(abs(totalPath)).rows;
   if (t.length !== 1) throw new Error(`${totalPath}: expected one row`);
   const monthsPath = `${yearDir(fy)}months.json`;
   await cacheFile(opts, monthsUrl(fy), monthsPath, `Las Vegas checkbook FY${fy} by fiscal month`);
-  const m = readStats(abs(monthsPath));
+  const m = stats(abs(monthsPath));
   if (m.exceeded || m.rows.length > 12) throw new Error(`${monthsPath}: more than 12 periods`);
-  const ledger = await pages(opts, abs, fy, "ledger", (r) => ({
-    department: text(r.DEPARTMENT),
-    activity: text(r.EXPENDITURE_ACTIVITY_TYPE),
-    fund: text(r.FUND_TYPE),
-    ...sumOf(r),
+  const ledger = await pages(opts, fy, "ledger", (r) => ({
+    department: statText(r.DEPARTMENT),
+    activity: statText(r.EXPENDITURE_ACTIVITY_TYPE),
+    fund: statText(r.FUND_TYPE),
+    ...statSum(r),
   }));
-  const payees = await pages(opts, abs, fy, "payees", (r) => ({
-    vendor: text(r.VENDOR),
-    ...sumOf(r),
+  const payees = await pages(opts, fy, "payees", (r) => ({
+    vendor: statText(r.VENDOR),
+    ...statSum(r),
   }));
   return {
     fiscalYear: fy,
-    table: sumOf(firstOf(t)),
-    months: m.rows.map((r) => ({ period: Number(r.FISCAL_MONTH), ...sumOf(r) })),
+    table: statSum(firstOf(t)),
+    months: m.rows.map((r) => ({ period: Number(r.FISCAL_MONTH), ...statSum(r) })),
     ledger: ledger.groups,
     payees: payees.groups,
     ledgerPages: ledger.pages,
@@ -233,7 +215,7 @@ export async function fetchLv(options: FetchContext): Promise<LvFiles> {
   const item = readJson(abs(itemPath), arcgisItemSummary);
   if (item.id !== LV.item) throw new Error(`${itemPath}: not item ${LV.item}`);
   const layer = readJson(abs(layerPath), arcgisLayerSummary);
-  const e = readStats(abs(extentPath)).rows;
+  const e = stats(abs(extentPath)).rows;
   if (e.length !== 1) throw new Error(`${extentPath}: expected one row`);
   const extent = {
     lines: Number(firstOf(e).lines),
@@ -252,11 +234,11 @@ export async function fetchLv(options: FetchContext): Promise<LvFiles> {
     );
     loads.push({
       range,
-      byYear: new Map(readStats(abs(path)).rows.map((r) => [Number(r.FISCAL_YEAR), sumOf(r)])),
+      byYear: new Map(stats(abs(path)).rows.map((r) => [Number(r.FISCAL_YEAR), statSum(r)])),
     });
   }
   const years: YearFiles[] = [];
-  for (let fy = LV.firstYear; fy <= LV.lastYear; fy++) {
+  for (const fy of yearRange(LV.firstYear, LV.lastYear)) {
     years.push(await fetchYear(options, fy));
     options.log?.(`FY${fy}: cached`);
   }
@@ -305,14 +287,14 @@ export async function fetchGrantPayees(
       path,
       `Las Vegas checkbook FY${fy} grant activities by payee, page ${page}`,
     );
-    const { rows, exceeded } = readStats(join(options.repoRoot, path));
+    const { rows, exceeded } = stats(join(options.repoRoot, path));
     groups.push(
       ...rows.map((r) => ({
-        department: text(r.DEPARTMENT),
-        activity: text(r.EXPENDITURE_ACTIVITY_TYPE),
-        fund: text(r.FUND_TYPE),
-        vendor: text(r.VENDOR),
-        ...sumOf(r),
+        department: statText(r.DEPARTMENT),
+        activity: statText(r.EXPENDITURE_ACTIVITY_TYPE),
+        fund: statText(r.FUND_TYPE),
+        vendor: statText(r.VENDOR),
+        ...statSum(r),
       })),
     );
     if (rows.length < LV.maxRecordCount && !exceeded) return groups;

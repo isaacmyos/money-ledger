@@ -31,7 +31,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
-import { capture, firstOf, lastOf } from "../../shared/must.ts";
+import { capture, firstOf, lastOf, must, recordEntry } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -107,7 +107,7 @@ describe("Manchester", () => {
     expect(man.coverage.sourceTotal?.kind).toBe("none");
     expect(man.reconciliation.filter((r) => r.check === "source_total")).toHaveLength(0);
     for (const y of man.years) {
-      const hand = BY_HAND[y.fiscalYear]!;
+      const hand = recordEntry(BY_HAND, y.fiscalYear);
       expect(y.total, `FY${y.fiscalYear}`).toBe(hand.dollars);
       expect(Math.round(hand.cents / 100)).toBe(hand.dollars);
       expect(y.notes[0]).toContain(`holds ${hand.rows.toLocaleString("en-US")} rows`);
@@ -376,11 +376,11 @@ describe("Manchester", () => {
           const path = pageRelPath(page);
           const entry = manifest.entries.find((e) => e.path === path);
           expect(entry, path).toBeDefined();
-          expect((await hashFile(join(ROOT, path))).sha256, path).toBe(entry!.sha256);
+          expect((await hashFile(join(ROOT, path))).sha256, path).toBe(must(entry, "entry").sha256);
         }
         for (const page of MAN_PAGES) {
           const a = amounts(readFileSync(join(ROOT, pageRelPath(page)), "utf8"));
-          const hand = BY_HAND[page.fiscalYear]!;
+          const hand = recordEntry(BY_HAND, page.fiscalYear);
           expect(a.length, `FY${page.fiscalYear} rows`).toBe(hand.rows);
           expect(
             a.reduce((s, x) => s + x, 0),
@@ -404,7 +404,7 @@ describe("Manchester", () => {
       ).reduce((s, v) => s + v, 0);
       expect(pageCents).toBe(x.pageCents);
       expect(x.uncovered.map((u) => u.department)).toEqual(["Library Department"]);
-      expect(BY_HAND[2025]!.cents - pageCents).toBe(firstOf(x.uncovered).cents);
+      expect(recordEntry(BY_HAND, 2025).cents - pageCents).toBe(firstOf(x.uncovered).cents);
       expect(Math.round(firstOf(x.uncovered).cents / 100)).toBe(410_834);
       expect(CHECK_DIR.startsWith(MAN.rawDir)).toBe(true);
     });

@@ -28,19 +28,13 @@
 //   paid by the City (refunds, reimbursements, settlements, small contractors) still appear by
 //   name, so the shared name detector counts them only as payments to individuals.
 import { internalChecks } from "../lib/reconcile.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
-import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { excelDate, xlsxRows } from "../lib/xlsx.ts";
 import { FTW_CATEGORY_RULES } from "./categories.ts";
@@ -53,13 +47,12 @@ import {
   fileRelPath,
   fileUrl,
 } from "./config.ts";
-import { acfrRelPath, fetchAcfr, fetchRegister, saveManifest } from "./fetch.ts";
+import { acfrRelPath, fetchAcfr, fetchRegister } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
 import { entryOf, itemAt } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { dateInWords } from "../../../shared/months.ts";
 
 export const paymentsSourceId = (fy: number) => `fortworth-payment-register-${fy}`;
 
@@ -269,24 +262,6 @@ export async function sumRegister(path: string, fy: number): Promise<FtwYearSums
   return y;
 }
 
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-/** "October 1, 2025" for "2025-10-01". */
-export const dateInWords = (d: string) =>
-  `${MONTH_NAMES[Number(d.slice(5, 7)) - 1]} ${Number(d.slice(8, 10))}, ${d.slice(0, 4)}`;
-
 const count = (n: number) => n.toLocaleString("en-US");
 
 /** Check the workbook against what it prints at its top; returns the sentence for the notes. */
@@ -337,7 +312,7 @@ export function buildYear(y: FtwYearSums): Built {
       agency: r.fund,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, y.cents, MAX_UNMAPPED_SHARE, (c) => `${c.code}/${c.name}`);
+  checkUnmapped(`FY${fy}`, categories, y.cents, (c) => `${c.code}/${c.name}`);
 
   const payees = buildPayees(
     [...y.payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -425,130 +400,103 @@ const ACFR_JUSTIFICATION =
   "Expected gap: the governmental funds' expenditures in the City's ACFR hold payroll (police, fire and general government), which the register holds only as the withholdings and retirement contributions sent on; the register holds the water and sewer, stormwater, solid waste, airport and parking funds' payments (enterprise funds, outside the governmental funds), the internal service funds' health claims and insurance, and money passed on for others. The enterprise funds are the larger, so the register sits above the governmental funds.";
 const ACFR_EXPLAINED: Readonly<Record<number, string>> = {};
 
-async function main(): Promise<void> {
-  checkRules(FTW_CATEGORY_RULES);
-  const options = runOptions(FTW);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = FTW.firstYear; fy <= FTW.lastYear; fy++) {
-    const path = await fetchRegister(options, fy);
-    if (!options.offline) await saveManifest(options.manifest);
-    const sums = await sumRegister(path, fy);
-    const built = buildYear(sums);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    sources.push(
-      sourceFromManifest(options.manifest, fileRelPath(fy), {
-        id: paymentsSourceId(fy),
-        name: "City of Fort Worth, Accounts Payable Payment Register",
-        dataset: `Financial Management Services, Accounts Payable Payment Register, Fiscal Year ${fy} workbook (October 1, ${fy - 1} to September 30, ${fy}, by payment date), rows with Payment Status "Paid" summed; linked from ${FTW.pageUrl}`,
-        url: fileUrl(fy),
-        coversYear: fy,
-        terms: FTW.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${count(sums.lines)} paid rows (${count(sums.voidLines)} void)`,
-    );
-  }
-
-  await fetchAcfr(options);
-  if (!options.offline) await saveManifest(options.manifest);
-  const acfr = acfrTotals(ACFR_TOTALS_THOUSANDS, FTW_ACFR.id);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath, {
-      id: FTW_ACFR.id,
-      name: "City of Fort Worth, Annual Comprehensive Financial Report",
-      dataset: `${FTW_ACFR.title}, ${ACFR_TABLE}: ${Object.entries(ACFR_TOTALS_THOUSANDS)
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: FTW_ACFR.url,
-      coversYear: 2025,
-      terms: `Public record (City of Fort Worth, Financial Management Services, linked from ${FTW_ACFR.pageUrl})`,
-    }),
-  );
-
-  reconciliation.push(
-    ...cityRatioChecks(FTW.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: CENSUS_MAX_DRIFT,
-        explanation: CENSUS_JUSTIFICATION,
-        explainedYears: CENSUS_EXPLAINED,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: ACFR_MAX_DRIFT,
-          explanation: ACFR_JUSTIFICATION,
-          explainedYears: ACFR_EXPLAINED,
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: FTW,
+    rules: FTW_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const sums = await sumRegister(await fetchRegister(ctx, fy), fy);
+      const built = buildYear(sums);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: internalChecks(built.year, paymentsSourceId(fy)),
+        sources: [
+          sourceFromManifest(ctx.manifest, fileRelPath(fy), {
+            id: paymentsSourceId(fy),
+            name: "City of Fort Worth, Accounts Payable Payment Register",
+            dataset: `Financial Management Services, Accounts Payable Payment Register, Fiscal Year ${fy} workbook (October 1, ${fy - 1} to September 30, ${fy}, by payment date), rows with Payment Status "Paid" summed; linked from ${FTW.pageUrl}`,
+            url: fileUrl(fy),
+            coversYear: fy,
+            terms: FTW.terms,
+          }),
+        ],
+        log: `from ${count(sums.lines)} paid rows (${count(sums.voidLines)} void)`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await fetchAcfr(ctx);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath, {
+            id: FTW_ACFR.id,
+            name: "City of Fort Worth, Annual Comprehensive Financial Report",
+            dataset: `${FTW_ACFR.title}, ${ACFR_TABLE}: ${Object.entries(ACFR_TOTALS_THOUSANDS)
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: FTW_ACFR.url,
+            coversYear: 2025,
+            terms: `Public record (City of Fort Worth, Financial Management Services, linked from ${FTW_ACFR.pageUrl})`,
+          }),
+        ],
+        checks: cityRatioChecks(FTW.placeId, years, {
+          census: {
+            ...CENSUS_BAND,
+            maxDrift: CENSUS_MAX_DRIFT,
+            explanation: CENSUS_JUSTIFICATION,
+            explainedYears: CENSUS_EXPLAINED,
+          },
+          acfr: {
+            totals: acfrTotals(ACFR_TOTALS_THOUSANDS, FTW_ACFR.id),
+            band: {
+              ...ACFR_BAND,
+              maxDrift: ACFR_MAX_DRIFT,
+              explanation: ACFR_JUSTIFICATION,
+              explainedYears: ACFR_EXPLAINED,
+            },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `The City of Fort Worth's yearly Accounts Payable Payment Register workbooks for FY${FTW.firstYear}-FY${FTW.lastYear} (${FTW.pageUrl}), every row read, paid rows summed by fund, account, supplier and month.`,
+      coverage: {
+        missingYears: FTW_MISSING_YEARS,
+        sourceTotal: {
+          kind: "none",
+          reason:
+            "The City publishes no dollar total for its payment registers: the FY2023-FY2026 workbooks print only their row count and payment date range (both checked), and FY2021-FY2022 print nothing above the header. The yearly totals are summed by hand in tests/checkbooks/tx-fort-worth.test.ts.",
+        },
+        scope: {
+          includes: [
+            "Vendor payments for goods and services the City of Fort Worth made from its financial system, whatever the payment method (check, ACH, electronic funds transfer, wire), one row per voucher line, by payment date and fiscal year (October to September), FY2021 to FY2026.",
+            "Payments of every City fund: the General Fund, the water and sewer, stormwater, solid waste, airport and parking funds, capital project and bond funds, debt service funds (principal and interest sent to the paying agent), grant funds, special districts (crime control, public improvement and tax increment districts) and internal service funds (fleet, IT, group health and risk).",
+            "Payroll withholdings and contributions the City sends on: retirement contributions to the Employees' Retirement Fund, federal income tax and FICA, deferred compensation, health, dental, life and other benefit plans.",
+            "Money passed through the City's books: sales and mixed beverage taxes, court costs and fees collected for the State, hotel occupancy tax and assessments passed to the State and a public improvement district, escrows and refunds.",
+          ],
+          excludes: [
+            "Payroll: salaries and wages paid to City employees are not in the register.",
+            'Payments marked "Void" in the register, voided after they were issued.',
+            "Fiscal years before FY2021: the register page posts summary registers for the past five fiscal years only.",
+            "FY2027 (October 2026 onward), which is in progress and posted only as monthly registers.",
+            "Information that could reveal protected privacy details, which the City says it excludes; names of people paid by the City that remain are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/tx-fort-worth/run.ts.`,
         },
       },
+      notes: [
+        "Fort Worth's fiscal year runs from October 1 to September 30 and is named for the year it ends. Each yearly workbook holds the payments dated in its fiscal year (the page: 'Fiscal Year spreadsheets are based on Payment Date, not Accounting Date').",
+        "The register names no department. Its only organizational field is the fund charged, so the paying units shown are the City's funds as the register names them (139 to 153 a year); bond and capital project funds appear one by one.",
+        "The page warns that the totals may not match the City's budget or its Annual Comprehensive Financial Report, and that the registers are point-in-time extracts not updated after posting; the workbooks used were downloaded on December 14, 2026 (FY2026's was run on November 24, 2026).",
+        "Payroll itself is not in the register, but the withholdings and contributions sent on with each payroll are: about $187-291 million a year to the Employees' Retirement Fund, and federal income tax and FICA sent to the Internal Revenue Service. They are counted under pensions, insurance and running agencies; no employee is named.",
+        "Some accounts record money passing through the City's books rather than purchases: taxes and court costs collected for the State, hotel occupancy tax and assessments passed on, escrows, deposits and refunds. They are in the totals; the categories say what they are.",
+        "Grant funds' contractual and pass-through payments to subrecipients (United Way of Tarrant County, $40 million in FY2021; shelters, child care and housing providers) are counted as grants by payee, as are contractual payments to nonprofits that run City-funded venues and programs; other contractual services are counted as contractors.",
+        'The register has no entity type. From February 25, 2026 it writes "SINGLE EFT" in place of the payee of one-time electronic payments (refunds, claim payments, cash bonds returned and developer reimbursements: 1,044 rows, $10.3 million in FY2026); those rows are counted with payments to individuals, as withheld names. People paid by the City appear by name in other rows; they are counted only in payments to individuals, and the name detector errs toward privacy, so some companies named for a person are counted there too.',
+        "Amounts are dollars and cents, summed exactly; a few amounts are stored with floating-point noise (18468.189999999999, or 7.0000000000000007E-2 for seven cents) and are rounded to the cent.",
+      ],
     }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: FTW.placeId,
-    state: FTW.state,
-    name: FTW.name,
-    fiscalYearStartMonth: FTW.fiscalYearStartMonth,
-    basis: `The City of Fort Worth's yearly Accounts Payable Payment Register workbooks for FY${FTW.firstYear}-FY${FTW.lastYear} (${FTW.pageUrl}), every row read, paid rows summed by fund, account, supplier and month.`,
-    coverage: {
-      firstYear: FTW.firstYear,
-      lastYear: FTW.lastYear,
-      latestCompleteYear: FTW.lastYear,
-      missingYears: FTW_MISSING_YEARS,
-      sourceTotal: {
-        kind: "none",
-        reason:
-          "The City publishes no dollar total for its payment registers: the FY2023-FY2026 workbooks print only their row count and payment date range (both checked), and FY2021-FY2022 print nothing above the header. The yearly totals are summed by hand in tests/checkbooks/tx-fort-worth.test.ts.",
-      },
-      scope: {
-        includes: [
-          "Vendor payments for goods and services the City of Fort Worth made from its financial system, whatever the payment method (check, ACH, electronic funds transfer, wire), one row per voucher line, by payment date and fiscal year (October to September), FY2021 to FY2026.",
-          "Payments of every City fund: the General Fund, the water and sewer, stormwater, solid waste, airport and parking funds, capital project and bond funds, debt service funds (principal and interest sent to the paying agent), grant funds, special districts (crime control, public improvement and tax increment districts) and internal service funds (fleet, IT, group health and risk).",
-          "Payroll withholdings and contributions the City sends on: retirement contributions to the Employees' Retirement Fund, federal income tax and FICA, deferred compensation, health, dental, life and other benefit plans.",
-          "Money passed through the City's books: sales and mixed beverage taxes, court costs and fees collected for the State, hotel occupancy tax and assessments passed to the State and a public improvement district, escrows and refunds.",
-        ],
-        excludes: [
-          "Payroll: salaries and wages paid to City employees are not in the register.",
-          'Payments marked "Void" in the register, voided after they were issued.',
-          "Fiscal years before FY2021: the register page posts summary registers for the past five fiscal years only.",
-          "FY2027 (October 2026 onward), which is in progress and posted only as monthly registers.",
-          "Information that could reveal protected privacy details, which the City says it excludes; names of people paid by the City that remain are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/tx-fort-worth/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "Fort Worth's fiscal year runs from October 1 to September 30 and is named for the year it ends. Each yearly workbook holds the payments dated in its fiscal year (the page: 'Fiscal Year spreadsheets are based on Payment Date, not Accounting Date').",
-      "The register names no department. Its only organizational field is the fund charged, so the paying units shown are the City's funds as the register names them (139 to 153 a year); bond and capital project funds appear one by one.",
-      "The page warns that the totals may not match the City's budget or its Annual Comprehensive Financial Report, and that the registers are point-in-time extracts not updated after posting; the workbooks used were downloaded on December 14, 2026 (FY2026's was run on November 24, 2026).",
-      "Payroll itself is not in the register, but the withholdings and contributions sent on with each payroll are: about $187-291 million a year to the Employees' Retirement Fund, and federal income tax and FICA sent to the Internal Revenue Service. They are counted under pensions, insurance and running agencies; no employee is named.",
-      "Some accounts record money passing through the City's books rather than purchases: taxes and court costs collected for the State, hotel occupancy tax and assessments passed on, escrows, deposits and refunds. They are in the totals; the categories say what they are.",
-      "Grant funds' contractual and pass-through payments to subrecipients (United Way of Tarrant County, $40 million in FY2021; shelters, child care and housing providers) are counted as grants by payee, as are contractual payments to nonprofits that run City-funded venues and programs; other contractual services are counted as contractors.",
-      'The register has no entity type. From February 25, 2026 it writes "SINGLE EFT" in place of the payee of one-time electronic payments (refunds, claim payments, cash bonds returned and developer reimbursements: 1,044 rows, $10.3 million in FY2026); those rows are counted with payments to individuals, as withheld names. People paid by the City appear by name in other rows; they are counted only in payments to individuals, and the name detector errs toward privacy, so some companies named for a person are counted there too.',
-      "Amounts are dollars and cents, summed exactly; a few amounts are stored with floating-point noise (18468.189999999999, or 7.0000000000000007E-2 for seven cents) and are rounded to the cent.",
-    ],
-  };
-  await writeOutputs(FTW, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${FTW.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
-if (isMain(import.meta)) await main();
+  });

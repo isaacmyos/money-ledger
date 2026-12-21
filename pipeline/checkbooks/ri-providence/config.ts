@@ -90,9 +90,6 @@ export const PROVIDENCE_ACFR = {
 } as const;
 
 /** The ACFR report whose table holds a fiscal year. */
-export const acfrReportFor = (fy: number) =>
-  PROVIDENCE_ACFR.reports.find((r) => fy >= r.years[0] && fy <= r.years[1]);
-
 /** FY2016 and earlier are not in the expenditures dataset. */
 export const PROVIDENCE_MISSING_YEARS: { fiscalYear: number; reason: string }[] = [
   {

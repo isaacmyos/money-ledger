@@ -3,22 +3,15 @@
 // latest complete fiscal year), streams and sums them, checks each year against the portal's own
 // datastore total, Census city-government general expenditure and the audited governmental-funds
 // expenditures, and writes data/checkbooks/2507000.json. Field meanings are in config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { yearChecks, internalChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { BOS_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -39,9 +32,7 @@ import {
   type PortalTotalRow,
 } from "./fetch.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `boston-checkbook-fy${fy}`;
 export const ACFR_SOURCE = "boston-acfr-fy2025";
@@ -198,7 +189,7 @@ function buildYear(files: BosYearFiles, sums: BosYearSums): Built {
       agency: r.dept,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
+  checkUnmapped(`FY${fy}`, categories, totalCents, (c) => c.code);
 
   // Every ledger row names its department and payee, so the payee ledger gets who paid whom.
   const payees = buildPayees(
@@ -272,136 +263,105 @@ function buildYear(files: BosYearFiles, sums: BosYearSums): Built {
   return { year, redaction, portal };
 }
 
-async function main(): Promise<void> {
-  checkRules(BOS_CATEGORY_RULES);
-  const options = runOptions(BOS);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = BOS.firstYear; fy <= BOS.lastYear; fy++) {
-    const files = await fetchBosYear(options, fy);
-    const sums = await sumYear(files);
-    const built = buildYear(files, sums);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    if (built.portal) {
-      const check = sourceTotalCheck(
-        built.year,
-        centsToDollars(built.portal.cents),
-        paymentsSourceId(fy),
-      );
-      reconciliation.push({ ...check, note: `${check.note} ${built.portal.note}` });
-    }
-    sources.push(
-      sourceFromManifest(options.manifest, `${BOS.rawDir}/fy${fy}/`, {
-        id: paymentsSourceId(fy),
-        name: "City of Boston, Checkbook Explorer",
-        dataset: `Checkbook Explorer (data.boston.gov checkbook-explorer), FY${fy} CSV (resource ${files.resource.id}), every line summed; the portal's total for the year from its datastore (${files.totalUrl})`,
-        url: files.csvUrl,
-        coversYear: fy,
-        terms: BOS.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${sums.lines.toLocaleString("en-US")} lines${built.portal ? "" : " (no portal total)"}`,
-    );
-  }
-
-  await fetchAcfr(options);
-  const acfr = acfrTotals(BOS_ACFR.totalExpendituresThousands, ACFR_SOURCE);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath(), {
-      id: ACFR_SOURCE,
-      name: "City of Boston, Annual Comprehensive Financial Report",
-      dataset: `FY2025 ACFR, Statistical Section, "Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025 (PDF pages ${acfrPage(2025)}-${acfrPage(2016)}, printed pages 137-138), in thousands: ${Object.entries(
-        BOS_ACFR.totalExpendituresThousands,
-      )
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: BOS_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record (City of Boston Auditing Department)",
-    }),
-  );
-
-  const censusExplanation =
-    "Expected gap: Census city-government general expenditure counts City payroll (including the Boston Public Schools), pension contributions, state assessments and most debt service, none of which is paid through the Checkbook Explorer; the checkbook holds what departments pay to vendors, grantees and people: contracts, supplies, health insurance premiums, grants and loans.";
-  reconciliation.push(
-    ...cityRatioChecks(BOS.placeId, years, {
-      census: {
-        min: 0.15,
-        max: 0.45,
-        maxDrift: 0.1,
-        explanation: censusExplanation,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: BOS,
+    rules: BOS_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const files = await fetchBosYear(ctx, fy);
+      const sums = await sumYear(files);
+      const built = buildYear(files, sums);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: built.portal
+          ? yearChecks(built.year, paymentsSourceId(fy), built.portal.cents, built.portal.note)
+          : internalChecks(built.year, paymentsSourceId(fy)),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${BOS.rawDir}/fy${fy}/`, {
+            id: paymentsSourceId(fy),
+            name: "City of Boston, Checkbook Explorer",
+            dataset: `Checkbook Explorer (data.boston.gov checkbook-explorer), FY${fy} CSV (resource ${files.resource.id}), every line summed; the portal's total for the year from its datastore (${files.totalUrl})`,
+            url: files.csvUrl,
+            coversYear: fy,
+            terms: BOS.terms,
+          }),
+        ],
+        log: `from ${sums.lines.toLocaleString("en-US")} lines${built.portal ? "" : " (no portal total)"}`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      await fetchAcfr(ctx);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath(), {
+            id: ACFR_SOURCE,
+            name: "City of Boston, Annual Comprehensive Financial Report",
+            dataset: `FY2025 ACFR, Statistical Section, "Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025 (PDF pages ${acfrPage(2025)}-${acfrPage(2016)}, printed pages 137-138), in thousands: ${Object.entries(
+              BOS_ACFR.totalExpendituresThousands,
+            )
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: BOS_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record (City of Boston Auditing Department)",
+          }),
+        ],
+        checks: cityRatioChecks(BOS.placeId, years, {
+          census: {
+            min: 0.15,
+            max: 0.45,
+            maxDrift: 0.1,
+            explanation:
+              "Expected gap: Census city-government general expenditure counts City payroll (including the Boston Public Schools), pension contributions, state assessments and most debt service, none of which is paid through the Checkbook Explorer; the checkbook holds what departments pay to vendors, grantees and people: contracts, supplies, health insurance premiums, grants and loans.",
+          },
+          acfr: {
+            totals: acfrTotals(BOS_ACFR.totalExpendituresThousands, ACFR_SOURCE),
+            band: {
+              min: 0.15,
+              max: 0.45,
+              maxDrift: 0.1,
+              explanation:
+                "Expected gap: the audited governmental funds' expenditures include City payroll, retirement costs, state and district assessments and debt service, which are not paid through the Checkbook Explorer.",
+            },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `Every line of the City of Boston's Checkbook Explorer CSVs on Analyze Boston (data.boston.gov checkbook-explorer), one file per fiscal year, FY${BOS.firstYear}-FY${BOS.lastYear}.`,
+      coverage: {
+        missingYears: BOS_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Payments City departments make to vendors, grantees and others, as published in the Checkbook Explorer, by the fiscal year of the file (July to June), from FY2012 (July 2011).",
+            "The Boston Public Schools' purchases: contracted transportation, special education tuition, supplies and equipment.",
+            "Employee and retiree health insurance paid to the insurers: $0.22-0.33 billion a year in FY2012-FY2021, $0.04-0.13 billion in FY2022-FY2025 and $7 million in FY2026.",
+            "Capital construction contracts, grants, housing loans, trust-fund awards, lease-purchase payments, and bond refunding and issuance costs in the years they were paid this way (FY2012-FY2013, FY2015-FY2016, FY2018, FY2020-FY2021).",
+          ],
+          excludes: [
+            "City payroll, which the dataset page says is not in the Checkbook Explorer (it is in the Employee Earnings Report).",
+            "Independent City agencies, which the dataset page says are not included.",
+            "Pension contributions and state and district assessments: no payments to the retirement system or for assessments appear in the files. Regular bond principal and interest appear only as listed above.",
+            "July 2020: the FY2021 file has no lines entered that month.",
+            "FY2027 (July 2026 to June 2027), still in progress.",
+            "Names of people paid refunds, settlements, stipends and small contracts: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
           min: 0.15,
           max: 0.45,
-          maxDrift: 0.1,
-          explanation:
-            "Expected gap: the audited governmental funds' expenditures include City payroll, retirement costs, state and district assessments and debt service, which are not paid through the Checkbook Explorer.",
+          justification:
+            "Census city-government general expenditure counts City payroll (including the Boston Public Schools), pension contributions, state assessments and most debt service, none of which is paid through the Checkbook Explorer. Observed FY2012-FY2024: 0.21-0.36 (about 0.30 to FY2021, about 0.22 from FY2022 as Census spending grew faster than vendor payments). This is the band set in pipeline/checkbooks/ma-boston/run.ts.",
         },
       },
+      notes: [
+        "The City's fiscal year runs July to June and is named for the year it ends: FY2025 is July 2024 to June 2025. Each year is one file of the Checkbook Explorer; every line's Entered date falls in that year.",
+        "Payroll is not in the Checkbook Explorer, and neither are the City's independent agencies. No payments for pensions or state assessments appear in it, and bond payments only in some years, so its total is about a quarter of the City's governmental-funds expenditures.",
+        "Payments to health insurers for employee and retiree plans, recorded under the Health Insurance department, were the largest item to FY2021 ($0.22-0.33 billion a year); they fall to $0.04-0.13 billion in FY2022-FY2025 and $7 million in FY2026. The records do not say why.",
+        "Payments to the Boston Public Library from trust funds are counted as transfers between City accounts, since the library is a City department and spends the money again.",
+        "People are listed by name as payees in the City's data (refunds, settlements, stipends and small contracts); they are counted only in payments to individuals.",
+        "Amounts are dollars and cents, summed exactly; negative lines are corrections and are netted.",
+      ],
     }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: BOS.placeId,
-    state: BOS.state,
-    name: BOS.name,
-    fiscalYearStartMonth: BOS.fiscalYearStartMonth,
-    basis: `Every line of the City of Boston's Checkbook Explorer CSVs on Analyze Boston (data.boston.gov checkbook-explorer), one file per fiscal year, FY${BOS.firstYear}-FY${BOS.lastYear}.`,
-    coverage: {
-      firstYear: BOS.firstYear,
-      lastYear: BOS.lastYear,
-      latestCompleteYear: BOS.lastYear,
-      missingYears: BOS_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Payments City departments make to vendors, grantees and others, as published in the Checkbook Explorer, by the fiscal year of the file (July to June), from FY2012 (July 2011).",
-          "The Boston Public Schools' purchases: contracted transportation, special education tuition, supplies and equipment.",
-          "Employee and retiree health insurance paid to the insurers: $0.22-0.33 billion a year in FY2012-FY2021, $0.04-0.13 billion in FY2022-FY2025 and $7 million in FY2026.",
-          "Capital construction contracts, grants, housing loans, trust-fund awards, lease-purchase payments, and bond refunding and issuance costs in the years they were paid this way (FY2012-FY2013, FY2015-FY2016, FY2018, FY2020-FY2021).",
-        ],
-        excludes: [
-          "City payroll, which the dataset page says is not in the Checkbook Explorer (it is in the Employee Earnings Report).",
-          "Independent City agencies, which the dataset page says are not included.",
-          "Pension contributions and state and district assessments: no payments to the retirement system or for assessments appear in the files. Regular bond principal and interest appear only as listed above.",
-          "July 2020: the FY2021 file has no lines entered that month.",
-          "FY2027 (July 2026 to June 2027), still in progress.",
-          "Names of people paid refunds, settlements, stipends and small contracts: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: 0.15,
-        max: 0.45,
-        justification:
-          "Census city-government general expenditure counts City payroll (including the Boston Public Schools), pension contributions, state assessments and most debt service, none of which is paid through the Checkbook Explorer. Observed FY2012-FY2024: 0.21-0.36 (about 0.30 to FY2021, about 0.22 from FY2022 as Census spending grew faster than vendor payments). This is the band set in pipeline/checkbooks/ma-boston/run.ts.",
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "The City's fiscal year runs July to June and is named for the year it ends: FY2025 is July 2024 to June 2025. Each year is one file of the Checkbook Explorer; every line's Entered date falls in that year.",
-      "Payroll is not in the Checkbook Explorer, and neither are the City's independent agencies. No payments for pensions or state assessments appear in it, and bond payments only in some years, so its total is about a quarter of the City's governmental-funds expenditures.",
-      "Payments to health insurers for employee and retiree plans, recorded under the Health Insurance department, were the largest item to FY2021 ($0.22-0.33 billion a year); they fall to $0.04-0.13 billion in FY2022-FY2025 and $7 million in FY2026. The records do not say why.",
-      "Payments to the Boston Public Library from trust funds are counted as transfers between City accounts, since the library is a City department and spends the money again.",
-      "People are listed by name as payees in the City's data (refunds, settlements, stipends and small contracts); they are counted only in payments to individuals.",
-      "Amounts are dollars and cents, summed exactly; negative lines are corrections and are netted.",
-    ],
-  };
-  await writeOutputs(BOS, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${BOS.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
-if (isMain(import.meta)) await main();
+  });

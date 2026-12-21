@@ -32,7 +32,7 @@ import { azCsvRows, type RowStats } from "./csv.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
-import { capture, entryOf, firstOf, itemAt } from "../../../shared/must.ts";
+import { capture, entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
 
 /** Bump when the aggregation changes, so cached aggregates are rebuilt. */
@@ -265,14 +265,14 @@ export async function aggregateRows(chunks: AsyncIterable<Uint8Array | string>, 
     // Some files repeat the header line part-way through (parts joined into one file).
     if (
       headerName(row[0] ?? "") === header[0] &&
-      row.every((cell, k) => headerName(cell) === header![k])
+      row.every((cell, k) => headerName(cell) === must(header, "header")[k])
     ) {
       repeatedHeaders += 1;
       continue;
     }
     if (row.length !== width)
       throw new Error(`${label}: line ${line} has ${row.length} fields, not ${width}`);
-    const i = ix!;
+    const i = must(ix, "ix");
     const type = clean(row[i.type]);
     const amount = itemAt(row, i.amount).trim();
     const cents = parseCents(amount);

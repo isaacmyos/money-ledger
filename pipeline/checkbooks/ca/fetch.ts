@@ -27,6 +27,7 @@ import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 import { entryOf, itemAt } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
+import { yearRange } from "../lib/run-place.ts";
 
 export type FileKind = "spending" | "vendor" | "dept";
 
@@ -374,7 +375,7 @@ export async function ensureAllAggregates(
       }),
     );
   };
-  for (let fy = CA.firstFileYear; fy <= CA.lastYear; fy++) {
+  for (const fy of yearRange(CA.firstFileYear, CA.lastYear)) {
     const spending = monthlyFiles(pointers.spending, "spending", fy);
     const vendor = monthlyFiles(pointers.vendor, "vendor", fy);
     if (spending.length !== 12 || vendor.length !== 12)

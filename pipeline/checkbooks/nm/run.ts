@@ -3,20 +3,12 @@
 // the first year published line by line, to FY2026, the latest complete year; sums the amount paid
 // against each line (`Expended`) by agency and payee; checks each year's total against the three
 // branch files, Census and the FY2025 ACFR; and writes data/checkbooks/35.json.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
+import type { CheckbookReconciliation } from "../../../schema/checkbook.ts";
 import { assembleYear } from "../lib/assemble.ts";
-import { censusStateSpending } from "../lib/census.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile } from "../../lib/fetch/index.ts";
 import {
@@ -33,6 +25,8 @@ import {
 import { fetchNmYear, type NmYearData } from "./fetch.ts";
 import { must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "nm-dfa-acfr-fy2025";
 const sourceId = (fy: number) => `nm-ssp-purchases-fy${fy}`;
@@ -80,10 +74,7 @@ function buildYear(d: NmYearData) {
     NM.topPayees,
     (s) => s,
     // Who each agency paid, for the payee ledger.
-    [...d.pairs].map(([k, cents]) => {
-      const [agency = "", name = ""] = k.split("\u0000");
-      return { name, cents, agency };
-    }),
+    d.pairs.rows(),
   );
   printHeldForReview(fy, payees.heldForReview);
 
@@ -126,117 +117,92 @@ function buildYear(d: NmYearData) {
   return { year, redaction };
 }
 
-async function main(): Promise<void> {
-  const options = runOptions(NM);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = NM.firstYear; fy <= NM.lastYear; fy++) {
-    const data = await fetchNmYear(options, fy);
-    const { year, redaction } = buildYear(data);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    const branchCents = NM_BRANCHES.reduce((s, b) => s + data.branches[b].cents, 0);
-    const check = sourceTotalCheck(year, centsToDollars(branchCents), sourceId(fy));
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The source's own total is the sum of its Executive, Judicial and Legislative branch files (column "Expended"), published separately from the all-branches file.`,
-    });
-    sources.push(
-      sourceFromManifest(options.manifest, `${nmYearDir(fy)}/`, {
-        id: sourceId(fy),
-        name: "New Mexico Department of Information Technology, Sunshine Portal purchase orders",
-        dataset: `Sunshine Portal bulk purchase exports for fiscal year ${fy} (all branches, and the Executive, Judicial and Legislative branch files), purchase-order lines from SHARE, the state's accounting system, data as of October 31, 2026; linked from ${NM.downloadPage}`,
-        url: NM.downloadPage,
-        coversYear: fy,
-        terms: NM.terms,
-      }),
-    );
-    console.log(`FY${fy}: $${year.total.toLocaleString("en-US")}`);
-  }
-
-  await cacheFile(options, NM_ACFR.url, NM_ACFR.path, "ACFR FY2025");
-  sources.push(
-    sourceFromManifest(options.manifest, NM_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "New Mexico Department of Finance and Administration, Annual Comprehensive Financial Report",
-      dataset: `State of New Mexico FY2025 financial statements and ACFR, statistical section, Schedule A-4 "Changes in Fund Balances - Governmental Funds, Last Ten Fiscal Years" (printed page ${NM_ACFR.printedPage}, PDF page ${NM_ACFR.pdfPage}), row "Total Expenditures", FY2016-FY2025, in thousands`,
-      url: NM_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the State of New Mexico",
-    }),
-  );
-
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, NM.fips), NM_CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(NM_ACFR_EXPENDITURES).map(([fy, thousands]) => [
-          Number(fy),
-          { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      NM_ACFR_BAND,
-    ),
-  );
-  const censusRatios = reconciliation
+/** The census ratios, as the band's justification quotes them. */
+const censusRatios = (checks: readonly CheckbookReconciliation[]) =>
+  checks
     .filter((r) => r.check === "census_ratio")
-    .map((r) => must(r.ratio, "r.ratio").toFixed(2));
+    .map((r) => must(r.ratio, "r.ratio").toFixed(2))
+    .join(", ");
 
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: NM.fips,
-    state: NM.postal,
-    name: NM.name,
-    fiscalYearStartMonth: NM.fiscalYearStartMonth,
-    basis: `Amounts paid against purchase-order lines in the Sunshine Portal's bulk purchase exports (${NM.downloadPage}), FY${NM.firstYear}-FY${NM.lastYear}, summed by agency and payee from the cached files.`,
-    coverage: {
-      firstYear: NM.firstYear,
-      lastYear: NM.lastYear,
-      latestCompleteYear: NM.lastYear,
-      missingYears: NM_MISSING_YEARS,
-      scope: {
-        includes: [
-          `Every purchase-order line the Sunshine Portal publishes for FY${NM.firstYear} (the first year published line by line) to FY${NM.lastYear}, for all three branches of state government: 118 agencies a year, from the Public Education Department to the district courts and the Legislative Council Service.`,
-          "The amount paid against each line so far (the export's 'Expended' column), not the amount ordered; credits recorded as negative amounts are kept.",
-          "Payments to school districts, counties, cities and other public bodies when an agency paid them against a purchase order, such as the Public Education Department's payments to school districts.",
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: NM,
+    async year(fy, _data, ctx) {
+      const data = await fetchNmYear(ctx, fy);
+      const { year, redaction } = buildYear(data);
+      const branchCents = NM_BRANCHES.reduce((s, b) => s + data.branches[b].cents, 0);
+      return {
+        year,
+        redaction,
+        checks: yearChecks(
+          year,
+          sourceId(fy),
+          branchCents,
+          `The source's own total is the sum of its Executive, Judicial and Legislative branch files (column "Expended"), published separately from the all-branches file.`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${nmYearDir(fy)}/`, {
+            id: sourceId(fy),
+            name: "New Mexico Department of Information Technology, Sunshine Portal purchase orders",
+            dataset: `Sunshine Portal bulk purchase exports for fiscal year ${fy} (all branches, and the Executive, Judicial and Legislative branch files), purchase-order lines from SHARE, the state's accounting system, data as of October 31, 2026; linked from ${NM.downloadPage}`,
+            url: NM.downloadPage,
+            coversYear: fy,
+            terms: NM.terms,
+          }),
         ],
-        excludes: [
-          "State payroll: employees are a separate section of the portal and are not in the purchase-order export.",
-          "Payments made without a purchase order, such as most Medicaid payments to providers and managed care organizations, pension benefits and debt service.",
-          "The public universities' and colleges' own spending: none is among the export's agencies.",
-          `Fiscal years before FY${NM.firstYear}, which the portal publishes only as amounts ordered by agency and vendor, and FY2027, which is in progress.`,
-          "What was bought (categories) and payment months: the export has no account code and no payment dates.",
-          "Names of people: payees whose names read as a person's are counted together as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: NM_CENSUS_BAND.low,
-        max: NM_CENSUS_BAND.high,
-        justification: `${NM_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} Observed FY2022-FY2024: ${censusRatios.join(", ")}. This is the band set in pipeline/checkbooks/nm/run.ts.`,
-      },
+      };
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "New Mexico's Sunshine Portal publishes purchase orders, not a register of every payment: each row is a purchase-order line with the amount ordered and the amount paid against it so far. This file counts the amount paid. Payments the state makes without a purchase order (payroll, most Medicaid, pensions, debt service) are not in it, so its totals are far below the state's spending.",
-      "A fiscal year here is the budget year of the purchase order (its PO date falls between July and June); payments against an order can be made after June 30, and the export (data as of October 31, 2026) counts them with the order's year.",
-      "The Public Education Department's purchase orders hold most of the dollars ($3.9-5.2 billion a year), largely payments to school districts.",
-      "The Human Services Department became the Health Care Authority in FY2024; both names appear, as the export records them.",
-      "The export records no payee type and never withholds a name, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals.",
-      "The Sunshine Portal is run by the Department of Information Technology with the Department of Finance and Administration, from SHARE, the state's accounting system.",
-    ],
-  };
-  await writeOutputs(NM, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${NM.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-if (isMain(import.meta)) await main();
+    async compare(years, _data, ctx) {
+      await cacheFile(ctx, NM_ACFR.url, NM_ACFR.path, "ACFR FY2025");
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, NM_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "New Mexico Department of Finance and Administration, Annual Comprehensive Financial Report",
+            dataset: `State of New Mexico FY2025 financial statements and ACFR, statistical section, Schedule A-4 "Changes in Fund Balances - Governmental Funds, Last Ten Fiscal Years" (printed page ${NM_ACFR.printedPage}, PDF page ${NM_ACFR.pdfPage}), row "Total Expenditures", FY2016-FY2025, in thousands`,
+            url: NM_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record of the State of New Mexico",
+          }),
+        ],
+        checks: stateRatioChecks(NM.fips, years, {
+          census: NM_CENSUS_BAND,
+          ledger: { totals: acfrTotals(NM_ACFR_EXPENDITURES, ACFR_SOURCE), band: NM_ACFR_BAND },
+        }),
+      };
+    },
+    describe: (_years, _data, checks) => ({
+      basis: `Amounts paid against purchase-order lines in the Sunshine Portal's bulk purchase exports (${NM.downloadPage}), FY${NM.firstYear}-FY${NM.lastYear}, summed by agency and payee from the cached files.`,
+      coverage: {
+        missingYears: NM_MISSING_YEARS,
+        scope: {
+          includes: [
+            `Every purchase-order line the Sunshine Portal publishes for FY${NM.firstYear} (the first year published line by line) to FY${NM.lastYear}, for all three branches of state government: 118 agencies a year, from the Public Education Department to the district courts and the Legislative Council Service.`,
+            "The amount paid against each line so far (the export's 'Expended' column), not the amount ordered; credits recorded as negative amounts are kept.",
+            "Payments to school districts, counties, cities and other public bodies when an agency paid them against a purchase order, such as the Public Education Department's payments to school districts.",
+          ],
+          excludes: [
+            "State payroll: employees are a separate section of the portal and are not in the purchase-order export.",
+            "Payments made without a purchase order, such as most Medicaid payments to providers and managed care organizations, pension benefits and debt service.",
+            "The public universities' and colleges' own spending: none is among the export's agencies.",
+            `Fiscal years before FY${NM.firstYear}, which the portal publishes only as amounts ordered by agency and vendor, and FY2027, which is in progress.`,
+            "What was bought (categories) and payment months: the export has no account code and no payment dates.",
+            "Names of people: payees whose names read as a person's are counted together as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: NM_CENSUS_BAND.low,
+          max: NM_CENSUS_BAND.high,
+          justification: `${NM_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} Observed FY2022-FY2024: ${censusRatios(checks)}. This is the band set in pipeline/checkbooks/nm/run.ts.`,
+        },
+      },
+      notes: [
+        "New Mexico's Sunshine Portal publishes purchase orders, not a register of every payment: each row is a purchase-order line with the amount ordered and the amount paid against it so far. This file counts the amount paid. Payments the state makes without a purchase order (payroll, most Medicaid, pensions, debt service) are not in it, so its totals are far below the state's spending.",
+        "A fiscal year here is the budget year of the purchase order (its PO date falls between July and June); payments against an order can be made after June 30, and the export (data as of October 31, 2026) counts them with the order's year.",
+        "The Public Education Department's purchase orders hold most of the dollars ($3.9-5.2 billion a year), largely payments to school districts.",
+        "The Human Services Department became the Health Care Authority in FY2024; both names appear, as the export records them.",
+        "The export records no payee type and never withholds a name, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals.",
+        "The Sunshine Portal is run by the Department of Information Technology with the Department of Finance and Administration, from SHARE, the state's accounting system.",
+      ],
+    }),
+  });

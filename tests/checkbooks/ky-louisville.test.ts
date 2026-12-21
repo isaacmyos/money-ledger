@@ -25,7 +25,9 @@ import {
 import { readTableTotal } from "../../pipeline/checkbooks/lib/arcgis.ts";
 import { agencyName, paymentMonth } from "../../pipeline/checkbooks/ky-louisville/run.ts";
 import { hasRaw } from "../support/raw.ts";
-import { capture, itemAt } from "../../shared/must.ts";
+import { capture, itemAt, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -92,7 +94,13 @@ describe("Louisville", () => {
       2026: 600_169_274,
     };
     for (const [fy, total] of Object.entries(byHand))
-      expect(lou.years.find((y) => y.fiscalYear === Number(fy))!.total, fy).toBe(total);
+      expect(
+        must(
+          lou.years.find((y) => y.fiscalYear === Number(fy)),
+          "lou.years.find(…)",
+        ).total,
+        fy,
+      ).toBe(total);
   });
 
   it("sits in its documented band against Census city-government general expenditure", () => {
@@ -106,8 +114,8 @@ describe("Louisville", () => {
         (e) => e.fiscalYear === r.fiscalYear,
       );
       if (!listed) {
-        expect(r.ratio!, `FY${r.fiscalYear}`).toBeGreaterThanOrEqual(min);
-        expect(r.ratio!, `FY${r.fiscalYear}`).toBeLessThanOrEqual(max);
+        expect(r.ratio, `FY${r.fiscalYear}`).toBeGreaterThanOrEqual(min);
+        expect(r.ratio, `FY${r.fiscalYear}`).toBeLessThanOrEqual(max);
       }
     }
     // No ACFR could be read (louisvilleky.gov is behind a Cloudflare block): said so, no check.
@@ -120,13 +128,22 @@ describe("Louisville", () => {
     expect(excludes).toContain("Payroll");
     expect(excludes).toContain("July to September 2022");
     expect(excludes).toContain("FY2027");
-    const fy2023 = lou.years.find((y) => y.fiscalYear === 2023)!;
+    const fy2023 = must(
+      lou.years.find((y) => y.fiscalYear === 2023),
+      "lou.years.find(…)",
+    );
     expect(fy2023.notes.join(" ")).toContain("October 2022 to June 2023");
-    const fy2022 = lou.years.find((y) => y.fiscalYear === 2022)!;
+    const fy2022 = must(
+      lou.years.find((y) => y.fiscalYear === 2022),
+      "lou.years.find(…)",
+    );
     expect(fy2022.notes.join(" ")).toContain(
       "7,820 lines ($33,172,090) were paid after June 30, 2022",
     );
-    const fy2017 = lou.years.find((y) => y.fiscalYear === 2017)!;
+    const fy2017 = must(
+      lou.years.find((y) => y.fiscalYear === 2017),
+      "lou.years.find(…)",
+    );
     expect(fy2017.notes.join(" ")).toContain("$224,850,025");
   });
 
@@ -144,7 +161,10 @@ describe("Louisville", () => {
       reason: "state_redacted",
     });
     const reasons = (fy: number) =>
-      lou.redactionLog.years.find((y) => y.fiscalYear === fy)!.byReason.map((r) => r.reason);
+      must(
+        lou.redactionLog.years.find((y) => y.fiscalYear === fy),
+        "lou.redactionLog.years.find(…)",
+      ).byReason.map((r) => r.reason);
     expect(reasons(2024)).toEqual(
       expect.arrayContaining(["state_redacted", "state_flag_individual", "person_like_name"]),
     );
@@ -498,7 +518,7 @@ describe("Louisville raw files", () => {
       let cur = "";
       let quoted = false;
       for (let i = 0; i < pending.length; i++) {
-        const c = pending[i]!;
+        const c = must(pending[i], "character i of pending");
         if (quoted) {
           if (c === '"' && pending[i + 1] === '"') {
             cur += '"';
@@ -524,8 +544,9 @@ describe("Louisville raw files", () => {
       if (v === "") continue;
       const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(v);
       expect(m, v).not.toBeNull();
-      const c = BigInt(capture(m!, 2)) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
-      cents += m![1] ? -c : c;
+      const c =
+        BigInt(capture(must(m, "m"), 2)) * 100n + BigInt((must(m, "m")[3] ?? "").padEnd(2, "0"));
+      cents += must(m, "m")[1] ? -c : c;
     }
     return { lines, cents };
   }
@@ -535,7 +556,9 @@ describe("Louisville raw files", () => {
     async () => {
       for (const y of lou.years) {
         const field =
-          LOU_TABLES[y.fiscalYear]!.layout === "legacy" ? "DistributionAmt" : "extended_amount";
+          recordEntry(LOU_TABLES, y.fiscalYear).layout === "legacy"
+            ? "DistributionAmt"
+            : "extended_amount";
         const { lines, cents } = await recount(
           join(raw, `${y.fiscalYear}`, csvFileName(y.fiscalYear)),
           field,
@@ -553,9 +576,10 @@ describe("Louisville raw files", () => {
   it.runIf(hasRaw(raw))(
     "has cached files that match the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "2148003.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "2148003.json"),
+        manifestSchema,
+      );
       expect(manifest.entries).toHaveLength(2 * Object.keys(LOU_TABLES).length);
       for (const e of manifest.entries) {
         expect(e.path.startsWith(`${LOU.rawDir}/`)).toBe(true);

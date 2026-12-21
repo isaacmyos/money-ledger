@@ -21,7 +21,9 @@ import { bosAmount, headerKey } from "../../pipeline/checkbooks/ma-boston/fetch.
 import { agencyName } from "../../pipeline/checkbooks/ma-boston/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, firstOf } from "../../shared/must.ts";
+import { capture, firstOf, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -60,8 +62,13 @@ describe("Boston", () => {
     // FY2024's datastore copy holds 8,750 of the file's 134,562 lines: no independent total.
     expect(totals.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y !== 2024));
     expect(totals.every((r) => r.status === "pass")).toBe(true);
-    expect(BOS_RESOURCES[2024]!.datastore).toBe("partial");
-    expect(totals.find((r) => r.fiscalYear === 2025)!.note).toMatch(/twice/);
+    expect(recordEntry(BOS_RESOURCES, 2024).datastore).toBe("partial");
+    expect(
+      must(
+        totals.find((r) => r.fiscalYear === 2025),
+        "totals.find(…)",
+      ).note,
+    ).toMatch(/twice/);
     const sums = bos.reconciliation.filter((r) =>
       ["category_sum", "agency_sum", "payee_sum", "monthly_sum"].includes(r.check),
     );
@@ -81,7 +88,13 @@ describe("Boston", () => {
       2026: 1_370_139_851,
     };
     for (const [fy, total] of Object.entries(byHand))
-      expect(bos.years.find((y) => y.fiscalYear === Number(fy))!.total, fy).toBe(total);
+      expect(
+        must(
+          bos.years.find((y) => y.fiscalYear === Number(fy)),
+          "bos.years.find(…)",
+        ).total,
+        fy,
+      ).toBe(total);
   });
 
   it("sits in its documented bands against Census and the audited governmental funds", () => {
@@ -95,15 +108,21 @@ describe("Boston", () => {
       expect(r.ratio).toBeLessThan(0.36);
     }
     for (const r of acfr)
-      expect(r.theirs).toBe(BOS_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
+      expect(r.theirs).toBe(recordEntry(BOS_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000);
     const band = bos.coverage.censusRatioBand;
     expect([band.min, band.max]).toEqual([0.15, 0.45]);
   });
 
   it("logs people paid by name every year", () => {
     for (const y of bos.years) {
-      const log = bos.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
-      const people = log.byReason.find((r) => r.reason === "person_like_name")!;
+      const log = must(
+        bos.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "bos.redactionLog.years.find(…)",
+      );
+      const people = must(
+        log.byReason.find((r) => r.reason === "person_like_name"),
+        "log.byReason.find(…)",
+      );
       // Boston pays refunds, stipends and settlements to people by name every year.
       expect(people.payees, `${y.fiscalYear}`).toBeGreaterThan(1000);
       if ("rows" in y.payees) expect(y.payees.individuals.amount).toBeGreaterThan(10_000_000);
@@ -133,7 +152,10 @@ describe("Boston", () => {
     expect(headerKey("Month(Number)")).toBe(headerKey("month_number"));
     expect(headerKey("c6_Digit_Org_Name")).toBe(headerKey("6 Digit Org Name"));
     expect(headerKey("﻿Voucher".replace("﻿", ""))).toBe("voucher");
-    const fy2026 = bos.years.find((y) => y.fiscalYear === 2026)!;
+    const fy2026 = must(
+      bos.years.find((y) => y.fiscalYear === 2026),
+      "bos.years.find(…)",
+    );
     expect(firstOf(fy2026.byAgency).name).toBe("Boston Public Schools");
   });
 });
@@ -323,7 +345,7 @@ describe("Boston raw files", () => {
     "matches every year's total and line count recomputed from the cached CSVs",
     async () => {
       for (const y of bos.years) {
-        const r = BOS_RESOURCES[y.fiscalYear]!;
+        const r = recordEntry(BOS_RESOURCES, y.fiscalYear);
         const { lines, cents } = await recount(join(raw, `fy${y.fiscalYear}`, r.file));
         expect(lines, `${y.fiscalYear} lines`).toBe(y.paymentCount);
         expect(Number((cents + 50n) / 100n), `${y.fiscalYear}`).toBe(y.total);
@@ -335,9 +357,10 @@ describe("Boston raw files", () => {
   it.runIf(hasRaw(raw))(
     "has cached files that match the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "2507000.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "2507000.json"),
+        manifestSchema,
+      );
       expect(manifest.entries).toHaveLength(2 * YEARS.length + 1);
       for (const e of manifest.entries) {
         expect(e.path.startsWith(`${BOS.rawDir}/`)).toBe(true);

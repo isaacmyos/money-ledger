@@ -30,22 +30,15 @@
 //   people paid by Metro (refunds, assistance, loans) appear by name, and the name detector counts
 //   them with payments to individuals.
 import { cityRatioChecks } from "../lib/city-ratios.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { LOU_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -61,13 +54,12 @@ import {
   table,
   type LouLayout,
 } from "./config.ts";
-import { fetchLouYear, saveManifest, yearDir, type LouYearFiles } from "./fetch.ts";
+import { fetchLouYear, yearDir, type LouYearFiles } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
 import { capture, firstOf, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { monthName } from "../../../shared/months.ts";
 
 export const paymentsSourceId = (fy: number) => `louisville-expenditures-${fy}`;
 
@@ -165,18 +157,35 @@ export async function* louLines(path: string, layout: LouLayout): AsyncGenerator
     if (amount !== "" && !AMOUNT.test(amount)) throw new Error(`${path}: amount "${amount}"`);
     if (legacy && !NOT_VOIDED.test(must(r.CheckVoidDt, "r.CheckVoidDt").trim()))
       throw new Error(`${path}: a voided check (${r.CheckVoidDt})`);
-    const category = (legacy ? r.Category : r.expenditure_category)!.trim();
-    const budgetType = (legacy ? r.Budget_Type : r.expenditure_type)!.trim();
+    const category = must(
+      legacy ? r.Category : r.expenditure_category,
+      "(legacy ? r.Category : r.expenditure_category)",
+    ).trim();
+    const budgetType = must(
+      legacy ? r.Budget_Type : r.expenditure_type,
+      "(legacy ? r.Budget_Type : r.expenditure_type)",
+    ).trim();
     yield {
-      fiscalYear: Number.parseInt((legacy ? r.Fiscal_Year : r.fiscal_year)!, 10),
-      payee: (legacy ? r.Vendor_Name : r.payee)!,
-      agency: (legacy ? r.Agency_Name : r.agency)!.replace(/\s+/g, " ").trim(),
+      fiscalYear: Number.parseInt(
+        must(legacy ? r.Fiscal_Year : r.fiscal_year, "(legacy ? r.Fiscal_Year : r.fiscal_year)"),
+        10,
+      ),
+      payee: must(legacy ? r.Vendor_Name : r.payee, "(legacy ? r.Vendor_Name : r.payee)"),
+      agency: must(legacy ? r.Agency_Name : r.agency, "(legacy ? r.Agency_Name : r.agency)")
+        .replace(/\s+/g, " ")
+        .trim(),
       code: category !== "" ? category : budgetType,
       name:
-        (legacy ? r.Sub_Category : r.spend_category)!.replace(/\s+/g, " ").trim() ||
-        NO_SPEND_CATEGORY,
+        must(
+          legacy ? r.Sub_Category : r.spend_category,
+          "(legacy ? r.Sub_Category : r.spend_category)",
+        )
+          .replace(/\s+/g, " ")
+          .trim() || NO_SPEND_CATEGORY,
       budgetType,
-      month: paymentMonth((legacy ? r.CheckDt : r.payment_date)!),
+      month: paymentMonth(
+        must(legacy ? r.CheckDt : r.payment_date, "(legacy ? r.CheckDt : r.payment_date)"),
+      ),
       cents: amount === "" ? 0 : parseCents(amount),
       noAmount: amount === "",
     };
@@ -273,22 +282,9 @@ interface Built {
   redaction: ReturnType<typeof assembleYear>["redaction"];
 }
 
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-const monthName = (m: string) =>
-  `${MONTH_NAMES[Number.parseInt(m.slice(5), 10) - 1]} ${m.slice(0, 4)}`;
+/** "2024-07" to "July 2024". */
+const monthInWords = (m: string) =>
+  `${monthName(Number.parseInt(m.slice(5), 10))} ${m.slice(0, 4)}`;
 
 /** Notes for single years, from the values of the tables. */
 const YEAR_NOTES: Readonly<Record<number, string>> = {
@@ -331,13 +327,7 @@ export function buildYear(files: LouYearFiles, sums: LouYearSums): Built {
       agency: r.agency,
     });
   }
-  checkUnmapped(
-    `FY${fy}`,
-    categories,
-    totalCents,
-    MAX_UNMAPPED_SHARE,
-    (c) => `${c.code}/${c.name}`,
-  );
+  checkUnmapped(`FY${fy}`, categories, totalCents, (c) => `${c.code}/${c.name}`);
 
   const payees = buildPayees(
     [...sums.payees.entries()].map(([name, cents]) => {
@@ -378,7 +368,7 @@ export function buildYear(files: LouYearFiles, sums: LouYearSums): Built {
   const notes: string[] = [
     `Counts are payment lines as published (${sums.lines.toLocaleString("en-US")} this year), not checks: a payment covering several invoices or accounts has a line for each.`,
     `${sums.negativeLines.toLocaleString("en-US")} lines are negative (credits and corrections), ${dollars(sums.negativeCents)} in all; they are netted in every figure.`,
-    `Payment dates run from ${monthName(firstOf(months))} to ${monthName(lastOf(months))}.`,
+    `Payment dates run from ${monthInWords(firstOf(months))} to ${monthInWords(lastOf(months))}.`,
   ];
   if (sums.noAmountLines > 0) {
     const names = [...sums.noAmountNames.entries()]
@@ -425,112 +415,6 @@ export function buildYear(files: LouYearFiles, sums: LouYearSums): Built {
   return { year, redaction };
 }
 
-async function main(): Promise<void> {
-  checkRules(LOU_CATEGORY_RULES);
-  const options = runOptions(LOU);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = LOU.firstYear; fy <= LOU.lastYear; fy++) {
-    const files = await fetchLouYear(options, fy);
-    if (!options.offline) await saveManifest(options.manifest);
-    const sums = await sumYear(files);
-    const built = buildYear(files, sums);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const check = sourceTotalCheck(
-      built.year,
-      centsToDollars(files.tableTotal.cents),
-      paymentsSourceId(fy),
-    );
-    const t = must(LOU_TABLES[fy], `LOU_TABLES[${fy}]`);
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The feature service's own count and sum of ${amountField(t.layout)} for the same table (${files.tableTotal.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
-    });
-    sources.push(
-      sourceFromManifest(options.manifest, yearDir(fy), {
-        id: paymentsSourceId(fy),
-        name: "Louisville/Jefferson County Metro Government, Expenditures Data",
-        dataset: `Louisville Metro open data portal, "Louisville Metro KY - Expenditures Data For Fiscal Year ${fy}" (Louisville Metro Management and Budget; ArcGIS item ${t.item}, table ${t.service}/FeatureServer/0), CSV download, every line summed; the table's own count and sum of ${amountField(t.layout)} from its statistics query (${files.totalUrl}); item page ${itemPage(fy)}`,
-        url: files.csvUrl,
-        coversYear: fy,
-        terms: LOU.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${sums.lines.toLocaleString("en-US")} lines`,
-    );
-  }
-
-  reconciliation.push(
-    ...cityRatioChecks(LOU.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: CENSUS_MAX_DRIFT,
-        explanation: CENSUS_JUSTIFICATION,
-        explainedYears: CENSUS_EXPLAINED,
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: LOU.placeId,
-    state: LOU.state,
-    name: LOU.name,
-    fiscalYearStartMonth: LOU.fiscalYearStartMonth,
-    basis: `Every line of Louisville Metro's "Expenditures Data For Fiscal Year" tables on its open data portal (one ArcGIS feature service per fiscal year), as CSV downloads, FY${LOU.firstYear}-FY${LOU.lastYear}.`,
-    coverage: {
-      firstYear: LOU.firstYear,
-      lastYear: LOU.lastYear,
-      latestCompleteYear: LOU.lastYear,
-      missingYears: LOU_MISSING_YEARS,
-      scope: {
-        includes: [
-          'Payments Louisville/Jefferson County Metro Government made to vendors and others, as published in its yearly expenditures tables ("all expenditures by agency", with the payee and the dollar amount paid), by fiscal year (July to June), FY2015-FY2026.',
-          "Operating and capital budget payments of every Metro agency, with their contractors, external agency contracts (nonprofits and public bodies that run Metro-funded programs), housing and economic development loans and incentives, and assistance paid for residents to landlords and utilities.",
-          "In the former financial system's tables (FY2015-FY2017 and FY2022), payments made after June 30 for the year's invoices, as the source assigns them.",
-        ],
-        excludes: [
-          "Payroll: salaries and wages of Metro employees, and the pension and health contributions paid with them, are not in the tables (pay-like lines total under $0.5 million a year).",
-          "Debt service: bond principal and interest do not appear in the tables, apart from a few lines and lease-purchase payments.",
-          "Payments dated July to September 2022, apart from the $33.2 million the FY2022 table holds (mostly for invoices dated before July 2022): the FY2023 table, the first of the new financial system, starts in October 2022.",
-          "FY2027 (July 2026 onward), which is still in progress, and FY2008-FY2014, which the portal also publishes but which are outside this file's years.",
-          "Names of people paid refunds, assistance, reimbursements and loans: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ky-louisville/run.ts.`,
-        ...(CENSUS_EXCEPTIONS.length > 0 ? { exceptions: CENSUS_EXCEPTIONS } : {}),
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "Louisville Metro's fiscal year runs from July 1 to June 30 and is named for the year it ends. Each fiscal year is one table on the open data portal, published by Louisville Metro Management and Budget; its fiscal year column holds that year on every line.",
-      "FY2015-FY2017 come from tables of the former financial system (Vendor_Name, Agency_Name, Category, Sub_Category, DistributionAmt); FY2018-FY2022 from the same system in a new layout (payee, agency, expenditure_category, spend_category, extended_amount); FY2023-FY2026 from the new financial system, which leaves the broad category empty and names only the spend category and the budget type (Operating or Capital). Categories are mapped by the spend category's name, so the same purchase maps the same way in both systems.",
-      "Each line is one distribution of an invoice payment: the amount charged to one spend category, agency and fund. The amount summed is the line's own amount (DistributionAmt or extended_amount), not the invoice or check amount repeated on each line.",
-      "Payroll is not in the tables, nor are bond principal and interest (apart from a few lines and lease-purchase payments); so the checkbook is about a fifth of Census general expenditure.",
-      'The tables have no entity type. From FY2020 some payees are written "CONFIDENTIAL" (withheld by Metro), and from FY2023 employees reimbursed for expenses are named "Employee: <name>"; both are counted only in payments to individuals. Other people paid by Metro appear by name in the source, and are counted only in payments to individuals.',
-      "The name detector errs toward privacy: some organizations are counted with payments to individuals, among them the Belle of Louisville (its operator is paid about $4.7 million over FY2015-FY2026; 'Belle' reads as a given name), housing developments whose names end in a Roman numeral ('Beecher IV', read as a generation suffix), law and design firms organized as PLLCs or PSCs named for their partners, and companies named for a person ('Julius Schnurr & Sons'). A change to the shared detector is requested (docs/checkbooks-requests.md).",
-      LOU_ACFR_NOTE,
-      "Amounts are dollars and cents, summed exactly; negative lines are netted.",
-    ],
-  };
-  await writeOutputs(LOU, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${LOU.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  printRuleTotals(years);
-}
-
 const CENSUS_BAND = { min: 0.1, max: 0.3 } as const;
 const CENSUS_MAX_DRIFT = 0.1;
 const CENSUS_JUSTIFICATION =
@@ -538,4 +422,81 @@ const CENSUS_JUSTIFICATION =
 const CENSUS_EXPLAINED: Readonly<Record<number, string>> = {};
 const CENSUS_EXCEPTIONS: { fiscalYear: number; ratio: number; reason: string }[] = [];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: LOU,
+    rules: LOU_CATEGORY_RULES,
+    async year(fy, _data, ctx) {
+      const files = await fetchLouYear(ctx, fy);
+      const sums = await sumYear(files);
+      const built = buildYear(files, sums);
+      const t = must(LOU_TABLES[fy], `LOU_TABLES[${fy}]`);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          files.tableTotal.cents,
+          `The feature service's own count and sum of ${amountField(t.layout)} for the same table (${files.tableTotal.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, yearDir(fy), {
+            id: paymentsSourceId(fy),
+            name: "Louisville/Jefferson County Metro Government, Expenditures Data",
+            dataset: `Louisville Metro open data portal, "Louisville Metro KY - Expenditures Data For Fiscal Year ${fy}" (Louisville Metro Management and Budget; ArcGIS item ${t.item}, table ${t.service}/FeatureServer/0), CSV download, every line summed; the table's own count and sum of ${amountField(t.layout)} from its statistics query (${files.totalUrl}); item page ${itemPage(fy)}`,
+            url: files.csvUrl,
+            coversYear: fy,
+            terms: LOU.terms,
+          }),
+        ],
+        log: `from ${sums.lines.toLocaleString("en-US")} lines`,
+      };
+    },
+    compare: (years) => ({
+      checks: cityRatioChecks(LOU.placeId, years, {
+        census: {
+          ...CENSUS_BAND,
+          maxDrift: CENSUS_MAX_DRIFT,
+          explanation: CENSUS_JUSTIFICATION,
+          explainedYears: CENSUS_EXPLAINED,
+        },
+      }),
+    }),
+    describe: () => ({
+      basis: `Every line of Louisville Metro's "Expenditures Data For Fiscal Year" tables on its open data portal (one ArcGIS feature service per fiscal year), as CSV downloads, FY${LOU.firstYear}-FY${LOU.lastYear}.`,
+      coverage: {
+        missingYears: LOU_MISSING_YEARS,
+        scope: {
+          includes: [
+            'Payments Louisville/Jefferson County Metro Government made to vendors and others, as published in its yearly expenditures tables ("all expenditures by agency", with the payee and the dollar amount paid), by fiscal year (July to June), FY2015-FY2026.',
+            "Operating and capital budget payments of every Metro agency, with their contractors, external agency contracts (nonprofits and public bodies that run Metro-funded programs), housing and economic development loans and incentives, and assistance paid for residents to landlords and utilities.",
+            "In the former financial system's tables (FY2015-FY2017 and FY2022), payments made after June 30 for the year's invoices, as the source assigns them.",
+          ],
+          excludes: [
+            "Payroll: salaries and wages of Metro employees, and the pension and health contributions paid with them, are not in the tables (pay-like lines total under $0.5 million a year).",
+            "Debt service: bond principal and interest do not appear in the tables, apart from a few lines and lease-purchase payments.",
+            "Payments dated July to September 2022, apart from the $33.2 million the FY2022 table holds (mostly for invoices dated before July 2022): the FY2023 table, the first of the new financial system, starts in October 2022.",
+            "FY2027 (July 2026 onward), which is still in progress, and FY2008-FY2014, which the portal also publishes but which are outside this file's years.",
+            "Names of people paid refunds, assistance, reimbursements and loans: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ky-louisville/run.ts.`,
+          ...(CENSUS_EXCEPTIONS.length > 0 ? { exceptions: CENSUS_EXCEPTIONS } : {}),
+        },
+      },
+      notes: [
+        "Louisville Metro's fiscal year runs from July 1 to June 30 and is named for the year it ends. Each fiscal year is one table on the open data portal, published by Louisville Metro Management and Budget; its fiscal year column holds that year on every line.",
+        "FY2015-FY2017 come from tables of the former financial system (Vendor_Name, Agency_Name, Category, Sub_Category, DistributionAmt); FY2018-FY2022 from the same system in a new layout (payee, agency, expenditure_category, spend_category, extended_amount); FY2023-FY2026 from the new financial system, which leaves the broad category empty and names only the spend category and the budget type (Operating or Capital). Categories are mapped by the spend category's name, so the same purchase maps the same way in both systems.",
+        "Each line is one distribution of an invoice payment: the amount charged to one spend category, agency and fund. The amount summed is the line's own amount (DistributionAmt or extended_amount), not the invoice or check amount repeated on each line.",
+        "Payroll is not in the tables, nor are bond principal and interest (apart from a few lines and lease-purchase payments); so the checkbook is about a fifth of Census general expenditure.",
+        'The tables have no entity type. From FY2020 some payees are written "CONFIDENTIAL" (withheld by Metro), and from FY2023 employees reimbursed for expenses are named "Employee: <name>"; both are counted only in payments to individuals. Other people paid by Metro appear by name in the source, and are counted only in payments to individuals.',
+        "The name detector errs toward privacy: some organizations are counted with payments to individuals, among them the Belle of Louisville (its operator is paid about $4.7 million over FY2015-FY2026; 'Belle' reads as a given name), housing developments whose names end in a Roman numeral ('Beecher IV', read as a generation suffix), law and design firms organized as PLLCs or PSCs named for their partners, and companies named for a person ('Julius Schnurr & Sons'). A change to the shared detector is requested (docs/checkbooks-requests.md).",
+        LOU_ACFR_NOTE,
+        "Amounts are dollars and cents, summed exactly; negative lines are netted.",
+      ],
+    }),
+  });

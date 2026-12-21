@@ -13,6 +13,7 @@ import { hasRaw } from "../support/raw.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
 import { sidecarSchema } from "../../pipeline/checkbooks/ca/fetch.ts";
+import { must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ca = validateCheckbookFile(
@@ -52,7 +53,10 @@ describe("California", { timeout: 60_000 }, () => {
       if (!("rows" in y.payees)) continue;
       expect(y.payees.notItemized.labels).toHaveLength(1);
       expect(y.payees.rows.some((r) => r.name.includes("CONFIDENTIAL"))).toBe(false);
-      const log = ca.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const log = must(
+        ca.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "ca.redactionLog.years.find(…)",
+      );
       expect(log.byReason.find((r) => r.reason === "state_redacted")?.payees).toBeGreaterThan(0);
       expect(log.byReason.find((r) => r.reason === "person_like_name")?.payees).toBeGreaterThan(0);
     }
@@ -74,7 +78,10 @@ describe("California", { timeout: 60_000 }, () => {
           for (const line of lines) fileCents += Number(line.split(",").at(-2));
           const side = readJson(join(dir, f.replace(/\.agg\.csv$/, ".agg.json")), sidecarSchema);
           expect(fileCents).toBe(side.cents);
-          const entry = manifest.entries.find((e) => e.url === side.url)!;
+          const entry = must(
+            manifest.entries.find((e) => e.url === side.url),
+            "manifest.entries.find(…)",
+          );
           expect(entry.sha256).toBe(side.sha256);
           expect(entry.bytes).toBe(side.bytes);
           cents += fileCents;

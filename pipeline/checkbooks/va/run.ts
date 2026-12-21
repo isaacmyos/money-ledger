@@ -3,20 +3,13 @@
 // checks each Cardinal year (FY2017 on) against the expenditure dashboard's own total, compares the
 // totals with Census, measures the later years' files against the dashboard (they do not match, so
 // they are listed as missing years), and writes data/checkbooks/51.json.
-import type { Source } from "../../../schema/types.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear } from "../lib/assemble.ts";
 import { centsToDollars } from "../lib/apportion.ts";
-import { checkRules, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { checkUnmapped } from "../lib/category-map.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { VA_CATEGORY_RULES, vaCategories } from "./categories.ts";
 import {
@@ -40,9 +33,9 @@ import {
   vaUrl,
   type VaYearData,
 } from "./fetch.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { stateRatioChecks } from "../lib/city-ratios.ts";
 
 const sourceId = (fy: number) => `va-datapoint-expenditures-fy${fy}`;
 const dashboardSourceId = (fy: number) => `va-datapoint-dashboard-fy${fy}`;
@@ -56,18 +49,7 @@ const billions = (cents: number) => `$${(cents / 1e11).toFixed(1)} billion`;
 function buildYear(d: VaYearData) {
   const fy = d.fiscalYear;
   const categories = vaCategories(d);
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * d.totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / d.totalCents).toFixed(4)} of dollars are in unmapped objects: ${categories
-        .filter((c) => c.rule === UNMAPPED_RULE)
-        .sort((a, b) => Math.abs(b.cents) - Math.abs(a.cents))
-        .slice(0, 10)
-        .map((c) => `${c.name} ${c.cents}`)
-        .join(", ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, d.totalCents, (c) => c.name);
   if (d.monthly.length !== 12) throw new Error(`FY${fy}: ${d.monthly.length} months`);
 
   const payees = buildPayees(
@@ -134,121 +116,11 @@ function aggregateAgencies(d: VaYearData) {
   return [...m.values()];
 }
 
-async function main(): Promise<void> {
-  checkRules(VA_CATEGORY_RULES);
-  const options = runOptions(VA);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-
-  for (let fy = VA.firstYear; fy <= VA.lastYear; fy++) {
-    await fetchVaYear(options, fy);
-    if (fy >= VA.firstDashboardYear) await fetchVaDashboard(options, fy);
-  }
-  for (const fy of VA_GAP_YEARS) {
-    await fetchVaYear(options, fy);
-    await fetchVaDashboard(options, fy);
-  }
-
-  for (let fy = VA.firstYear; fy <= VA.lastYear; fy++) {
-    const data = await readVaYear(REPO_ROOT, fy);
-    const { year, redaction } = buildYear(data);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    sources.push(
-      sourceFromManifest(options.manifest, vaRawPath(fy), {
-        id: sourceId(fy),
-        name: "Virginia Auditor of Public Accounts, Commonwealth Data Point expenditures",
-        dataset: `"${vaFileName(fy)}" (${data.stats.files.length} monthly CSV files, ${data.payments.toLocaleString("en-US")} lines, ${data.stats.format === "legacy" ? "from the Commonwealth's former accounting system and the universities' systems" : "from Cardinal and the universities' systems"}), summed as each figure's receipt says`,
-        url: vaUrl(fy),
-        coversYear: fy,
-        terms: TERMS,
-      }),
-    );
-    if (fy >= VA.firstDashboardYear) {
-      const dash = readDashboardTotal(REPO_ROOT, fy);
-      const check = sourceTotalCheck(year, centsToDollars(dash.cents), dashboardSourceId(fy));
-      reconciliation.push({
-        ...check,
-        note: `${check.note} Data Point's expenditure dashboard for fiscal year ${fy}, expenditures by branch of government: the sum of its ${dash.rows} branch amounts (${vaDashboardUrl(fy)}, the file the dashboard page reads).`,
-      });
-      sources.push(
-        sourceFromManifest(options.manifest, vaDashboardPath(fy), {
-          id: dashboardSourceId(fy),
-          name: "Virginia Auditor of Public Accounts, Commonwealth Data Point expenditure dashboard",
-          dataset: `Expenditures by branch of government, fiscal year ${fy} (the dashboard's first view, ${usd(dash.cents)} over ${dash.rows} branches)`,
-          url: vaDashboardUrl(fy),
-          coversYear: fy,
-          terms: TERMS,
-        }),
-      );
-    }
-    console.log(`FY${fy}: ${usd(data.totalCents)}, ${data.payments} lines`);
-  }
-
-  // The later years: downloaded and summed, but their files do not equal the dashboard's total.
-  const missingYears: { fiscalYear: number; reason: string }[] = [];
-  for (const fy of VA_GAP_YEARS) {
-    const file = await sumVaYear(REPO_ROOT, fy);
-    const dash = readDashboardTotal(REPO_ROOT, fy);
-    const gap = file.cents - dash.cents;
-    if (gap === 0) throw new Error(`FY${fy}: the file now equals the dashboard; build the year`);
-    missingYears.push({
-      fiscalYear: fy,
-      reason: `Not built: Data Point's file for the year ("${vaFileName(fy)}", ${file.payments.toLocaleString("en-US")} lines) sums to ${usd(file.cents)}, while the expenditure dashboard's own total for the year is ${usd(dash.cents)}, a difference of ${usd(gap)} (${((gap / dash.cents) * 100).toFixed(4)}%). The year is left out until the file and the dashboard agree. ${VA_GAP_CAUSE}`,
-    });
-    console.log(`FY${fy}: file ${usd(file.cents)}, dashboard ${usd(dash.cents)}, gap ${usd(gap)}`);
-  }
-  missingYears.push({
-    fiscalYear: VA_IN_PROGRESS,
-    reason: `Fiscal year ${VA_IN_PROGRESS} (July 2026 to June 2027) is in progress.`,
-  });
-
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, VA.fips), {
-      low: VA_CENSUS_BAND.min,
-      high: VA_CENSUS_BAND.max,
-      maxDrift: 0.1,
-      explanation: `Expected gap: ${CENSUS_GAP}`,
-    }),
-  );
-
-  const medicaid = (fy: number) => {
-    const y = years.find((x) => x.fiscalYear === fy);
-    const cats = y && Array.isArray(y.byCategory) ? y.byCategory : [];
-    return cats.find((c) => c.category === "medical_care")?.amount ?? 0;
-  };
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: VA.fips,
-    state: VA.postal,
-    name: VA.name,
-    fiscalYearStartMonth: VA.fiscalYearStartMonth,
-    basis: `Every line of the Auditor of Public Accounts' Commonwealth Data Point expenditure files, FY${VA.firstYear}-FY${VA.lastYear} (the legacy download files for FY${VA.firstYear}-FY${VA.lastLegacyYear}, the dashboard's yearly export files from FY${VA.firstDashboardYear}), summed by fiscal year; each year from FY${VA.firstDashboardYear} checked against the expenditure dashboard's own total.`,
-    coverage: {
-      firstYear: VA.firstYear,
-      lastYear: VA.lastYear,
-      latestCompleteYear: VA.lastYear,
-      missingYears,
-      scope: VA_SCOPE,
-      censusRatioBand: VA_CENSUS_BAND,
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      ...VA_NOTES,
-      `Medicaid (the Department of Medical Assistance Services' claims and managed care premiums) is counted under People's medical care: ${billions(medicaid(2015) * 100)} in fiscal year 2015 and ${billions(medicaid(2019) * 100)} in fiscal year 2019.`,
-    ],
-  };
-  await writeOutputs(VA, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${VA.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
+/** People's medical care in a year, in dollars: Medicaid, for the notes. */
+function medicaid(years: readonly CheckbookYear[], fy: number): number {
+  const y = years.find((x) => x.fiscalYear === fy);
+  const cats = y && Array.isArray(y.byCategory) ? y.byCategory : [];
+  return cats.find((c) => c.category === "medical_care")?.amount ?? 0;
 }
 
 const CENSUS_GAP =
@@ -285,4 +157,105 @@ export const VA_NOTES = [
   "Cardinal records the Alcoholic Beverage Control Authority, the Lottery and some other agencies under business units ('Lottery Wire Business Unit', 'DMAS Wire Business Unit', 'DOA Transfers PayOps'); they are listed as Data Point names them.",
 ];
 
-await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: VA,
+    rules: VA_CATEGORY_RULES,
+    async read(ctx) {
+      for (const fy of yearRange(VA.firstYear, VA.lastYear)) {
+        await fetchVaYear(ctx, fy);
+        if (fy >= VA.firstDashboardYear) await fetchVaDashboard(ctx, fy);
+      }
+      for (const fy of VA_GAP_YEARS) {
+        await fetchVaYear(ctx, fy);
+        await fetchVaDashboard(ctx, fy);
+      }
+      // The later years: downloaded and summed, but their files do not equal the dashboard's total.
+      const missingYears: { fiscalYear: number; reason: string }[] = [];
+      for (const fy of VA_GAP_YEARS) {
+        const file = await sumVaYear(REPO_ROOT, fy);
+        const dash = readDashboardTotal(REPO_ROOT, fy);
+        const gap = file.cents - dash.cents;
+        if (gap === 0)
+          throw new Error(`FY${fy}: the file now equals the dashboard; build the year`);
+        missingYears.push({
+          fiscalYear: fy,
+          reason: `Not built: Data Point's file for the year ("${vaFileName(fy)}", ${file.payments.toLocaleString("en-US")} lines) sums to ${usd(file.cents)}, while the expenditure dashboard's own total for the year is ${usd(dash.cents)}, a difference of ${usd(gap)} (${((gap / dash.cents) * 100).toFixed(4)}%). The year is left out until the file and the dashboard agree. ${VA_GAP_CAUSE}`,
+        });
+        console.log(
+          `FY${fy}: file ${usd(file.cents)}, dashboard ${usd(dash.cents)}, gap ${usd(gap)}`,
+        );
+      }
+      missingYears.push({
+        fiscalYear: VA_IN_PROGRESS,
+        reason: `Fiscal year ${VA_IN_PROGRESS} (July 2026 to June 2027) is in progress.`,
+      });
+      return missingYears;
+    },
+    async year(fy, _missing, ctx) {
+      const data = await readVaYear(REPO_ROOT, fy);
+      const { year, redaction } = buildYear(data);
+      const built = {
+        year,
+        redaction,
+        checks: internalChecks(year, sourceId(fy)),
+        sources: [
+          sourceFromManifest(ctx.manifest, vaRawPath(fy), {
+            id: sourceId(fy),
+            name: "Virginia Auditor of Public Accounts, Commonwealth Data Point expenditures",
+            dataset: `"${vaFileName(fy)}" (${data.stats.files.length} monthly CSV files, ${data.payments.toLocaleString("en-US")} lines, ${data.stats.format === "legacy" ? "from the Commonwealth's former accounting system and the universities' systems" : "from Cardinal and the universities' systems"}), summed as each figure's receipt says`,
+            url: vaUrl(fy),
+            coversYear: fy,
+            terms: TERMS,
+          }),
+        ],
+        log: `(${data.payments} lines)`,
+      };
+      if (fy < VA.firstDashboardYear) return built;
+      const dash = readDashboardTotal(REPO_ROOT, fy);
+      const check = sourceTotalCheck(year, centsToDollars(dash.cents), dashboardSourceId(fy));
+      return {
+        ...built,
+        checks: [
+          ...built.checks,
+          {
+            ...check,
+            note: `${check.note} Data Point's expenditure dashboard for fiscal year ${fy}, expenditures by branch of government: the sum of its ${dash.rows} branch amounts (${vaDashboardUrl(fy)}, the file the dashboard page reads).`,
+          },
+        ],
+        sources: [
+          ...built.sources,
+          sourceFromManifest(ctx.manifest, vaDashboardPath(fy), {
+            id: dashboardSourceId(fy),
+            name: "Virginia Auditor of Public Accounts, Commonwealth Data Point expenditure dashboard",
+            dataset: `Expenditures by branch of government, fiscal year ${fy} (the dashboard's first view, ${usd(dash.cents)} over ${dash.rows} branches)`,
+            url: vaDashboardUrl(fy),
+            coversYear: fy,
+            terms: TERMS,
+          }),
+        ],
+      };
+    },
+    compare: (years) => ({
+      checks: stateRatioChecks(VA.fips, years, {
+        census: {
+          low: VA_CENSUS_BAND.min,
+          high: VA_CENSUS_BAND.max,
+          maxDrift: 0.1,
+          explanation: `Expected gap: ${CENSUS_GAP}`,
+        },
+      }),
+    }),
+    describe: (years, missingYears) => ({
+      basis: `Every line of the Auditor of Public Accounts' Commonwealth Data Point expenditure files, FY${VA.firstYear}-FY${VA.lastYear} (the legacy download files for FY${VA.firstYear}-FY${VA.lastLegacyYear}, the dashboard's yearly export files from FY${VA.firstDashboardYear}), summed by fiscal year; each year from FY${VA.firstDashboardYear} checked against the expenditure dashboard's own total.`,
+      coverage: {
+        missingYears,
+        scope: VA_SCOPE,
+        censusRatioBand: VA_CENSUS_BAND,
+      },
+      notes: [
+        ...VA_NOTES,
+        `Medicaid (the Department of Medical Assistance Services' claims and managed care premiums) is counted under People's medical care: ${billions(medicaid(years, 2015) * 100)} in fiscal year 2015 and ${billions(medicaid(years, 2019) * 100)} in fiscal year 2019.`,
+      ],
+    }),
+  });

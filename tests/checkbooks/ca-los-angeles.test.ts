@@ -26,6 +26,9 @@ import {
   periodMonth,
 } from "../../pipeline/checkbooks/ca-los-angeles/run.ts";
 import { hasRaw } from "../support/raw.ts";
+import { must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -75,8 +78,19 @@ describe("Los Angeles", () => {
       2026: 14_214_487_556,
     };
     for (const [fy, total] of Object.entries(portal))
-      expect(la.years.find((y) => y.fiscalYear === Number(fy))!.total, fy).toBe(total);
-    expect(la.years.find((y) => y.fiscalYear === 2025)!.paymentCount).toBe(749_295);
+      expect(
+        must(
+          la.years.find((y) => y.fiscalYear === Number(fy)),
+          "la.years.find(…)",
+        ).total,
+        fy,
+      ).toBe(total);
+    expect(
+      must(
+        la.years.find((y) => y.fiscalYear === 2025),
+        "la.years.find(…)",
+      ).paymentCount,
+    ).toBe(749_295);
   });
 
   it("sits in its documented bands against Census and the audited governmental funds", () => {
@@ -90,12 +104,17 @@ describe("Los Angeles", () => {
     }
     // FY2018 and FY2019 sit above the later years, before Census spending grew.
     for (const fy of [2018, 2019])
-      expect(census.find((r) => r.fiscalYear === fy)!.note).toMatch(/full year of Airports/);
+      expect(
+        must(
+          census.find((r) => r.fiscalYear === fy),
+          "census.find(…)",
+        ).note,
+      ).toMatch(/full year of Airports/);
     const acfr = la.reconciliation.filter((r) => r.check === "state_ledger_ratio");
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y <= 2025));
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(LA_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
+      expect(r.theirs).toBe(recordEntry(LA_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000);
       expect(r.ratio).toBeGreaterThan(0.9);
       expect(r.ratio).toBeLessThan(1.4);
     }
@@ -108,12 +127,21 @@ describe("Los Angeles", () => {
     expect(agencyName("PENSION")).toBe("Fire and Police Pensions");
     for (const y of la.years) {
       expect(y.byAgency.some((a) => a.name === "Water and Power")).toBe(true);
-      const log = la.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
-      const withheld = log.byReason.find((r) => r.reason === "state_redacted")!;
-      expect(withheld.amount).toBeGreaterThan(38_000_000);
-      expect(log.byReason.find((r) => r.reason === "person_like_name")!.payees).toBeGreaterThan(
-        1_500,
+      const log = must(
+        la.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "la.redactionLog.years.find(…)",
       );
+      const withheld = must(
+        log.byReason.find((r) => r.reason === "state_redacted"),
+        "log.byReason.find(…)",
+      );
+      expect(withheld.amount).toBeGreaterThan(38_000_000);
+      expect(
+        must(
+          log.byReason.find((r) => r.reason === "person_like_name"),
+          "log.byReason.find(…)",
+        ).payees,
+      ).toBeGreaterThan(1_500);
       if ("rows" in y.payees)
         for (const r of y.payees.rows)
           expect([r.name, ...r.originalNames].some((n) => /PRIVACY/i.test(n))).toBe(false);
@@ -433,7 +461,10 @@ describe("Los Angeles category rules", () => {
         .filter((s) => s.rule === "unmapped")
         .reduce((s, r) => s + Math.abs(r.amount), 0);
       expect(unmapped, `FY${y.fiscalYear}`).toBeLessThanOrEqual(1);
-      const transfers = y.byCategory.find((c) => c.category === "transfers_within_government")!;
+      const transfers = must(
+        y.byCategory.find((c) => c.category === "transfers_within_government"),
+        "y.byCategory.find(…)",
+      );
       expect(transfers.amount).toBeGreaterThan(1_300_000_000);
     }
   });
@@ -478,7 +509,7 @@ function mills(text: string): bigint {
   if (text === "") return 0n;
   const negative = text.startsWith("-");
   const [whole, frac = ""] = (negative ? text.slice(1) : text).split(".");
-  const value = BigInt(whole!) * 1000n + BigInt((frac + "000").slice(0, 3));
+  const value = BigInt(must(whole, "whole")) * 1000n + BigInt((frac + "000").slice(0, 3));
   return negative ? -value : value;
 }
 
@@ -488,9 +519,10 @@ const RAW = join(ROOT, LA.rawDir);
 
 describe.runIf(hasRaw(RAW))("Los Angeles raw files", () => {
   it("match the manifest's sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "0644000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "0644000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBe(4 * YEARS.length + 1);
     for (const e of manifest.entries)
       expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
@@ -515,13 +547,16 @@ describe.runIf(hasRaw(RAW))("Los Angeles raw files", () => {
         }
         sums[name] = s;
       }
-      const y = la.years.find((x) => x.fiscalYear === fy)!;
+      const y = must(
+        la.years.find((x) => x.fiscalYear === fy),
+        "la.years.find(…)",
+      );
       for (const name of ["ledger", "payees", "monthly", "total"]) {
         expect(
-          Math.abs(dollars(sums[name]!.mills) - y.total),
+          Math.abs(dollars(recordEntry(sums, name).mills) - y.total),
           `FY${fy} ${name}`,
         ).toBeLessThanOrEqual(1);
-        expect(sums[name]!.records, `FY${fy} ${name} records`).toBe(y.paymentCount);
+        expect(recordEntry(sums, name).records, `FY${fy} ${name} records`).toBe(y.paymentCount);
       }
     }
   }, 60_000);

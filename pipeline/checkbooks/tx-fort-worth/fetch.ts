@@ -13,6 +13,7 @@ import { checkbookManifestPath, runOptions } from "../lib/output.ts";
 import { cacheFile, type FetchContext, paced, refusingRedirects } from "../../lib/fetch/index.ts";
 import { FTW, FTW_ACFR, fileRelPath, fileUrl } from "./config.ts";
 import { isMain } from "../../lib/cli.ts";
+import { yearRange } from "../lib/run-place.ts";
 
 export const acfrRelPath = `${FTW.rawDir}/${FTW_ACFR.file}`;
 
@@ -44,7 +45,7 @@ export const saveManifest = (manifest: FetchContext["manifest"]) =>
 
 async function main(): Promise<void> {
   const options = runOptions(FTW);
-  for (let fy = FTW.firstYear; fy <= FTW.lastYear; fy++) {
+  for (const fy of yearRange(FTW.firstYear, FTW.lastYear)) {
     await fetchRegister(options, fy);
     if (!options.offline) await saveManifest(options.manifest);
     console.log(`FY${fy}: cached`);

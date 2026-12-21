@@ -20,7 +20,9 @@ import {
 } from "../../pipeline/checkbooks/nj/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, firstOf, itemAt } from "../../shared/must.ts";
+import { capture, firstOf, itemAt, must } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -76,7 +78,12 @@ describe("New Jersey", () => {
       }
     }
     for (const fy of [2013, 2020, 2021])
-      expect(census.find((r) => r.fiscalYear === fy)!.note).not.toMatch(/^Ratio [\d.]+, within/);
+      expect(
+        must(
+          census.find((r) => r.fiscalYear === fy),
+          "census.find(…)",
+        ).note,
+      ).not.toMatch(/^Ratio [\d.]+, within/);
   });
 
   it("declares its scope and Census band", () => {
@@ -123,7 +130,10 @@ describe("New Jersey", () => {
     expect(njAgencyName("HUMAN SERVICES")).toBe("Department of Human Services");
     expect(njAgencyName("TREASURY")).toBe("Department of the Treasury");
     expect(njAgencyName("JUVENILE JUSTICE COMMISSION")).toBe("Juvenile Justice Commission");
-    const fy2025 = nj.years.find((y) => y.fiscalYear === 2025)!;
+    const fy2025 = must(
+      nj.years.find((y) => y.fiscalYear === 2025),
+      "nj.years.find(…)",
+    );
     expect(firstOf(fy2025.byAgency).name).toBe("Department of Human Services");
     expect(firstOf(fy2025.byAgency).originalNames).toEqual(["HUMAN SERVICES"]);
   });
@@ -132,9 +142,10 @@ describe("New Jersey", () => {
   it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "34.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "34.json"),
+        manifestSchema,
+      );
       for (const e of manifest.entries)
         expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       // Our own reader: Socrata quotes every value, doubling quotes inside it; a null is empty.
@@ -143,7 +154,7 @@ describe("New Jersey", () => {
         let field = "";
         let quoted = false;
         for (let i = 0; i < line.length; i++) {
-          const ch = line[i]!;
+          const ch = must(line[i], "character i of line");
           if (quoted && ch === '"' && line[i + 1] === '"') {
             field += '"';
             i++;
@@ -197,16 +208,24 @@ describe("New Jersey", () => {
         [...line.matchAll(/\d{1,3}(?:,\d{3})*\.\d/g)].map((m) => Number(m[0].replace(/,/g, "")));
       const [first, second] = NJ_ACFR.pdfPages.map(page);
       expect(first).toContain("CHANGES IN NET POSITION (Continued)");
-      const lines = first!.split("\n");
+      const lines = must(first, "first").split("\n");
       const total = lines.findIndex((l) => /^\s*Total Primary Government\s*$/.test(l));
-      const recent = numbers(lines.slice(total + 1).find((l) => /^\s*Expenses\s/.test(l))!);
+      const recent = numbers(
+        must(
+          lines.slice(total + 1).find((l) => /^\s*Expenses\s/.test(l)),
+          "lines.slice(total + 1).find(…)",
+        ),
+      );
       // The second page carries FY2022-FY2016 without labels; the primary government's expenses
       // are the first "$" row after the business-type activities' net position.
-      const older = second!
-        .split("\n")
-        .filter((l) => /^\$\s/.test(l))
-        .map(numbers)
-        .find((v) => v.length === 7 && firstOf(v) > 50_000)!;
+      const older = must(
+        must(second, "second")
+          .split("\n")
+          .filter((l) => /^\$\s/.test(l))
+          .map(numbers)
+          .find((v) => v.length === 7 && firstOf(v) > 50_000),
+        "the older years' line",
+      );
       const expected = Object.entries(NJ_ACFR_EXPENSES_MILLIONS)
         .sort((a, b) => Number(b[0]) - Number(a[0]))
         .map(([, v]) => v);

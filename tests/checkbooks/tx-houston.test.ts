@@ -25,7 +25,9 @@ import { agencyName, prorate, sumYear } from "../../pipeline/checkbooks/tx-houst
 import { testDir } from "../support/temp.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, firstOf } from "../../shared/must.ts";
+import { capture, firstOf, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -82,10 +84,26 @@ describe("Houston", () => {
       2026: 7_048_668_430,
     };
     for (const [fy, total] of Object.entries(byHand))
-      expect(hou.years.find((y) => y.fiscalYear === Number(fy))!.total, fy).toBe(total);
+      expect(
+        must(
+          hou.years.find((y) => y.fiscalYear === Number(fy)),
+          "hou.years.find(…)",
+        ).total,
+        fy,
+      ).toBe(total);
     // Lines per file (Python csv module).
-    expect(hou.years.find((y) => y.fiscalYear === 2018)!.paymentCount).toBe(255_781);
-    expect(hou.years.find((y) => y.fiscalYear === 2026)!.paymentCount).toBe(271_696);
+    expect(
+      must(
+        hou.years.find((y) => y.fiscalYear === 2018),
+        "hou.years.find(…)",
+      ).paymentCount,
+    ).toBe(255_781);
+    expect(
+      must(
+        hou.years.find((y) => y.fiscalYear === 2026),
+        "hou.years.find(…)",
+      ).paymentCount,
+    ).toBe(271_696);
   });
 
   it("sits in its documented bands against Census and the audited governmental funds", () => {
@@ -103,7 +121,7 @@ describe("Houston", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y <= 2025));
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(HOU_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
+      expect(r.theirs).toBe(recordEntry(HOU_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000);
       // FY2018 holds the pension obligation bond contribution in the ACFR only.
       if (r.fiscalYear === 2018) expect(r.note).toMatch(/Pension Obligation Bonds/);
       else expect(r.ratio).toBeGreaterThan(1.3);
@@ -113,7 +131,10 @@ describe("Houston", () => {
   it("folds vendor-account lines into their invoices, leaving little under Other", () => {
     for (const y of hou.years) {
       if (!Array.isArray(y.byCategory)) continue;
-      const other = y.byCategory.find((c) => c.category === "other")!;
+      const other = must(
+        y.byCategory.find((c) => c.category === "other"),
+        "y.byCategory.find(…)",
+      );
       const unmatched = other.stateCategories
         .filter((s) => s.rule === "hou-vendor-account-unmatched")
         .reduce((s, c) => s + c.amount, 0);
@@ -151,7 +172,10 @@ describe("Houston", () => {
     expect(agencyName("Housing and Community Devp.")).toBe("Housing and Community Development");
     expect(agencyName("Parks & Recreation")).toBe("Parks and Recreation");
     expect(clearingDate("06/30/2024")).toBe("2024-06-30");
-    const fy2026 = hou.years.find((y) => y.fiscalYear === 2026)!;
+    const fy2026 = must(
+      hou.years.find((y) => y.fiscalYear === 2026),
+      "hou.years.find(…)",
+    );
     expect(firstOf(fy2026.byAgency).name).toBe("Houston Public Works");
   });
 });
@@ -566,8 +590,9 @@ describe("Houston raw files", () => {
       const m = /,\d{4},\d{2}\/\d{2}\/\d{4},(-?)(\d+)(?:\.(\d{1,2}))?,/.exec(line);
       expect(m, line).not.toBeNull();
       lines += 1;
-      const c = BigInt(capture(m!, 2)) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
-      cents += m![1] ? -c : c;
+      const c =
+        BigInt(capture(must(m, "m"), 2)) * 100n + BigInt((must(m, "m")[3] ?? "").padEnd(2, "0"));
+      cents += must(m, "m")[1] ? -c : c;
     }
     return { lines, cents };
   }
@@ -588,9 +613,10 @@ describe("Houston raw files", () => {
   it.runIf(hasRaw(raw))(
     "has cached files that match the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "4835000.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "4835000.json"),
+        manifestSchema,
+      );
       expect(manifest.entries).toHaveLength(2 * Object.keys(HOU_RESOURCES).length + 1);
       for (const e of manifest.entries) {
         expect(e.path.startsWith(`${HOU.rawDir}/`)).toBe(true);

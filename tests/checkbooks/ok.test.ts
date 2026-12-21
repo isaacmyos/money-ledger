@@ -10,7 +10,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { OK_CATEGORY_RULES, okPayeeType } from "../../pipeline/checkbooks/ok/categories.ts";
 import { OK_INCOMPLETE, OK_LEDGER, OK_YEARS } from "../../pipeline/checkbooks/ok/config.ts";
 import { hasRaw } from "../support/raw.ts";
-import { capture, itemAt } from "../../shared/must.ts";
+import { capture, itemAt, must } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
 
@@ -38,7 +38,10 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
     const missing = ok.coverage.missingYears.map((m) => m.fiscalYear);
     expect(missing).toEqual([2015, 2016, 2022, 2023, 2024, 2025, 2026]);
     const reason = (fy: number) =>
-      ok.coverage.missingYears.find((m) => m.fiscalYear === fy)!.reason;
+      must(
+        ok.coverage.missingYears.find((m) => m.fiscalYear === fy),
+        "ok.coverage.missingYears.find(…)",
+      ).reason;
     expect(reason(2016)).toMatch(/April to June 2016/);
     for (const fy of [2023, 2024, 2025, 2026]) expect(reason(fy)).toMatch(/incomplete/);
     expect(OK_INCOMPLETE.map((y) => y.fiscalYear)).toEqual([2022, 2023, 2024, 2025, 2026]);
@@ -66,7 +69,10 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
     for (const y of ok.years) {
       if (!("rows" in y.payees)) throw new Error("payees missing");
       expect(y.payees.individuals.amount).toBeGreaterThan(2_000_000_000);
-      const log = ok.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const log = must(
+        ok.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "ok.redactionLog.years.find(…)",
+      );
       const reasons = log.byReason.map((r) => r.reason);
       expect(reasons).toContain("state_redacted");
       expect(reasons).toContain("person_like_name");
@@ -125,7 +131,7 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
         for await (const chunk of createReadStream(join(ROOT, rel))) {
           hash.update(chunk as Buffer);
           const parts = (rest + (chunk as Buffer).toString("utf8")).split("\n");
-          rest = parts.pop()!;
+          rest = must(parts.pop(), "parts.pop(…)");
           parts.forEach(line);
         }
         if (rest !== "") line(rest);
@@ -142,13 +148,22 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
             total += cents(itemAt(f, col));
           });
         }
-        const year = ok.years.find((y) => y.fiscalYear === src.fiscalYear)!;
+        const year = must(
+          ok.years.find((y) => y.fiscalYear === src.fiscalYear),
+          "ok.years.find(…)",
+        );
         expect(Math.round(total / 100), `FY${src.fiscalYear}`).toBe(year.total);
       }
 
       // FY2016: the fourth-quarter file holds only January to March 2016 payments.
-      const fy2016 = OK_YEARS.find((y) => y.fiscalYear === 2016)!;
-      const q4 = fy2016.resources.find((r) => r.quarter === 4)!;
+      const fy2016 = must(
+        OK_YEARS.find((y) => y.fiscalYear === 2016),
+        "OK_YEARS.find(…)",
+      );
+      const q4 = must(
+        fy2016.resources.find((r) => r.quarter === 4),
+        "fy2016.resources.find(…)",
+      );
       const months = new Set<string>();
       await readCsv(`data/raw/checkbooks/40/fy2016/${q4.file}`, (f, header) => {
         const date = itemAt(f, header.indexOf("TO_CHAR(A.PYMNT_DT,'DD-MON-YYYY')")).trim();
@@ -162,9 +177,12 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
         await readCsv(`data/raw/checkbooks/40/ledger/fy${f.fiscalYear}-${f.file}`, (row) => {
           total += cents(itemAt(row, 10));
         });
-        const check = ok.reconciliation.find(
-          (r) => r.check === "state_ledger_ratio" && r.fiscalYear === f.fiscalYear,
-        )!;
+        const check = must(
+          ok.reconciliation.find(
+            (r) => r.check === "state_ledger_ratio" && r.fiscalYear === f.fiscalYear,
+          ),
+          "ok.reconciliation.find(…)",
+        );
         expect(Math.round(total / 100), `ledger FY${f.fiscalYear}`).toBe(check.theirs);
       }
     },

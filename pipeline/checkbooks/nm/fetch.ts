@@ -1,6 +1,7 @@
 // New Mexico: cache the Sunshine Portal's purchase-order files for a fiscal year (the all-branches
 // file and the three branch files) and sum them, streaming one record at a time. Every file goes
 // through cacheFile, so `--offline` rebuilds from data/raw/checkbooks/35/ with verified sha256s.
+import { AgencyPayeeSums } from "../lib/privacy.ts";
 import { join } from "node:path";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
@@ -31,7 +32,7 @@ export interface NmYearData {
   /** Expended by payee name as recorded. */
   vendors: Map<string, number>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
-  pairs: Map<string, number>;
+  pairs: AgencyPayeeSums;
   /** Expended and lines in each branch file: the independent total. */
   branches: Record<NmBranch, { cents: number; lines: number }>;
   /** PO dates outside the fiscal year (expected none). */
@@ -68,7 +69,7 @@ export async function fetchNmYear(options: FetchContext, fy: number): Promise<Nm
     negative: { lines: 0, cents: 0 },
     agencies: new Map(),
     vendors: new Map(),
-    pairs: new Map(),
+    pairs: new AgencyPayeeSums(),
     branches: {
       executive: { cents: 0, lines: 0 },
       judicial: { cents: 0, lines: 0 },
@@ -95,8 +96,7 @@ export async function fetchNmYear(options: FetchContext, fy: number): Promise<Nm
     data.agencies.set(agency, a);
     const vendor = must(r[NM_FIELDS.vendor], `r[${NM_FIELDS.vendor}]`);
     data.vendors.set(vendor, (data.vendors.get(vendor) ?? 0) + cents);
-    const pair = `${agency}\u0000${vendor}`;
-    data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
+    data.pairs.add(agency, vendor, cents);
     if (nmFiscalYearOfDate(must(r[NM_FIELDS.poDate], `r[${NM_FIELDS.poDate}]`)) !== fy)
       data.datesOutsideYear += 1;
   }

@@ -19,7 +19,9 @@ import {
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, must } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -90,9 +92,10 @@ describe("Massachusetts", { timeout: 60_000 }, () => {
   it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, and the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "25.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "25.json"),
+        manifestSchema,
+      );
       for (const e of manifest.entries)
         expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);
       // Our own reader: the amount is the second-to-last field of each line, never quoted with
@@ -105,7 +108,7 @@ describe("Massachusetts", { timeout: 60_000 }, () => {
           const fields = line.split(",");
           const amount = itemAt(fields, -2).replace(/"/g, "");
           const [whole, frac = ""] = amount.replace("-", "").split(".");
-          const c = BigInt(whole!) * 100n + BigInt((frac + "00").slice(0, 2));
+          const c = BigInt(must(whole, "whole")) * 100n + BigInt((frac + "00").slice(0, 2));
           cents += amount.startsWith("-") ? -c : c;
         }
         return cents;
@@ -128,9 +131,13 @@ describe("Massachusetts", { timeout: 60_000 }, () => {
     "reads the ACFR's ten-year expenses from the cached PDF",
     () => {
       const [first, last] = MA_ACFR.pdfPages.split("–");
-      const text = execFileSync("pdftotext", ["-f", first!, "-l", last!, "-layout", pdf, "-"], {
-        encoding: "utf8",
-      });
+      const text = execFileSync(
+        "pdftotext",
+        ["-f", must(first, "first"), "-l", must(last, "last"), "-layout", pdf, "-"],
+        {
+          encoding: "utf8",
+        },
+      );
       expect(text).toContain("Total Commonwealth expenses");
       for (const [fy, thousands] of Object.entries(MA_ACFR_EXPENSES))
         expect(text, `FY${fy}`).toContain(thousands.toLocaleString("en-US"));

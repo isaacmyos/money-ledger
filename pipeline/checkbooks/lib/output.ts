@@ -69,10 +69,9 @@ export function printHeldForReview(
     );
 }
 
-/** How the payee ledger was built, when a run knows more than the shared defaults. */
 /**
- * With --rules, prints every year's dollars by category, rule and code (console only), to check a
- * place's category mapping by hand.
+ * With --rules, prints every year's dollars by category, rule and code, then by agency (console
+ * only), to check a place's category mapping and agency names by hand.
  */
 export function printRuleTotals(
   years: readonly CheckbookYear[],
@@ -86,8 +85,11 @@ export function printRuleTotals(
           console.log(
             `FY${y.fiscalYear}\t${c.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
           );
+  for (const y of years)
+    for (const a of y.byAgency) console.log(`${y.fiscalYear}\tagency\t${a.name}\t${a.amount}`);
 }
 
+/** How the payee ledger was built, when a run knows more than the shared defaults. */
 export interface LedgerOptions {
   /** A line for the ledger's notes, e.g. where agency × payee comes from. */
   basisNote?: string;

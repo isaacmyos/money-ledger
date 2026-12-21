@@ -1,8 +1,7 @@
 // Virginia's checkbook: coverage, the dashboard's own totals, category rules on reviewed cases,
 // payee kinds, the file reader, and totals recomputed from the cached files where they exist.
 import { spawn } from "node:child_process";
-import { createHash } from "node:crypto";
-import { createReadStream, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -17,9 +16,10 @@ import {
 } from "../../pipeline/checkbooks/va/config.ts";
 import { fromCp1252, parseCsvLine } from "../../pipeline/checkbooks/va/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, itemAt, must } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const va = validateCheckbookFile(
@@ -102,9 +102,7 @@ describe("Virginia", () => {
     async () => {
       for (const fy of [...YEARS, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
         const rel = `data/raw/checkbooks/51/fy${fy}-expenditures.zip`;
-        const hash = createHash("sha256");
-        for await (const chunk of createReadStream(join(ROOT, rel))) hash.update(chunk as Buffer);
-        expect(hash.digest("hex"), rel).toBe(
+        expect((await hashFile(join(ROOT, rel))).sha256, rel).toBe(
           manifest().entries.find((e) => e.path === rel)?.sha256,
         );
       }
@@ -133,13 +131,16 @@ describe("Virginia", () => {
       if (line.startsWith('"AGENCY_NAME"') || line.startsWith('"BRANCH_NAME"')) continue;
       const m = fy <= 2016 ? legacy.exec(line) : cardinal.exec(line);
       if (!m) throw new Error(`FY${fy}: unread line ${line.slice(0, 80)}`);
-      const amount = m[fy <= 2016 ? 1 : 2]!;
+      const amount = itemAt(m, fy <= 2016 ? 1 : 2);
       const [whole, frac = ""] = amount.replace("-", "").split(".");
       const c = Number(whole || "0") * 100 + Number(frac.padEnd(2, "0").slice(0, 2));
       cents += amount.startsWith("-") ? -c : c;
       rows += 1;
     }
-    const y = va.years.find((x) => x.fiscalYear === fy)!;
+    const y = must(
+      va.years.find((x) => x.fiscalYear === fy),
+      "va.years.find(…)",
+    );
     expect(rows).toBe(y.paymentCount);
     expect(Math.round(cents / 100)).toBe(y.total);
   };

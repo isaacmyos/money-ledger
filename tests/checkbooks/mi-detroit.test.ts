@@ -26,7 +26,9 @@ import {
 import { readTableTotals } from "../../pipeline/checkbooks/lib/arcgis.ts";
 import { agencyName, periodMonth } from "../../pipeline/checkbooks/mi-detroit/run.ts";
 import { hasRaw } from "../support/raw.ts";
-import { capture, entryOf, itemAt } from "../../shared/must.ts";
+import { capture, entryOf, itemAt, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -94,8 +96,8 @@ describe("Detroit", () => {
 
   it("matches yearly totals and line counts summed by hand", () => {
     for (const y of det.years) {
-      expect(y.total, `${y.fiscalYear}`).toBe(BY_HAND[y.fiscalYear]!.total);
-      expect(y.paymentCount, `${y.fiscalYear}`).toBe(BY_HAND[y.fiscalYear]!.lines);
+      expect(y.total, `${y.fiscalYear}`).toBe(recordEntry(BY_HAND, y.fiscalYear).total);
+      expect(y.paymentCount, `${y.fiscalYear}`).toBe(recordEntry(BY_HAND, y.fiscalYear).lines);
     }
   });
 
@@ -106,8 +108,8 @@ describe("Detroit", () => {
     expect(band.max - band.min).toBeLessThanOrEqual(0.5);
     for (const r of census) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(band.min);
-      expect(r.ratio!).toBeLessThanOrEqual(band.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(band.min);
+      expect(r.ratio).toBeLessThanOrEqual(band.max);
     }
     expect(census.map((r) => r.ratio)).toEqual([0.6999, 0.7782, 0.6893]);
     // The ACFRs are only on detroitmi.gov, which answers with a Cloudflare challenge.
@@ -148,7 +150,10 @@ describe("Detroit", () => {
       if (!("rows" in y.payees)) continue;
       const names = y.payees.rows.map((r) => r.name.toUpperCase());
       for (const label of DET_REDACTED_LABELS) expect(names).not.toContain(label.toUpperCase());
-      const log = det.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const log = must(
+        det.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "det.redactionLog.years.find(…)",
+      );
       const reasons = log.byReason.map((r) => r.reason);
       expect(reasons).toContain("state_redacted");
       expect(reasons).toContain("state_flag_individual");
@@ -457,7 +462,7 @@ function splitCsv(line: string): string[] {
   let field = "";
   let quoted = false;
   for (let i = 0; i < line.length; i++) {
-    const ch = line[i]!;
+    const ch = must(line[i], "character i of line");
     if (quoted) {
       if (ch === '"' && line[i + 1] === '"') {
         field += '"';
@@ -498,11 +503,12 @@ describe("Detroit raw files", () => {
       expect(fields.length, line).toBe(width);
       const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(itemAt(fields, amountAt));
       expect(m, line).not.toBeNull();
-      const c = BigInt(capture(m!, 2)) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
+      const c =
+        BigInt(capture(must(m, "m"), 2)) * 100n + BigInt((must(m, "m")[3] ?? "").padEnd(2, "0"));
       const fy = Number(fields[yearAt]);
       const o = out.get(fy) ?? { lines: 0, cents: 0n };
       o.lines += 1;
-      o.cents += m![1] ? -c : c;
+      o.cents += must(m, "m")[1] ? -c : c;
       out.set(fy, o);
     }
     return out;
@@ -533,9 +539,10 @@ describe("Detroit raw files", () => {
   it.runIf(hasRaw(csv))(
     "has cached files that match the manifest",
     async () => {
-      const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "2622000.json")) as {
-        entries: { path: string; sha256: string }[];
-      };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "2622000.json"),
+        manifestSchema,
+      );
       expect(manifest.entries).toHaveLength(3);
       for (const e of manifest.entries) {
         expect(e.path.startsWith(`${DET.rawDir}/`)).toBe(true);

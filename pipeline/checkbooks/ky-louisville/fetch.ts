@@ -21,6 +21,7 @@ import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { LOU, LOU_TABLES, csvFileName, csvUrl, totalUrl } from "./config.ts";
 import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
 import { isMain } from "../../lib/cli.ts";
+import { yearRange } from "../lib/run-place.ts";
 
 export const yearDir = (fy: number) => `${LOU.rawDir}/${fy}/`;
 
@@ -76,7 +77,7 @@ async function main(): Promise<void> {
     .filter((a) => /^\d{4}$/.test(a))
     .map(Number);
   const pending: number[] = [];
-  for (let fy = LOU.firstYear; fy <= LOU.lastYear; fy++)
+  for (const fy of yearRange(LOU.firstYear, LOU.lastYear))
     if (only.length === 0 || only.includes(fy)) pending.push(fy);
   for (let round = 1; pending.length > 0; round++) {
     if (round > EXPORT_ATTEMPTS) throw new Error(`Still generating: ${pending.join(", ")}`);

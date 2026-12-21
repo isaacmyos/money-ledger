@@ -4,27 +4,15 @@
 // total for the year, Census city-government general expenditure and the audited governmental-funds
 // expenditures in the FY2025 ACFR, and writes data/checkbooks/0644000.json. Field meanings are in
 // config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
-import {
-  printHeldForReview,
-  runOptions,
-  saveManifest,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { LA_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -37,13 +25,10 @@ import {
   laCleanName,
 } from "./config.ts";
 import { acfrRelPath, fetchAcfr, fetchLaYear, yearDir, type LaYearData } from "./fetch.ts";
-import { paced } from "../../lib/fetch/index.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
 import { entryOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
 export const paymentsSourceId = (fy: number) => `la-checkbook-fy${fy}`;
 export const ACFR_SOURCE = "la-acfr-fy2025";
@@ -153,7 +138,7 @@ export function buildYear(d: LaYearData): Built {
       agency: r.dept,
     });
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.payee, cents: p.cents })),
@@ -238,130 +223,6 @@ function checkAcfr(path: string): void {
       throw new Error(`ACFR: total expenditures ${t} for FY${fy} not found in the PDF`);
 }
 
-async function main(): Promise<void> {
-  checkRules(LA_CATEGORY_RULES);
-  const options = runOptions(LA);
-  options.transport = paced(LA.crawlDelayMs);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = LA.firstYear; fy <= LA.lastYear; fy++) {
-    const d = await fetchLaYear(options, fy);
-    if (!options.offline) await saveManifest(LA, options.manifest);
-    const built = buildYear(d);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        built.portal.cents,
-        `The portal's own total for fiscal_year ${fy} (${built.portal.records.toLocaleString("en-US")} lines, the same count as the department and account query), summed by payment system and status: ${d.receipts.total}`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
-        id: paymentsSourceId(fy),
-        name: "Los Angeles City Controller, Checkbook L.A. Data",
-        dataset: `Checkbook L.A. Data (controllerdata.lacity.org pggv-e4fn), fiscal_year ${fy}, summed on the portal by payment system, department, expenditure class, account and vendor, by vendor, by fiscal month, and by payment system and status (SoQL queries; the receipts give each URL)`,
-        url: LA.datasetUrl,
-        coversYear: fy,
-        terms: LA.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${built.portal.records.toLocaleString("en-US")} lines`,
-    );
-  }
-
-  const acfrPath = await fetchAcfr(options);
-  checkAcfr(acfrPath);
-  const acfr = acfrTotals(LA_ACFR.totalExpendituresThousands, ACFR_SOURCE);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath(), {
-      id: ACFR_SOURCE,
-      name: "Los Angeles City Controller, Annual Comprehensive Financial Report",
-      dataset: `FY2025 ACFR, ${LA_ACFR.pages}, "Changes in Fund Balances - Governmental Funds, Modified Accrual Basis of Accounting, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025, in thousands: ${Object.entries(
-        LA_ACFR.totalExpendituresThousands,
-      )
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: LA_ACFR.url,
-      coversYear: 2025,
-      terms: `Public record (City of Los Angeles Controller, linked from ${LA_ACFR.pageUrl})`,
-    }),
-  );
-
-  reconciliation.push(
-    ...cityRatioChecks(LA.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: CENSUS_MAX_DRIFT,
-        explanation: CENSUS_JUSTIFICATION,
-        explainedYears: CENSUS_EXPLAINED,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: ACFR_MAX_DRIFT,
-          explanation: ACFR_JUSTIFICATION,
-          explainedYears: ACFR_EXPLAINED,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: LA.placeId,
-    state: LA.state,
-    name: LA.name,
-    fiscalYearStartMonth: LA.fiscalYearStartMonth,
-    basis: `The Los Angeles City Controller's Checkbook L.A. Data on controllerdata.lacity.org (pggv-e4fn), every line of fiscal years FY${LA.firstYear}-FY${LA.lastYear}, summed on the portal.`,
-    coverage: {
-      firstYear: LA.firstYear,
-      lastYear: LA.lastYear,
-      latestCompleteYear: LA.lastYear,
-      missingYears: LA_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Payments recorded in the City's Financial Management System (the Council-controlled departments, the pension departments and the City's trust funds) and in the payment systems of the Department of Water and Power and the Harbor Department, by the City's fiscal year (July to June), from FY2018 (July 2017).",
-          "Payments from Los Angeles World Airports' own payment system from July 2017 to October 28, 2021, its last line in the dataset, and the Airports lines recorded in the City's FMS (about $1-2 million a year after that).",
-          "Power, water and fuel bought by the Department of Water and Power, its construction and bond payments, and its employee health plans.",
-          "Amounts withheld from City employees' pay and passed on (income taxes, deferred compensation, dues, insurance), the pension departments' transfers to their investment custodian, and school fees and deposits the City collects for others.",
-          "Liability payouts and settlements, refunds, and money passed to other public bodies (the Los Angeles Homeless Services Authority, Metro, the County) and to nonprofits.",
-        ],
-        excludes: [
-          "Wages and salaries: the dataset holds payments to vendors and others, not payroll (only amounts withheld from pay and passed on).",
-          "Payments from Los Angeles World Airports' own payment system after October 28, 2021: the dataset holds none after that date.",
-          "Pension and retiree health benefits paid by the City's pension systems to retirees.",
-          "Fiscal years before FY2018 (the dataset starts in July 2017) and FY2027, still in progress.",
-          "Names the City withholds for privacy ('PRIVACY-' with the department), and names of people paid refunds, reimbursements, assistance and settlements: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ca-los-angeles/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: LA_NOTES,
-  };
-  await writeOutputs(LA, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${LA.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  for (const r of reconciliation.filter((c) => c.ratio !== null))
-    console.log(`${r.check} FY${r.fiscalYear}: ${r.ratio} ${r.status}`);
-  printRuleTotals(years);
-}
-
 const CENSUS_BAND = { min: 0.6, max: 1.1 } as const;
 const CENSUS_MAX_DRIFT = 0.2;
 const CENSUS_JUSTIFICATION =
@@ -390,4 +251,101 @@ const LA_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly on the portal; cancelled payments (negative lines) are netted.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: LA,
+    rules: LA_CATEGORY_RULES,
+    crawlDelayMs: LA.crawlDelayMs,
+    async year(fy, _data, ctx) {
+      const d = await fetchLaYear(ctx, fy);
+      const built = buildYear(d);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          built.portal.cents,
+          `The portal's own total for fiscal_year ${fy} (${built.portal.records.toLocaleString("en-US")} lines, the same count as the department and account query), summed by payment system and status: ${d.receipts.total}`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${yearDir(fy)}/`, {
+            id: paymentsSourceId(fy),
+            name: "Los Angeles City Controller, Checkbook L.A. Data",
+            dataset: `Checkbook L.A. Data (controllerdata.lacity.org pggv-e4fn), fiscal_year ${fy}, summed on the portal by payment system, department, expenditure class, account and vendor, by vendor, by fiscal month, and by payment system and status (SoQL queries; the receipts give each URL)`,
+            url: LA.datasetUrl,
+            coversYear: fy,
+            terms: LA.terms,
+          }),
+        ],
+        log: `from ${built.portal.records.toLocaleString("en-US")} lines`,
+      };
+    },
+    async compare(years, _data, ctx) {
+      checkAcfr(await fetchAcfr(ctx));
+      const checks = cityRatioChecks(LA.placeId, years, {
+        census: {
+          ...CENSUS_BAND,
+          maxDrift: CENSUS_MAX_DRIFT,
+          explanation: CENSUS_JUSTIFICATION,
+          explainedYears: CENSUS_EXPLAINED,
+        },
+        acfr: {
+          totals: acfrTotals(LA_ACFR.totalExpendituresThousands, ACFR_SOURCE),
+          band: {
+            ...ACFR_BAND,
+            maxDrift: ACFR_MAX_DRIFT,
+            explanation: ACFR_JUSTIFICATION,
+            explainedYears: ACFR_EXPLAINED,
+          },
+        },
+      });
+      for (const r of checks.filter((c) => c.ratio !== null))
+        console.log(`${r.check} FY${r.fiscalYear}: ${r.ratio} ${r.status}`);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath(), {
+            id: ACFR_SOURCE,
+            name: "Los Angeles City Controller, Annual Comprehensive Financial Report",
+            dataset: `FY2025 ACFR, ${LA_ACFR.pages}, "Changes in Fund Balances - Governmental Funds, Modified Accrual Basis of Accounting, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025, in thousands: ${Object.entries(
+              LA_ACFR.totalExpendituresThousands,
+            )
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: LA_ACFR.url,
+            coversYear: 2025,
+            terms: `Public record (City of Los Angeles Controller, linked from ${LA_ACFR.pageUrl})`,
+          }),
+        ],
+        checks,
+      };
+    },
+    describe: () => ({
+      basis: `The Los Angeles City Controller's Checkbook L.A. Data on controllerdata.lacity.org (pggv-e4fn), every line of fiscal years FY${LA.firstYear}-FY${LA.lastYear}, summed on the portal.`,
+      coverage: {
+        missingYears: LA_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Payments recorded in the City's Financial Management System (the Council-controlled departments, the pension departments and the City's trust funds) and in the payment systems of the Department of Water and Power and the Harbor Department, by the City's fiscal year (July to June), from FY2018 (July 2017).",
+            "Payments from Los Angeles World Airports' own payment system from July 2017 to October 28, 2021, its last line in the dataset, and the Airports lines recorded in the City's FMS (about $1-2 million a year after that).",
+            "Power, water and fuel bought by the Department of Water and Power, its construction and bond payments, and its employee health plans.",
+            "Amounts withheld from City employees' pay and passed on (income taxes, deferred compensation, dues, insurance), the pension departments' transfers to their investment custodian, and school fees and deposits the City collects for others.",
+            "Liability payouts and settlements, refunds, and money passed to other public bodies (the Los Angeles Homeless Services Authority, Metro, the County) and to nonprofits.",
+          ],
+          excludes: [
+            "Wages and salaries: the dataset holds payments to vendors and others, not payroll (only amounts withheld from pay and passed on).",
+            "Payments from Los Angeles World Airports' own payment system after October 28, 2021: the dataset holds none after that date.",
+            "Pension and retiree health benefits paid by the City's pension systems to retirees.",
+            "Fiscal years before FY2018 (the dataset starts in July 2017) and FY2027, still in progress.",
+            "Names the City withholds for privacy ('PRIVACY-' with the department), and names of people paid refunds, reimbursements, assistance and settlements: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ca-los-angeles/run.ts.`,
+        },
+      },
+      notes: LA_NOTES,
+    }),
+  });

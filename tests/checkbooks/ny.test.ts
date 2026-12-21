@@ -1,8 +1,7 @@
 // New York's checkbook: coverage, the Comptroller's own totals, category rules on reviewed cases,
 // payee kinds and agency names, and totals recomputed from the cached exports where they exist.
 import { spawn } from "node:child_process";
-import { createHash } from "node:crypto";
-import { createReadStream, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { describe, expect, it } from "vitest";
@@ -11,9 +10,10 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { NY_CATEGORY_RULES } from "../../pipeline/checkbooks/ny/categories.ts";
 import { nyAgencyName, nyPayeeKind, PAYEE_KINDS } from "../../pipeline/checkbooks/ny/config.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ny = validateCheckbookFile(
@@ -48,7 +48,12 @@ describe("New York", () => {
     expect(checks.map((c) => c.fiscalYear)).toEqual(YEARS);
     // Hand-read from the statements: FY2013 $133,314M, FY2024 $255,798M, FY2026 $285,558M.
     expect(firstOf(checks).theirs).toBe(133_314_000_000);
-    expect(checks.find((c) => c.fiscalYear === 2024)!.theirs).toBe(255_798_000_000);
+    expect(
+      must(
+        checks.find((c) => c.fiscalYear === 2024),
+        "checks.find(…)",
+      ).theirs,
+    ).toBe(255_798_000_000);
     expect(lastOf(checks).theirs).toBe(285_558_000_000);
     for (const c of checks) expect(c.status).toBe("explained");
   });
@@ -71,9 +76,9 @@ describe("New York", () => {
       );
       for (const y of ny.years) {
         const rel = `data/raw/checkbooks/36/fy${y.fiscalYear}.txt.zip`;
-        const hash = createHash("sha256");
-        for await (const chunk of createReadStream(join(ROOT, rel))) hash.update(chunk as Buffer);
-        expect(hash.digest("hex")).toBe(manifest.entries.find((e) => e.path === rel)?.sha256);
+        expect((await hashFile(join(ROOT, rel))).sha256).toBe(
+          manifest.entries.find((e) => e.path === rel)?.sha256,
+        );
         // Our own summing: the sixth quoted field of every line after the header, in cents.
         const child = spawn("unzip", ["-p", join(ROOT, rel)]);
         let cents = 0n;
@@ -86,8 +91,10 @@ describe("New York", () => {
           }
           const amount = itemAt(line.split('"\t"'), 5);
           const [whole, frac = ""] = amount.split(".");
-          const sign = whole!.startsWith("-") ? -1n : 1n;
-          cents += sign * (BigInt(whole!.replace("-", "")) * 100n + BigInt(frac.padEnd(2, "0")));
+          const sign = must(whole, "whole").startsWith("-") ? -1n : 1n;
+          cents +=
+            sign *
+            (BigInt(must(whole, "whole").replace("-", "")) * 100n + BigInt(frac.padEnd(2, "0")));
           rows += 1;
         }
         expect(rows).toBe(y.paymentCount);

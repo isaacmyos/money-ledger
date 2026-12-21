@@ -2,7 +2,6 @@
 // from the cached PDF, the reviewed names, and totals recomputed from the cached raw files with
 // this file's own small CSV reader (not the pipeline's).
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -22,9 +21,10 @@ import { nmFiscalYearOfDate } from "../../pipeline/checkbooks/nm/fetch.ts";
 import { nmAgencyName } from "../../pipeline/checkbooks/nm/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, must, recordEntry } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nm = validateCheckbookFile(
@@ -98,7 +98,10 @@ describe("New Mexico", () => {
           if (NM_AGENCY_NAMES[o]) expect(a.name).toBe(NM_AGENCY_NAMES[o]);
       }
     // Workforce Solutions' two spellings (one with a doubled space) combine into one row.
-    const fy2024 = nm.years.find((y) => y.fiscalYear === 2024)!;
+    const fy2024 = must(
+      nm.years.find((y) => y.fiscalYear === 2024),
+      "nm.years.find(…)",
+    );
     expect(
       fy2024.byAgency.filter((a) => a.name === "Department of Workforce Solutions"),
     ).toHaveLength(1);
@@ -122,10 +125,10 @@ describe("New Mexico", () => {
   it("names each bulk file by the first 12 hex digits of its sha256, as the portal does", () => {
     for (const fy of YEARS)
       for (const part of ["all", ...NM_BRANCHES] as const) {
-        const file = NM_PURCHASE_FILES[fy]![part];
+        const file = recordEntry(NM_PURCHASE_FILES, fy)[part];
         const entry = manifest.entries.find((e) => e.url === nmFileUrl(file));
         expect(entry, file).toBeDefined();
-        expect(file).toContain(`_${entry!.sha256.slice(0, 12)}.csv`);
+        expect(file).toContain(`_${must(entry, "entry").sha256.slice(0, 12)}.csv`);
       }
   });
 
@@ -146,7 +149,9 @@ describe("New Mexico", () => {
         text,
       );
       expect(row).not.toBeNull();
-      const values = row!.slice(1).map((v) => Number(v.replace(/,/g, "")));
+      const values = must(row, "row")
+        .slice(1)
+        .map((v) => Number(v.replace(/,/g, "")));
       expect(values).toEqual([2025, 2024, 2023, 2022, 2021].map((y) => NM_ACFR_EXPENDITURES[y]));
     },
   );
@@ -159,7 +164,7 @@ describe("New Mexico", () => {
     let rest = "";
     for await (const chunk of createReadStream(path, { encoding: "utf8" })) {
       const lines = (rest + (chunk as string)).split("\n");
-      rest = lines.pop()!;
+      rest = must(lines.pop(), "lines.pop(…)");
       for (const line of lines) {
         pending = pending === "" ? line : `${pending}\n${line}`;
         quotes += line.split('"').length - 1;
@@ -188,15 +193,19 @@ describe("New Mexico", () => {
   it.runIf(hasRaw(raw)).each(YEARS)(
     "FY%i: matches totals recomputed from the cached raw files, whose hashes match the manifest",
     async (fy) => {
-      const y = nm.years.find((x) => x.fiscalYear === fy)!;
+      const y = must(
+        nm.years.find((x) => x.fiscalYear === fy),
+        "nm.years.find(…)",
+      );
       const totals: Record<string, number> = {};
       const byAgency = new Map<string, number>();
       for (const part of ["all", ...NM_BRANCHES] as const) {
-        const rel = `data/raw/checkbooks/35/fy${fy}/${NM_PURCHASE_FILES[fy]![part]}`;
-        const entry = manifest.entries.find((e) => e.path === rel)!;
-        const hash = createHash("sha256");
-        for await (const chunk of createReadStream(join(ROOT, rel))) hash.update(chunk as Buffer);
-        expect(hash.digest("hex"), rel).toBe(entry.sha256);
+        const rel = `data/raw/checkbooks/35/fy${fy}/${recordEntry(NM_PURCHASE_FILES, fy)[part]}`;
+        const entry = must(
+          manifest.entries.find((e) => e.path === rel),
+          "manifest.entries.find(…)",
+        );
+        expect((await hashFile(join(ROOT, rel))).sha256, rel).toBe(entry.sha256);
         let header: string[] | null = null;
         let sum = 0;
         for await (const f of records(join(ROOT, rel))) {
@@ -225,8 +234,12 @@ describe("New Mexico", () => {
         }
         totals[part] = sum;
       }
-      expect(Math.round(totals.all! / 100)).toBe(y.total);
-      expect(totals.executive! + totals.judicial! + totals.legislative!).toBe(totals.all);
+      expect(Math.round(must(totals.all, "totals.all") / 100)).toBe(y.total);
+      expect(
+        must(totals.executive, "totals.executive") +
+          must(totals.judicial, "totals.judicial") +
+          must(totals.legislative, "totals.legislative"),
+      ).toBe(totals.all);
       // Every agency row, recomputed (rounded to the dollar, within a dollar of apportioning).
       for (const a of y.byAgency) {
         const ours = a.originalNames.reduce((s, n) => s + (byAgency.get(n) ?? 0), 0);

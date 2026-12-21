@@ -3,8 +3,7 @@
 // workbooks with this file's own small reader (unzip and a regular expression on the Amount
 // column, not the pipeline's .xlsx reader).
 import { spawn, execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { createReadStream, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -26,6 +25,8 @@ import { amountCents } from "../../pipeline/checkbooks/wa/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
+import { must, recordEntry } from "../../shared/must.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const wa = validateCheckbookFile(
@@ -91,7 +92,7 @@ describe("Washington", () => {
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y >= 2017));
     for (const r of acfr) {
       expect(r.status).toBe("explained");
-      expect(r.theirs).toBe(WA_ACFR_EXPENDITURES[r.fiscalYear]! * 1_000_000);
+      expect(r.theirs).toBe(recordEntry(WA_ACFR_EXPENDITURES, r.fiscalYear) * 1_000_000);
     }
     for (const r of wa.reconciliation.filter((c) => c.ratio === null))
       expect(r.status, `${r.check} FY${r.fiscalYear}`).toBe("pass");
@@ -109,7 +110,10 @@ describe("Washington", () => {
       if (!("rows" in y.payees)) throw new Error("payees missing");
       expect(y.payees.individuals.amount).toBeGreaterThan(500_000_000);
       expect(y.payees.notItemized.amount).toBe(0);
-      const log = wa.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const log = must(
+        wa.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "wa.redactionLog.years.find(…)",
+      );
       const reasons = log.byReason.map((r) => r.reason);
       expect(reasons).toContain("state_flag_individual");
       expect(reasons).toContain("person_like_name");
@@ -257,9 +261,7 @@ describe("Washington raw files", () => {
     async (firstFy) => {
       const rel = workbookPath(firstFy);
       const file = join(ROOT, rel);
-      const hash = createHash("sha256");
-      for await (const chunk of createReadStream(file)) hash.update(chunk as Buffer);
-      expect(hash.digest("hex"), rel).toBe(hashes.get(rel));
+      expect((await hashFile(file)).sha256, rel).toBe(hashes.get(rel));
 
       // The first sheet tab (r:id rId1) is the biennium's first fiscal year, in sheet1.xml.
       const workbook = execFileSync("unzip", ["-p", file, "xl/workbook.xml"], { encoding: "utf8" });

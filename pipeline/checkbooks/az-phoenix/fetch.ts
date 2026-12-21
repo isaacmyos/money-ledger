@@ -15,7 +15,7 @@ import {
 } from "../../lib/fetch/index.ts";
 import { PHX, PHX_RESOURCES, resourceUrl, type PhxDataset } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
-import { capture, lastOf } from "../../../shared/must.ts";
+import { capture, lastOf, must } from "../../../shared/must.ts";
 
 export interface PhxFile {
   dataset: PhxDataset;
@@ -139,11 +139,11 @@ export async function* phxLines(path: string, read: PhxFileRead): AsyncGenerator
       throw new Error(`${path}: a row of ${row.length} fields`);
     const [d, dept, vendor, item, amount] = cols.map((i) => row[i] ?? "");
     const line: PhxLine = {
-      date: paymentDate(d!),
-      dept: dept!.replace(/\s+/g, " ").trim(),
-      vendor: vendor!,
-      item: item!.replace(/\s+/g, " ").trim(),
-      cents: amountCents(amount!),
+      date: paymentDate(must(d, "d")),
+      dept: must(dept, "dept").replace(/\s+/g, " ").trim(),
+      vendor: must(vendor, "vendor"),
+      item: must(item, "item").replace(/\s+/g, " ").trim(),
+      cents: amountCents(must(amount, "amount")),
     };
     read.lines += 1;
     read.cents += line.cents;

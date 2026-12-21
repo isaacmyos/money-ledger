@@ -12,7 +12,7 @@ import { validateCheckbookFile, type CheckbookFile } from "../../schema/checkboo
 import { buildGrantRowsFile, GrantPayees } from "../../pipeline/checkbooks/lib/grant-rows.ts";
 import { nameKey } from "../../shared/names.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -66,7 +66,10 @@ describe("buildGrantRowsFile", () => {
   });
 
   it("names no one without a ledger", () => {
-    const f = buildGrantRowsFile(file, null, new Map([[2025, rows]]))!;
+    const f = must(
+      buildGrantRowsFile(file, null, new Map([[2025, rows]])),
+      "buildGrantRowsFile(file, null, new Map([[2025, rows]]))",
+    );
     expect(f.payees).toEqual([]);
     expect(firstOf(f.years).rows.every((r) => r[2] === -1)).toBe(true);
   });
@@ -132,11 +135,17 @@ describe.each(ids)("checkbook grant rows %s", (id) => {
 
   it("adds up to the checkbook's Grants to organizations amount each year", () => {
     for (const y of g.years) {
-      const book = cb.years.find((x) => x.fiscalYear === y.fiscalYear)!;
+      const book = must(
+        cb.years.find((x) => x.fiscalYear === y.fiscalYear),
+        "cb.years.find(…)",
+      );
       expect(Array.isArray(book.byCategory)).toBe(true);
-      const cat = (book.byCategory as { category: string; amount: number }[]).find(
-        (c) => c.category === "grants_to_organizations",
-      )!;
+      const cat = must(
+        (book.byCategory as { category: string; amount: number }[]).find(
+          (c) => c.category === "grants_to_organizations",
+        ),
+        "the grants category",
+      );
       expect(y.total).toBe(cat.amount);
     }
   });

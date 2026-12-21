@@ -36,7 +36,9 @@ import {
   splitAccount,
 } from "../../pipeline/checkbooks/ak-anchorage/run.ts";
 import { hasRaw } from "../support/raw.ts";
-import { entryOf, firstOf } from "../../shared/must.ts";
+import { entryOf, firstOf, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, ANC.rawDir);
@@ -108,7 +110,8 @@ describe("Anchorage", () => {
     );
     expect(sums).toHaveLength(4 * YEARS.length);
     expect(sums.every((r) => r.status === "pass")).toBe(true);
-    for (const y of anc.years) expect(y.total).toBe(Math.round(BY_HAND[y.fiscalYear]!.cents / 100));
+    for (const y of anc.years)
+      expect(y.total).toBe(Math.round(recordEntry(BY_HAND, y.fiscalYear).cents / 100));
   });
 
   it("sits in its Census band, with the gap's figures taken from Census", () => {
@@ -118,9 +121,11 @@ describe("Anchorage", () => {
     const band = anc.coverage.censusRatioBand;
     for (const r of census) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(band.min);
-      expect(r.ratio!).toBeLessThanOrEqual(band.max);
-      expect(band.justification).toContain(`${r.fiscalYear} ${r.ratio!.toFixed(2)}`);
+      expect(r.ratio).toBeGreaterThanOrEqual(band.min);
+      expect(r.ratio).toBeLessThanOrEqual(band.max);
+      expect(band.justification).toContain(
+        `${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`,
+      );
     }
     const totals = censusStateSpending(ROOT, ANC.placeId, "city_government");
     expect(entryOf(totals, 2023).amount).toBe(1_699_212_000);
@@ -132,8 +137,14 @@ describe("Anchorage", () => {
         spending: { byFunction: Record<string, { amount?: number }> };
       }[];
     };
-    const k12 = place.records.find((r) => r.scope === "city_government" && r.fiscalYear === 2023)!
-      .spending.byFunction.k12_education!.amount!;
+    const record = must(
+      place.records.find((r) => r.scope === "city_government" && r.fiscalYear === 2023),
+      "the FY2023 city government record",
+    );
+    const k12 = must(
+      record.spending.byFunction.k12_education?.amount,
+      "the FY2023 city government K-12 amount",
+    );
     expect(Math.round(k12 / 1e6)).toBe(848);
     expect(band.justification).toContain("$848 million of $1,699 million in 2023");
   });
@@ -209,8 +220,11 @@ describe("Anchorage", () => {
       expect(y.payees.notItemized.amount).toBeGreaterThan(0.6 * y.total);
       for (const r of y.payees.rows)
         for (const n of r.originalNames) expect(ancPersonInName(n), n).toBe(false);
-      expect(y.payees.individuals.payees!).toBeGreaterThan(250);
-      const log = anc.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      expect(y.payees.individuals.payees).toBeGreaterThan(250);
+      const log = must(
+        anc.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "anc.redactionLog.years.find(…)",
+      );
       expect(log.byReason.map((r) => r.reason)).toContain("person_like_name");
       expect(log.byReason.map((r) => r.reason)).toContain("state_flag_individual");
     }
@@ -435,8 +449,8 @@ describe.runIf(hasRaw(RAW))("Anchorage raw recompute", () => {
             lines += Number(r.lines ?? r.LINES);
             total += cents(r.total ?? r.TOTAL);
           }
-        expect(lines, `${fy} ${kind}`).toBe(BY_HAND[fy]!.lines);
-        expect(total, `${fy} ${kind}`).toBe(BY_HAND[fy]!.cents);
+        expect(lines, `${fy} ${kind}`).toBe(recordEntry(BY_HAND, fy).lines);
+        expect(total, `${fy} ${kind}`).toBe(recordEntry(BY_HAND, fy).cents);
       }
     }
   }, 60_000);
@@ -449,20 +463,20 @@ describe.runIf(hasRaw(RAW))("Anchorage raw recompute", () => {
       const own = pick(fy, "No");
       expect(own).toHaveLength(1);
       expect(String(firstOf(own).SourceFile)).toMatch(/ YTD\.\d{4}\.xlsx$/);
-      expect(Number(firstOf(own).lines)).toBe(BY_HAND[fy]!.lines);
-      expect(cents(firstOf(own).total)).toBe(BY_HAND[fy]!.cents);
+      expect(Number(firstOf(own).lines)).toBe(recordEntry(BY_HAND, fy).lines);
+      expect(cents(firstOf(own).total)).toBe(recordEntry(BY_HAND, fy).cents);
     }
     for (const fy of ANC_HELD_YEARS)
       expect(String(firstOf(pick(fy, "No")).SourceFile)).not.toMatch(/YTD/);
     const yes2023 = firstOf(pick(2023, "Yes"));
     expect(String(yes2023.SourceFile)).toBe("OD0606 Unaudited Expenditure Non-Payroll.2023.xlsx");
     expect([Number(yes2023.lines), cents(yes2023.total)]).toEqual([
-      BY_HAND[2023]!.lines,
-      BY_HAND[2023]!.cents,
+      recordEntry(BY_HAND, 2023).lines,
+      recordEntry(BY_HAND, 2023).cents,
     ]);
     // 2026: more rows than 2025 and rows flagged as duplicates.
     expect(Number(firstOf(pick(2026, "No")).lines)).toBeGreaterThan(
-      2 * BY_HAND[2025]!.lines * 0.95,
+      2 * recordEntry(BY_HAND, 2025).lines * 0.95,
     );
     expect(pick(2026, "Yes")).toHaveLength(1);
 
@@ -494,9 +508,10 @@ describe.runIf(hasRaw(RAW))("Anchorage raw recompute", () => {
   }, 60_000);
 
   it("holds the cached files the manifest lists, with their sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "0203000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "0203000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBeGreaterThan(25);
     for (const e of manifest.entries)
       expect((await hashFile(join(ROOT, e.path))).sha256, e.path).toBe(e.sha256);

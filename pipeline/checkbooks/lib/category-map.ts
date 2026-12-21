@@ -71,20 +71,22 @@ export function checkRules(rules: readonly CategoryRule[]): void {
   }
 }
 
+/** The largest share of a year's dollars (absolute amounts) allowed to fall to the catch-all rule. */
+export const MAX_UNMAPPED_SHARE = 0.001;
+
 /**
- * Fails a year when more than `maxShare` of its dollars (absolute amounts) fell to the catch-all
- * rule, naming the codes left unmapped so a rule can be written for them.
+ * Fails a year when more than MAX_UNMAPPED_SHARE of its dollars (absolute amounts) fell to the
+ * catch-all rule, naming the codes left unmapped so a rule can be written for them.
  */
 export function checkUnmapped(
   where: string,
   rows: readonly { rule: string; cents: number; code: string; name: string }[],
   totalCents: number,
-  maxShare: number,
   label: (row: { code: string; name: string }) => string = (r) => `${r.code} ${r.name}`,
 ): void {
   const unmapped = rows.filter((r) => r.rule === UNMAPPED_RULE);
   const cents = unmapped.reduce((s, r) => s + Math.abs(r.cents), 0);
-  if (cents <= maxShare * Math.abs(totalCents)) return;
+  if (cents <= MAX_UNMAPPED_SHARE * Math.abs(totalCents)) return;
   const share = (cents / totalCents).toFixed(4);
   const codes = [...new Set(unmapped.map(label))].join(", ");
   throw new Error(`${where}: ${share} of dollars are in unmapped codes: ${codes}`);

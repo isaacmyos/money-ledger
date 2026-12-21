@@ -29,9 +29,10 @@ import { nvAmountCents, nvCode, nvSummaryTotalCents } from "../../pipeline/check
 import { nvAgencyName } from "../../pipeline/checkbooks/nv/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, firstOf, itemAt } from "../../shared/must.ts";
+import { capture, firstOf, itemAt, must, recordEntry } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nv = validateCheckbookFile(
@@ -377,17 +378,22 @@ describe("Nevada", () => {
     expect(census.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y >= 2012 && y <= 2024));
     for (const r of census) {
       expect(r.status, `FY${r.fiscalYear}`).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(nv.coverage.censusRatioBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(nv.coverage.censusRatioBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(nv.coverage.censusRatioBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(nv.coverage.censusRatioBand.max);
     }
-    expect(census.find((r) => r.fiscalYear === 2022)!.note).toMatch(/Census series, not the/);
+    expect(
+      must(
+        census.find((r) => r.fiscalYear === 2022),
+        "census.find(…)",
+      ).note,
+    ).toMatch(/Census series, not the/);
     const acfr = of("state_ledger_ratio");
     expect(acfr.map((r) => r.fiscalYear)).toEqual(YEARS.filter((y) => y >= 2015 && y <= 2024));
     for (const r of acfr) {
       expect(r.status, `FY${r.fiscalYear}`).toBe("explained");
-      expect(r.theirs).toBe(NV_ACFR_EXPENDITURES[r.fiscalYear]! * 1000);
-      expect(r.ratio!).toBeGreaterThan(1.1);
-      expect(r.ratio!).toBeLessThan(1.35);
+      expect(r.theirs).toBe(recordEntry(NV_ACFR_EXPENDITURES, r.fiscalYear) * 1000);
+      expect(r.ratio).toBeGreaterThan(1.1);
+      expect(r.ratio).toBeLessThan(1.35);
     }
     expect(nv.reconciliation.some((r) => r.status === "fail")).toBe(false);
   });
@@ -406,7 +412,10 @@ describe("Nevada", () => {
     );
     const names = new Set(nv.years.flatMap((y) => y.byAgency.map((a) => a.name)));
     expect(names.has("Uccsn")).toBe(false);
-    const fy2024 = nv.years.find((y) => y.fiscalYear === 2024)!;
+    const fy2024 = must(
+      nv.years.find((y) => y.fiscalYear === 2024),
+      "nv.years.find(…)",
+    );
     expect(firstOf(fy2024.byAgency).name).toBe("Department of Health and Human Services");
   });
 
@@ -481,7 +490,7 @@ describe("Nevada", () => {
       expect(text).toMatch(/2015\s+2016\s+2017\s+2018\s+2019\s+2020\s+2021\s+2022\s+2023\s+2024/);
       const row = /^Total expenditures\s+\$?(.*)$/m.exec(text);
       expect(row).not.toBeNull();
-      const values = capture(row!, 1)
+      const values = capture(must(row, "row"), 1)
         .split(/\s+\$?\s*/)
         .filter((v) => v !== "" && v !== "$")
         .map((v) => Number(v.replace(/,/g, "")));
@@ -495,7 +504,7 @@ describe("Nevada", () => {
     let cur = "";
     let quoted = false;
     for (let i = 0; i < line.length; i++) {
-      const ch = line[i]!;
+      const ch = must(line[i], "character i of line");
       if (quoted) {
         if (ch === '"' && line[i + 1] === '"') {
           cur += '"';
@@ -518,13 +527,20 @@ describe("Nevada", () => {
     async (fy, { skip }) => {
       const rel = nvCsvPath(fy);
       if (!hasRaw(join(ROOT, rel))) skip();
-      const y = nv.years.find((x) => x.fiscalYear === fy)!;
-      const entry = manifest.entries.find((e) => e.path === rel)!;
+      const y = must(
+        nv.years.find((x) => x.fiscalYear === fy),
+        "nv.years.find(…)",
+      );
+      const entry = must(
+        manifest.entries.find((e) => e.path === rel),
+        "manifest.entries.find(…)",
+      );
       expect(entry.url).toBe(nvCsvUrl(fy));
-      const hash = createHash("sha256");
-      for await (const chunk of createReadStream(join(ROOT, rel))) hash.update(chunk as Buffer);
-      expect(hash.digest("hex"), rel).toBe(entry.sha256);
-      const summary = manifest.entries.find((e) => e.path === nvSummaryPath(fy))!;
+      expect((await hashFile(join(ROOT, rel))).sha256, rel).toBe(entry.sha256);
+      const summary = must(
+        manifest.entries.find((e) => e.path === nvSummaryPath(fy)),
+        "manifest.entries.find(…)",
+      );
       const summaryHtml = readFileSync(join(ROOT, summary.path));
       expect(createHash("sha256").update(summaryHtml).digest("hex")).toBe(summary.sha256);
 
@@ -553,7 +569,7 @@ describe("Nevada", () => {
       };
       for await (const chunk of createReadStream(join(ROOT, rel), { encoding: "utf8" })) {
         const lines = (rest + (chunk as string)).split("\n");
-        rest = lines.pop()!;
+        rest = must(lines.pop(), "lines.pop(…)");
         lines.forEach(take);
       }
       take(rest);

@@ -3,8 +3,7 @@
 // Download workbooks with this file's own small reader (unzip and regular expressions, not the
 // pipeline's xlsx.ts).
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { createReadStream, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -23,8 +22,9 @@ import {
 import { amountCents } from "../../pipeline/checkbooks/nd/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { capture, itemAt } from "../../shared/must.ts";
+import { capture, itemAt, must } from "../../shared/must.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
+import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nd = validateCheckbookFile(
@@ -86,7 +86,10 @@ describe("North Dakota", () => {
       const names = y.payees.rows.flatMap((r) => r.originalNames);
       for (const label of ["Grants To Individuals", "Individual Tax Refund", "Scholarships"])
         expect(names).not.toContain(label);
-      const log = nd.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const log = must(
+        nd.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "nd.redactionLog.years.find(…)",
+      );
       const reasons = log.byReason.map((r) => r.reason);
       expect(reasons).toContain("state_redacted");
       expect(reasons).toContain("state_flag_individual");
@@ -114,18 +117,26 @@ describe("North Dakota", () => {
     "reads the ACFR's ten years of governmental funds expenditures from the cached PDF",
     () => {
       const [first, last] = ND_ACFR.pdfPages.split("-");
-      const text = execFileSync("pdftotext", ["-f", first!, "-l", last!, "-layout", pdf, "-"], {
-        encoding: "utf8",
-      });
+      const text = execFileSync(
+        "pdftotext",
+        ["-f", must(first, "first"), "-l", must(last, "last"), "-layout", pdf, "-"],
+        {
+          encoding: "utf8",
+        },
+      );
       const numbers = (line: string) =>
         [...line.matchAll(/\d{1,3}(?:,\d{3})+/g)].map((m) => Number(m[0].replace(/,/g, "")));
       const [page1, page2] = text.split("\f");
       // FY2016-FY2019: the "Total Expenditures" line of the first page. FY2020-FY2025: the facing
       // page has no row labels, so the same row is the one at the same position among the rows
       // with a figure for every year.
-      const rows1 = page1!.split("\n").filter((l) => numbers(l).length === 4);
+      const rows1 = must(page1, "page1")
+        .split("\n")
+        .filter((l) => numbers(l).length === 4);
       const at = rows1.findIndex((l) => l.includes("Total Expenditures"));
-      const rows2 = page2!.split("\n").filter((l) => numbers(l).length === 6);
+      const rows2 = must(page2, "page2")
+        .split("\n")
+        .filter((l) => numbers(l).length === 6);
       expect([...numbers(itemAt(rows1, at)), ...numbers(itemAt(rows2, at))]).toEqual(
         [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025].map(
           (fy) => ND_ACFR_EXPENDITURES[fy],
@@ -146,9 +157,7 @@ describe("North Dakota", () => {
     async (fy) => {
       const rel = workbookPath(fy);
       const file = join(ROOT, rel);
-      const hash = createHash("sha256");
-      for await (const chunk of createReadStream(file)) hash.update(chunk as Buffer);
-      expect(hash.digest("hex"), rel).toBe(hashes.get(rel));
+      expect((await hashFile(file)).sha256, rel).toBe(hashes.get(rel));
 
       const unzip = (part: string) =>
         execFileSync("unzip", ["-p", file, part], { encoding: "utf8", maxBuffer: 2 ** 30 });
@@ -188,7 +197,10 @@ describe("North Dakota", () => {
           cents += Math.round(Number(amount) * 100);
         }
       }
-      const year = nd.years.find((y) => y.fiscalYear === fy)!;
+      const year = must(
+        nd.years.find((y) => y.fiscalYear === fy),
+        "nd.years.find(…)",
+      );
       expect(Math.round(cents / 100), `FY${fy}`).toBe(year.total);
     },
     60_000,

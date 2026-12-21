@@ -4,21 +4,13 @@
 // year's total against the dataset's own quarterly total and Census (the ACFR check is unavailable:
 // the ACFR is on finance.vermont.gov, whose robots.txt opts Claude's agents out); and writes
 // data/checkbooks/50.json.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { sourceTotalCheck, internalChecks, ratioChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { ratioRange, yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { VT_CATEGORY_RULES, vtPayeeStateType, vtPayeeType } from "./categories.ts";
 import {
@@ -30,10 +22,10 @@ import {
   vtQuarters,
 } from "./config.ts";
 import { fetchVtYear, vtYearDir, type VtYearData } from "./fetch.ts";
-import { must } from "../../../shared/must.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { entryOf } from "../../../shared/must.ts";
+import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { stateRatioChecks } from "../lib/city-ratios.ts";
 
 const sourceId = (fy: number) => `vt-vendor-payments-fy${fy}`;
 
@@ -127,7 +119,7 @@ function buildYear(d: VtYearData): {
       };
     }),
   ];
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const payees = buildPayees(
     d.payees.map((p) => ({
@@ -179,106 +171,81 @@ function buildYear(d: VtYearData): {
   return { year, redaction, sourceCents };
 }
 
-async function main(): Promise<void> {
-  checkRules(VT_CATEGORY_RULES);
-  const options = runOptions(VT);
-  const data: VtYearData[] = [];
-  for (let fy = VT.firstYear; fy <= VT.lastYear; fy++) data.push(await fetchVtYear(options, fy));
-  for (const d of data)
-    for (const r of d.ledger) {
-      const known = unitOfName.get(r.unitName);
-      if (known !== undefined && known !== r.unit)
-        throw new Error(`Department name ${r.unitName} is used by units ${known} and ${r.unit}`);
-      unitOfName.set(r.unitName, r.unit);
-    }
-
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (const d of data) {
-    const fy = d.fiscalYear;
-    const { year, redaction, sourceCents } = buildYear(d);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    reconciliation.push(sourceTotalCheck(year, centsToDollars(sourceCents), sourceId(fy)));
-    sources.push(
-      sourceFromManifest(options.manifest, `${vtYearDir(fy)}/`, {
-        id: sourceId(fy),
-        name: "Vermont Department of Finance and Management, Vermont Vendor Payments",
-        dataset: `Vermont Vendor Payments (data.vermont.gov ${VT.dataset}), the four quarters of state fiscal year ${fy}, summed by the SoQL queries in each figure's receipt`,
-        url: VT.datasetUrl,
-        coversYear: fy,
-        terms: VT.terms,
-      }),
-    );
-    console.log(`FY${fy}: $${year.total.toLocaleString("en-US")}`);
-  }
-
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, VT.fips), CENSUS_BAND),
-  );
-
-  const censusChecks = reconciliation.filter((r) => r.check === "census_ratio");
-  const ratios = censusChecks.map((r) => must(r.ratio, "r.ratio"));
-  const observed = `${Math.min(...ratios).toFixed(2)}-${Math.max(...ratios).toFixed(2)}`;
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: VT.fips,
-    state: VT.postal,
-    name: VT.name,
-    fiscalYearStartMonth: VT.fiscalYearStartMonth,
-    basis: `Payments in the Vermont Vendor Payments dataset (data.vermont.gov ${VT.dataset}), payments made through VISION, the state's accounting system, summed by state fiscal year from the quarter of payment.`,
-    coverage: {
-      firstYear: VT.firstYear,
-      lastYear: VT.lastYear,
-      latestCompleteYear: VT.lastYear,
-      missingYears: [],
-      scope: {
-        includes: [
-          "Payments to vendors made through VISION, the state's accounting system, from July 2009 (FY2010) to June 2026 (FY2026), by quarter; refunds and corrections are included as recorded, with negative amounts.",
-          "Medicaid, paid as large payments to the fiscal agent (Gainwell Technologies; earlier EDS, HP Enterprise Services and DXC), not by provider.",
-          "Grants to school districts, towns, colleges, nonprofits and community agencies, and the state's contributions to the teachers' retirement system.",
-          "Payroll deductions and employer payroll taxes passed on (retirement contributions, taxes withheld, deferred compensation, union dues), and claims of the state employee health plan.",
-          "Child support, Reach Up and SNAP cash-out payments made through the departments' own disbursing accounts, as one payment each, not by family.",
-          "Debt service, loans, and charges between state departments.",
-        ],
-        excludes: [
-          "Direct payments to state employees for salaries and benefits, and (before May 2013) employees' reimbursed expenses.",
-          "Payments deemed confidential by state or federal law, or because of who receives them, such as direct program benefit payments (about 1% of non-employee payments, by the state's estimate).",
-          "Payments made through financial systems other than VISION: about 19% of all expenditures, including 44% of enterprise funds and 97% of component units, by the state's estimate.",
-          "Payments of most departments in October-December 2019, which the dataset does not hold (FY2020 is incomplete).",
-          "FY2027, still in progress (one quarter published), and years before FY2010, which the dataset does not hold by department and account.",
-          "Names of people: they are counted together as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.low,
-        max: CENSUS_BAND.high,
-        justification: `${CENSUS_EXPLANATION.replace(/^Expected gap: /, "")} Observed FY2012-FY2024: ${observed}, lowest in FY2020, when the dataset lacks most departments' October-December 2019 payments. This is the band set in pipeline/checkbooks/vt/run.ts.`,
-      },
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: VT,
+    rules: VT_CATEGORY_RULES,
+    async read(ctx) {
+      const data = new Map<number, VtYearData>();
+      for (const fy of yearRange(VT.firstYear, VT.lastYear))
+        data.set(fy, await fetchVtYear(ctx, fy));
+      for (const d of data.values())
+        for (const r of d.ledger) {
+          const known = unitOfName.get(r.unitName);
+          if (known !== undefined && known !== r.unit)
+            throw new Error(
+              `Department name ${r.unitName} is used by units ${known} and ${r.unit}`,
+            );
+          unitOfName.set(r.unitName, r.unit);
+        }
+      return data;
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "The vendor payments come from VISION, the state's principal accounting system; the Department of Finance and Management says payments through other systems are about 19% of all expenditures, mostly enterprise funds and component units, and that its Annual Comprehensive Financial Report includes them.",
-      "Payments by the Office of the State Treasurer, the Department of Taxes, the Department of Labor and the Agency of Human Services may be one payment to a disbursing account that is then paid out to many people (the state's own note). Lines paid to the departments' satellite and cash-out accounts are shown as not itemized, under the state's labels.",
-      "Medicaid claims are paid through the fiscal agent, so the checkbook records them as large payments to the fiscal agent (Gainwell Technologies; earlier EDS, HP Enterprise Services and DXC, as the payee names show), not by provider.",
-      "Transfers between state accounts are charges and grants one department pays to another (space fees, digital services, the State Treasurer), which spends the money again; the receiving department's payments are in this checkbook too.",
-      "Payees whose names VISION records in its person form (LAST,FIRST,MIDDLE) are counted with payments to individuals, as are names that read as a person's.",
-      "Grant accounts that mix recipients (Other Grants, Grants, scholarships and awards) and Agency Fund Payments are split into categories by the kind of payee read from its name: school, town, college, retirement system, state account, person or organization.",
-      "The dataset also holds two rows with no quarter: one of $1,445,153,228.60 with no department, payee or account (equal to the total of the quarter ending 2024-03-31) and one of $58. Neither falls in a fiscal year, so neither is counted.",
-      "The ACFR check is unavailable: the state's Annual Comprehensive Financial Reports are published by the Department of Finance and Management on finance.vermont.gov, whose robots.txt opts Claude's agents (ClaudeBot) out of the whole site, so no state_ledger_ratio check is made.",
-      "The quarterly dataset begins in the quarter ending 2009-09-30. An older dataset (46p3-uzzp, calendar 2008-2012) lists payments by payee and date but not by department or account, so it is not used.",
-    ],
-  };
-  await writeOutputs(VT, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${VT.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-await main();
+    year(fy, data, ctx) {
+      const { year, redaction, sourceCents } = buildYear(entryOf(data, fy));
+      return {
+        year,
+        redaction,
+        checks: yearChecks(year, sourceId(fy), sourceCents),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${vtYearDir(fy)}/`, {
+            id: sourceId(fy),
+            name: "Vermont Department of Finance and Management, Vermont Vendor Payments",
+            dataset: `Vermont Vendor Payments (data.vermont.gov ${VT.dataset}), the four quarters of state fiscal year ${fy}, summed by the SoQL queries in each figure's receipt`,
+            url: VT.datasetUrl,
+            coversYear: fy,
+            terms: VT.terms,
+          }),
+        ],
+      };
+    },
+    compare: (years) => ({ checks: stateRatioChecks(VT.fips, years, { census: CENSUS_BAND }) }),
+    describe: (_years, _data, checks) => ({
+      basis: `Payments in the Vermont Vendor Payments dataset (data.vermont.gov ${VT.dataset}), payments made through VISION, the state's accounting system, summed by state fiscal year from the quarter of payment.`,
+      coverage: {
+        scope: {
+          includes: [
+            "Payments to vendors made through VISION, the state's accounting system, from July 2009 (FY2010) to June 2026 (FY2026), by quarter; refunds and corrections are included as recorded, with negative amounts.",
+            "Medicaid, paid as large payments to the fiscal agent (Gainwell Technologies; earlier EDS, HP Enterprise Services and DXC), not by provider.",
+            "Grants to school districts, towns, colleges, nonprofits and community agencies, and the state's contributions to the teachers' retirement system.",
+            "Payroll deductions and employer payroll taxes passed on (retirement contributions, taxes withheld, deferred compensation, union dues), and claims of the state employee health plan.",
+            "Child support, Reach Up and SNAP cash-out payments made through the departments' own disbursing accounts, as one payment each, not by family.",
+            "Debt service, loans, and charges between state departments.",
+          ],
+          excludes: [
+            "Direct payments to state employees for salaries and benefits, and (before May 2013) employees' reimbursed expenses.",
+            "Payments deemed confidential by state or federal law, or because of who receives them, such as direct program benefit payments (about 1% of non-employee payments, by the state's estimate).",
+            "Payments made through financial systems other than VISION: about 19% of all expenditures, including 44% of enterprise funds and 97% of component units, by the state's estimate.",
+            "Payments of most departments in October-December 2019, which the dataset does not hold (FY2020 is incomplete).",
+            "FY2027, still in progress (one quarter published), and years before FY2010, which the dataset does not hold by department and account.",
+            "Names of people: they are counted together as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.low,
+          max: CENSUS_BAND.high,
+          justification: `${CENSUS_EXPLANATION.replace(/^Expected gap: /, "")} Observed FY2012-FY2024: ${ratioRange(checks)}, lowest in FY2020, when the dataset lacks most departments' October-December 2019 payments. This is the band set in pipeline/checkbooks/vt/run.ts.`,
+        },
+      },
+      notes: [
+        "The vendor payments come from VISION, the state's principal accounting system; the Department of Finance and Management says payments through other systems are about 19% of all expenditures, mostly enterprise funds and component units, and that its Annual Comprehensive Financial Report includes them.",
+        "Payments by the Office of the State Treasurer, the Department of Taxes, the Department of Labor and the Agency of Human Services may be one payment to a disbursing account that is then paid out to many people (the state's own note). Lines paid to the departments' satellite and cash-out accounts are shown as not itemized, under the state's labels.",
+        "Medicaid claims are paid through the fiscal agent, so the checkbook records them as large payments to the fiscal agent (Gainwell Technologies; earlier EDS, HP Enterprise Services and DXC, as the payee names show), not by provider.",
+        "Transfers between state accounts are charges and grants one department pays to another (space fees, digital services, the State Treasurer), which spends the money again; the receiving department's payments are in this checkbook too.",
+        "Payees whose names VISION records in its person form (LAST,FIRST,MIDDLE) are counted with payments to individuals, as are names that read as a person's.",
+        "Grant accounts that mix recipients (Other Grants, Grants, scholarships and awards) and Agency Fund Payments are split into categories by the kind of payee read from its name: school, town, college, retirement system, state account, person or organization.",
+        "The dataset also holds two rows with no quarter: one of $1,445,153,228.60 with no department, payee or account (equal to the total of the quarter ending 2024-03-31) and one of $58. Neither falls in a fiscal year, so neither is counted.",
+        "The ACFR check is unavailable: the state's Annual Comprehensive Financial Reports are published by the Department of Finance and Management on finance.vermont.gov, whose robots.txt opts Claude's agents (ClaudeBot) out of the whole site, so no state_ledger_ratio check is made.",
+        "The quarterly dataset begins in the quarter ending 2009-09-30. An older dataset (46p3-uzzp, calendar 2008-2012) lists payments by payee and date but not by department or account, so it is not used.",
+      ],
+    }),
+  });

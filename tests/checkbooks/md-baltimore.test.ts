@@ -24,7 +24,6 @@ import {
 import {
   agencyName,
   cleanText,
-  dateInWords,
   fiscalYearOf,
   NO_AGENCY,
   paymentDate,
@@ -33,7 +32,10 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt } from "../../shared/must.ts";
+import { firstOf, itemAt, must, recordEntry } from "../../shared/must.ts";
+import { dateInWords } from "../../shared/months.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -58,9 +60,12 @@ describe("Baltimore", () => {
     expect(bal.coverage.missingYears.map((m) => m.fiscalYear)).toEqual([
       2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022,
     ]);
-    expect(bal.coverage.missingYears.find((m) => m.fiscalYear === 2020)!.reason).toContain(
-      "general-ledger expense entries",
-    );
+    expect(
+      must(
+        bal.coverage.missingYears.find((m) => m.fiscalYear === 2020),
+        "bal.coverage.missingYears.find(…)",
+      ).reason,
+    ).toContain("general-ledger expense entries");
     expect(bal.coverage.latestCompleteYear).toBe(2026);
     expect(bal.coverage.sourceTotal).toBeUndefined();
     for (const y of bal.years) {
@@ -96,7 +101,7 @@ describe("Baltimore", () => {
 
   it("matches yearly totals summed by hand from the CSV", () => {
     for (const y of bal.years) {
-      const hand = BY_HAND[y.fiscalYear]!;
+      const hand = recordEntry(BY_HAND, y.fiscalYear);
       expect(y.total, `FY${y.fiscalYear}`).toBe(Math.round(hand.cents / 100));
       expect(y.paymentCount, `FY${y.fiscalYear}`).toBe(hand.rows);
     }
@@ -109,17 +114,17 @@ describe("Baltimore", () => {
     expect(max - min).toBeLessThanOrEqual(0.5);
     for (const r of census) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(min);
-      expect(r.ratio!).toBeLessThanOrEqual(max);
+      expect(r.ratio).toBeGreaterThanOrEqual(min);
+      expect(r.ratio).toBeLessThanOrEqual(max);
     }
     const acfr = bal.reconciliation.filter((r) => r.check === "state_ledger_ratio");
     expect(acfr.map((r) => r.fiscalYear)).toEqual([2023, 2024, 2025]);
     for (const r of acfr) {
       expect(r.status).toBe("explained");
       expect(r.sourceId).toBe(BAL_ACFR.id);
-      expect(r.theirs).toBe(BAL_ACFR.totalExpendituresThousands[r.fiscalYear]! * 1000);
-      expect(r.ratio!).toBeGreaterThan(0.45);
-      expect(r.ratio!).toBeLessThan(0.6);
+      expect(r.theirs).toBe(recordEntry(BAL_ACFR.totalExpendituresThousands, r.fiscalYear) * 1000);
+      expect(r.ratio).toBeGreaterThan(0.45);
+      expect(r.ratio).toBeLessThan(0.6);
     }
   });
 
@@ -526,11 +531,15 @@ async function* records(path: string): AsyncGenerator<string[]> {
 
 describe.runIf(hasRaw(RAW))("Baltimore raw files", () => {
   it("match the manifest's sha256", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "2404000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "2404000.json"),
+      manifestSchema,
+    );
     for (const rel of [csvRelPath, acfrRelPath, ...YEARS.map(totalRelPath)]) {
-      const entry = manifest.entries.find((e) => e.path === rel)!;
+      const entry = must(
+        manifest.entries.find((e) => e.path === rel),
+        "manifest.entries.find(…)",
+      );
       expect(entry, rel).toBeDefined();
       expect((await hashFile(join(ROOT, rel))).sha256, rel).toBe(entry.sha256);
     }
@@ -546,9 +555,9 @@ describe.runIf(hasRaw(RAW))("Baltimore raw files", () => {
       }
       const date = itemAt(r, header.indexOf("Payment_Date"));
       const [m, , yr] = firstOf(date.split(" ")).split("/").map(Number);
-      const fy = yr! + (m! >= 7 ? 1 : 0);
+      const fy = must(yr, "yr") + (must(m, "m") >= 7 ? 1 : 0);
       const [whole, frac = ""] = itemAt(r, header.indexOf("Payment_Amount_split")).split(".");
-      const sign = whole!.startsWith("-") ? -1 : 1;
+      const sign = must(whole, "whole").startsWith("-") ? -1 : 1;
       const cents = sign * (Math.abs(Number(whole)) * 100 + Number(frac.padEnd(2, "0")));
       const s = sums.get(fy) ?? { rows: 0, cents: 0 };
       s.rows += 1;

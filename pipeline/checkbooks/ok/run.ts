@@ -6,22 +6,16 @@
 // files are cached as evidence for the coverage notes; FY2022-FY2026 are summed only through the
 // DataStore, to state how incomplete their files are.
 import type { Source } from "../../../schema/types.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
+import type { CheckbookFile, CheckbookYear } from "../../../schema/checkbook.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
 import { centsToDollars } from "../lib/apportion.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { checkUnmapped, mapCategory } from "../lib/category-map.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
+import { AgencyPayeeSums, buildPayees, type PayeeInput } from "../lib/privacy.ts";
+import { observedRatios, yearChecks, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import type { FetchContext } from "../../lib/fetch/index.ts";
 import { OK_CATEGORY_RULES, okPayeeType } from "./categories.ts";
@@ -49,9 +43,10 @@ import {
   parseDatastore,
   type IncompleteYear,
 } from "./fetch.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { stateRatioChecks } from "../lib/city-ratios.ts";
+import { must, entryOf } from "../../../shared/must.ts";
 
 export const OK_CENSUS_BAND: RatioBand = {
   low: 0.3,
@@ -85,7 +80,7 @@ interface YearData {
   grants: GrantPayees;
   payees: Map<string, number>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
-  pairs: Map<string, number>;
+  pairs: AgencyPayeeSums;
   months: Map<string, number>;
   store: { lines: number; cents: number };
 }
@@ -140,7 +135,7 @@ async function readYear(
     ledger: new Map(),
     grants: new GrantPayees(),
     payees: new Map(),
-    pairs: new Map(),
+    pairs: new AgencyPayeeSums(),
     months: new Map(),
     store: { lines: 0, cents: 0 },
   };
@@ -175,8 +170,7 @@ async function readYear(
       if (isGrant(key, row.account, row.accountName, row.agency, type))
         d.grants.add(key, row.agency, row.vendor, row.cents);
       d.payees.set(row.vendor, (d.payees.get(row.vendor) ?? 0) + row.cents);
-      const pair = `${row.agency}\u0000${row.vendor}`;
-      d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + row.cents);
+      d.pairs.add(row.agency, row.vendor, row.cents);
     }
     // Each file holds one quarter: its three months, in order.
     const expected = [0, 1, 2].map((i) => {
@@ -208,12 +202,7 @@ function buildYear(src: OkYearSource, d: YearData) {
       },
     })),
   );
-  const unmappedRows = categories.filter((c) => c.rule === UNMAPPED_RULE);
-  const unmapped = unmappedRows.reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * d.totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / d.totalCents).toFixed(4)} of dollars are in unmapped accounts: ${[...new Set(unmappedRows.map((c) => `${c.code} ${c.name}`))].join("; ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, d.totalCents);
 
   const payeeInputs: PayeeInput[] = [...d.payees].map(([name, cents]) => ({ name, cents }));
   const payees = buildPayees(
@@ -222,10 +211,7 @@ function buildYear(src: OkYearSource, d: YearData) {
     OK_PRIVACY,
     OK.topPayees,
     (s) => s,
-    [...d.pairs].map(([k, cents]) => {
-      const [agency = "", name = ""] = k.split("\u0000");
-      return { name, cents, agency };
-    }),
+    d.pairs.rows(),
   );
   printHeldForReview(fy, payees.heldForReview);
 
@@ -287,86 +273,26 @@ const NOTES = [
   "Payee names are shown as the files record them.",
 ];
 
-async function main(): Promise<void> {
-  checkRules(OK_CATEGORY_RULES);
-  const options = runOptions(OK);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  const types = new Map<string, string>();
+/** The years summed: from the first year shown. */
+const SUMMED = OK_YEARS.filter((y) => y.fiscalYear >= OK.firstYear);
 
-  // Evidence years: cached so the tests can show what they hold, but not summed.
-  for (const src of OK_YEARS.filter((y) => y.fiscalYear < OK.firstYear))
-    await cacheOkYear(options, src);
-
-  const summed = OK_YEARS.filter((y) => y.fiscalYear >= OK.firstYear);
-  const lines: number[] = [];
-  for (const src of summed) {
-    const data = await readYear(options, src, types);
-    lines.push(data.lines);
-    const { year, redaction } = buildYear(src, data);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(src.fiscalYear)));
-    reconciliation.push(
-      sourceTotalCheck(year, centsToDollars(data.store.cents), sourceId(src.fiscalYear)),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${OK.rawDir}/fy${src.fiscalYear}/`, {
-        id: sourceId(src.fiscalYear),
-        name: "Oklahoma Office of Management and Enterprise Services, State of Oklahoma Vendor Payments",
-        dataset: `data.ok.gov dataset ${src.dataset} (four quarterly CSV files: ${src.resources.map((r) => r.file).join(", ")}) and the portal's DataStore count and sum of each file (CKAN datastore_search_sql)`,
-        url: datasetUrl(src),
-        coversYear: src.fiscalYear,
-        terms: "Creative Commons Attribution, as licensed on data.ok.gov",
-      }),
-    );
-    console.log(
-      `FY${src.fiscalYear}: $${year.total.toLocaleString("en-US")} (${data.lines} lines)`,
-    );
-  }
-
-  await cacheLedger(options);
-  const ledger = new Map<number, { amount: number; sourceId: string }>();
-  for (const f of OK_LEDGER.files) {
-    if (f.fiscalYear < OK.firstYear) continue;
-    const t = await ledgerTotals(REPO_ROOT, f.fiscalYear, f.file);
-    ledger.set(f.fiscalYear, {
-      amount: centsToDollars(t.cents),
-      sourceId: ledgerSourceId(f.fiscalYear),
-    });
-    sources.push(
-      sourceFromManifest(options.manifest, ledgerPath(f.fiscalYear, f.file), {
-        id: ledgerSourceId(f.fiscalYear),
-        name: "Oklahoma Office of Management and Enterprise Services, Expenditure Summary",
-        dataset: `data.ok.gov dataset ${OK_LEDGER.dataset}, file ${f.file}: every line's amount (each agency's expenditures by general ledger account, fund and accounting period for fiscal year ${f.fiscalYear}), summed`,
-        url: resourceUrl(OK_LEDGER, f),
-        coversYear: f.fiscalYear,
-        terms: "Published by OMES on data.ok.gov, the State of Oklahoma's open data portal",
-      }),
-    );
-  }
-
-  const incomplete: IncompleteYear[] = [];
-  for (const y of OK_INCOMPLETE)
-    incomplete.push(await incompleteYear(options, y.fiscalYear, y.dataset));
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, OK.fips), OK_CENSUS_BAND),
-    ...ratioChecks("state_ledger_ratio", years, ledger, OK_LEDGER_BAND),
-  );
-
-  const census = reconciliation.filter((r) => r.check === "census_ratio");
-  const ratios = census.map((r) => r.ratio ?? 0);
-  const observed = `Observed FY${census[0]?.fiscalYear}-FY${census.at(-1)?.fiscalYear}: ${Math.min(...ratios).toFixed(2)}-${Math.max(...ratios).toFixed(2)}.`;
+/** The years published but not shown, and why: each incomplete year against the summed ones. */
+function okMissingYears(
+  years: readonly CheckbookYear[],
+  lines: readonly number[],
+  incomplete: readonly IncompleteYear[],
+): CheckbookFile["coverage"]["missingYears"] {
   const billions = (cents: number) => `$${(cents / 100 / 1e9).toFixed(2)} billion`;
   const thousands = (n: number) => (Math.round(n / 1000) * 1000).toLocaleString("en-US");
   const summary = `${thousands(Math.min(...lines))} to ${thousands(Math.max(...lines))} lines and $${Math.floor(Math.min(...years.map((y) => y.total)) / 1e9)}-${Math.ceil(Math.max(...years.map((y) => y.total)) / 1e9)} billion a year in FY${OK.firstYear}-FY${OK.lastYear}`;
-  const fy2015 = OK_YEARS.find((y) => y.fiscalYear === 2015)!;
+  const fy2015 = must(
+    OK_YEARS.find((y) => y.fiscalYear === 2015),
+    "FY2015 in OK_YEARS",
+  );
   const fy2015Cents = fy2015.resources
     .map((r) => parseDatastore(readFileSync(join(REPO_ROOT, datastorePath(fy2015, r)), "utf8")))
     .reduce((s, d) => s + d.cents, 0);
-  const missingYears = [
+  return [
     {
       fiscalYear: 2015,
       reason: `Published in full (four quarterly files, ${billions(fy2015Cents)} by the portal's DataStore), but left out because FY2016 is incomplete and a checkbook file covers consecutive years.`,
@@ -377,7 +303,10 @@ async function main(): Promise<void> {
         "The file published as the fourth quarter holds lines dated January to March 2016, like the third-quarter file, and none from April to June 2016, so the last quarter of the year is not published.",
     },
     ...OK_INCOMPLETE.map((y) => {
-      const e = incomplete.find((i) => i.fiscalYear === y.fiscalYear)!;
+      const e = must(
+        incomplete.find((i) => i.fiscalYear === y.fiscalYear),
+        `FY${y.fiscalYear}'s files`,
+      );
       const unread =
         e.unread.length > 0 ? ` (${e.unread.join(", ")} could not be summed by the DataStore)` : "";
       return {
@@ -386,50 +315,105 @@ async function main(): Promise<void> {
       };
     }),
   ];
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: OK.fips,
-    state: OK.postal,
-    name: OK.name,
-    fiscalYearStartMonth: OK.fiscalYearStartMonth,
-    basis: `Every line of OMES's State of Oklahoma Vendor Payments files on data.ok.gov (four quarterly CSV files per fiscal year, FY${OK.firstYear} to FY${OK.lastYear}), summed by fiscal year and checked against the portal's DataStore sums of the same files.`,
-    coverage: {
-      firstYear: OK.firstYear,
-      lastYear: OK.lastYear,
-      latestCompleteYear: OK.lastYear,
-      missingYears,
-      scope: {
-        includes: [
-          `Payments processed through the Office of Management and Enterprise Services by state agencies and institutions of higher education, FY${OK.firstYear} to FY${OK.lastYear}: purchases of goods and services, reimbursements and payments to other governments (dataset description), net of cancellations.`,
-          "Payments to school districts and charter schools from FY2021, construction contracts, debt service, scholarships, grants, payroll deductions paid on to insurers and retirement systems, purchases of investments, and transfers between state funds.",
-          "Payments related to confidential matters, with the payee recorded as 'PROTECTED INFORMATION' (counted with payments to individuals).",
-        ],
-        excludes: [
-          "State payroll, published separately.",
-          "Medicaid claims the Health Care Authority pays through its own claims system.",
-          "Payments agencies make outside OMES from authorized funds, which report only totals to OMES (dataset description).",
-          "State aid to school districts before FY2021, which the files for those years hold almost none of.",
-          "FY2015 and FY2016 (April to June 2016 not published), and FY2022 to FY2026, whose published files hold only part of each year's payments; FY2027, still in progress.",
-          "Names of people and of payees the state withholds: they are counted together as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: OK_CENSUS_BAND.low,
-        max: OK_CENSUS_BAND.high,
-        justification: `${OK_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} ${observed} This is the band set in pipeline/checkbooks/ok/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: NOTES,
-  };
-  await writeOutputs(OK, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${OK.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
 }
 
-await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: OK,
+    rules: OK_CATEGORY_RULES,
+    years: SUMMED.map((y) => y.fiscalYear),
+    async read(ctx) {
+      // Evidence years: cached so the tests can show what they hold, but not summed.
+      for (const src of OK_YEARS.filter((y) => y.fiscalYear < OK.firstYear))
+        await cacheOkYear(ctx, src);
+      const types = new Map<string, string>();
+      const years = new Map<number, { src: OkYearSource; data: YearData }>();
+      for (const src of SUMMED)
+        years.set(src.fiscalYear, { src, data: await readYear(ctx, src, types) });
+      const incomplete: IncompleteYear[] = [];
+      for (const y of OK_INCOMPLETE)
+        incomplete.push(await incompleteYear(ctx, y.fiscalYear, y.dataset));
+      return { years, incomplete };
+    },
+    year(fy, read, ctx) {
+      const { src, data } = entryOf(read.years, fy);
+      const { year, redaction } = buildYear(src, data);
+      return {
+        year,
+        redaction,
+        checks: yearChecks(year, sourceId(fy), data.store.cents),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${OK.rawDir}/fy${fy}/`, {
+            id: sourceId(fy),
+            name: "Oklahoma Office of Management and Enterprise Services, State of Oklahoma Vendor Payments",
+            dataset: `data.ok.gov dataset ${src.dataset} (four quarterly CSV files: ${src.resources.map((r) => r.file).join(", ")}) and the portal's DataStore count and sum of each file (CKAN datastore_search_sql)`,
+            url: datasetUrl(src),
+            coversYear: fy,
+            terms: "Creative Commons Attribution, as licensed on data.ok.gov",
+          }),
+        ],
+        log: `(${data.lines} lines)`,
+      };
+    },
+    async compare(years, _read, ctx) {
+      await cacheLedger(ctx);
+      const ledger = new Map<number, { amount: number; sourceId: string }>();
+      const sources: Source[] = [];
+      for (const f of OK_LEDGER.files) {
+        if (f.fiscalYear < OK.firstYear) continue;
+        const t = await ledgerTotals(REPO_ROOT, f.fiscalYear, f.file);
+        ledger.set(f.fiscalYear, {
+          amount: centsToDollars(t.cents),
+          sourceId: ledgerSourceId(f.fiscalYear),
+        });
+        sources.push(
+          sourceFromManifest(ctx.manifest, ledgerPath(f.fiscalYear, f.file), {
+            id: ledgerSourceId(f.fiscalYear),
+            name: "Oklahoma Office of Management and Enterprise Services, Expenditure Summary",
+            dataset: `data.ok.gov dataset ${OK_LEDGER.dataset}, file ${f.file}: every line's amount (each agency's expenditures by general ledger account, fund and accounting period for fiscal year ${f.fiscalYear}), summed`,
+            url: resourceUrl(OK_LEDGER, f),
+            coversYear: f.fiscalYear,
+            terms: "Published by OMES on data.ok.gov, the State of Oklahoma's open data portal",
+          }),
+        );
+      }
+      return {
+        sources,
+        checks: stateRatioChecks(OK.fips, years, {
+          census: OK_CENSUS_BAND,
+          ledger: { totals: ledger, band: OK_LEDGER_BAND },
+        }),
+      };
+    },
+    describe: (years, data, checks) => ({
+      basis: `Every line of OMES's State of Oklahoma Vendor Payments files on data.ok.gov (four quarterly CSV files per fiscal year, FY${OK.firstYear} to FY${OK.lastYear}), summed by fiscal year and checked against the portal's DataStore sums of the same files.`,
+      coverage: {
+        missingYears: okMissingYears(
+          years,
+          [...data.years.values()].map((y) => y.data.lines),
+          data.incomplete,
+        ),
+        scope: {
+          includes: [
+            `Payments processed through the Office of Management and Enterprise Services by state agencies and institutions of higher education, FY${OK.firstYear} to FY${OK.lastYear}: purchases of goods and services, reimbursements and payments to other governments (dataset description), net of cancellations.`,
+            "Payments to school districts and charter schools from FY2021, construction contracts, debt service, scholarships, grants, payroll deductions paid on to insurers and retirement systems, purchases of investments, and transfers between state funds.",
+            "Payments related to confidential matters, with the payee recorded as 'PROTECTED INFORMATION' (counted with payments to individuals).",
+          ],
+          excludes: [
+            "State payroll, published separately.",
+            "Medicaid claims the Health Care Authority pays through its own claims system.",
+            "Payments agencies make outside OMES from authorized funds, which report only totals to OMES (dataset description).",
+            "State aid to school districts before FY2021, which the files for those years hold almost none of.",
+            "FY2015 and FY2016 (April to June 2016 not published), and FY2022 to FY2026, whose published files hold only part of each year's payments; FY2027, still in progress.",
+            "Names of people and of payees the state withholds: they are counted together as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: OK_CENSUS_BAND.low,
+          max: OK_CENSUS_BAND.high,
+          justification: `${OK_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} ${observedRatios(checks)} This is the band set in pipeline/checkbooks/ok/run.ts.`,
+        },
+      },
+      notes: NOTES,
+    }),
+  });

@@ -6,8 +6,8 @@
 // --offline reproduces a run. Every request is spaced by more than the portal's robots.txt crawl
 // delay (one second).
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
-import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
-import { AUSTIN, AUSTIN_ACFR } from "./config.ts";
+import { type FetchContext } from "../../lib/fetch/index.ts";
+import { AUSTIN } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
 
 export const yearWhere = (fy: number) => `fy_dc = '${fy}'`;
@@ -154,12 +154,4 @@ export async function fetchAustinYear(options: FetchContext, fy: number): Promis
       total: soqlUrl(q.total),
     },
   };
-}
-
-export const acfrRelPath = (file: string) => `${AUSTIN.rawDir}/acfr/${file}`;
-
-/** Cache the two financial reports whose statistical sections hold the governmental-fund totals. */
-export async function fetchAcfrs(options: FetchContext): Promise<void> {
-  for (const r of AUSTIN_ACFR.reports)
-    await cacheFile(options, r.url, acfrRelPath(r.file), `City of Austin ${r.title}`);
 }

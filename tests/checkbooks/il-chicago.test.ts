@@ -26,7 +26,9 @@ import {
 import { resolveDepartment, voucherDepartment } from "../../pipeline/checkbooks/il-chicago/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, must, recordEntry } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -80,7 +82,7 @@ describe("Chicago", () => {
       expect(r.ratio).toBeLessThan(0.9);
     }
     for (const r of acfr)
-      expect(r.theirs).toBe(CHI_ACFR[r.fiscalYear]!.totalExpendituresThousands * 1000);
+      expect(r.theirs).toBe(recordEntry(CHI_ACFR, r.fiscalYear).totalExpendituresThousands * 1000);
     // A year without the comparison says why in the notes.
     const missing = Object.keys(CHI_ACFR)
       .map(Number)
@@ -123,7 +125,10 @@ describe("Chicago", () => {
     expect(chi.redactionLog.years.map((y) => y.fiscalYear)).toEqual([2022, 2023, 2024, 2025]);
     for (const y of chi.years) {
       if (!("rows" in y.payees)) continue;
-      const log = chi.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const log = must(
+        chi.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "chi.redactionLog.years.find(…)",
+      );
       const people = log.byReason.filter((r) => r.reason === "person_like_name");
       // Chicago pays refunds and settlements to people by name every year.
       expect(firstOf(people).payees).toBeGreaterThan(5000);
@@ -157,10 +162,11 @@ describe("Chicago", () => {
         for (const f of readdirSync(dir).filter((n) => n.startsWith(prefix)))
           for await (const r of csvFileRecords(join(dir, f))) {
             const [whole, frac = ""] = (r.total_amount ?? "0").split(".");
-            const sign = whole!.startsWith("-") ? -1n : 1n;
+            const sign = must(whole, "whole").startsWith("-") ? -1n : 1n;
             cents +=
               sign *
-              (BigInt(whole!.replace("-", "")) * 100n + BigInt(frac.padEnd(2, "0").slice(0, 2)));
+              (BigInt(must(whole, "whole").replace("-", "")) * 100n +
+                BigInt(frac.padEnd(2, "0").slice(0, 2)));
           }
         expect(Number((cents + 50n) / 100n), `${y.fiscalYear} ${prefix}`).toBe(y.total);
       }
@@ -168,9 +174,10 @@ describe("Chicago", () => {
   });
 
   it.runIf(hasRaw(raw))("has cached files that match the manifest", async () => {
-    const manifest = read(join(ROOT, "data", "raw-manifests", "checkbooks", "1714000.json")) as {
-      entries: { path: string; sha256: string }[];
-    };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "checkbooks", "1714000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBeGreaterThan(20);
     for (const e of manifest.entries) {
       expect(e.path.startsWith(`${CHI.rawDir}/`)).toBe(true);

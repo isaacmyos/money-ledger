@@ -16,28 +16,13 @@
 //   account code. TRANSACTION_CODE (222, 225, 231, 242) and PAYMENTTYPE (mail, direct deposit,
 //   wire, "MEDICAID PAYMENT") are used by the category rules (categories.ts).
 // - From FY2023 the table changes (see DC_LATER_YEARS and the coverage notes), so it is left out.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { censusScopeFor, censusStateSpending } from "../lib/census.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
-import {
-  checkbookManifestPath,
-  printHeldForReview,
-  REPO_ROOT,
-  runOptions,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { ratioChecks, type RatioBand, yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
+import { ratioList, ratioChecks, type RatioBand, yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DC_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -61,11 +46,10 @@ import {
   type PayeeGroup,
   type YearFiles,
 } from "./fetch.ts";
-import { entryOf, firstOf, must } from "../../../shared/must.ts";
+import { entryOf, firstOf, isOneOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
+import { agencyRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { acfrTotals } from "../lib/city-ratios.ts";
 
 export const paymentsSourceId = (fy: number) => `dc-ocp-pass-payments-fy${fy}`;
 export const ACFR_SOURCE = "dc-ocfo-acfr-fy2025";
@@ -185,7 +169,7 @@ function buildYear(y: YearFiles, codeNames: ReadonlyMap<string, string>): Built 
     pairs.push({ name: g.supplier, cents: g.cents, agency: label });
     if (g.cents === 0) zeroLines += g.lines;
   }
-  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
+  checkUnmapped(`FY${fy}`, categories, totalCents);
 
   const built = buildPayees(
     [...payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -269,7 +253,7 @@ function laterYearsNote(files: DcFiles): string {
   for (const r of rows) {
     const t = byYear.get(r.fiscalYear) ?? { all: 0, po: 0 };
     t.all += r.lines;
-    if ((DC_LATER_YEARS.transactionCodes as readonly string[]).includes(r.code)) t.po += r.lines;
+    if (isOneOf(DC_LATER_YEARS.transactionCodes, r.code)) t.po += r.lines;
     byYear.set(r.fiscalYear, t);
   }
   const years = [...byYear.keys()].sort((a, b) => a - b);
@@ -285,157 +269,128 @@ function laterYearsNote(files: DcFiles): string {
   return `From FY${DC_LATER_YEARS.firstYear} the table changes: ${((first.po / first.all) * 100).toFixed(0)}% of FY${DC_LATER_YEARS.firstYear}'s lines and all lines of FY${years[1]}-FY${years.at(-1)} are transaction code 225 (payments against purchase orders), so Medicaid, charter school, WMATA and other payments without a purchase order no longer appear; the payment types change to "Check" and "Electronic"; and PAYMENTAMOUNT becomes the whole payment, repeated on each voucher line, while the voucher lines shown cover only part of each payment. FY${DC_LATER_YEARS.firstYear} onward is therefore left out (checked by query on December 14, 2026).`;
 }
 
-async function main(): Promise<void> {
-  checkRules(DC_CATEGORY_RULES);
-  const options = runOptions(DC);
-  let files: DcFiles;
-  try {
-    files = await fetchDc(options);
-  } finally {
-    // Keep what was downloaded even when a later step fails.
-    if (!options.offline)
-      await writeJsonIfChanged(checkbookManifestPath(DC), sortedManifest(options.manifest));
-  }
-  if (!/creativecommons\.org[:\d]*\/licenses\/by\/4\.0/.test(files.item.licenseInfo ?? ""))
-    throw new Error("The item's license is no longer CC BY 4.0: check DC.terms");
-  const later = laterYearsNote(files);
-  const codeNames = codeNamesOf(files.years);
-
-  const years: CheckbookYear[] = [];
-  const redactions: Built["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (const y of files.years) {
-    const fy = y.fiscalYear;
-    const built = buildYear(y, codeNames);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        paymentsSourceId(fy),
-        y.table.cents,
-        `The table's own count and sum of PAYMENTAMOUNT for FISCALYEAR ${fy} (${y.table.lines.toLocaleString("en-US")} lines, the same count as the pages), by a statistics query with no grouping (${totalUrl(fy)}).`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, yearDir(fy), {
-        id: paymentsSourceId(fy),
-        name: "District of Columbia Office of Contracting and Procurement, Payments from PASS",
-        dataset: `Open Data DC, "${files.item.title}" (ArcGIS item ${DC.item}, ${itemPage}; table "${files.layer.name}", ${layerInfoUrl}), rows with FISCALYEAR='${fy}': count and sum of PAYMENTAMOUNT by SUPPLIERNAME, AGENCYCODE, AGENCY_NAME, TRANSACTION_CODE and PAYMENTTYPE (${y.pages} keyset pages), by PAYMENTDATE, and in all, from the table's statistics queries`,
-        url: y.firstPageUrl,
-        coversYear: fy,
-        terms: DC.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: ${billions(y.table.cents)} from ${y.table.lines.toLocaleString("en-US")} lines`,
-    );
-  }
-
-  sources.push(
-    sourceFromManifest(options.manifest, DC_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "District of Columbia Office of the Chief Financial Officer, Annual Comprehensive Financial Report",
-      dataset: `District of Columbia FY2025 ACFR (${DC_ACFR.page}), statistical section file "Financial Trends", Exhibit S-1D "Changes in Fund Balances - Governmental Funds - Last Ten Fiscal Years" (PDF page ${DC_ACFR.pdfPage}, printed page ${DC_ACFR.printedPage}), row "Total expenditures", in thousands (modified accrual basis)`,
-      url: DC_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the District of Columbia",
-    }),
-  );
-  const acfr = ratioChecks(
-    "state_ledger_ratio",
-    years,
-    new Map(
-      Object.entries(DC_ACFR_EXPENDITURES).map(([fy, thousands]) => [
-        Number(fy),
-        { amount: thousands * 1000, sourceId: ACFR_SOURCE },
-      ]),
-    ),
-    DC_ACFR_BAND,
-  );
-  reconciliation.push(...acfr);
-  const censusScope = censusScopeFor(REPO_ROOT, DC.placeId);
-  if (censusScope !== "state_and_local")
-    throw new Error(
-      `data/places/${DC.placeId}.json: expected only a state-and-local Census record`,
-    );
-  const census = ratioChecks(
-    "census_ratio",
-    years,
-    censusStateSpending(REPO_ROOT, DC.placeId, censusScope),
-    DC_CENSUS_BAND,
-  );
-  for (const c of census)
-    if (c.status !== "explained")
-      throw new Error(`FY${c.fiscalYear}: Census ratio ${c.ratio} outside the band`);
-  reconciliation.push(...census);
-  const ratioText = (rs: { fiscalYear: number; ratio: number | null }[]) =>
-    rs.map((r) => `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
-  const counts = years.map((y) => y.byAgency.length);
+/** "$2.1 billion to $3.4 billion": the yearly range of Medicaid payments to providers. */
+function medicaidRange(files: DcFiles): string {
   const medicaid = files.years.map((y) =>
     y.groups
       .filter((g) => g.agencyCode === "HT0" && g.transactionCode === "242")
       .reduce((s, g) => s + g.cents, 0),
   );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: DC.placeId,
-    state: DC.state,
-    name: DC.name,
-    fiscalYearStartMonth: DC.fiscalYearStartMonth,
-    basis: `Every line of the "Payments from PASS" table on Open Data DC (ArcGIS item ${DC.item}) for FY${DC.firstYear}-FY${DC.lastYear}, summed on the server by statistics queries and cached.`,
-    coverage: {
-      firstYear: DC.firstYear,
-      lastYear: DC.lastYear,
-      latestCompleteYear: DC.lastYear,
-      missingYears: DC_MISSING_YEARS,
-      scope: {
-        includes: [
-          `Payments the District of Columbia government made to vendors and other payees, as published in the Payments from PASS table, by the District's fiscal year (October to September), FY${DC.firstYear} to FY${DC.lastYear}: one line per voucher paid, from ${Math.min(...counts)}-${Math.max(...counts)} agencies a year.`,
-          "Payments against purchase orders (transaction code 225), payments without one (222), wire transfers (231) and payments from agencies' own payment systems (242).",
-          `Medicaid payments by the Department of Health Care Finance to providers and managed-care organizations from its own payment system (${billions(Math.min(...medicaid))} to ${billions(Math.max(...medicaid))} a year), per-pupil payments to public charter schools, the District's subsidy to WMATA and its contributions to the police, fire fighters' and teachers' retirement funds.`,
-          "Purchase-card spending, as the District's payments to the card-issuing bank (one payee).",
-        ],
-        excludes: [
-          "District payroll: the table's description says it holds payments the District made to vendors, and no payroll run appears in it.",
-          "Debt service on the District's bonds: no debt service agency appears among the paying agencies.",
-          "The University of the District of Columbia and independent bodies with their own books (DC Water, the DC Housing Authority, Events DC, the Not-for-Profit Hospital Corporation): only the District's payments to them appear.",
-          `Fiscal years before FY${DC.firstYear}, which the table does not hold. ${later}`,
-          "Names of people: payees whose names read as a person's are counted together as payments to individuals; the table records no payee type.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `Against Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (data/places/11.json has no state government record), so the census_ratio checks compare with that record and their notes say so. The checkbook's ratios are ${ratioText(census)}, inside this band: ${GAP} ACFR ratios: ${ratioText(acfr)}. This is the band set in pipeline/checkbooks/dc/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: [
-      "The District of Columbia's fiscal year runs from October 1 to September 30 and is named for the year it ends (FY2022 is October 2021 to September 2022). Each line carries its fiscal year, and every payment date falls inside it.",
-      `The Office of Contracting and Procurement publishes the table on Open Data DC under the Creative Commons Attribution 4.0 license. ${later}`,
-      "The table has no object or account code, so categories are mapped by the paying agency, the transaction code and the payee (pipeline/checkbooks/dc/categories.ts). Payments against purchase orders by the Department of General Services and the District Department of Transportation are counted as construction (most are building, school and road construction), and other agencies' purchase-order payments as contracts, since the table cannot tell supplies from services.",
-      "Agency names are the publisher's, added from each line's budget code; the item's description says agencies sharing a budget code were left blank. Codes with no name in any line are shown as 'Budget code <code>'.",
-      "Transfers between District accounts here are payments to District instrumentalities that spend the money again (the Not-for-Profit Hospital Corporation, Events DC, the DC Health Benefit Exchange Authority, the DC Green Bank).",
-      "The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. Among them are poll workers paid by the Board of Elections, people paid settlements, and candidates' committees named for the candidate; the detector errs toward privacy, so some organizations are counted among individuals too. 'DC' in a name is read as the District, not a chiropractor's credential, unless the name also holds a given name ('ROBERT FOR DC' stays among individuals): 'KIPP DC' (a public charter school network, $935.7 million over FY2017-FY2022), 'ROCKETSHIP ED DC PUB CHARTER' and other payees named for the District are not counted as individuals, but their names carry no legal form or institution word, so the largest are held back unnamed until reviewed. Charter schools written with 'PCS' are read with the abbreviation written out ('PUBLIC CHARTER SCHOOL'), so they are named.",
-      "Census publishes the District's finances only as state and local government combined, so the Census checks (census_ratio) compare each year with Census state and local government general expenditure, not state government spending as for the states; each check's note says so. The ACFR check compares each year with governmental funds expenditures in the FY2025 ACFR.",
-      "Amounts are dollars and cents, summed exactly: every year's lines and dollars equal the table's own count and sum.",
-    ],
-  };
-  await writeOutputs(DC, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${DC.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  console.log(`Census ratios: ${ratioText(census)}; ACFR ratios: ${ratioText(acfr)}`);
-  printRuleTotals(years);
-  if (process.argv.includes("--rules"))
-    for (const y of years)
-      for (const a of y.byAgency) console.log(`${y.fiscalYear}\tagency\t${a.name}\t${a.amount}`);
+  return `${billions(Math.min(...medicaid))} to ${billions(Math.max(...medicaid))}`;
 }
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: DC,
+    rules: DC_CATEGORY_RULES,
+    async read(ctx) {
+      const files = await fetchDc(ctx);
+      if (!/creativecommons\.org[:\d]*\/licenses\/by\/4\.0/.test(files.item.licenseInfo ?? ""))
+        throw new Error("The item's license is no longer CC BY 4.0: check DC.terms");
+      return {
+        files,
+        years: new Map(files.years.map((y) => [y.fiscalYear, y])),
+        later: laterYearsNote(files),
+        codeNames: codeNamesOf(files.years),
+      };
+    },
+    year(fy, { files, years, codeNames }, ctx) {
+      const y = entryOf(years, fy);
+      const built = buildYear(y, codeNames);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          paymentsSourceId(fy),
+          y.table.cents,
+          `The table's own count and sum of PAYMENTAMOUNT for FISCALYEAR ${fy} (${y.table.lines.toLocaleString("en-US")} lines, the same count as the pages), by a statistics query with no grouping (${totalUrl(fy)}).`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, yearDir(fy), {
+            id: paymentsSourceId(fy),
+            name: "District of Columbia Office of Contracting and Procurement, Payments from PASS",
+            dataset: `Open Data DC, "${files.item.title}" (ArcGIS item ${DC.item}, ${itemPage}; table "${files.layer.name}", ${layerInfoUrl}), rows with FISCALYEAR='${fy}': count and sum of PAYMENTAMOUNT by SUPPLIERNAME, AGENCYCODE, AGENCY_NAME, TRANSACTION_CODE and PAYMENTTYPE (${y.pages} keyset pages), by PAYMENTDATE, and in all, from the table's statistics queries`,
+            url: y.firstPageUrl,
+            coversYear: fy,
+            terms: DC.terms,
+          }),
+        ],
+        log: `(${billions(y.table.cents)} from ${y.table.lines.toLocaleString("en-US")} lines)`,
+      };
+    },
+    compare(years, _data, ctx) {
+      const acfr = ratioChecks(
+        "state_ledger_ratio",
+        years,
+        acfrTotals(DC_ACFR_EXPENDITURES, ACFR_SOURCE),
+        DC_ACFR_BAND,
+      );
+      const censusScope = censusScopeFor(REPO_ROOT, DC.placeId);
+      if (censusScope !== "state_and_local")
+        throw new Error(
+          `data/places/${DC.placeId}.json: expected only a state-and-local Census record`,
+        );
+      const census = ratioChecks(
+        "census_ratio",
+        years,
+        censusStateSpending(REPO_ROOT, DC.placeId, censusScope),
+        DC_CENSUS_BAND,
+      );
+      for (const c of census)
+        if (c.status !== "explained")
+          throw new Error(`FY${c.fiscalYear}: Census ratio ${c.ratio} outside the band`);
+      console.log(
+        `Census ratios: ${ratioList(census, "census_ratio")}; ACFR ratios: ${ratioList(acfr, "state_ledger_ratio")}`,
+      );
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, DC_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "District of Columbia Office of the Chief Financial Officer, Annual Comprehensive Financial Report",
+            dataset: `District of Columbia FY2025 ACFR (${DC_ACFR.page}), statistical section file "Financial Trends", Exhibit S-1D "Changes in Fund Balances - Governmental Funds - Last Ten Fiscal Years" (PDF page ${DC_ACFR.pdfPage}, printed page ${DC_ACFR.printedPage}), row "Total expenditures", in thousands (modified accrual basis)`,
+            url: DC_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record of the District of Columbia",
+          }),
+        ],
+        checks: [...acfr, ...census],
+      };
+    },
+    describe: (years, { files, later }, checks) => ({
+      basis: `Every line of the "Payments from PASS" table on Open Data DC (ArcGIS item ${DC.item}) for FY${DC.firstYear}-FY${DC.lastYear}, summed on the server by statistics queries and cached.`,
+      coverage: {
+        missingYears: DC_MISSING_YEARS,
+        scope: {
+          includes: [
+            `Payments the District of Columbia government made to vendors and other payees, as published in the Payments from PASS table, by the District's fiscal year (October to September), FY${DC.firstYear} to FY${DC.lastYear}: one line per voucher paid, from ${agencyRange(years)} agencies a year.`,
+            "Payments against purchase orders (transaction code 225), payments without one (222), wire transfers (231) and payments from agencies' own payment systems (242).",
+            `Medicaid payments by the Department of Health Care Finance to providers and managed-care organizations from its own payment system (${medicaidRange(files)} a year), per-pupil payments to public charter schools, the District's subsidy to WMATA and its contributions to the police, fire fighters' and teachers' retirement funds.`,
+            "Purchase-card spending, as the District's payments to the card-issuing bank (one payee).",
+          ],
+          excludes: [
+            "District payroll: the table's description says it holds payments the District made to vendors, and no payroll run appears in it.",
+            "Debt service on the District's bonds: no debt service agency appears among the paying agencies.",
+            "The University of the District of Columbia and independent bodies with their own books (DC Water, the DC Housing Authority, Events DC, the Not-for-Profit Hospital Corporation): only the District's payments to them appear.",
+            `Fiscal years before FY${DC.firstYear}, which the table does not hold. ${later}`,
+            "Names of people: payees whose names read as a person's are counted together as payments to individuals; the table records no payee type.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `Against Census state and local government general expenditure, not state government: Census publishes the District's finances only as state and local government combined (data/places/11.json has no state government record), so the census_ratio checks compare with that record and their notes say so. The checkbook's ratios are ${ratioList(checks, "census_ratio")}, inside this band: ${GAP} ACFR ratios: ${ratioList(checks, "state_ledger_ratio")}. This is the band set in pipeline/checkbooks/dc/run.ts.`,
+        },
+      },
+      notes: [
+        "The District of Columbia's fiscal year runs from October 1 to September 30 and is named for the year it ends (FY2022 is October 2021 to September 2022). Each line carries its fiscal year, and every payment date falls inside it.",
+        `The Office of Contracting and Procurement publishes the table on Open Data DC under the Creative Commons Attribution 4.0 license. ${later}`,
+        "The table has no object or account code, so categories are mapped by the paying agency, the transaction code and the payee (pipeline/checkbooks/dc/categories.ts). Payments against purchase orders by the Department of General Services and the District Department of Transportation are counted as construction (most are building, school and road construction), and other agencies' purchase-order payments as contracts, since the table cannot tell supplies from services.",
+        "Agency names are the publisher's, added from each line's budget code; the item's description says agencies sharing a budget code were left blank. Codes with no name in any line are shown as 'Budget code <code>'.",
+        "Transfers between District accounts here are payments to District instrumentalities that spend the money again (the Not-for-Profit Hospital Corporation, Events DC, the DC Health Benefit Exchange Authority, the DC Green Bank).",
+        "The table records no payee type, so people are found by their names (pipeline/checkbooks/lib/person.ts) and counted together as payments to individuals. Among them are poll workers paid by the Board of Elections, people paid settlements, and candidates' committees named for the candidate; the detector errs toward privacy, so some organizations are counted among individuals too. 'DC' in a name is read as the District, not a chiropractor's credential, unless the name also holds a given name ('ROBERT FOR DC' stays among individuals): 'KIPP DC' (a public charter school network, $935.7 million over FY2017-FY2022), 'ROCKETSHIP ED DC PUB CHARTER' and other payees named for the District are not counted as individuals, but their names carry no legal form or institution word, so the largest are held back unnamed until reviewed. Charter schools written with 'PCS' are read with the abbreviation written out ('PUBLIC CHARTER SCHOOL'), so they are named.",
+        "Census publishes the District's finances only as state and local government combined, so the Census checks (census_ratio) compare each year with Census state and local government general expenditure, not state government spending as for the states; each check's note says so. The ACFR check compares each year with governmental funds expenditures in the FY2025 ACFR.",
+        "Amounts are dollars and cents, summed exactly: every year's lines and dollars equal the table's own count and sum.",
+      ],
+    }),
+  });

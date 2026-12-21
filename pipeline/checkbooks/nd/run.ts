@@ -2,20 +2,13 @@
 // Reads OMB's Mass Download workbooks (one Excel file per fiscal year, FY2014 to the latest
 // complete fiscal year), sums them by agency, account, payee and month, compares the totals with
 // Census and the State's FY2025 ACFR, and writes data/checkbooks/38.json.
-import type { Source } from "../../../schema/types.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { checkUnmapped, mapCategory } from "../lib/category-map.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { internalChecks, ratioChecks, type RatioBand } from "../lib/reconcile.ts";
+import { AgencyPayeeSums, buildPayees, type PayeeInput } from "../lib/privacy.ts";
+import { observedRatios, internalChecks, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import type { FetchContext } from "../../lib/fetch/index.ts";
 import { ND_CATEGORY_RULES, ndPayeeType } from "./categories.ts";
@@ -39,9 +32,10 @@ import {
   workbookUrl,
 } from "./config.ts";
 import { cacheNdAcfr, cacheNdYear, ndRows } from "./fetch.ts";
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { stateRatioChecks } from "../lib/city-ratios.ts";
 
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
 const ACFR_SOURCE = "nd-omb-acfr-fy2025";
 
 export const ND_CENSUS_BAND: RatioBand = {
@@ -76,7 +70,7 @@ interface YearData {
   /** Keyed by vendor and the state type the line gives it. */
   payees: Map<string, { name: string; stateType: string | null; cents: number }>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
-  pairs: Map<string, number>;
+  pairs: AgencyPayeeSums;
   withheld: Set<string>;
   months: Map<string, number>;
   ledgerEntries: { lines: number; cents: number };
@@ -124,7 +118,7 @@ async function readYear(
     ledger: new Map(),
     grants: new GrantPayees(),
     payees: new Map(),
-    pairs: new Map(),
+    pairs: new AgencyPayeeSums(),
     withheld: new Set(),
     months: new Map(),
     ledgerEntries: { lines: 0, cents: 0 },
@@ -178,8 +172,7 @@ async function readYear(
     const p = d.payees.get(pkey);
     if (p) p.cents += r.cents;
     else d.payees.set(pkey, { name: vendor, stateType, cents: r.cents });
-    const pair = `${r.agency}\u0000${vendor}`;
-    d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + r.cents);
+    d.pairs.add(r.agency, vendor, r.cents);
   }
   return d;
 }
@@ -200,17 +193,7 @@ function buildYear(d: YearData): {
       },
     })),
   );
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * d.totalCents) {
-    const codes = [
-      ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.code)),
-    ];
-    throw new Error(
-      `FY${fy}: ${(unmapped / d.totalCents).toFixed(4)} of dollars are in unmapped accounts: ${codes.join(", ")}`,
-    );
-  }
+  checkUnmapped(`FY${fy}`, categories, d.totalCents, (c) => c.code);
 
   const payeeInputs: PayeeInput[] = [...d.payees.values()].map((p) => ({
     name: p.name,
@@ -224,10 +207,7 @@ function buildYear(d: YearData): {
     ND.topPayees,
     ndDisplayName,
     // Who each agency paid, for the payee ledger.
-    [...d.pairs].map(([k, cents]) => {
-      const [agency = "", name = ""] = k.split("\u0000");
-      return { name, cents, agency };
-    }),
+    d.pairs.rows(),
   );
   printHeldForReview(fy, payees.heldForReview);
 
@@ -304,99 +284,76 @@ const SCOPE = {
   ],
 };
 
-async function main(): Promise<void> {
-  checkRules(ND_CATEGORY_RULES);
-  const options = runOptions(ND);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  const types = new Map<string, string>();
-  for (let fy = ND.firstYear; fy <= ND.lastYear; fy++) {
-    const data = await readYear(options, fy, types);
-    const { year, redaction } = buildYear(data);
-    years.push(year);
-    redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    sources.push(
-      sourceFromManifest(options.manifest, workbookPath(fy), {
-        id: sourceId(fy),
-        name: "North Dakota Office of Management and Budget, Financial Transparency Mass Download",
-        dataset: `Mass Download workbook for fiscal year ${fy} (mass_download_fy${String(fy % 100).padStart(2, "0")}.xlsx: checkbook lines by date, agency, vendor, expenditure category and fund), summed as each figure's receipt says`,
-        url: ND.page,
-        coversYear: fy,
-        terms:
-          "Public record of the State of North Dakota, published by the Office of Management and Budget on its Financial Transparency site under NDCC 54-44.1-18; no license is stated",
-      }),
-    );
-    console.log(
-      `FY${fy}: $${year.total.toLocaleString("en-US")} (${data.lines} lines; ${data.ledgerEntries.lines} ledger entries left out)`,
-    );
-  }
-
-  await cacheNdAcfr(options);
-  sources.push(
-    sourceFromManifest(options.manifest, ND_ACFR.path, {
-      id: ACFR_SOURCE,
-      name: "North Dakota Office of Management and Budget, Annual Comprehensive Financial Report FY2025",
-      dataset: `Statistical Section, Schedule 4 "Changes in Fund Balances, Governmental Funds, Last Ten Fiscal Years" (printed pages ${ND_ACFR.printedPages}, PDF pages ${ND_ACFR.pdfPages}), row "Total Expenditures", FY2016-FY2025, in dollars`,
-      url: ND_ACFR.url,
-      coversYear: 2025,
-      terms: "Public record of the State of North Dakota",
-    }),
-  );
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, ND.fips), ND_CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(ND_ACFR_EXPENDITURES).map(([fy, amount]) => [
-          Number(fy),
-          { amount, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      ND_ACFR_BAND,
-    ),
-  );
-
-  const census = reconciliation.filter((r) => r.check === "census_ratio");
-  const ratios = census.map((r) => r.ratio ?? 0);
-  const observed = `Observed FY${census[0]?.fiscalYear}-FY${census.at(-1)?.fiscalYear}: ${Math.min(...ratios).toFixed(2)}-${Math.max(...ratios).toFixed(2)}.`;
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: ND.fips,
-    state: ND.postal,
-    name: ND.name,
-    fiscalYearStartMonth: ND.fiscalYearStartMonth,
-    basis: `Every line with a payee in OMB's Financial Transparency Mass Download workbooks (mass_download_fy${String(ND.firstYear % 100)}.xlsx to mass_download_fy${String(ND.lastYear % 100)}.xlsx), summed by fiscal year.`,
-    coverage: {
-      firstYear: ND.firstYear,
-      lastYear: ND.lastYear,
-      latestCompleteYear: ND.lastYear,
-      missingYears: ND_MISSING_YEARS,
-      sourceTotal: {
-        kind: "none",
-        reason:
-          "OMB publishes no total beside the workbooks that covers the same lines: its Cognos checkbook dashboard counts the whole ledger (payroll, transfers, revenues), for example about $16 billion for FY2025 against $6.8 billion of payee lines. Yearly totals are checked by hand in tests/checkbooks/nd.test.ts.",
-      },
-      scope: SCOPE,
-      censusRatioBand: {
-        min: ND_CENSUS_BAND.low,
-        max: ND_CENSUS_BAND.high,
-        justification: `${ND_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} ${observed} This is the band set in pipeline/checkbooks/nd/run.ts.`,
-      },
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: ND,
+    rules: ND_CATEGORY_RULES,
+    read: async () => new Map<string, string>(),
+    async year(fy, types, ctx) {
+      const data = await readYear(ctx, fy, types);
+      const { year, redaction } = buildYear(data);
+      return {
+        year,
+        redaction,
+        checks: internalChecks(year, sourceId(fy)),
+        sources: [
+          sourceFromManifest(ctx.manifest, workbookPath(fy), {
+            id: sourceId(fy),
+            name: "North Dakota Office of Management and Budget, Financial Transparency Mass Download",
+            dataset: `Mass Download workbook for fiscal year ${fy} (mass_download_fy${String(fy % 100).padStart(2, "0")}.xlsx: checkbook lines by date, agency, vendor, expenditure category and fund), summed as each figure's receipt says`,
+            url: ND.page,
+            coversYear: fy,
+            terms:
+              "Public record of the State of North Dakota, published by the Office of Management and Budget on its Financial Transparency site under NDCC 54-44.1-18; no license is stated",
+          }),
+        ],
+        log: `(${data.lines} lines; ${data.ledgerEntries.lines} ledger entries left out)`,
+      };
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: NOTES,
-  };
-  await writeOutputs(ND, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${ND.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-await main();
+    async compare(years, _types, ctx) {
+      await cacheNdAcfr(ctx);
+      return {
+        sources: [
+          sourceFromManifest(ctx.manifest, ND_ACFR.path, {
+            id: ACFR_SOURCE,
+            name: "North Dakota Office of Management and Budget, Annual Comprehensive Financial Report FY2025",
+            dataset: `Statistical Section, Schedule 4 "Changes in Fund Balances, Governmental Funds, Last Ten Fiscal Years" (printed pages ${ND_ACFR.printedPages}, PDF pages ${ND_ACFR.pdfPages}), row "Total Expenditures", FY2016-FY2025, in dollars`,
+            url: ND_ACFR.url,
+            coversYear: 2025,
+            terms: "Public record of the State of North Dakota",
+          }),
+        ],
+        checks: stateRatioChecks(ND.fips, years, {
+          census: ND_CENSUS_BAND,
+          ledger: {
+            // Printed in dollars.
+            totals: new Map(
+              Object.entries(ND_ACFR_EXPENDITURES).map(([fy, amount]) => [
+                Number(fy),
+                { amount, sourceId: ACFR_SOURCE },
+              ]),
+            ),
+            band: ND_ACFR_BAND,
+          },
+        }),
+      };
+    },
+    describe: (_years, _data, checks) => ({
+      basis: `Every line with a payee in OMB's Financial Transparency Mass Download workbooks (mass_download_fy${String(ND.firstYear % 100)}.xlsx to mass_download_fy${String(ND.lastYear % 100)}.xlsx), summed by fiscal year.`,
+      coverage: {
+        missingYears: ND_MISSING_YEARS,
+        sourceTotal: {
+          kind: "none",
+          reason:
+            "OMB publishes no total beside the workbooks that covers the same lines: its Cognos checkbook dashboard counts the whole ledger (payroll, transfers, revenues), for example about $16 billion for FY2025 against $6.8 billion of payee lines. Yearly totals are checked by hand in tests/checkbooks/nd.test.ts.",
+        },
+        scope: SCOPE,
+        censusRatioBand: {
+          min: ND_CENSUS_BAND.low,
+          max: ND_CENSUS_BAND.high,
+          justification: `${ND_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} ${observedRatios(checks)} This is the band set in pipeline/checkbooks/nd/run.ts.`,
+        },
+      },
+      notes: NOTES,
+    }),
+  });

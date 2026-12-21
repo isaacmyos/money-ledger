@@ -97,9 +97,6 @@ export const DALLAS_ACFR = {
 } as const;
 
 /** The ACFR report whose table holds a fiscal year. */
-export const acfrReportFor = (fy: number) =>
-  DALLAS_ACFR.reports.find((r) => fy >= r.years[0] && fy <= r.years[1]);
-
 /** FY2015 and earlier are not in the vendor payments dataset. */
 export const DALLAS_MISSING_YEARS: { fiscalYear: number; reason: string }[] = [
   {

@@ -97,7 +97,10 @@ describe("Arizona", { timeout: 60_000 }, () => {
       expect(y.payees.rows.some((r) => /REDACTED|^N\/A$|MISCELLANEOUS VENDOR/.test(r.name))).toBe(
         false,
       );
-      const log = az.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
+      const log = must(
+        az.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear),
+        "az.redactionLog.years.find(…)",
+      );
       expect(log.byReason.find((r) => r.reason === "state_redacted")?.payees).toBeGreaterThan(0);
       expect(log.byReason.find((r) => r.reason === "person_like_name")?.payees).toBeGreaterThan(0);
     }
@@ -127,7 +130,10 @@ describe("Arizona", { timeout: 60_000 }, () => {
               .digest("hex");
             expect(sha, a.path).toBe(a.sha256);
           }
-          const entry = manifest.entries.find((e) => e.url === side.url)!;
+          const entry = must(
+            manifest.entries.find((e) => e.url === side.url),
+            "manifest.entries.find(…)",
+          );
           expect(entry.sha256).toBe(side.sha256);
           expect(entry.bytes).toBe(side.bytes);
           cents += fileCents;

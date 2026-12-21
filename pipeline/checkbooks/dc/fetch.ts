@@ -14,10 +14,11 @@ import { join } from "node:path";
 import { cacheFile, type FetchContext, paced } from "../../lib/fetch/index.ts";
 import { DC, DC_ACFR, itemMetadataUrl, layerInfoUrl } from "./config.ts";
 import { z } from "zod";
-import { arcgisItemSummary, arcgisStatsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { arcgisItemSummary } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
-import { parseCents } from "../../lib/money.ts";
 import { firstOf, lastOf } from "../../../shared/must.ts";
+import { readStats, statCents } from "../lib/arcgis.ts";
+import { yearRange } from "../lib/run-place.ts";
 
 /** Requests spaced DC.minIntervalMs apart (the client's retries included). */
 const spaced = paced(DC.minIntervalMs);
@@ -71,32 +72,11 @@ export const yearDir = (fy: number) => `${DC.rawDir}/fy${fy}/`;
 const pagePath = (fy: number, page: number) =>
   `${yearDir(fy)}payees-${String(page).padStart(3, "0")}.json`;
 
-/** The rows of a cached statistics answer, with field names as the table spells them. */
-export function readStats(path: string): {
-  rows: Record<string, string | number | null>[];
-  exceeded: boolean;
-} {
-  const json = readArcgis(path, arcgisStatsAnswer);
-  // The service upper-cases the names of statistic fields.
-  const rows = json.features.map(
-    (f) =>
-      Object.fromEntries(
-        Object.entries(f.attributes).map(([k, v]) => [
-          (PAYEE_FIELDS as readonly string[]).includes(k) ||
-          k === "PAYMENTDATE" ||
-          k === "FISCALYEAR"
-            ? k
-            : k.toLowerCase(),
-          v,
-        ]),
-      ) as Record<string, string | number | null>,
-  );
-  return { rows, exceeded: json.exceededTransferLimit === true };
-}
+/** The fields statistics are grouped by, which keep the table's spelling. */
+const GROUP_FIELDS = new Set<string>([...PAYEE_FIELDS, "PAYMENTDATE", "FISCALYEAR"]);
 
-/** A sum the service computed in floating point, to the cent. */
-export const statCents = (v: string | number | null): number =>
-  parseCents(Number(v ?? 0).toFixed(2));
+/** The rows of a cached statistics answer. */
+const stats = (path: string) => readStats(path, GROUP_FIELDS);
 
 export interface PayeeGroup {
   supplier: string;
@@ -133,17 +113,17 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
   const abs = (rel: string) => join(options.repoRoot, rel);
   const totalPath = `${yearDir(fy)}total.json`;
   await cacheFile(opts, totalUrl(fy), totalPath, `DC PASS payments FY${fy} table total`);
-  const t = readStats(abs(totalPath)).rows;
+  const t = stats(abs(totalPath)).rows;
   if (t.length !== 1) throw new Error(`${totalPath}: expected one row`);
   const table = {
     lines: Number(firstOf(t).lines),
-    cents: statCents(firstOf(t).total ?? null),
-    voucherCents: statCents(firstOf(t).vouchers ?? null),
+    cents: statCents(firstOf(t).total),
+    voucherCents: statCents(firstOf(t).vouchers),
   };
 
   const monthsPath = `${yearDir(fy)}months.json`;
   await cacheFile(opts, monthsUrl(fy), monthsPath, `DC PASS payments FY${fy} by payment date`);
-  const m = readStats(abs(monthsPath));
+  const m = stats(abs(monthsPath));
   if (m.exceeded || m.rows.length >= DC.maxRecordCount)
     throw new Error(`${monthsPath}: more payment dates than one query returns`);
   const days = m.rows.map((r) => {
@@ -151,7 +131,7 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
     return {
       date: new Date(r.PAYMENTDATE).toISOString().slice(0, 10),
       lines: Number(r.lines),
-      cents: statCents(r.total ?? null),
+      cents: statCents(r.total),
     };
   });
 
@@ -161,7 +141,7 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
   for (;;) {
     const path = pagePath(fy, page);
     await cacheFile(opts, payeePageUrl(fy, after), path, `DC PASS payments FY${fy} payees ${page}`);
-    const { rows, exceeded } = readStats(abs(path));
+    const { rows, exceeded } = stats(abs(path));
     const full = exceeded || rows.length >= DC.maxRecordCount;
     const read = (r: Record<string, string | number | null>): PayeeGroup => {
       if (typeof r.SUPPLIERNAME !== "string" || typeof r.AGENCYCODE !== "string")
@@ -173,7 +153,7 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
         transactionCode: String(r.TRANSACTION_CODE ?? ""),
         paymentType: String(r.PAYMENTTYPE ?? ""),
         lines: Number(r.lines),
-        cents: statCents(r.total ?? null),
+        cents: statCents(r.total),
       };
     };
     if (!full) {
@@ -203,14 +183,14 @@ export async function fetchDc(options: FetchContext): Promise<DcFiles> {
   const item = readJson(abs(itemPath), arcgisItemSummary);
   if (item.id !== DC.item) throw new Error(`${itemPath}: not item ${DC.item}`);
   const layer = readJson(abs(layerPath), layerSchema);
-  const byYearAndCode = readStats(abs(codesPath)).rows.map((r) => ({
+  const byYearAndCode = stats(abs(codesPath)).rows.map((r) => ({
     fiscalYear: Number(r.FISCALYEAR),
     code: String(r.transaction_code ?? r.TRANSACTION_CODE ?? ""),
     lines: Number(r.lines),
-    cents: statCents(r.total ?? null),
+    cents: statCents(r.total),
   }));
   const years: YearFiles[] = [];
-  for (let fy = DC.firstYear; fy <= DC.lastYear; fy++) {
+  for (const fy of yearRange(DC.firstYear, DC.lastYear)) {
     years.push(await fetchYear(options, fy));
     options.log?.(`FY${fy}: cached`);
   }

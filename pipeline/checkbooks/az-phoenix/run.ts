@@ -5,28 +5,14 @@
 // expenditures in the FY2025 ACFR, and writes data/checkbooks/0455000.json. Field meanings are in
 // config.ts.
 import { internalChecks } from "../lib/reconcile.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
-import { writeJsonIfChanged } from "../../lib/json.ts";
-import { sortedManifest } from "../../lib/manifest.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
+import { mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
-import {
-  checkbookManifestPath,
-  printHeldForReview,
-  runOptions,
-  writeOutputs,
-  printRuleTotals,
-} from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { classifyName } from "../lib/person.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { filesDigest, sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { PHX_CATEGORY_RULES } from "./categories.ts";
@@ -48,9 +34,8 @@ import {
 } from "./fetch.ts";
 import { firstOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
+import { runCheckbookPlace } from "../lib/run-place.ts";
 
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
 /** FY2015's item column mixes commitment items with project and program names (config.ts). */
 const FIRST_MAPPED_YEAR = 2016;
 
@@ -197,7 +182,7 @@ function buildYear(y: PhxYearSums): Built {
     });
   }
   if (mapped) {
-    checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.name);
+    checkUnmapped(`FY${fy}`, categories, totalCents, (c) => c.name);
     // Item names are published: none may read as a person's name.
     for (const name of new Set(categories.map((c) => c.name)))
       if (classifyName(name).kind === "person" && !PHX_ITEM_NAMES_REVIEWED.has(name))
@@ -272,147 +257,10 @@ function buildYear(y: PhxYearSums): Built {
   return { year, redaction };
 }
 
-const manifestPath = () => checkbookManifestPath(PHX);
-
 export const acfrRelPath = () => `${PHX.rawDir}/acfr/${PHX_ACFR.file}`;
 
 async function fetchAcfr(options: FetchContext): Promise<void> {
   await cacheFile(options, PHX_ACFR.url, acfrRelPath(), "City of Phoenix FY2025 ACFR");
-}
-
-async function main(): Promise<void> {
-  checkRules(PHX_CATEGORY_RULES);
-  const options = runOptions(PHX);
-  options.transport = portalTransport(PHX.crawlDelayMs);
-  const files = await fetchPhxFiles(options);
-  if (!options.offline) await writeJsonIfChanged(manifestPath(), sortedManifest(options.manifest));
-  const sums = await sumFiles(files);
-
-  for (const [f, read] of sums.files) {
-    if (read.lines === 0) throw new Error(`${f.relPath}: no payment lines`);
-    if (read.totalRow !== null && read.totalRow !== read.cents)
-      console.log(
-        `${f.relPath}: total row ${dollars(read.totalRow)}, lines ${dollars(read.cents)} (difference ${dollars(read.totalRow - read.cents)})`,
-      );
-  }
-
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = PHX.firstYear; fy <= PHX.lastYear; fy++) {
-    const y = sums.years.get(fy);
-    if (!y) throw new Error(`FY${fy}: no payment lines`);
-    if (y.months.size !== 12) throw new Error(`FY${fy}: ${y.months.size} months`);
-    const built = buildYear(y);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const yearFiles = options.manifest.entries.filter((e) =>
-      [...y.files].some((f) => f.relPath === e.path),
-    );
-    sources.push({
-      id: paymentsSourceId(fy),
-      name: "City of Phoenix, City Checkbook",
-      dataset: `City Checkbook (phoenixopendata.com city-checkbook and city-checkbook26), the ${yearFiles.length} CSV files holding FY${fy} payments (${fileList(y)}), ${yearSelection(fy)}, every line summed; sha256 is of the sorted "<sha256>  <path>" lines of those cached files (data/raw-manifests/)`,
-      url: firstOf([...y.files]).dataset === "city-checkbook26" ? PHX.datasetUrl26 : PHX.datasetUrl,
-      coversYear: fy,
-      retrieved: firstOf(yearFiles.map((f) => f.retrieved).sort()),
-      sha256: filesDigest(yearFiles),
-      terms: PHX.terms,
-    });
-    console.log(
-      `FY${fy}: ${dollars(y.cents)} from ${y.lines.toLocaleString("en-US")} lines in ${y.files.size} files`,
-    );
-  }
-
-  await fetchAcfr(options);
-  const acfr = acfrTotals(PHX_ACFR.totalExpendituresThousands, ACFR_SOURCE);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath(), {
-      id: ACFR_SOURCE,
-      name: "City of Phoenix, Annual Comprehensive Financial Report",
-      dataset: `FY2025 ACFR, Statistical Section, Table 4, "Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025 (${PHX_ACFR.pages}), in thousands: ${Object.entries(
-        PHX_ACFR.totalExpendituresThousands,
-      )
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: PHX_ACFR.url,
-      coversYear: 2025,
-      terms: `Public record (City of Phoenix, Finance Department, ${PHX_ACFR.pageUrl})`,
-    }),
-  );
-
-  reconciliation.push(
-    ...cityRatioChecks(PHX.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.2,
-        explanation: CENSUS_JUSTIFICATION,
-        explainedYears: CENSUS_EXPLAINED,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: 0.2,
-          explanation: ACFR_JUSTIFICATION,
-          explainedYears: ACFR_EXPLAINED,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: PHX.placeId,
-    state: PHX.state,
-    name: PHX.name,
-    fiscalYearStartMonth: PHX.fiscalYearStartMonth,
-    basis: `Every line of the City of Phoenix's City Checkbook CSVs on phoenixopendata.com (datasets city-checkbook and city-checkbook26), by fiscal year of the payment date, FY${PHX.firstYear}-FY${PHX.lastYear}.`,
-    coverage: {
-      firstYear: PHX.firstYear,
-      lastYear: PHX.lastYear,
-      latestCompleteYear: PHX.lastYear,
-      missingYears: PHX_MISSING_YEARS,
-      sourceTotal: {
-        kind: "none",
-        reason:
-          "The portal publishes no total for a year: its CKAN API and datastore (/api/, /datastore/), which could sum the files, are disallowed by its robots.txt, and only six of the 117 files end with a total row of their own. Yearly totals were summed by hand from the files with a separate script (tests/checkbooks/az-phoenix.test.ts).",
-      },
-      scope: {
-        includes: [
-          "Payments by check and ACH recorded in the City Checkbook, every department, by the fiscal year (July to June) of the payment date, from FY2015 (July 2014): the payee, the department and the commitment item.",
-          "Enterprise funds: Aviation (Sky Harbor airport), Water Services and Public Transit, with their construction contracts, raw water purchases and contracted bus and light rail operations.",
-          "Debt service on general obligation bonds and City Improvement Corporation lease-purchase obligations, paid to the trustees and paying agents, including refunding.",
-          "Housing Choice Voucher payments through the voucher administrator, emergency and utility assistance, grants to the regional transit bodies and nonprofits, insurance premiums and self-insurance, and court surcharges passed on to the State.",
-        ],
-        excludes: [
-          "Wages and salaries: the City Checkbook has no payroll, and no pension contributions to the retirement systems.",
-          "FY2014 and earlier (the files begin in January 2014, halfway through FY2014) and FY2027 (July 2026 on), still in progress.",
-          "What the money bought in FY2015: that year's files mix commitment items with project and program names, so its categories are not reported.",
-          "Names of people paid refunds, reimbursements, settlements, instruction and court restitution ('Court Restitution: Name withheld'): they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/az-phoenix/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: PHX_NOTES,
-  };
-  await writeOutputs(PHX, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${PHX.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-  for (const r of reconciliation.filter((c) => c.ratio !== null))
-    console.log(`${r.check} FY${r.fiscalYear}: ${r.ratio}`);
-  printRuleTotals(years);
 }
 
 const CENSUS_BAND = { min: 0.7, max: 1.2 } as const;
@@ -445,4 +293,120 @@ const PHX_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly; negative lines are netted.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: PHX,
+    rules: PHX_CATEGORY_RULES,
+    async read(ctx) {
+      ctx.transport = portalTransport(PHX.crawlDelayMs);
+      const sums = await sumFiles(await fetchPhxFiles(ctx));
+      for (const [f, read] of sums.files) {
+        if (read.lines === 0) throw new Error(`${f.relPath}: no payment lines`);
+        if (read.totalRow !== null && read.totalRow !== read.cents)
+          console.log(
+            `${f.relPath}: total row ${dollars(read.totalRow)}, lines ${dollars(read.cents)} (difference ${dollars(read.totalRow - read.cents)})`,
+          );
+      }
+      return sums;
+    },
+    year(fy, sums, ctx) {
+      const y = sums.years.get(fy);
+      if (!y) throw new Error(`FY${fy}: no payment lines`);
+      if (y.months.size !== 12) throw new Error(`FY${fy}: ${y.months.size} months`);
+      const built = buildYear(y);
+      const yearFiles = ctx.manifest.entries.filter((e) =>
+        [...y.files].some((f) => f.relPath === e.path),
+      );
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: internalChecks(built.year, paymentsSourceId(fy)),
+        sources: [
+          {
+            id: paymentsSourceId(fy),
+            name: "City of Phoenix, City Checkbook",
+            dataset: `City Checkbook (phoenixopendata.com city-checkbook and city-checkbook26), the ${yearFiles.length} CSV files holding FY${fy} payments (${fileList(y)}), ${yearSelection(fy)}, every line summed; sha256 is of the sorted "<sha256>  <path>" lines of those cached files (data/raw-manifests/)`,
+            url:
+              firstOf([...y.files]).dataset === "city-checkbook26"
+                ? PHX.datasetUrl26
+                : PHX.datasetUrl,
+            coversYear: fy,
+            retrieved: firstOf(yearFiles.map((f) => f.retrieved).sort()),
+            sha256: filesDigest(yearFiles),
+            terms: PHX.terms,
+          },
+        ],
+        log: `(${dollars(y.cents)} from ${y.lines.toLocaleString("en-US")} lines in ${y.files.size} files)`,
+      };
+    },
+    async compare(years, _sums, ctx) {
+      await fetchAcfr(ctx);
+      const checks = cityRatioChecks(PHX.placeId, years, {
+        census: {
+          ...CENSUS_BAND,
+          maxDrift: 0.2,
+          explanation: CENSUS_JUSTIFICATION,
+          explainedYears: CENSUS_EXPLAINED,
+        },
+        acfr: {
+          totals: acfrTotals(PHX_ACFR.totalExpendituresThousands, ACFR_SOURCE),
+          band: {
+            ...ACFR_BAND,
+            maxDrift: 0.2,
+            explanation: ACFR_JUSTIFICATION,
+            explainedYears: ACFR_EXPLAINED,
+          },
+        },
+      });
+      for (const r of checks.filter((c) => c.ratio !== null))
+        console.log(`${r.check} FY${r.fiscalYear}: ${r.ratio}`);
+      return {
+        checks,
+        sources: [
+          sourceFromManifest(ctx.manifest, acfrRelPath(), {
+            id: ACFR_SOURCE,
+            name: "City of Phoenix, Annual Comprehensive Financial Report",
+            dataset: `FY2025 ACFR, Statistical Section, Table 4, "Changes in Fund Balances of Governmental Funds, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025 (${PHX_ACFR.pages}), in thousands: ${Object.entries(
+              PHX_ACFR.totalExpendituresThousands,
+            )
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: PHX_ACFR.url,
+            coversYear: 2025,
+            terms: `Public record (City of Phoenix, Finance Department, ${PHX_ACFR.pageUrl})`,
+          }),
+        ],
+      };
+    },
+    describe: () => ({
+      basis: `Every line of the City of Phoenix's City Checkbook CSVs on phoenixopendata.com (datasets city-checkbook and city-checkbook26), by fiscal year of the payment date, FY${PHX.firstYear}-FY${PHX.lastYear}.`,
+      coverage: {
+        missingYears: PHX_MISSING_YEARS,
+        sourceTotal: {
+          kind: "none",
+          reason:
+            "The portal publishes no total for a year: its CKAN API and datastore (/api/, /datastore/), which could sum the files, are disallowed by its robots.txt, and only six of the 117 files end with a total row of their own. Yearly totals were summed by hand from the files with a separate script (tests/checkbooks/az-phoenix.test.ts).",
+        },
+        scope: {
+          includes: [
+            "Payments by check and ACH recorded in the City Checkbook, every department, by the fiscal year (July to June) of the payment date, from FY2015 (July 2014): the payee, the department and the commitment item.",
+            "Enterprise funds: Aviation (Sky Harbor airport), Water Services and Public Transit, with their construction contracts, raw water purchases and contracted bus and light rail operations.",
+            "Debt service on general obligation bonds and City Improvement Corporation lease-purchase obligations, paid to the trustees and paying agents, including refunding.",
+            "Housing Choice Voucher payments through the voucher administrator, emergency and utility assistance, grants to the regional transit bodies and nonprofits, insurance premiums and self-insurance, and court surcharges passed on to the State.",
+          ],
+          excludes: [
+            "Wages and salaries: the City Checkbook has no payroll, and no pension contributions to the retirement systems.",
+            "FY2014 and earlier (the files begin in January 2014, halfway through FY2014) and FY2027 (July 2026 on), still in progress.",
+            "What the money bought in FY2015: that year's files mix commitment items with project and program names, so its categories are not reported.",
+            "Names of people paid refunds, reimbursements, settlements, instruction and court restitution ('Court Restitution: Name withheld'): they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/az-phoenix/run.ts.`,
+        },
+      },
+      notes: PHX_NOTES,
+    }),
+  });

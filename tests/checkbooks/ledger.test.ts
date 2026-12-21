@@ -21,7 +21,7 @@ import { buildLedgerFile, takeLedgerYears } from "../../pipeline/checkbooks/lib/
 import { nameKey } from "../../shared/names.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { buildPayees, type PrivacyConfig } from "../../pipeline/checkbooks/lib/privacy.ts";
-import { entryOf, firstOf, itemAt } from "../../shared/must.ts";
+import { entryOf, firstOf, itemAt, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -86,7 +86,7 @@ describe("buildPayees and the ledger", () => {
       "DELTA INC",
     ]);
     expect(p.ledger.heldCents).toBe(150_00);
-    const parks = entryOf(p.ledger.byAgency!, "Parks");
+    const parks = entryOf(must(p.ledger.byAgency, "p.ledger.byAgency"), "Parks");
     expect(parks.individualsCents).toBe(400_00);
     expect(parks.payees.get(nameKey("ACME CORP"))).toBe(100_00);
     expect([...parks.payees.keys()]).not.toContain(nameKey("SMITH JOHN"));
@@ -107,7 +107,10 @@ describe("buildPayees and the ledger", () => {
       ...minimalFile(),
       years: [a.year, b.year],
     } as unknown as CheckbookFile;
-    const l = buildLedgerFile(file, takeLedgerYears())!;
+    const l = must(
+      buildLedgerFile(file, takeLedgerYears()),
+      "buildLedgerFile(file, takeLedgerYears())",
+    );
     validatePayeeLedger(l);
     expect(l.payees.map((r) => r[0])).toEqual(["ACME CORP"]);
     expect(firstOf(l.years).held).toBe(700);
@@ -139,7 +142,10 @@ describe.each(ids)("payee ledger %s", (id) => {
 
   it("matches the checkbook file: totals, lines and the top payees to the dollar", () => {
     for (const y of l.years) {
-      const c = cb.years.find((x) => x.fiscalYear === y.fiscalYear)!;
+      const c = must(
+        cb.years.find((x) => x.fiscalYear === y.fiscalYear),
+        "cb.years.find(…)",
+      );
       expect(c, `FY${y.fiscalYear}`).toBeDefined();
       if (!("rows" in c.payees)) throw new Error(`FY${y.fiscalYear}: no payees`);
       expect(y.total).toBe(c.payees.total);
@@ -184,13 +190,19 @@ describe.each(ids)("payee ledger %s", (id) => {
   it("keeps agency ids from the checkbook's agency rows", () => {
     for (const a of l.agencies)
       for (const y of a.years) {
-        const c = cb.years.find((x) => x.fiscalYear === y.fiscalYear)!;
+        const c = must(
+          cb.years.find((x) => x.fiscalYear === y.fiscalYear),
+          "cb.years.find(…)",
+        );
         const known = c.byAgency.some((b) => b.id === a.id);
         if (!known) expect(a.id).toMatch(/^[a-z0-9-]+$/);
       }
     const matched = l.agencies.filter((a) =>
       a.years.some((y) =>
-        cb.years.find((x) => x.fiscalYear === y.fiscalYear)!.byAgency.some((b) => b.id === a.id),
+        must(
+          cb.years.find((x) => x.fiscalYear === y.fiscalYear),
+          "cb.years.find(…)",
+        ).byAgency.some((b) => b.id === a.id),
       ),
     ).length;
     expect(matched).toBeGreaterThanOrEqual(l.agencies.length * 0.9);

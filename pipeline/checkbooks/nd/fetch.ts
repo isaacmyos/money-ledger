@@ -6,6 +6,7 @@ import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { workbookPath, workbookUrl, ND_ACFR } from "./config.ts";
 import { excelDate, xlsxRows } from "../lib/xlsx.ts";
 import { parseCents } from "../../lib/money.ts";
+import { must } from "../../../shared/must.ts";
 
 export async function cacheNdYear(options: FetchContext, fy: number): Promise<void> {
   await cacheFile(
@@ -87,7 +88,7 @@ export async function* ndRows(repoRoot: string, fy: number): AsyncGenerator<NdRo
       continue;
     }
     if (!index) throw new Error(`FY${fy}: ${r.sheet} row ${r.row} comes before a header`);
-    const get = (c: Column) => cells[index![c]] ?? "";
+    const get = (c: Column) => cells[must(index, "index")[c]] ?? "";
     if (get("fiscalYear").trim() !== label)
       throw new Error(`FY${fy}: ${r.sheet} row ${r.row} is for "${get("fiscalYear")}"`);
     yield {

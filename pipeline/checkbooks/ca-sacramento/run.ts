@@ -4,19 +4,13 @@
 // service's own total, Census city-government general expenditure and the audited
 // governmental-funds expenditures in the FY2025 ACFR, and writes data/checkbooks/0664000.json.
 // Field meanings are in config.ts.
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
-import type { Source } from "../../../schema/types.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import {
   SAC,
@@ -34,11 +28,12 @@ import {
   fetchItem,
   fetchSacYear,
   itemRelPath,
-  saveManifest,
   yearDir,
   type SacYearData,
 } from "./fetch.ts";
 import { isMain } from "../../lib/cli.ts";
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { dateInWords } from "../../../shared/months.ts";
 
 export const checksSourceId = (fy: number) => `sacramento-checks-issued-fy${fy}`;
 export const ACFR_SOURCE = "sacramento-acfr-fy2025";
@@ -51,27 +46,6 @@ export const PENSION_CEILING_CENTS = 1_000_000;
 /** The twelve months of a fiscal year, July first: 2025 → "2024-07" ... "2025-06". */
 export const fiscalMonths = (fy: number): string[] =>
   Array.from({ length: 12 }, (_, i) => fiscalPeriodMonth(fy, i + 1, SAC.fiscalYearStartMonth));
-
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-/** "2024-07-01" → "July 1, 2024". */
-export function dateInWords(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${MONTH_NAMES[m! - 1]} ${d}, ${y}`;
-}
 
 interface Built {
   year: CheckbookYear;
@@ -186,134 +160,6 @@ export function buildYear(d: SacYearData): Built {
   return { year, redaction };
 }
 
-async function main(): Promise<void> {
-  const options = runOptions(SAC);
-  const item = await fetchItem(options);
-  if (!item.description.includes("Accounts Payable (Commercial) checks"))
-    throw new Error(`The item's description changed: ${item.description}`);
-  const years: CheckbookYear[] = [];
-  const redactions: Built["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  for (let fy = SAC.firstYear; fy <= SAC.lastYear; fy++) {
-    const d = await fetchSacYear(options, fy);
-    if (!options.offline) await saveManifest(options.manifest);
-    const built = buildYear(d);
-    years.push(built.year);
-    redactions.push(built.redaction);
-    reconciliation.push(
-      ...yearChecks(
-        built.year,
-        checksSourceId(fy),
-        d.total.cents,
-        `The service's own count and sum for the year (${d.total.checks.toLocaleString("en-US")} checks, the same count as the payee and month queries), from its statistics query: ${d.receipts.total}`,
-      ),
-    );
-    sources.push(
-      sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
-        id: checksSourceId(fy),
-        name: "City of Sacramento, Checks Issued",
-        dataset: `Checks Issued (ArcGIS item ${SAC.item}, issuedchecks/FeatureServer/0), checks dated in fiscal year ${fy} (July ${fy - 1} to June ${fy}), summed on the feature service in total, by month, by payee and by time of day, with the number of distinct payees (statistics queries; the receipts give each URL)`,
-        url: SAC.pageUrl,
-        coversYear: fy,
-        terms: SAC.terms,
-      }),
-    );
-    console.log(
-      `FY${fy}: $${built.year.total.toLocaleString("en-US")} from ${d.total.checks.toLocaleString("en-US")} checks`,
-    );
-  }
-  // The item record is kept with the sources: it holds the description and license quoted above.
-  sources.push(
-    sourceFromManifest(options.manifest, itemRelPath, {
-      id: "sacramento-checks-issued-item",
-      name: "City of Sacramento, Checks Issued",
-      dataset: `ArcGIS Online item record of Checks Issued (${SAC.item}): title, description ("${item.description}") and license text`,
-      url: SAC.pageUrl,
-      coversYear: SAC.lastYear,
-      terms: SAC.terms,
-    }),
-  );
-
-  await fetchAcfr(options);
-  if (!options.offline) await saveManifest(options.manifest);
-  const acfr = acfrTotals(SAC_ACFR.totalExpendituresThousands, ACFR_SOURCE);
-  sources.push(
-    sourceFromManifest(options.manifest, acfrRelPath, {
-      id: ACFR_SOURCE,
-      name: "City of Sacramento, Annual Comprehensive Financial Report",
-      dataset: `FY2025 ACFR, Statistical Section, "Changes in Fund Balances, Governmental Funds, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025 (${SAC_ACFR.pages}), in thousands: ${Object.entries(
-        SAC_ACFR.totalExpendituresThousands,
-      )
-        .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
-        .join(", ")}`,
-      url: SAC_ACFR.url,
-      coversYear: 2025,
-      terms: `Public record (City of Sacramento, Department of Finance, Financial Reporting: ${SAC_ACFR.pageUrl}); no license stated`,
-    }),
-  );
-
-  reconciliation.push(
-    ...cityRatioChecks(SAC.placeId, years, {
-      census: {
-        ...CENSUS_BAND,
-        maxDrift: 0.1,
-        explanation: CENSUS_JUSTIFICATION,
-      },
-      acfr: {
-        totals: acfr,
-        band: {
-          ...ACFR_BAND,
-          maxDrift: 0.1,
-          explanation: ACFR_JUSTIFICATION,
-        },
-      },
-    }),
-  );
-
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: SAC.placeId,
-    state: SAC.state,
-    name: SAC.name,
-    fiscalYearStartMonth: SAC.fiscalYearStartMonth,
-    basis: `The City of Sacramento's Checks Issued table (ArcGIS item ${SAC.item}), every check dated in fiscal years FY${SAC.firstYear}-FY${SAC.lastYear}, summed on the feature service.`,
-    coverage: {
-      firstYear: SAC.firstYear,
-      lastYear: SAC.lastYear,
-      latestCompleteYear: SAC.lastYear,
-      missingYears: SAC_MISSING_YEARS,
-      scope: {
-        includes: [
-          "Accounts-payable checks issued by the City of Sacramento (the table's own description: 'Accounts Payable (Commercial) checks issued by the City of Sacramento'), by the City's fiscal year (July to June), from FY2023 (July 2022): check date, check number, payee and amount.",
-          "Payments to companies, nonprofits, other governments and people, including employee health plan premiums, insurance and claims administrators, contractors, refunds, reimbursements and settlements.",
-        ],
-        excludes: [
-          "Payroll: the table holds accounts-payable checks only.",
-          "Payments not issued as accounts-payable checks. Judging by the payees, these include the City's pension contributions (checks to CalPERS, its pension system, come to under $10,000 a year) and most debt service and utility bills.",
-          "Departments, funds, accounts and what was bought: the table has no such columns, so agencies are one row for the City and categories are not reported.",
-          `Fiscal years before FY2023: the table starts with checks dated ${SAC_FIRST_CHECK.words}, so FY2022 is only partly in it. FY2027 is still in progress.`,
-          "Names of people paid refunds, reimbursements, settlements and other payments: they are counted only as payments to individuals.",
-        ],
-      },
-      censusRatioBand: {
-        min: CENSUS_BAND.min,
-        max: CENSUS_BAND.max,
-        justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ca-sacramento/run.ts.`,
-      },
-    },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: SAC_NOTES,
-  };
-  await writeOutputs(SAC, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${SAC.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
 const CENSUS_BAND = { min: 0.15, max: 0.45 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll and the payments the City makes other than by accounts-payable check (pension contributions, most debt service, utility bills), none of which are in the Checks Issued table; the checks hold mostly purchases, contracts, health plan premiums and refunds. So the checks come to about a third of Census spending or less.";
@@ -333,4 +179,98 @@ const SAC_NOTES: string[] = [
   "Settlements paid to a law firm are listed under the firm's name, as the check is written.",
 ];
 
-if (isMain(import.meta)) await main();
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: SAC,
+    async read(ctx) {
+      const item = await fetchItem(ctx);
+      if (!item.description.includes("Accounts Payable (Commercial) checks"))
+        throw new Error(`The item's description changed: ${item.description}`);
+      return item;
+    },
+    async year(fy, _item, ctx) {
+      const d = await fetchSacYear(ctx, fy);
+      const built = buildYear(d);
+      return {
+        year: built.year,
+        redaction: built.redaction,
+        checks: yearChecks(
+          built.year,
+          checksSourceId(fy),
+          d.total.cents,
+          `The service's own count and sum for the year (${d.total.checks.toLocaleString("en-US")} checks, the same count as the payee and month queries), from its statistics query: ${d.receipts.total}`,
+        ),
+        sources: [
+          sourceFromManifest(ctx.manifest, `${yearDir(fy)}/`, {
+            id: checksSourceId(fy),
+            name: "City of Sacramento, Checks Issued",
+            dataset: `Checks Issued (ArcGIS item ${SAC.item}, issuedchecks/FeatureServer/0), checks dated in fiscal year ${fy} (July ${fy - 1} to June ${fy}), summed on the feature service in total, by month, by payee and by time of day, with the number of distinct payees (statistics queries; the receipts give each URL)`,
+            url: SAC.pageUrl,
+            coversYear: fy,
+            terms: SAC.terms,
+          }),
+        ],
+        log: `from ${d.total.checks.toLocaleString("en-US")} checks`,
+      };
+    },
+    async compare(years, item, ctx) {
+      await fetchAcfr(ctx);
+      return {
+        sources: [
+          // The item record is kept with the sources: it holds the description and license quoted.
+          sourceFromManifest(ctx.manifest, itemRelPath, {
+            id: "sacramento-checks-issued-item",
+            name: "City of Sacramento, Checks Issued",
+            dataset: `ArcGIS Online item record of Checks Issued (${SAC.item}): title, description ("${item.description}") and license text`,
+            url: SAC.pageUrl,
+            coversYear: SAC.lastYear,
+            terms: SAC.terms,
+          }),
+          sourceFromManifest(ctx.manifest, acfrRelPath, {
+            id: ACFR_SOURCE,
+            name: "City of Sacramento, Annual Comprehensive Financial Report",
+            dataset: `FY2025 ACFR, Statistical Section, "Changes in Fund Balances, Governmental Funds, Last Ten Fiscal Years", Total Expenditures, FY2016-FY2025 (${SAC_ACFR.pages}), in thousands: ${Object.entries(
+              SAC_ACFR.totalExpendituresThousands,
+            )
+              .map(([fy, t]) => `FY${fy} $${t.toLocaleString("en-US")}`)
+              .join(", ")}`,
+            url: SAC_ACFR.url,
+            coversYear: 2025,
+            terms: `Public record (City of Sacramento, Department of Finance, Financial Reporting: ${SAC_ACFR.pageUrl}); no license stated`,
+          }),
+        ],
+        checks: cityRatioChecks(SAC.placeId, years, {
+          census: { ...CENSUS_BAND, maxDrift: 0.1, explanation: CENSUS_JUSTIFICATION },
+          acfr: {
+            totals: acfrTotals(SAC_ACFR.totalExpendituresThousands, ACFR_SOURCE),
+            band: { ...ACFR_BAND, maxDrift: 0.1, explanation: ACFR_JUSTIFICATION },
+          },
+        }),
+      };
+    },
+    describe: () => ({
+      basis: `The City of Sacramento's Checks Issued table (ArcGIS item ${SAC.item}), every check dated in fiscal years FY${SAC.firstYear}-FY${SAC.lastYear}, summed on the feature service.`,
+      coverage: {
+        missingYears: SAC_MISSING_YEARS,
+        scope: {
+          includes: [
+            "Accounts-payable checks issued by the City of Sacramento (the table's own description: 'Accounts Payable (Commercial) checks issued by the City of Sacramento'), by the City's fiscal year (July to June), from FY2023 (July 2022): check date, check number, payee and amount.",
+            "Payments to companies, nonprofits, other governments and people, including employee health plan premiums, insurance and claims administrators, contractors, refunds, reimbursements and settlements.",
+          ],
+          excludes: [
+            "Payroll: the table holds accounts-payable checks only.",
+            "Payments not issued as accounts-payable checks. Judging by the payees, these include the City's pension contributions (checks to CalPERS, its pension system, come to under $10,000 a year) and most debt service and utility bills.",
+            "Departments, funds, accounts and what was bought: the table has no such columns, so agencies are one row for the City and categories are not reported.",
+            `Fiscal years before FY2023: the table starts with checks dated ${SAC_FIRST_CHECK.words}, so FY2022 is only partly in it. FY2027 is still in progress.`,
+            "Names of people paid refunds, reimbursements, settlements and other payments: they are counted only as payments to individuals.",
+          ],
+        },
+        censusRatioBand: {
+          min: CENSUS_BAND.min,
+          max: CENSUS_BAND.max,
+          justification: `${CENSUS_JUSTIFICATION} This is the band set in pipeline/checkbooks/ca-sacramento/run.ts.`,
+        },
+      },
+      notes: SAC_NOTES,
+    }),
+  });

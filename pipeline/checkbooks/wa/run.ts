@@ -3,20 +3,13 @@
 // 2025-27) from the Legislature's Fiscal Information site, sums them by fiscal year, agency,
 // sub-object, payee and month, compares the totals with Census and the State's FY2026 ACFR, and
 // writes data/checkbooks/53.json.
-import type { Source } from "../../../schema/types.ts";
-import type {
-  CheckbookFile,
-  CheckbookReconciliation,
-  CheckbookYear,
-} from "../../../schema/checkbook.ts";
+import type { CheckbookYear } from "../../../schema/checkbook.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
-import { censusStateSpending } from "../lib/census.ts";
-import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
+import { checkUnmapped, mapCategory } from "../lib/category-map.ts";
+import { printHeldForReview, REPO_ROOT } from "../lib/output.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
-import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
-import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { internalChecks, ratioChecks, type RatioBand } from "../lib/reconcile.ts";
+import { AgencyPayeeSums, buildPayees, type PayeeInput } from "../lib/privacy.ts";
+import { observedRatios, internalChecks, type RatioBand } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import type { FetchContext } from "../../lib/fetch/index.ts";
 import { WA_CATEGORY_RULES, waPayeeType } from "./categories.ts";
@@ -38,10 +31,11 @@ import {
 } from "./config.ts";
 import { cacheWaBiennium, waRows } from "./fetch.ts";
 import { WA_ACFR, WA_ACFR_EXPENDITURES } from "./acfr.ts";
-import { entryOf } from "../../../shared/must.ts";
+import { lastOf, entryOf } from "../../../shared/must.ts";
+import { runCheckbookPlace } from "../lib/run-place.ts";
+import { isMain } from "../../lib/cli.ts";
+import { stateRatioChecks } from "../lib/city-ratios.ts";
 
-/** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
-const MAX_UNMAPPED_SHARE = 0.001;
 const ACFR_SOURCE = "wa-ofm-acfr-fy2026";
 
 export const WA_CENSUS_BAND: RatioBand = {
@@ -84,7 +78,7 @@ interface YearData {
   /** Keyed by the state type the row gives the vendor and the vendor as written. */
   payees: Map<string, { name: string; stateType: string | null; cents: number }>;
   /** Agency and payee, joined by "\u0000": who each agency paid, for the payee ledger. */
-  pairs: Map<string, number>;
+  pairs: AgencyPayeeSums;
   months: Map<string, number>;
 }
 
@@ -98,7 +92,7 @@ function emptyYear(fy: number): YearData {
     ledger: new Map(),
     grants: new GrantPayees(),
     payees: new Map(),
-    pairs: new Map(),
+    pairs: new AgencyPayeeSums(),
     months: new Map(),
   };
 }
@@ -186,8 +180,7 @@ async function readBiennium(
     const p = d.payees.get(pkey);
     if (p) p.cents += r.cents;
     else d.payees.set(pkey, { name: r.vendor, stateType, cents: r.cents });
-    const pair = `${r.agency}\u0000${r.vendor}`;
-    d.pairs.set(pair, (d.pairs.get(pair) ?? 0) + r.cents);
+    d.pairs.add(r.agency, r.vendor, r.cents);
   }
   return years;
 }
@@ -208,17 +201,7 @@ function buildYear(d: YearData): {
       },
     })),
   );
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * d.totalCents) {
-    const codes = [
-      ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.code)),
-    ];
-    throw new Error(
-      `FY${fy}: ${(unmapped / d.totalCents).toFixed(4)} of dollars are in unmapped sub-objects: ${codes.join(", ")}`,
-    );
-  }
+  checkUnmapped(`FY${fy}`, categories, d.totalCents, (c) => c.code);
 
   const payeeInputs: PayeeInput[] = [...d.payees.values()].map((p) => ({
     name: p.name,
@@ -232,10 +215,7 @@ function buildYear(d: YearData): {
     WA.topPayees,
     waDisplayName,
     // Who each agency paid, for the payee ledger.
-    [...d.pairs].map(([k, cents]) => {
-      const [agency = "", name = ""] = k.split("\u0000");
-      return { name, cents, agency };
-    }),
+    d.pairs.rows(),
   );
   printHeldForReview(fy, payees.heldForReview);
 
@@ -311,101 +291,81 @@ const SCOPE = {
   ],
 };
 
-async function main(): Promise<void> {
-  checkRules(WA_CATEGORY_RULES);
-  const options = runOptions(WA);
-  const years: CheckbookYear[] = [];
-  const redactions: ReturnType<typeof assembleYear>["redaction"][] = [];
-  const reconciliation: CheckbookReconciliation[] = [];
-  const sources: Source[] = [];
-  const types = new Map<string, { type: string; stateType: string | null }>();
-  for (const firstFy of BIENNIA) {
-    const data = await readBiennium(options, firstFy, types);
-    for (const fy of [...data.keys()].sort()) {
-      const d = entryOf(data, fy);
-      const { year, redaction } = buildYear(d);
-      years.push(year);
-      redactions.push(redaction);
-      reconciliation.push(...internalChecks(year, sourceId(fy)));
-      const code = bienniumCode(firstFy);
-      sources.push(
-        sourceFromManifest(options.manifest, workbookPath(firstFy), {
-          id: sourceId(fy),
-          name: "Washington State Legislature LEAP Committee, Fiscal Information Open Checkbook",
-          dataset: `Vendor payments workbook for the ${code.slice(0, 2)}-${code.slice(2)} biennium (VendorPayments${code}.xlsx: payments summed by month, agency, object, sub-object and vendor), fiscal year ${fy}, summed as each figure's receipt says`,
-          url: workbookUrl(firstFy),
-          coversYear: fy,
-          terms: WA_TERMS,
-        }),
-      );
-      console.log(
-        `FY${fy}: $${year.total.toLocaleString("en-US")} (${d.lines} rows, ${d.negativeLines} negative)`,
-      );
-    }
-  }
-
-  sources.push({
-    id: ACFR_SOURCE,
-    name: "Washington State Office of Financial Management, Annual Comprehensive Financial Report FY2026",
-    dataset: `Statistical Section, Schedule 4 "Revenues, Expenditures, and Other Financing Sources (Uses), All Governmental Fund Types, Last Ten Fiscal Years" (printed page ${WA_ACFR.printedPage}, PDF page ${WA_ACFR.pdfPage}), row "Total Expenditures", FY2017-FY2026, in millions of dollars. Read in a browser: ofm.wa.gov refuses requests from our workspace (HTTP 403), so the PDF is not cached; sha256 and size were computed in the browser.`,
-    url: WA_ACFR.url,
-    coversYear: 2026,
-    retrieved: WA_ACFR.retrieved,
-    sha256: WA_ACFR.sha256,
-    terms: "Public record of the State of Washington",
-  });
-  reconciliation.push(
-    ...ratioChecks("census_ratio", years, censusStateSpending(REPO_ROOT, WA.fips), WA_CENSUS_BAND),
-    ...ratioChecks(
-      "state_ledger_ratio",
-      years,
-      new Map(
-        Object.entries(WA_ACFR_EXPENDITURES).map(([fy, millions]) => [
-          Number(fy),
-          { amount: millions * 1_000_000, sourceId: ACFR_SOURCE },
-        ]),
-      ),
-      WA_ACFR_BAND,
-    ),
-  );
-
-  const census = reconciliation.filter((r) => r.check === "census_ratio");
-  const ratios = census.map((r) => r.ratio ?? 0);
-  const observed = `Observed FY${census[0]?.fiscalYear}-FY${census.at(-1)?.fiscalYear}: ${Math.min(...ratios).toFixed(2)}-${Math.max(...ratios).toFixed(2)}.`;
-  const file: CheckbookFile = {
-    schemaVersion: 1,
-    placeId: WA.fips,
-    state: WA.postal,
-    name: WA.name,
-    fiscalYearStartMonth: WA.fiscalYearStartMonth,
-    basis: `Every row of LEAP's Open Checkbook vendor-payment workbooks (VendorPayments${bienniumCode(BIENNIA[0])}.xlsx to VendorPayments${bienniumCode(BIENNIA.at(-1)!)}.xlsx), summed by fiscal year.`,
-    coverage: {
-      firstYear: WA.firstYear,
-      lastYear: WA.lastYear,
-      latestCompleteYear: WA.lastYear,
-      missingYears: [],
-      sourceTotal: {
-        kind: "none",
-        reason:
-          "LEAP publishes no total beside the workbooks other than its Power BI charts of the same data, which cannot be read as data from our workspace. Yearly totals are checked by hand in tests/checkbooks/wa.test.ts.",
-      },
-      scope: SCOPE,
-      censusRatioBand: {
-        min: WA_CENSUS_BAND.low,
-        max: WA_CENSUS_BAND.high,
-        justification: `${WA_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} ${observed} This is the band set in pipeline/checkbooks/wa/run.ts.`,
-      },
+if (isMain(import.meta))
+  await runCheckbookPlace({
+    place: WA,
+    rules: WA_CATEGORY_RULES,
+    async read(ctx) {
+      const types = new Map<string, { type: string; stateType: string | null }>();
+      const data = new Map<number, { year: YearData; firstFy: number }>();
+      for (const firstFy of BIENNIA)
+        for (const [fy, year] of await readBiennium(ctx, firstFy, types))
+          data.set(fy, { year, firstFy });
+      return data;
     },
-    years,
-    redactionLog: { rules: PRIVACY_RULES, years: redactions },
-    reconciliation,
-    notes: NOTES,
-  };
-  await writeOutputs(WA, file, sources, options.manifest);
-  const failed = reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/checkbooks/${WA.fips}.json: ${years.length} years, ${failed.length} failed checks`,
-  );
-}
-
-await main();
+    year(fy, data, ctx) {
+      const { year: d, firstFy } = entryOf(data, fy);
+      const { year, redaction } = buildYear(d);
+      const code = bienniumCode(firstFy);
+      return {
+        year,
+        redaction,
+        checks: internalChecks(year, sourceId(fy)),
+        sources: [
+          sourceFromManifest(ctx.manifest, workbookPath(firstFy), {
+            id: sourceId(fy),
+            name: "Washington State Legislature LEAP Committee, Fiscal Information Open Checkbook",
+            dataset: `Vendor payments workbook for the ${code.slice(0, 2)}-${code.slice(2)} biennium (VendorPayments${code}.xlsx: payments summed by month, agency, object, sub-object and vendor), fiscal year ${fy}, summed as each figure's receipt says`,
+            url: workbookUrl(firstFy),
+            coversYear: fy,
+            terms: WA_TERMS,
+          }),
+        ],
+        log: `(${d.lines} rows, ${d.negativeLines} negative)`,
+      };
+    },
+    compare: (years) => ({
+      sources: [
+        {
+          id: ACFR_SOURCE,
+          name: "Washington State Office of Financial Management, Annual Comprehensive Financial Report FY2026",
+          dataset: `Statistical Section, Schedule 4 "Revenues, Expenditures, and Other Financing Sources (Uses), All Governmental Fund Types, Last Ten Fiscal Years" (printed page ${WA_ACFR.printedPage}, PDF page ${WA_ACFR.pdfPage}), row "Total Expenditures", FY2017-FY2026, in millions of dollars. Read in a browser: ofm.wa.gov refuses requests from our workspace (HTTP 403), so the PDF is not cached; sha256 and size were computed in the browser.`,
+          url: WA_ACFR.url,
+          coversYear: 2026,
+          retrieved: WA_ACFR.retrieved,
+          sha256: WA_ACFR.sha256,
+          terms: "Public record of the State of Washington",
+        },
+      ],
+      checks: stateRatioChecks(WA.fips, years, {
+        census: WA_CENSUS_BAND,
+        ledger: {
+          // Printed in millions.
+          totals: new Map(
+            Object.entries(WA_ACFR_EXPENDITURES).map(([fy, millions]) => [
+              Number(fy),
+              { amount: millions * 1_000_000, sourceId: ACFR_SOURCE },
+            ]),
+          ),
+          band: WA_ACFR_BAND,
+        },
+      }),
+    }),
+    describe: (_years, _data, checks) => ({
+      basis: `Every row of LEAP's Open Checkbook vendor-payment workbooks (VendorPayments${bienniumCode(BIENNIA[0])}.xlsx to VendorPayments${bienniumCode(lastOf(BIENNIA))}.xlsx), summed by fiscal year.`,
+      coverage: {
+        sourceTotal: {
+          kind: "none",
+          reason:
+            "LEAP publishes no total beside the workbooks other than its Power BI charts of the same data, which cannot be read as data from our workspace. Yearly totals are checked by hand in tests/checkbooks/wa.test.ts.",
+        },
+        scope: SCOPE,
+        censusRatioBand: {
+          min: WA_CENSUS_BAND.low,
+          max: WA_CENSUS_BAND.high,
+          justification: `${WA_CENSUS_BAND.explanation.replace(/^Expected gap: /, "")} ${observedRatios(checks)} This is the band set in pipeline/checkbooks/wa/run.ts.`,
+        },
+      },
+      notes: NOTES,
+    }),
+  });
