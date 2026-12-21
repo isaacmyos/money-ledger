@@ -26,7 +26,7 @@ import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 import { must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { yearRange } from "../lib/run-place.ts";
+import { yearRange } from "../lib/place-runner.ts";
 
 const COUNT = {
   statisticType: "count",

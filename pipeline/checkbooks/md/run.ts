@@ -8,7 +8,7 @@ import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 import { printHeldForReview } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
 import { yearChecks } from "../lib/reconcile.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { isMain } from "../../lib/cli.ts";
 import { cacheFile } from "../../lib/fetch/index.ts";

@@ -60,7 +60,7 @@ import {
 import { parseCents } from "../../lib/money.ts";
 import { capture, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { dateInWords } from "../../../shared/months.ts";
 
 export const paymentsSourceId = (fy: number) => `baltimore-open-checkbook-${fy}`;

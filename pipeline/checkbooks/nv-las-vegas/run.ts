@@ -66,7 +66,7 @@ import {
 } from "./fetch.ts";
 import { entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { agencyRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { agencyRange, runCheckbookPlace } from "../lib/place-runner.ts";
 import { acfrTotals } from "../lib/city-ratios.ts";
 import { addStats, checkNoLicense } from "../lib/arcgis.ts";
 

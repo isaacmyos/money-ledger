@@ -20,7 +20,7 @@ import { NJ, NJ_ASPEP_BAND, NJ_COVERAGE, NJ_DEFINITIONS, NJ_GAPS, NJ_WAGE_BAND }
 import { fetchNj, type NjRawYear } from "./fetch.ts";
 import { readNjFollowing, readNjTotals, readNjYear, type NjTotals } from "./read.ts";
 import { entryOf, lastOf } from "../../../shared/must.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };

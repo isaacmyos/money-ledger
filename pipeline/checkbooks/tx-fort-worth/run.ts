@@ -51,7 +51,7 @@ import { acfrRelPath, fetchAcfr, fetchRegister } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
 import { entryOf, itemAt } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { dateInWords } from "../../../shared/months.ts";
 
 export const paymentsSourceId = (fy: number) => `fortworth-payment-register-${fy}`;

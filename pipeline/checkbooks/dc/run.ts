@@ -48,7 +48,7 @@ import {
 } from "./fetch.ts";
 import { entryOf, firstOf, isOneOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { agencyRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { agencyRange, runCheckbookPlace } from "../lib/place-runner.ts";
 import { acfrTotals } from "../lib/city-ratios.ts";
 
 export const paymentsSourceId = (fy: number) => `dc-ocp-pass-payments-fy${fy}`;

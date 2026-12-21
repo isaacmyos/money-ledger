@@ -74,7 +74,7 @@ import {
 } from "./fetch.ts";
 import { capture, entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { agencyRange, runCheckbookPlace, yearRange } from "../lib/run-place.ts";
+import { agencyRange, runCheckbookPlace, yearRange } from "../lib/place-runner.ts";
 import { addStats, checkNoLicense } from "../lib/arcgis.ts";
 
 export const paymentsSourceId = (fy: number) => `anchorage-open-checkbook-${fy}`;

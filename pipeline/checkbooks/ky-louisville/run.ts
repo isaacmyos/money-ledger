@@ -58,7 +58,7 @@ import { fetchLouYear, yearDir, type LouYearFiles } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
 import { capture, firstOf, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { monthName } from "../../../shared/months.ts";
 
 export const paymentsSourceId = (fy: number) => `louisville-expenditures-${fy}`;

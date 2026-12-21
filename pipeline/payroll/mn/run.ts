@@ -26,7 +26,7 @@ import {
 import { fetchMn } from "./fetch.ts";
 import { MN_FACET_COLUMNS, readMnYear, type MnYearRows } from "./read.ts";
 import { entryOf, lastOf } from "../../../shared/must.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };

@@ -36,7 +36,7 @@ import {
 } from "./fetch.ts";
 import { addAt, firstOf, itemAt } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `houston-checkbook-fy${fy}`;
 export const ACFR_SOURCE = "houston-acfr-fy2025";

@@ -34,7 +34,7 @@ import {
 } from "./fetch.ts";
 import { firstOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 /** FY2015's item column mixes commitment items with project and program names (config.ts). */
 const FIRST_MAPPED_YEAR = 2016;

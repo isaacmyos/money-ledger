@@ -29,7 +29,7 @@ import { departmentNames, NO_FAMILY, readSfFile, sfYearRows, type SfYearFile } f
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
 import { entryOf, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 

@@ -29,7 +29,7 @@ import { fetchAustinYear, yearDir, type AustinYearData } from "./fetch.ts";
 import { dateInWords } from "../../../shared/months.ts";
 import { entryOf, firstOf, isOneOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `austin-echeckbook-fy${fy}`;
 

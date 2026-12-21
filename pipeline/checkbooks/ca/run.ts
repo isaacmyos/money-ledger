@@ -36,7 +36,7 @@ import {
 import { ensureAllAggregates, sidecarPath, sidecarSchema, type Sidecar } from "./fetch.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { entryOf, firstOf, matchGroup, must } from "../../../shared/must.ts";
-import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { yearRange, runCheckbookPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 import { acfrTotals } from "../lib/city-ratios.ts";
 

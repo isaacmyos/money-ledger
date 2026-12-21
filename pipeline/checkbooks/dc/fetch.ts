@@ -18,7 +18,7 @@ import { arcgisItemSummary } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { firstOf, lastOf } from "../../../shared/must.ts";
 import { readStats, statCents } from "../lib/arcgis.ts";
-import { yearRange } from "../lib/run-place.ts";
+import { yearRange } from "../lib/place-runner.ts";
 
 /** Requests spaced DC.minIntervalMs apart (the client's retries included). */
 const spaced = paced(DC.minIntervalMs);

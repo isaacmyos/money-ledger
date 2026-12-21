@@ -22,7 +22,7 @@ import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { BAL, BAL_ACFR, csvUrl, totalUrl } from "./config.ts";
 import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
 import { isMain } from "../../lib/cli.ts";
-import { yearRange } from "../lib/run-place.ts";
+import { yearRange } from "../lib/place-runner.ts";
 
 export type { TableTotal };
 

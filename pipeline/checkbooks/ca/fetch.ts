@@ -27,7 +27,7 @@ import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
 import { entryOf, itemAt } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { yearRange } from "../lib/run-place.ts";
+import { yearRange } from "../lib/place-runner.ts";
 
 export type FileKind = "spending" | "vendor" | "dept";
 

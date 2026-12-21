@@ -45,7 +45,7 @@ import {
 import { dateInWords } from "../../../shared/months.ts";
 import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
 const millions = (cents: number) =>

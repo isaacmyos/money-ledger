@@ -37,7 +37,7 @@ import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
 import { dollarsToCents } from "../../lib/money.ts";
 import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 import { employeesOf, marchPayrollOf } from "../lib/census-lines.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };

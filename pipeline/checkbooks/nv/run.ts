@@ -31,7 +31,7 @@ import {
 } from "./config.ts";
 import { fetchNvYear, type NvYearData } from "./fetch.ts";
 import { isMain } from "../../lib/cli.ts";
-import { agencyRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { agencyRange, runCheckbookPlace } from "../lib/place-runner.ts";
 import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "nv-controller-acfr-fy2024";

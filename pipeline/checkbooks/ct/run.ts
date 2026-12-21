@@ -22,7 +22,7 @@ import {
 } from "./config.ts";
 import { fetchCtExpenseLedger, fetchCtYear, type CtLedgerRow, type CtYearData } from "./fetch.ts";
 import { firstOf } from "../../../shared/must.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 import { stateRatioChecks } from "../lib/city-ratios.ts";
 

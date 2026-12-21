@@ -27,7 +27,7 @@ import { fetchAustin } from "./fetch.ts";
 import { ausPositions, readAusCounts, readAusTotals, type AusCount } from "./read.ts";
 import { entryOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 10 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");

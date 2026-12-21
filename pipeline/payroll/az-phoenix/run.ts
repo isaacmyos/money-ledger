@@ -32,7 +32,7 @@ import { fetchPhoenix } from "./fetch.ts";
 import { phxYearRows, readPhoenixFile, type PhxYearFile } from "./read.ts";
 import { entryOf, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Phoenix, Employee Compensation";

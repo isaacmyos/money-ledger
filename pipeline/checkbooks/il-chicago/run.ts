@@ -39,7 +39,7 @@ import {
 } from "./fetch.ts";
 import { capture, firstOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `chicago-payments-fy${fy}`;
 export const acfrSourceId = (fy: number) => `chicago-acfr-fy${fy}`;

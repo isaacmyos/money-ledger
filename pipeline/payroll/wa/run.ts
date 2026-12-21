@@ -35,7 +35,7 @@ import { readWaFile, readWaMetadata, readWaTotals, waYearRows, type WaYearRows }
 import { entryOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 import { higherEducationByYear, stateGovernmentRecords, sumLines } from "../lib/census-lines.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");

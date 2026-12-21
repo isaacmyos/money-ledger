@@ -28,7 +28,7 @@ import { readJson } from "../../../shared/read-json.ts";
 import { dateInWords } from "../../../shared/months.ts";
 import { entryOf, firstOf, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const titleCase = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());

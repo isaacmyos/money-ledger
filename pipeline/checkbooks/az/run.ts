@@ -35,7 +35,7 @@ import {
 import { ensureAll, type AzFile, type Sidecar } from "./fetch.ts";
 import { entryOf, firstOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { yearRange, runCheckbookPlace } from "../lib/place-runner.ts";
 import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
 /** Largest gap allowed between a year's total and the explorer's, as a share of the total. */

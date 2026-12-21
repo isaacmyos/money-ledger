@@ -30,7 +30,7 @@ import { readNycAgencies, readNycYear, type NycYearRows } from "./read.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
 import { entryOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 

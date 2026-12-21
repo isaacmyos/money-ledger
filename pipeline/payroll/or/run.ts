@@ -41,7 +41,7 @@ import {
 } from "./read.ts";
 import { entryOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 export const OR_BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 

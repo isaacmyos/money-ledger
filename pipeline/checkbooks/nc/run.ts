@@ -32,7 +32,7 @@ import {
 import { fetchNcLedger, fetchNcYear, type NcLedgerYear, type NcYearData } from "./fetch.ts";
 import { must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { agencyRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { agencyRange, runCheckbookPlace } from "../lib/place-runner.ts";
 import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "nc-osc-acfr-fy2025";

@@ -31,7 +31,7 @@ import { z } from "zod";
 import { readCkanRecords } from "../../lib/ckan.ts";
 import { entryOf, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Houston, Payroll";

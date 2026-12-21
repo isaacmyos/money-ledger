@@ -13,7 +13,7 @@ import { checkbookManifestPath, runOptions } from "../lib/output.ts";
 import { cacheFile, type FetchContext, paced, refusingRedirects } from "../../lib/fetch/index.ts";
 import { FTW, FTW_ACFR, fileRelPath, fileUrl } from "./config.ts";
 import { isMain } from "../../lib/cli.ts";
-import { yearRange } from "../lib/run-place.ts";
+import { yearRange } from "../lib/place-runner.ts";
 
 export const acfrRelPath = `${FTW.rawDir}/${FTW_ACFR.file}`;
 

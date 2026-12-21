@@ -25,7 +25,7 @@ import {
 import { fetchNmYear, type NmYearData } from "./fetch.ts";
 import { must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "nm-dfa-acfr-fy2025";

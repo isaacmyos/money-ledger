@@ -43,7 +43,7 @@ import {
   parseDatastore,
   type IncompleteYear,
 } from "./fetch.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 import { stateRatioChecks } from "../lib/city-ratios.ts";
 import { must, entryOf } from "../../../shared/must.ts";

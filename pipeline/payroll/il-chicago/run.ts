@@ -45,7 +45,7 @@ import {
 } from "./read.ts";
 import { entryOf, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Chicago, Employee Payroll Data (FMPS Payroll Costing)";

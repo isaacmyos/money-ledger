@@ -42,7 +42,7 @@ import {
 } from "./read.ts";
 import { entryOf, firstOf, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const NAME = "City of Baltimore, Baltimore City Employee Salaries (Open Baltimore)";

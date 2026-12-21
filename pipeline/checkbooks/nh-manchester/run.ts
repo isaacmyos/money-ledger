@@ -53,7 +53,7 @@ import { fetchPage } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
 import { capture, entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { yearRange, runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const listSourceId = (fy: number) => `manchester-departmental-expenditures-${fy}`;
 export const CHECK_SOURCE_ID = "manchester-departmental-expenditures-2025-pages";

@@ -32,7 +32,7 @@ import {
   type SacYearData,
 } from "./fetch.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { dateInWords } from "../../../shared/months.ts";
 
 export const checksSourceId = (fy: number) => `sacramento-checks-issued-fy${fy}`;

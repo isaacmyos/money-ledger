@@ -32,7 +32,7 @@ import { fetchMa } from "./fetch.ts";
 import { readMaDepartments, readMaTotals, readMaYear, type MaYearRows } from "./read.ts";
 import { MONTHS } from "../../../shared/months.ts";
 import { entryOf, lastOf, must } from "../../../shared/must.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };

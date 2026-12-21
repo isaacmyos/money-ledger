@@ -23,7 +23,7 @@ import {
   readSummary,
   type NyYearData,
 } from "./fetch.ts";
-import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { yearRange, runCheckbookPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 import { stateRatioChecks } from "../lib/city-ratios.ts";
 import { entryOf } from "../../../shared/must.ts";

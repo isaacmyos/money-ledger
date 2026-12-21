@@ -30,7 +30,7 @@ import {
   millsToCents,
   type DeYearData,
 } from "./fetch.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 import { stateRatioChecks, acfrTotals } from "../lib/city-ratios.ts";
 

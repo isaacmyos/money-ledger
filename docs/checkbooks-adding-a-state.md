@@ -75,7 +75,7 @@ Then look at the redaction log: a year with no `person_like_name` or no `state_f
 
 ### 6. Build the year and reconcile
 
-Write `pipeline/checkbooks/<st>/run.ts` from `ct/run.ts`: it calls `runCheckbookPlace` (`lib/run-place.ts`) with the place's settings and three functions. `year` builds one year: `buildPayees` → `assembleYear` → `internalChecks` + `sourceTotalCheck`. `compare` sets the years against outside totals: `stateRatioChecks` (`lib/city-ratios.ts`) makes `census_ratio` against Census and `state_ledger_ratio` against the state's own expense ledger or ACFR total when one is published as data (a city calls `cityRatioChecks`, which makes both comparisons). `describe` gives the file's basis, coverage and notes. The runner reads the cache, loops the years, logs each total, assembles the file and calls `writeOutputs`.
+Write `pipeline/checkbooks/<st>/run.ts` from `ct/run.ts`: it calls `runCheckbookPlace` (`lib/place-runner.ts`) with the place's settings and three functions. `year` builds one year: `buildPayees` → `assembleYear` → `internalChecks` + `sourceTotalCheck`. `compare` sets the years against outside totals: `stateRatioChecks` (`lib/city-ratios.ts`) makes `census_ratio` against Census and `state_ledger_ratio` against the state's own expense ledger or ACFR total when one is published as data (a city calls `cityRatioChecks`, which makes both comparisons). `describe` gives the file's basis, coverage and notes. The runner reads the cache, loops the years, logs each total, assembles the file and calls `writeOutputs`.
 
 Declare coverage in the file (required; the schema refuses a file without it). In `coverage`, next to the years:
 

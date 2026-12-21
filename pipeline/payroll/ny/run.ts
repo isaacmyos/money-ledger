@@ -34,7 +34,7 @@ import { dateInWords } from "../../../shared/months.ts";
 import { entryOf, firstOf } from "../../../shared/must.ts";
 import { cellText, count } from "../lib/counted.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const pct = (a: number, b: number) => Math.round((a / b) * 100);

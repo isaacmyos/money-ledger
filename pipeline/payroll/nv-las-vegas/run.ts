@@ -36,7 +36,7 @@ import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
 import { dollarsToCents } from "../../lib/money.ts";
 import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Las Vegas, Employee Compensation";

@@ -42,7 +42,7 @@ import {
 import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 import { higherEducationByYear } from "../lib/census-lines.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");

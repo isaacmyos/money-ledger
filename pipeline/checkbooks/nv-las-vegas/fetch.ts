@@ -41,7 +41,7 @@ import {
   statText,
   statsPages,
 } from "../lib/arcgis.ts";
-import { yearRange } from "../lib/run-place.ts";
+import { yearRange } from "../lib/place-runner.ts";
 
 /** Requests spaced LV.minIntervalMs apart (the client's retries included). */
 const spaced = paced(LV.minIntervalMs);

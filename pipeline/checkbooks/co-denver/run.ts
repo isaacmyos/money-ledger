@@ -48,7 +48,7 @@ import { acfrRelPath, fetchAcfr, fetchDenYear, yearDir, type DenYearFiles } from
 import { parseCents } from "../../lib/money.ts";
 import { capture, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `denver-checkbook-${fy}`;
 export const ACFR_SOURCE = "denver-acfr-2025";

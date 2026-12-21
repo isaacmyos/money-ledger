@@ -32,7 +32,7 @@ import {
 import { cacheWaBiennium, waRows } from "./fetch.ts";
 import { WA_ACFR, WA_ACFR_EXPENDITURES } from "./acfr.ts";
 import { lastOf, entryOf } from "../../../shared/must.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 import { stateRatioChecks } from "../lib/city-ratios.ts";
 

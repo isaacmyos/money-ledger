@@ -56,7 +56,7 @@ import { fetchDetroit, type DetFiles } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
 import { entryOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace, yearRange } from "../lib/run-place.ts";
+import { runCheckbookPlace, yearRange } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `detroit-checkbook-fy${fy}`;
 

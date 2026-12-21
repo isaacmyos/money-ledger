@@ -28,7 +28,7 @@ import { fetchProvidenceYear, yearDir, type ProvidenceYearData } from "./fetch.t
 import { dateInWords } from "../../../shared/months.ts";
 import { capture, firstOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { acfrReportSources, acfrReportTotals, cacheAcfrReports } from "../lib/acfr.ts";
 
 export const paymentsSourceId = (fy: number) => `providence-expenditures-fy${fy}`;

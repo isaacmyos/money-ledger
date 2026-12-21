@@ -28,7 +28,7 @@ import { fetchDallasYear, yearDir, type DallasYearData } from "./fetch.ts";
 import { dateInWords } from "../../../shared/months.ts";
 import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { acfrReportSources, acfrReportTotals, cacheAcfrReports } from "../lib/acfr.ts";
 
 export const paymentsSourceId = (fy: number) => `dallas-vendor-payments-fy${fy}`;

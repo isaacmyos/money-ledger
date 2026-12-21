@@ -35,7 +35,7 @@ import {
 } from "./fetch.ts";
 import { must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `sf-vendor-payments-fy${fy}`;
 export const ACFR_SOURCE = "sf-acfr-fy2024";

@@ -29,7 +29,7 @@ import {
 } from "./config.ts";
 import { fetchOrYear, orYearDir, type OrRow, type OrYearData } from "./fetch.ts";
 import { must } from "../../../shared/must.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 import { isMain } from "../../lib/cli.ts";
 import { acfrTotals, stateRatioChecks } from "../lib/city-ratios.ts";
 

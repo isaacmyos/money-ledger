@@ -24,7 +24,7 @@ import {
 import { fetchOpenCheckbookTotal, fetchSdYear, type SdYearData } from "./fetch.ts";
 import { entryOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { yearRange, runCheckbookPlace } from "../lib/run-place.ts";
+import { yearRange, runCheckbookPlace } from "../lib/place-runner.ts";
 import { stateRatioChecks, acfrTotals } from "../lib/city-ratios.ts";
 
 const ACFR_SOURCE = "sd-bfm-acfr-fy2025";

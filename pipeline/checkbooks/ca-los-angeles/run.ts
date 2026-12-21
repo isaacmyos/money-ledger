@@ -28,7 +28,7 @@ import { acfrRelPath, fetchAcfr, fetchLaYear, yearDir, type LaYearData } from ".
 import { pdfLayoutText } from "../../lib/pdf.ts";
 import { entryOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `la-checkbook-fy${fy}`;
 export const ACFR_SOURCE = "la-acfr-fy2025";

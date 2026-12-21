@@ -30,7 +30,7 @@ import { fetchCharlotte, readCount, readCounts } from "./fetch.ts";
 import { cltPositions, readCltGroups, type CltGroup } from "./read.ts";
 import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runPayrollPlace } from "../lib/run-place.ts";
+import { runPayrollPlace } from "../lib/place-runner.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const pct = (a: number, b: number) => Math.round((a / b) * 100);

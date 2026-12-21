@@ -43,7 +43,7 @@ import {
 import { dateInWords } from "../../../shared/months.ts";
 import { firstOf, itemAt, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `kansascity-vendor-payments-fy${fy}`;
 export const SPANS_SOURCE_ID = "kansascity-vendor-payments-datasets";

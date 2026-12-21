@@ -28,7 +28,7 @@ import {
 import { acfrRelPath, fetchAcfr, fetchMesaYear, yearDir, type MesaYearData } from "./fetch.ts";
 import { firstOf } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-import { runCheckbookPlace } from "../lib/run-place.ts";
+import { runCheckbookPlace } from "../lib/place-runner.ts";
 
 export const paymentsSourceId = (fy: number) => `mesa-vendor-payments-fy${fy}`;
 export const ACFR_SOURCE = "mesa-acfr-fy2025";
