@@ -11,6 +11,7 @@
 // The act prints every figure in whole dollars, each rounded on its own, so an agency's funds may
 // add to a dollar or two more or less than its amount; the checks allow the printed rounding.
 import { htmlToText } from "../lib/html.ts";
+import { capture } from "../../../shared/must.ts";
 
 export interface ActAgency {
   /** The paragraph number within its title. */
@@ -58,7 +59,7 @@ const money = (s: string) => Number(s.replace(/[$,]/g, ""));
 function blocks(html: string): { tag: string; attrs: string; text: string }[] {
   const out: { tag: string; attrs: string; text: string }[] = [];
   for (const m of html.matchAll(/<(h1|p)\b([^>]*)>([\s\S]*?)<\/\1>/g)) {
-    const block = { tag: m[1] as string, attrs: m[2] as string, text: htmlToText(m[3] as string) };
+    const block = { tag: capture(m, 1), attrs: capture(m, 2), text: htmlToText(capture(m, 3)) };
     // A paragraph with no class continues the one before it: the Law Library sometimes splits an
     // agency's paragraph in two ("... $90,588,515 (including" / "$47,842,780 from local funds ...").
     const last = out.at(-1);
@@ -74,8 +75,8 @@ export function localPart(amount: number, rest: string): number {
   // The list closes with ")"; one FY 2023 paragraph forgets it and ends with ";".
   const including = /^\s*\((?:including|of which)\b([^);]*)/.exec(rest);
   if (including) {
-    const m = /\$([\d,]+) (?:from|in) local funds/.exec(including[1] as string);
-    return m ? money(m[1] as string) : 0;
+    const m = /\$([\d,]+) (?:from|in) local funds/.exec(capture(including, 1));
+    return m ? money(capture(m, 1)) : 0;
   }
   return /^\s*(?:from|in) local funds\b/.test(rest) ? amount : 0;
 }
@@ -84,8 +85,8 @@ export function localPart(amount: number, rest: string): number {
 export function partsOf(rest: string): number[] {
   const including = /^\s*\((?:including|of which)\b([^);]*)/.exec(rest);
   if (!including) return [];
-  return [...(including[1] as string).matchAll(/\$([\d,]+) (?:from|in) /g)].map((m) =>
-    money(m[1] as string),
+  return [...capture(including, 1).matchAll(/\$([\d,]+) (?:from|in) /g)].map((m) =>
+    money(capture(m, 1)),
   );
 }
 
@@ -93,19 +94,19 @@ export function partsOf(rest: string): number[] {
 export function readTotalClause(text: string): { total: number; funds: ActFund[] } {
   const m = /shall not exceed [^$]*?\$([\d,]+) \(of which ([\s\S]*?)\)\s*;/.exec(text);
   if (!m) throw new Error("the operating total clause is not printed as expected");
-  const inner = m[2] as string;
+  const inner = capture(m, 2);
   const funds: ActFund[] = [];
   const re =
     /\$([\d,]+) shall be from ([\s\S]*?)(?=(?:,|;)?\s*(?:and )?\$[\d,]+ shall be from |$)/g;
   for (const f of inner.matchAll(re)) {
-    const name = (f[2] as string)
+    const name = capture(f, 2)
       // The federal payments cite the Federal Portion Budget Request Act's passage and enrolled bill.
       .replace(/, (?:passed|enacted) on [^(]*\([^)]*\)\s*(?:\((?:[^()]|\([^)]*\))*\))?/, "")
       .replace(/^\s*|[\s,;]*$/g, "");
-    funds.push({ name, amount: money(f[1] as string) });
+    funds.push({ name, amount: money(capture(f, 1)) });
   }
   if (funds.length === 0) throw new Error("the operating total clause lists no funds");
-  return { total: money(m[1] as string), funds };
+  return { total: money(capture(m, 1)), funds };
 }
 
 export function readLocalBudgetAct(html: string): LocalBudgetAct {
@@ -135,8 +136,8 @@ export function readLocalBudgetAct(html: string): LocalBudgetAct {
     if (!b.attrs.includes("text-indent-2") && current.amount === 0) {
       const m = /\$([\d,]+)/.exec(b.text);
       if (!m) throw new Error(`${current.name}: no amount in the title's paragraph`);
-      current.amount = money(m[1] as string);
-      current.local = localPart(current.amount, b.text.slice((m.index ?? 0) + m[0].length));
+      current.amount = money(capture(m, 1));
+      current.local = localPart(current.amount, b.text.slice(m.index + m[0].length));
       continue;
     }
     if (b.attrs.includes("text-indent-2")) {
@@ -150,7 +151,7 @@ export function readLocalBudgetAct(html: string): LocalBudgetAct {
         if (none) {
           current.agencies.push({
             n: Number(none[1]),
-            name: (none[2] as string).trim(),
+            name: capture(none, 2).trim(),
             amount: 0,
             printed: "",
             wellFormed: true,
@@ -164,14 +165,14 @@ export function readLocalBudgetAct(html: string): LocalBudgetAct {
           throw new Error(`${current.name}: paragraph not read: ${b.text.slice(0, 80)}`);
         continue;
       }
-      const amount = money(m[3] as string);
+      const amount = money(capture(m, 3));
       const rest = b.text.slice(m[0].length);
       current.agencies.push({
         n: Number(m[1]),
-        name: (m[2] as string).trim(),
+        name: capture(m, 2).trim(),
         amount,
-        printed: `$${m[3] as string}`,
-        wellFormed: /^\d{1,3}(,\d{3})*$/.test(m[3] as string),
+        printed: `$${capture(m, 3)}`,
+        wellFormed: /^\d{1,3}(,\d{3})*$/.test(capture(m, 3)),
         parts: partsOf(rest),
         local: localPart(amount, rest),
         title: current.name,
@@ -183,7 +184,7 @@ export function readLocalBudgetAct(html: string): LocalBudgetAct {
   );
   const capitalText = capitalAt < 0 ? undefined : all[capitalAt + 1]?.text;
   const cap = capitalText ? /net increase of \$([\d,]+)/.exec(capitalText) : null;
-  const capital = cap ? money(cap[1] as string) : null;
+  const capital = cap ? money(capture(cap, 1)) : null;
   for (const t of titles) {
     if (t.amount === 0) throw new Error(`${t.name}: no title amount`);
     if (t.agencies.length === 0) throw new Error(`${t.name}: no agencies read`);

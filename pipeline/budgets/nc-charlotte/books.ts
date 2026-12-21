@@ -33,6 +33,7 @@ import type { TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const SUPERSCRIPTS = /[⁰¹²³⁴⁵⁶⁷⁸⁹˒]/g;
 
@@ -130,20 +131,20 @@ export function splitRow(
   // Drop percent figures: "11.5%", "–%", and "3.8" followed by a lone "%".
   const kept: string[] = [];
   for (let i = 0; i < words.length; i++) {
-    const w = words[i] as string;
+    const w = itemAt(words, i);
     if (PERCENT.test(w)) continue;
     if (NUMBER.test(w) && words[i + 1] === "%") {
       i++; // "3.8 %"
       continue;
     }
-    if (w === "%" && kept.length > 0 && NUMBER.test(kept.at(-1) as string)) {
+    if (w === "%" && kept.length > 0 && NUMBER.test(itemAt(kept, -1))) {
       kept.pop();
       continue;
     }
     // A footnote marker printed after a money figure inside the row ("$218,490 2", "-3" for a
     // dash with marker 3): money figures carry "$" or digit groups, so a lone one- or two-digit
     // word after one is the marker, not a figure.
-    if (kind === "money" && kept.length > 0 && MONEY.test(kept.at(-1) as string)) {
+    if (kind === "money" && kept.length > 0 && MONEY.test(itemAt(kept, -1))) {
       if (/^\d{1,2}$/.test(w)) continue;
       if (/^[–-]\d{1,2}$/.test(w)) {
         kept.push(w.charAt(0));
@@ -155,7 +156,7 @@ export function splitRow(
   const figures: string[] = [];
   const test = kind === "money" ? MONEY : FTE;
   while (kept.length > 0 && (max === "last" || figures.length < max)) {
-    const last = kept.at(-1) as string;
+    const last = itemAt(kept, -1);
     let word = kind === "fte" ? last.replace(SUPERSCRIPTS, "") : last;
     if (kind === "fte" && figureFootnotes) word = word.replace(/^(-?[\d,]*\d\.\d\d)\d{1,2}$/, "$1");
     if (word === "") {

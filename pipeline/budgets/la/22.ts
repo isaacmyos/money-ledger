@@ -69,6 +69,7 @@ import {
   type Step,
   type StepKind,
 } from "./books.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const OPB = "Louisiana Division of Administration, Office of Planning and Budget";
 const HFD = "Louisiana House of Representatives, House Fiscal Division";
@@ -606,7 +607,7 @@ function vetoNotes(ctx: PlaceContext, y: Year, steps: Map<StepKind, Step>): stri
     ([page], i) => appropriationRows(ctx.pageText(id.state, page), i < y.state.sgf.length - 1).rows,
   );
   const opbMap = byKey(opbRows.map((r) => ({ label: r.label, amount: r.year })));
-  const opbTotal = appropriationRows(ctx.pageText(id.state, (y.state.sgf.at(-1) as Pg)[0]), false)
+  const opbTotal = appropriationRows(ctx.pageText(id.state, itemAt(y.state.sgf, -1)[0]), false)
     .total?.year as number;
 
   let vetoText = "";

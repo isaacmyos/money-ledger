@@ -16,6 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { parseJson } from "../../../shared/read-json.ts";
+import { entryOf } from "../../../shared/must.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -47,7 +48,7 @@ export function markedPages(absPath: string, pages: number[]): Map<number, Marke
     const parsed = parseJson(out, z.record(z.string(), markedPage), `marks of ${absPath}`);
     for (const [page, value] of Object.entries(parsed)) pageCache.set(`${absPath}#${page}`, value);
   }
-  return new Map(pages.map((p) => [p, pageCache.get(`${absPath}#${p}`) as MarkedPage]));
+  return new Map(pages.map((p) => [p, entryOf(pageCache, `${absPath}#${p}`)]));
 }
 
 export interface MarkedLine {
@@ -194,7 +195,7 @@ export function readOrdinanceTable(
   const pages = markedPages(absPath, spec.pages);
   const region: { page: number; line: MarkedLine }[] = [];
   for (const [i, page] of spec.pages.entries()) {
-    const lines = linesOf((pages.get(page) as MarkedPage).words);
+    const lines = linesOf(entryOf(pages, page).words);
     const startAt = i === 0 && spec.firstStart ? spec.firstStart : spec.start;
     const first = lines.findIndex((l) => startAt.test(lineText(l.words)));
     if (first < 0) throw new Error(`${where}: no line matching ${startAt} on p${page}`);

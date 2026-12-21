@@ -70,6 +70,7 @@ import {
   type ScheduleVeto,
   type VetoReading,
 } from "./act.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const DOA = "Wisconsin Department of Administration, State Budget Office";
 const LRB =
@@ -325,7 +326,7 @@ function summaryPage(ctx: PlaceContext, docId: string, kind: SummaryKind, year: 
   }
   if (found.length !== 1)
     throw new Error(`${docId}: ${found.length} pages print ${SUMMARY_TITLE[kind]} for FY${yy}`);
-  return found[0] as number;
+  return itemAt(found, 0);
 }
 
 const SUMMARY_HEADER = /Recommended\s+(Base|FY\d\d) \((Amt|FTE)\)/;
@@ -451,7 +452,7 @@ function fundingSourceTable(ctx: PlaceContext, docId: string, year: number): Bud
       .map((w) => w.replace(/\$/g, ""))
       .filter((w) => /^\d{1,3}(,\d{3})*\.\d$/.test(w));
     if (figures.length !== 6) throw new Error(`${docId}: ${label} has ${figures.length} figures`);
-    return Math.round(Number((figures[column] as string).replace(/,/g, "")) * 1000);
+    return Math.round(Number(itemAt(figures, column).replace(/,/g, "")) * 1000);
   };
   const out: BudgetLine[] = FUND_ROWS.map((label) =>
     named({ key: "", name: "", original: label, amount: valueOf(label), receipt: cite(label) }),

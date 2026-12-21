@@ -12,6 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { parseJson } from "../../../shared/read-json.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -244,8 +245,8 @@ export function readRevenueChart(pageText: string, labels: ChartLabel[]): Revenu
   const amounts: { line: number; amount: string }[] = [];
   const texts: { line: number; text: string }[] = [];
   for (let i = titleAt + 2; i < end; i++) {
-    const l = lines[i] as string;
-    for (const m of l.matchAll(AMOUNT)) amounts.push({ line: i, amount: m[1] as string });
+    const l = itemAt(lines, i);
+    for (const m of l.matchAll(AMOUNT)) amounts.push({ line: i, amount: capture(m, 1) });
     const text = l.replace(AMOUNT, " ").replace(SHARE, " ").replace(/\s+/g, " ").trim();
     if (text !== "") texts.push({ line: i, text });
   }
@@ -274,9 +275,9 @@ export function readRevenueChart(pageText: string, labels: ChartLabel[]): Revenu
   // In the order the chart prints its bars.
   bars.sort((a, b) => a.line - b.line);
   return {
-    title: (lines[titleAt] as string).trim(),
+    title: itemAt(lines, titleAt).trim(),
     total,
     bars: bars.map(({ label, amount }) => ({ label, amount })),
-    footnote: (lines[end] as string).trim(),
+    footnote: itemAt(lines, end).trim(),
   };
 }

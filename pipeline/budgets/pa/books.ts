@@ -15,6 +15,7 @@ import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import type { TableMeta } from "../lib/build.ts";
 import { cellValue, figureValue, parseLayoutTable, totalRowOf } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
+import { capture, firstItems, itemAt } from "../../../shared/must.ts";
 
 export type PageText = (page: number) => string;
 
@@ -238,11 +239,11 @@ export function figureEnds(line: string, count: number): number[] {
   }));
   const ends: number[] = [];
   for (let i = tokens.length - 1; i >= 0 && ends.length < count; i--) {
-    const t = (tokens[i] as { text: string; end: number }).text.replace(/\*+$/, "");
+    const t = itemAt(tokens, i).text.replace(/\*+$/, "");
     if (t === "" || t === "$") continue;
     const word = t === "-%" ? "-" : t;
     if (!isFigure(word)) break;
-    ends.unshift((tokens[i] as { end: number }).end);
+    ends.unshift(itemAt(tokens, i).end);
   }
   if (ends.length !== count) throw new Error(`"${line.trim()}": cannot place its figures`);
   return ends;
@@ -265,20 +266,21 @@ function placeFigures(row: Row, edges: number[] | null, columns: number): string
   for (const [i, end] of row.ends.entries()) {
     let best = -1;
     for (let c = next; c < columns; c++)
-      if (
-        best < 0 ||
-        Math.abs((edges[c] as number) - end) < Math.abs((edges[best] as number) - end)
-      )
+      if (best < 0 || Math.abs(itemAt(edges, c) - end) < Math.abs(itemAt(edges, best) - end))
         best = c;
-    if (best < 0 || Math.abs((edges[best] as number) - end) > 4)
+    if (best < 0 || Math.abs(itemAt(edges, best) - end) > 4)
       throw new Error(`page ${row.page}: "${row.text.trim()}": a figure lines up with no column`);
-    out[best] = row.figures[i] as string;
+    out[best] = itemAt(row.figures, i);
     next = best + 1;
   }
   return out;
 }
 
-const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] as number;
+const median = (xs: number[]) =>
+  itemAt(
+    [...xs].sort((a, b) => a - b),
+    Math.floor(xs.length / 2),
+  );
 
 /**
  * One figure per department of a General Fund tracking run. A department's figure is its
@@ -308,7 +310,7 @@ export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec
       throw new Error(
         `department "${heading}" has ${block.length} appropriations and no total row (page ${block[0]?.page})`,
       );
-    const only = block[0] as Row;
+    const only = itemAt(block, 0);
     departments.push({
       row: only.label,
       department: heading,
@@ -336,7 +338,7 @@ export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec
         }
         continue;
       }
-      if (label === "" && figures.length === 1 && /^\d{1,3}$/.test(figures[0] as string)) continue;
+      if (label === "" && figures.length === 1 && /^\d{1,3}$/.test(itemAt(figures, 0))) continue;
       if (!sawHeader) throw new Error(`page ${page}: rows before the column header ${spec.header}`);
       if (figures.length > spec.columns)
         throw new Error(
@@ -356,9 +358,7 @@ export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec
     const full = items.filter((r): r is Row => "figures" in r && r.figures.length === spec.columns);
     const edges =
       full.length > 0
-        ? Array.from({ length: spec.columns }, (_, c) =>
-            median(full.map((r) => r.ends[c] as number)),
-          )
+        ? Array.from({ length: spec.columns }, (_, c) => median(full.map((r) => itemAt(r.ends, c))))
         : null;
 
     for (const item of items) {
@@ -374,9 +374,12 @@ export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec
         continue;
       }
       const row = { ...item, figures: placeFigures(item, edges, spec.columns) };
-      const [from, to, change] = [spec.change.from, spec.change.to, spec.change.change].map(
-        (i) => value(row.figures, i) ?? 0,
-      ) as [number, number, number];
+      const [from, to, change] = firstItems(
+        [spec.change.from, spec.change.to, spec.change.change].map(
+          (i) => value(row.figures, i) ?? 0,
+        ),
+        3,
+      );
       // A blank change column (a new appropriation on some pages) cannot be checked.
       if (row.figures[spec.change.change] !== "" && Math.abs(to - from - change) > 1)
         throw new Error(`page ${page}: "${row.text.trim()}": the change column does not match`);
@@ -399,7 +402,7 @@ export function trackingRunDepartments(pageText: PageText, spec: TrackingRunSpec
           );
         departments.push({
           row: row.label,
-          department: totalOf[1] as string,
+          department: capture(totalOf, 1),
           value: v,
           page,
           starred: starredOf(block),

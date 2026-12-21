@@ -13,7 +13,7 @@
 // label does not read as expected: anything unexpected stops the place.
 import { figureValue } from "../lib/layout.ts";
 import { collapse } from "../lib/normalize.ts";
-import { firstOf } from "../../../shared/must.ts";
+import { capture, firstOf, itemAt, must } from "../../../shared/must.ts";
 
 export interface PageText {
   page: number;
@@ -35,8 +35,8 @@ export interface Row {
 function splitLine(text: string): { label: string; figures: string[] } {
   const words = collapse(text.replace(/\s+%/g, "%").replace(/\$\s*/g, "")).split(" ");
   const figures: string[] = [];
-  while (words.length > 0 && FIGURE.test(words.at(-1) as string))
-    figures.unshift(words.pop() as string);
+  while (words.length > 0 && FIGURE.test(itemAt(words, -1)))
+    figures.unshift(must(words.pop(), "an item of words"));
   return { label: words.join(" "), figures };
 }
 
@@ -54,16 +54,16 @@ function splitAligned(
   const placed: (string | null)[] = edges.map(() => null);
   let count = 0;
   const trailing: { word: string; end: number }[] = [];
-  while (words.length > 0 && FIGURE.test((words.at(-1) as { word: string }).word))
-    trailing.unshift(words.pop() as { word: string; end: number });
+  while (words.length > 0 && FIGURE.test(itemAt(words, -1).word))
+    trailing.unshift(must(words.pop(), "an item of words"));
   // A line that prints every column needs no positions (a few lines are set off their columns).
   if (trailing.length === edges.length)
     return { label: words.map((w) => w.word).join(" "), figures: trailing.map((t) => t.word) };
   while (trailing.length > 0) {
-    const { word, end } = trailing.pop() as { word: string; end: number };
+    const { word, end } = must(trailing.pop(), "an item of trailing");
     const distances = edges.map((e) => Math.abs(e - end));
     const nearest = distances.indexOf(Math.min(...distances));
-    if ((distances[nearest] as number) > 8 || placed[nearest] !== null)
+    if (itemAt(distances, nearest) > 8 || placed[nearest] !== null)
       throw new Error(`${where}: cannot place "${word}" in a column of "${collapse(text)}"`);
     placed[nearest] = word;
     count++;
@@ -143,7 +143,7 @@ interface Token {
 function headerColumn(lines: string[], at: number): string {
   // The header's last line holds the years ("FY 2024-25   FY 2025-26   FY 2026-27"); the lines
   // above it hold the words over each year. The budget year is the rightmost column.
-  const years = lines[at] as string;
+  const years = itemAt(lines, at);
   const yearMatches = [...years.matchAll(/FY ?20\d\d-\d\d/g)];
   const last = yearMatches.at(-1);
   if (yearMatches.length !== 3 || last?.index === undefined)
@@ -151,7 +151,7 @@ function headerColumn(lines: string[], at: number): string {
   const left = (yearMatches[1]?.index ?? 0) + (yearMatches[1]?.[0].length ?? 0);
   const words: string[] = [];
   for (let i = at - 1; i >= 0 && at - i <= 3; i--) {
-    const line = lines[i] as string;
+    const line = itemAt(lines, i);
     if (line.trim() === "" || line.includes("ANNUAL FISCAL PERIOD")) break;
     const part = line.slice(left).trim();
     if (part) words.unshift(part);
@@ -185,7 +185,7 @@ export function readCapitalOperating(
     if (column !== null && here !== column)
       throw new Error(`p${page}: column header "${here}", the first page's is "${column}"`);
     column = here;
-    const edges = [...(lines[header] as string).matchAll(/FY ?20\d\d-\d\d/g)].map(
+    const edges = [...itemAt(lines, header).matchAll(/FY ?20\d\d-\d\d/g)].map(
       (m) => m.index + m[0].length,
     );
     for (const line of lines.slice(header + 1)) {
@@ -265,7 +265,7 @@ export function readCapitalOperating(
     generalRevenue.push(printed(t));
   }
   if (!subtotalsOk) throw new Error("a General Fund revenue subtotal does not equal its rows");
-  const generalRevenueTotal = printed(sources[gfEnd] as Token);
+  const generalRevenueTotal = printed(itemAt(sources, gfEnd));
 
   const fundRevenues: FundRevenue[] = [];
   let revenueTotal: Printed | null = null;
@@ -277,7 +277,7 @@ export function readCapitalOperating(
       throw new Error(`p${t.page}: a fund balance row follows no revenue total`);
     const m = /^(?:SUB)?TOTAL (.+?) REVENUES$/.exec(before.label);
     if (!m) throw new Error(`p${before.page}: "${before.label}" is not a fund's revenue total`);
-    fundRevenues.push({ ...printed(before), fund: m[1] as string });
+    fundRevenues.push({ ...printed(before), fund: capture(m, 1) });
   }
   if (!revenueTotal) throw new Error("no TOTAL REVENUE BUDGET row");
 
@@ -350,7 +350,7 @@ export function readCapitalOperating(
       if (t.kind !== "row" || t.label.startsWith("TOTAL ")) break;
       rows.push(printed(t));
     }
-    generalByFundType = { rows, total: printed(uses[gfType] as Token) };
+    generalByFundType = { rows, total: printed(itemAt(uses, gfType)) };
   }
   return {
     generalByFundType,
@@ -439,7 +439,7 @@ export function readBriefTable(
           `p${page.page}: "${r.label}" has ${r.figures.length} figures, expected ${spec.columns}`,
         );
       rows.push({ label: r.label, figures: r.figures, page: page.page });
-      if (spec.end.test(r.label)) return { rows: rows.slice(0, -1), total: rows.at(-1) as Row };
+      if (spec.end.test(r.label)) return { rows: rows.slice(0, -1), total: itemAt(rows, -1) };
     }
   }
   throw new Error(`p${page.page}: no total row ${spec.end}`);
@@ -467,7 +467,7 @@ export function readStaffingSummary(page: PageText): StaffingSummary {
   for (const line of lines.slice(at + 1)) {
     const { label, figures } = splitLine(line);
     // A footnote marker on a line of its own (FY 2025 adopted prints a "1" under Police).
-    if (label === "" && figures.length === 1 && /^\d$/.test(figures[0] as string)) continue;
+    if (label === "" && figures.length === 1 && /^\d$/.test(itemAt(figures, 0))) continue;
     // Below the General Fund only TOTAL POSITIONS is read (other lines may print fewer columns).
     if (generalTotal && label !== "TOTAL POSITIONS") continue;
     if (figures.length === 0)

@@ -65,6 +65,7 @@ import {
   type GeneralRevenueSection,
   type SectionTotal,
 } from "./bill.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 const TERMS =
   "Public record of the State of West Virginia; no license stated, reused as a public record with attribution";
@@ -324,7 +325,7 @@ function sectionsTableAndTotal(r: BillReading, stage: "proposed" | "adopted") {
     return { key, name, original: s.label, amount: s.amount, receipt: cite(s) };
   });
   const sum = r.sections.reduce((a, s) => a + s.amount, 0);
-  const first = r.sections[0] as SectionTotal;
+  const first = itemAt(r.sections, 0);
   const value: BudgetValue = {
     amount: sum,
     receipt: {
@@ -367,7 +368,7 @@ function statementFigure(
   column: (label: string) => string | null,
 ) {
   const pages = pagesOf(ctx, id.volume1(y));
-  const text = pages[y.statementPage - 1] as string;
+  const text = itemAt(pages, y.statementPage - 1);
   if (!text.includes("Changes in Cash Balance"))
     throw new Error(
       `${id.volume1(y)} p${y.statementPage} is not the General Revenue Fund statement`,
@@ -505,7 +506,7 @@ function historyEvents(ctx: PlaceContext, y: Year): Approval & { events: BudgetE
   events.push(
     quotedEvent(ctx, {
       kind: "proposed_filed",
-      date: date(intro[2] as string),
+      date: date(itemAt(intro, 2)),
       label: `The Governor's Budget Bill (${billName(y)}) introduced in the ${intro[1]} by request of the Executive`,
       status: "held",
       receipt: cite(intro[0]),
@@ -515,7 +516,7 @@ function historyEvents(ctx: PlaceContext, y: Year): Approval & { events: BudgetE
     events.push(
       quotedEvent(ctx, {
         kind: "committee_report",
-        date: date(m[1] as string),
+        date: date(capture(m, 1)),
         label: `Committee substitute for ${billName(y)} reported (Finance)`,
         status: "held",
         receipt: cite(m[0]),
@@ -527,7 +528,7 @@ function historyEvents(ctx: PlaceContext, y: Year): Approval & { events: BudgetE
     events.push(
       quotedEvent(ctx, {
         kind: "floor_vote",
-        date: date(m[4] as string),
+        date: date(capture(m, 4)),
         label: `${billName(y)}: ${m[1]}`,
         status: "held",
         receipt: cite(m[0]),
@@ -541,21 +542,18 @@ function historyEvents(ctx: PlaceContext, y: Year): Approval & { events: BudgetE
   // The record lists the approval three times (the bill's own entry and each journal's); the
   // bill's own entry is the one without "- House Journal" or "- Senate Journal".
   const own = approvals.filter(
-    (m) =>
-      !text
-        .slice((m.index ?? 0) + m[0].length, (m.index ?? 0) + m[0].length + 20)
-        .includes("Journal"),
+    (m) => !text.slice(m.index + m[0].length, m.index + m[0].length + 20).includes("Journal"),
   );
   const approval = own[0] ?? approvals[0];
   if (!approval) throw new Error(`${doc}: no approval by the Governor`);
-  const vetoes = (approval[1] as string).includes("with");
-  if (approvals.some((m) => (m[1] as string).includes("with") !== vetoes))
+  const vetoes = itemAt(approval, 1).includes("with");
+  if (approvals.some((m) => capture(m, 1).includes("with") !== vetoes))
     throw new Error(`${doc}: the approval entries disagree on deletions or reductions`);
   const event = quotedEvent(ctx, {
     kind: "adopted",
-    date: date(approval[3] as string),
+    date: date(itemAt(approval, 3)),
     label: vetoes
-      ? `${(approval[1] as string).trim()} (line-item vetoes)`
+      ? `${itemAt(approval, 1).trim()} (line-item vetoes)`
       : `Approved by the Governor without line-item vetoes`,
     status: "held",
     receipt: cite(approval[0]),

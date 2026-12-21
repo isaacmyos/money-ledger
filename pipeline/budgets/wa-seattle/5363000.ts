@@ -63,6 +63,7 @@ import {
   type SummarySpec,
   type Wrap,
 } from "./books.ts";
+import { capture, firstItems, itemAt } from "../../../shared/must.ts";
 
 const CBO = "City of Seattle, City Budget Office";
 const BASE = "https://www.seattle.gov/documents/Departments/FinanceDepartment";
@@ -522,7 +523,7 @@ function sourceOf(e: Edition, source: string | undefined): Edition {
 export function footerEdition(text: string): string | null {
   for (const line of text.split("\n").reverse()) {
     const m = /City of Seattle\s*[-–]\s*(.+?)(?:\s+\d{1,4})?\s*$/.exec(line);
-    if (m) return norm(m[1] as string);
+    if (m) return norm(capture(m, 1));
   }
   return null;
 }
@@ -747,17 +748,17 @@ function spendingTables(ctx: PlaceContext, e: Edition, y: YearView, pair: number
     rows = departments.flatMap((s) => s.rows);
     total = first.total;
     const sectionOf = new Map(
-      departments.flatMap((s, i) => s.rows.map((r) => [r, titles[i + 1] as string])),
+      departments.flatMap((s, i) => s.rows.map((r) => [r, itemAt(titles, i + 1)])),
     );
-    titleOf = (r) => sectionOf.get(r) ?? (titles[0] as string);
-    totalTitle = titles[0] as string;
+    titleOf = (r) => sectionOf.get(r) ?? itemAt(titles, 0);
+    totalTitle = itemAt(titles, 0);
     labels = {
       gf: `${y.fiscalYear} Proposed General Fund Budget`,
       all: `${y.fiscalYear} Proposed All Funds Budget`,
     };
   } else {
     if (sections.length !== 1) throw new Error(`${doc}: ${sections.length} tables, expected 1`);
-    const s = sections[0] as Section;
+    const s = itemAt(sections, 0);
     // Every page that prints the column header heads the pair with the year and the edition.
     for (const p of x.pages) {
       const headings = pairHeadings(ctx, doc, p, x.start);
@@ -847,7 +848,7 @@ function planTable(ctx: PlaceContext, e: Edition, y: YearView): BudgetTable | nu
     wrap: "prefix",
     skip: SKIP,
   });
-  const s = sections[0] as Section;
+  const s = itemAt(sections, 0);
   const title = "General Fund (00100) financial plan, Expenditures (amounts in $1,000s)";
   const meta: TableMeta = {
     id: "spending-general-fund-by-service-area",
@@ -903,7 +904,7 @@ function revenueTable(
     ...(r.code ? { code: r.code } : {}),
   });
   if (sections.length !== 1) throw new Error(`${doc}: ${sections.length} tables, expected 1`);
-  const s = sections[0] as Section;
+  const s = itemAt(sections, 0);
   const title = `Budgeted revenue estimate (General Fund Revenue, ${y.fiscalYear}: thousands of dollars)`;
   const meta: TableMeta = {
     id: "revenue-general-fund-by-source",
@@ -935,7 +936,7 @@ function fteTable(ctx: PlaceContext, e: Edition, y: YearView, column: number): B
   const doc = docId(e, "fte");
   checkFooters(ctx, e, doc, f.pages);
   const start = /^\s*Total\s+Changes\s+Budget\b/;
-  const first = f.pages[0] as number;
+  const first = itemAt(f.pages, 0);
   const label = columnHeadings(ctx, doc, first, start, f.columns)[column];
   if (label !== `${y.heading} Budget`)
     throw new Error(
@@ -951,7 +952,7 @@ function fteTable(ctx: PlaceContext, e: Edition, y: YearView, column: number): B
     wrap: "prefix",
     skip: SKIP,
   });
-  const s = sections[0] as Section;
+  const s = itemAt(sections, 0);
   const title = "Summary of Full-Time Equivalent (FTE) Changes by Department";
   const meta: TableMeta = {
     id: "positions-all-funds-by-department",
@@ -995,12 +996,10 @@ function snapshot(ctx: PlaceContext, e: Edition, fiscalYear: number): BudgetSnap
   const tables: BudgetTable[] = [];
   const totals: BudgetTotal[] = [];
   if (e.expenditure) {
-    const [all, gf] = spendingTables(
-      ctx,
-      e,
-      y,
-      pick(e.expenditure.pair, e.expenditure.outPair),
-    ) as [BudgetTable, BudgetTable];
+    const [all, gf] = firstItems(
+      spendingTables(ctx, e, y, pick(e.expenditure.pair, e.expenditure.outPair)),
+      2,
+    );
     tables.push(all, gf);
     totals.push(totalOf(all, basisText(stage, "all")), totalOf(gf, basisText(stage, "general")));
   }

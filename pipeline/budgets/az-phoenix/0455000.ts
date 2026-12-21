@@ -62,6 +62,7 @@ import { quotedEvent, totalOf } from "../lib/build.ts";
 import type { LayoutTableSpec } from "../lib/layout.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { folioLabel, rowFigures, scheduleTable, trialRevenueTable } from "./books.ts";
+import { firstItems } from "../../../shared/must.ts";
 
 const PUBLISHER = "City of Phoenix, Budget and Research Department";
 const TERMS =
@@ -936,14 +937,7 @@ function agreement(ctx: PlaceContext, e: Edition, s: Schedules, tables: BudgetTa
         { start: /^\s*Expenditures\s*$/, end: /^Total Expenditures$/, columns: 6, skip: skip() },
         /^Total Expenditures$/,
       );
-      const [gf, sr, ent, bonds, other, total] = row.map(n) as [
-        number,
-        number,
-        number,
-        number,
-        number,
-        number,
-      ];
+      const [gf, sr, ent, bonds, other, total] = firstItems(row.map(n), 6);
       near(
         "Schedule 9's total expenditures add up across fund categories",
         total,
@@ -1028,7 +1022,7 @@ export const RECORD_TRIAL_BUDGET = false;
 const trialDate = (y: Year): string => {
   const ev = y.events.find((e) => e.kind === "proposed_released");
   if (!ev) throw new Error(`fy${y.fiscalYear}: no Trial Budget event`);
-  const [year, month, day] = ev.date.split("-").map(Number) as [number, number, number];
+  const [year, month, day] = firstItems(ev.date.split("-").map(Number), 3);
   const name = new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",

@@ -19,6 +19,7 @@
 // any column, a wrapped label whose lines cannot be placed, or a missing total row stops the place.
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** Where the figures sit against a label that wraps onto more than one line. */
 export type Wrap = "prefix" | "after" | "centered";
@@ -141,7 +142,7 @@ function placeWith(figures: Token[], anchors: number[]): (string | null)[] | nul
   for (const f of figures) {
     let best = -1;
     for (let j = from; j < anchors.length; j++)
-      if (Math.abs(f.end - (anchors[j] as number)) <= 3) {
+      if (Math.abs(f.end - itemAt(anchors, j)) <= 3) {
         best = j;
         break;
       }

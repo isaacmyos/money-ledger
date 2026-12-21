@@ -48,6 +48,7 @@ import type {
 import { quotedEvent, totalOf } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { bookRow, bookTable, type BookTableSpec } from "./books.ts";
+import { recordEntry } from "../../../shared/must.ts";
 
 const FINANCE = "City of Little Rock, Department of Finance";
 const TERMS =
@@ -1024,7 +1025,7 @@ function cycle2022(ctx: PlaceContext): CycleDraft {
       }),
       fiscalYearStart(ctx, doc, 15, "printed page 13", 2022),
     ],
-    [classicSnapshot(ctx, CLASSIC[2022] as ClassicBook)],
+    [classicSnapshot(ctx, recordEntry(CLASSIC, 2022))],
     [
       "No proposed budget document for 2022 is posted. The book says staff presented an added salary adjustment to the Board on November 16, 2021, and that there were no other changes requested from the proposed to the adopted budget.",
     ],
@@ -1055,8 +1056,8 @@ function cycle2023(ctx: PlaceContext): CycleDraft {
       fiscalYearStart(ctx, doc, 15, "printed page 13", 2023),
     ],
     [
-      draftSnapshot(ctx, DRAFTS[2023] as DraftDeck),
-      classicSnapshot(ctx, CLASSIC[2023] as ClassicBook),
+      draftSnapshot(ctx, recordEntry(DRAFTS, 2023)),
+      classicSnapshot(ctx, recordEntry(CLASSIC, 2023)),
     ],
     [
       "The proposal is the City Manager's 2023 Draft Operating Budget Workshop deck of December 13, 2022 (General Fund only). The book says the Board then raised Fire salary adjustments and, to balance, reduced the grant match and a special project allocation.",
@@ -1069,7 +1070,7 @@ function cycle2024(ctx: PlaceContext): CycleDraft {
   return cycle(
     2024,
     [
-      draftReleased(ctx, DRAFTS[2024] as DraftDeck, "2023-11-14"),
+      draftReleased(ctx, recordEntry(DRAFTS, 2024), "2023-11-14"),
       bookEvent(ctx, doc, 28, "printed page 28", {
         kind: "proposed_released",
         date: "2023-12-05",
@@ -1087,7 +1088,7 @@ function cycle2024(ctx: PlaceContext): CycleDraft {
       }),
       fiscalYearStart(ctx, doc, 15, "printed page 15", 2024),
     ],
-    [draftSnapshot(ctx, DRAFTS[2024] as DraftDeck), snapshot2024(ctx)],
+    [draftSnapshot(ctx, recordEntry(DRAFTS, 2024)), snapshot2024(ctx)],
     [
       "The proposal is the City Manager's 2024 Draft Operating Budget deck of November 14, 2023 (General Fund only).",
     ],

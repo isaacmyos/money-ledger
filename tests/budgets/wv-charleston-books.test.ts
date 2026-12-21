@@ -13,7 +13,8 @@ import {
 import { inWords } from "../../pipeline/budgets/wv-charleston/documents.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
-import { lastOf } from "../../shared/must.ts";
+import { lastOf, must } from "../../shared/must.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 // Shaped like the FY 2027 book's General Fund Revenue Summary (printed pages 3 and 4).
 const REVENUE_1 = `                                                City of Charleston
@@ -57,13 +58,13 @@ Total Reimbursements & Other             652,964       400,000               -  
   Municipal Budget`;
 
 const ctxOf = (pages: Record<number, string>): PlaceContext =>
-  ({
+  fakeContext({
     pageText: (_doc: string, page: number) => {
       const text = pages[page];
       if (text === undefined) throw new Error(`no page ${page}`);
       return text;
     },
-  }) as unknown as PlaceContext;
+  });
 
 describe("summary pages", () => {
   it("reads the budget year's figure where it ends under the header, and leaves blanks out", () => {
@@ -73,8 +74,10 @@ describe("summary pages", () => {
     expect(t.columns).toBe(6);
     const byLabel = Object.fromEntries(t.rows.map((r) => [r.label, r]));
     expect(byLabel["Property Taxes"]?.code).toBe("4301*");
-    expect(amount(byLabel["Property Taxes"]!)).toBe(18_700_000);
-    expect(amount(byLabel["Business & Occupation Tax"]!)).toBe(53_660_000);
+    expect(amount(must(byLabel["Property Taxes"], "byLabel['Property Taxes']"))).toBe(18_700_000);
+    expect(
+      amount(must(byLabel["Business & Occupation Tax"], "byLabel['Business & Occupation Tax']")),
+    ).toBe(53_660_000);
     expect(byLabel["Federal Grants"]?.figure).toBe("-");
     // The footer's page number is not a row.
     expect(t.rows.some((r) => r.label.includes("City of Charleston"))).toBe(false);
@@ -144,7 +147,10 @@ describe("summary pages", () => {
     const t = readPages(ctx, "fy2027-proposed", [4, 5], 2027, /^Total Revenue$/);
     const total = lastOf(t.rows);
     expect(originalOf(t, total)).toBe(73_135_000);
-    const partial = t.rows.find((r) => r.label === "Property Taxes")!;
+    const partial = must(
+      t.rows.find((r) => r.label === "Property Taxes"),
+      "t.rows.find(…)",
+    );
     expect(() => originalOf(t, partial)).toThrow(/prints 5 of 6 columns/);
   });
 

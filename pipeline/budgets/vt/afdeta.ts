@@ -17,6 +17,7 @@
 // lines; the sections add up to every function total and the function totals to the TOTALS block;
 // the General fund lines add up the same way. Any difference stops the place.
 import { figureValue } from "../lib/layout.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 export interface AfdetaFigure {
   value: number;
@@ -113,7 +114,7 @@ function splitLine(line: string): Line {
   const cells = cellsOf(line);
   const figures: Cell[] = [];
   while (cells.length > 0) {
-    const f = figuresOf(cells[cells.length - 1] as Cell);
+    const f = figuresOf(itemAt(cells, cells.length - 1));
     if (!f) break;
     figures.unshift(...f);
     cells.pop();
@@ -133,11 +134,11 @@ interface Start {
 function startOf(l: Line, keyed: boolean): Start | null {
   const texts = l.texts.map((c) => c.text);
   if (texts.length === 0) return null;
-  const first = l.texts[0] as Cell;
+  const first = itemAt(l.texts, 0);
   let i = 0;
   let key: string | null = null;
-  if (keyed && first.start <= 2 && KEY.test(texts[0] as string)) {
-    key = texts[0] as string;
+  if (keyed && first.start <= 2 && KEY.test(itemAt(texts, 0))) {
+    key = itemAt(texts, 0);
     i = 1;
   }
   // Summary and department keys, then the section and the department id.
@@ -145,20 +146,20 @@ function startOf(l: Line, keyed: boolean): Start | null {
   // "B.1100 (n)(5)": a section printed with a space before its subsection.
   for (let t = 1; t < Math.min(tokens.length, 6); t++)
     if (
-      /^\([a-zA-Z0-9-]+\)/.test(tokens[t] as string) &&
-      /^[A-Z_]*[A-Z]\.\d/.test(tokens[t - 1] as string)
+      /^\([a-zA-Z0-9-]+\)/.test(itemAt(tokens, t)) &&
+      /^[A-Z_]*[A-Z]\.\d/.test(itemAt(tokens, t - 1))
     ) {
       tokens.splice(t - 1, 2, `${tokens[t - 1]}${tokens[t]}`);
       break;
     }
   let j = 0;
-  while (j < 3 && j < tokens.length && !SECTION.test(tokens[j] as string)) {
-    const merged = MERGED_SECTION.exec(tokens[j] as string);
+  while (j < 3 && j < tokens.length && !SECTION.test(itemAt(tokens, j))) {
+    const merged = MERGED_SECTION.exec(itemAt(tokens, j));
     if (merged) {
-      tokens[j] = merged[1] as string;
+      tokens[j] = capture(merged, 1);
       break;
     }
-    if (!KEY.test(tokens[j] as string)) break;
+    if (!KEY.test(itemAt(tokens, j))) break;
     j++;
   }
   // A section of an earlier act: "2024 Act 113 G.109(a)(2)".
@@ -170,12 +171,12 @@ function startOf(l: Line, keyed: boolean): Start | null {
   )
     tokens.splice(j, 4, tokens.slice(j, j + 4).join(" "));
   const sectionAt =
-    j < tokens.length && (SECTION.test(tokens[j] as string) || / Act \d/.test(tokens[j] as string));
-  if (sectionAt || (j < tokens.length && DEPT_ID.test(tokens[j] as string))) {
-    const section = sectionAt ? (tokens[j] as string) : null;
+    j < tokens.length && (SECTION.test(itemAt(tokens, j)) || / Act \d/.test(itemAt(tokens, j)));
+  if (sectionAt || (j < tokens.length && DEPT_ID.test(itemAt(tokens, j)))) {
+    const section = sectionAt ? itemAt(tokens, j) : null;
     let k = sectionAt ? j + 1 : j;
     let deptId: string | null = null;
-    if (k < tokens.length && DEPT_ID.test(tokens[k] as string)) deptId = tokens[k++] as string;
+    if (k < tokens.length && DEPT_ID.test(itemAt(tokens, k))) deptId = itemAt(tokens, k++);
     const restText = tokens.slice(k).join(" ");
     return { key, section, deptId, rest: restCells(l, restText) };
   }
@@ -258,7 +259,7 @@ function labelOf(cells: string[]): { label: string; title: string[] } {
       /^(.*\S) (Total|Personal services|Operating expenses|Grants|Source of funds|General fund)$/.exec(
         last,
       );
-    if (m) return { label: m[2] as string, title: [...cells.slice(0, -1), m[1] as string] };
+    if (m) return { label: capture(m, 2), title: [...cells.slice(0, -1), capture(m, 1)] };
   }
   return { label: last, title: cells.slice(0, -1) };
 }
@@ -416,7 +417,7 @@ export function readAfdeta(pages: string[], col: number, context: string): Afdet
       groups.push([r]);
       closed = false;
     }
-    const cur = groups.at(-1) as AfdetaRow[];
+    const cur = itemAt(groups, -1);
     if (k === "fundTotal" || (k === "total" && cur.some((x) => kindOf(x) === "sources")))
       closed = true;
   }

@@ -1,3 +1,4 @@
+import { capture } from "../../../shared/must.ts";
 // Readers for the Delaware General Assembly's pages: a bill's detail page (legis.delaware.gov
 // BillDetail, as text) and a revenue estimate resolution (its PDF text).
 //
@@ -26,8 +27,8 @@ export interface BillStatus {
 export function isoDate(us: string): string {
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})$/.exec(us);
   if (!m) throw new Error(`not a date: ${us}`);
-  const year = (m[3] as string).length === 2 ? `20${m[3]}` : (m[3] as string);
-  return `${year}-${(m[1] as string).padStart(2, "0")}-${(m[2] as string).padStart(2, "0")}`;
+  const year = capture(m, 3).length === 2 ? `20${m[3]}` : capture(m, 3);
+  return `${year}-${capture(m, 1).padStart(2, "0")}-${capture(m, 2).padStart(2, "0")}`;
 }
 
 export function readBillStatus(text: string): BillStatus {
@@ -36,20 +37,20 @@ export function readBillStatus(text: string): BillStatus {
       text,
     );
   if (!head) throw new Error("bill detail: no Progress Status");
-  const status = (head[2] as string).trim();
+  const status = capture(head, 2).trim();
   const intro = /Introduced on: (\d{1,2}\/\d{1,2}\/\d{2})/.exec(text);
   if (!intro) throw new Error("bill detail: no introduction date");
   const signed = /^Signed (\d{1,2}\/\d{1,2}\/\d{2})\b/.exec(status);
   const chapter = /Volume:Chapter: Laws of Delaware \."> (\d+:\d+)/.exec(text);
   return {
-    bill: head[1] as string,
+    bill: capture(head, 1),
     status,
     introducedQuote: intro[0],
-    introduced: isoDate(intro[1] as string),
+    introduced: isoDate(capture(intro, 1)),
     signedQuote: signed ? `Progress Status: ${signed[0]}` : null,
-    signed: signed ? isoDate(signed[1] as string) : null,
+    signed: signed ? isoDate(capture(signed, 1)) : null,
     veto: /veto/i.test(status),
-    chapter: chapter ? (chapter[1] as string) : null,
+    chapter: chapter ? capture(chapter, 1) : null,
   };
 }
 
@@ -85,8 +86,8 @@ export function readRevenueResolution(text: string, fy: number): RevenueResoluti
   if (!g || !r || !n)
     throw new Error("revenue resolution: the resolving clause is not as expected");
   const fig = (m: RegExpExecArray) => ({
-    printed: m[1] as string,
-    value: millions(m[1] as string),
+    printed: capture(m, 1),
+    value: millions(capture(m, 1)),
     quote: m[0],
   });
   const out = { heading: heading[0], fy, gross: fig(g), refunds: fig(r), net: fig(n) };

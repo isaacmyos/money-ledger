@@ -23,6 +23,7 @@ import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import { tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "(.30)", "0", "-" or a percent. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
@@ -59,7 +60,7 @@ export function readRows(pageText: string, spec: RowSpec): BookRow[] {
   const rows: BookRow[] = [];
   let pending: { text: string; indent: number } | null = null;
   for (let i = startAt + 1; i < lines.length; i++) {
-    const raw = lines[i] as string;
+    const raw = itemAt(lines, i);
     const text = raw.trim();
     if (text === "") continue;
     if (spec.groups?.test(text)) {
@@ -80,7 +81,7 @@ export function readRows(pageText: string, spec: RowSpec): BookRow[] {
           ),
       );
     let n = 0;
-    while (n < words.length && FIGURE.test(words[words.length - 1 - n] as string)) n++;
+    while (n < words.length && FIGURE.test(itemAt(words, words.length - 1 - n))) n++;
     const indent = raw.length - raw.trimStart().length;
     if (n === 0) {
       if (spec.noWrap) continue;
@@ -153,7 +154,7 @@ export function bookTable(ctx: PlaceContext, spec: BookTableSpec): BudgetTable {
   if (scale > 1 && spec.precision !== scale)
     throw new Error(`${spec.id}: a table printed in units of ${scale} has precision ${scale}`);
   const rows = readRows(ctx.pageText(spec.doc, spec.page), spec.rows);
-  const totalRow = rows.at(-1) as BookRow;
+  const totalRow = itemAt(rows, -1);
   const body = rows.slice(0, -1).filter((r) => !spec.subtotal?.test(r.label));
   const outer = Math.min(...body.map((r) => r.indent));
   // Each line's name: footnote markers removed, then the place's renames.
@@ -167,12 +168,12 @@ export function bookTable(ctx: PlaceContext, spec: BookTableSpec): BudgetTable {
   const lines: BudgetLine[] = [];
   for (const r of body) {
     if (spec.outerOnly && r.indent > outer + 1) continue;
-    const value = figureValue(r.figures[spec.column] as string);
+    const value = figureValue(itemAt(r.figures, spec.column));
     if (value === null || value === 0) continue;
     const sign = spec.less?.test(r.label) ? -1 : 1;
     lines.push(lineOf(meta, r.label, sign * inDollars(value, scale), spec.columnLabel));
   }
-  const total = figureValue(totalRow.figures[spec.column] as string);
+  const total = figureValue(itemAt(totalRow.figures, spec.column));
   if (total === null) throw new Error(`${spec.id}: the total row prints a dash`);
   return {
     id: spec.id,
@@ -208,7 +209,7 @@ export function rowFigure(
   const row = rows[0];
   if (rows.length !== 1 || row === undefined)
     throw new Error(`${spec.id}: ${rows.length} rows match ${spec.row}, expected 1`);
-  const value = figureValue(row.figures[spec.column] as string);
+  const value = figureValue(itemAt(row.figures, spec.column));
   if (value === null) throw new Error(`${spec.id}: ${row.label} prints a dash`);
   return {
     amount: inDollars(value, spec.scale ?? 1),
@@ -241,7 +242,7 @@ export function confirmHeader(
   const at = lines.findIndex((l) => start.test(l));
   if (at < 0) throw new Error(`${doc} p${page}: header ${start} not found`);
   const header = lines.slice(Math.max(0, at - from), at + 1).join(" ");
-  if (!new RegExp(`\\b${stageWord}\\b`).test(lines[at] as string) && !header.includes(stageWord))
+  if (!new RegExp(`\\b${stageWord}\\b`).test(itemAt(lines, at)) && !header.includes(stageWord))
     throw new Error(`${doc} p${page}: header does not name the ${stageWord} column`);
   for (const word of columnLabel.split(" "))
     if (!header.includes(word))

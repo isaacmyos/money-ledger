@@ -33,6 +33,7 @@ import {
   tableOfFigures,
   type AppendixFigure,
 } from "./lbb.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const LBB = "Legislative Budget Board";
 const TLO = "Texas Legislative Council (Texas Legislature Online)";
@@ -351,7 +352,7 @@ function proposedSnapshot(
       aliases: FUND_NAMES,
     },
     [general, ...others].map((t, i) => ({
-      label: lbe.heading[FUNDS[i] as Fund],
+      label: lbe.heading[itemAt(FUNDS, i)],
       value: t.total,
     })),
     all.total,
@@ -470,7 +471,7 @@ function adoptedSnapshot(
       aliases: FUND_NAMES,
     },
     [general, ...others].map((t, i) => ({
-      label: sizeUp.heading[FUNDS[i] as Fund],
+      label: sizeUp.heading[itemAt(FUNDS, i)],
       value: t.total,
     })),
     all.total,

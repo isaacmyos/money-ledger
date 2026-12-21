@@ -74,6 +74,7 @@ import {
   type PageText,
   type Row,
 } from "./readers.ts";
+import { firstItems } from "../../../shared/must.ts";
 
 const OSBM = "North Carolina Office of State Budget and Management";
 const NCGA = "North Carolina General Assembly";
@@ -1185,7 +1186,7 @@ function cycle2021(ctx: PlaceContext): CycleDraft {
   const a = ACTS.a2021;
   const parsed = actGeneralFund(pagesOf(ctx, a.doc.id, a.pages));
   const rec = RECS.r2021;
-  const [y1, y2] = rec.years as [RecYear, RecYear];
+  const [y1, y2] = firstItems(rec.years, 2);
   return {
     cycle: "fy2022-2023",
     cycleLabel: "Fiscal years 2022 and 2023 (July 1, 2021 to June 30, 2023)",
@@ -1261,7 +1262,7 @@ function cycle2023(ctx: PlaceContext): CycleDraft {
   const a = ACTS.a2023;
   const parsed = actGeneralFund(pagesOf(ctx, a.doc.id, a.pages));
   const rec = RECS.r2023;
-  const [y1, y2] = rec.years as [RecYear, RecYear];
+  const [y1, y2] = firstItems(rec.years, 2);
   return {
     cycle: "fy2024-2025",
     cycleLabel: "Fiscal years 2024 and 2025 (July 1, 2023 to June 30, 2025)",
@@ -1333,7 +1334,7 @@ function cycle2025(ctx: PlaceContext): CycleDraft {
     throw new Error(
       `${a.law}: expected one column, FY 2026-2027, found ${parsed.years.join(", ")}`,
     );
-  const [y1, y2] = RECS.r2025.years as [RecYear, RecYear];
+  const [y1, y2] = firstItems(RECS.r2025.years, 2);
   const [april] = RECS.r2026.years as [RecYear];
   return {
     cycle: "fy2026-2027",

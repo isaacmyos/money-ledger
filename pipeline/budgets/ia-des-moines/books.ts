@@ -13,6 +13,7 @@
 // AMENDED. `columnLabels` joins them ("2025-26 ADOPTED"). Anything unexpected throws.
 import { figureValue } from "../lib/layout.ts";
 import { collapse } from "../lib/normalize.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 export interface PageText {
   page: number;
@@ -52,8 +53,8 @@ export function folio(text: string, page: number): string {
 export function splitRow(text: string, columns: number): { label: string; figures: string[] } {
   const words = collapse(text.replace(/\$/g, " ").replace(/% TOTAL/g, "%TOTAL")).split(" ");
   const figures: string[] = [];
-  while (words.length > 0 && figures.length < columns && FIGURE.test(words.at(-1) as string))
-    figures.unshift(words.pop() as string);
+  while (words.length > 0 && figures.length < columns && FIGURE.test(itemAt(words, -1)))
+    figures.unshift(must(words.pop(), "an item of words"));
   return { label: words.join(" ").trim(), figures };
 }
 
@@ -88,10 +89,10 @@ export function columnLabels(yearsLine: string, namesLine: string): string[] {
 /** The column header above line `at`: the nearest names line and the years line above it. */
 function headerAbove(lines: string[], at: number, where: string): string[] {
   for (let i = at; i >= 1; i--) {
-    if (!/ACTUAL\s+ADOPTED\s+AMENDED/.test(lines[i] as string)) continue;
+    if (!/ACTUAL\s+ADOPTED\s+AMENDED/.test(itemAt(lines, i))) continue;
     for (let j = i - 1; j >= 0 && i - j <= 3; j--)
-      if (/20\d\d-\d\d/.test(lines[j] as string))
-        return columnLabels(lines[j] as string, lines[i] as string);
+      if (/20\d\d-\d\d/.test(itemAt(lines, j)))
+        return columnLabels(itemAt(lines, j), itemAt(lines, i));
     throw new Error(`${where}: no years above the column names`);
   }
   throw new Error(`${where}: no column header`);
@@ -129,7 +130,7 @@ export function readSummaryBlock(p: PageText, heading: RegExp, column: number): 
         throw new Error(`${where}: the row "${collapse(text)}" leaves a column blank`);
       continue; // a line of the description ending in a number
     }
-    const figure = figures[column] as string;
+    const figure = itemAt(figures, column);
     const amount = dollars(figure, `${where} "${label}"`);
     if (label === "") {
       if (amount === null) throw new Error(`${where}: the total prints a dash`);
@@ -181,7 +182,7 @@ export function readDepartmentSubtotals(pages: PageText[], column: number): Depa
       if (figures.length === 0) continue; // a department's heading, or a wrapped label
       if (figures.length !== columns.length || label === "")
         throw new Error(`${where}: cannot read the row "${collapse(text)}"`);
-      const figure = figures[column] as string;
+      const figure = itemAt(figures, column);
       const amount = dollars(figure, `${where} "${label}"`);
       if (/^Total Departmental Expenditures$/.test(label)) {
         if (activities.length > 0) throw new Error(`${where}: activities after the last subtotal`);

@@ -30,7 +30,7 @@ interface Token {
 function tokensOf(line: string): Token[] {
   return [...line.matchAll(FIGURE)].map((m) => {
     const text = m[0];
-    const start = m.index ?? 0;
+    const start = m.index;
     return {
       text,
       value: /^-+$/.test(text) ? null : figureValue(text),

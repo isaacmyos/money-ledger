@@ -29,6 +29,7 @@ import type { BudgetCite, BudgetLine, BudgetTable, BudgetValue } from "../../../
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** Whole dollars or thousands: comma groups always printed, parentheses for negatives. */
 const MONEY = String.raw`\(?\d{1,3}(?:,\d{3})*\)?`;
@@ -71,8 +72,8 @@ export function splitRow(line: string, mode: FigureMode): SplitRow {
   const text = cleanLine(line);
   const tokens = [...text.matchAll(tokenRe(mode))].map((m) => ({
     text: m[0],
-    start: m.index ?? 0,
-    end: (m.index ?? 0) + m[0].length,
+    start: m.index,
+    end: m.index + m[0].length,
   }));
   let first = tokens.length;
   let after = text.length;
@@ -226,7 +227,7 @@ export function bookTable(ctx: PlaceContext, spec: BookTableSpec): BudgetTable {
       `${spec.id}: a table printed in units of ${spec.scale} has precision ${spec.scale}`,
     );
   const rows = readRows(ctx, spec.doc, spec.pages, spec.rows, spec.footer);
-  const totalRow = rows.at(-1) as BookRow;
+  const totalRow = itemAt(rows, -1);
   const meta = (page: number): TableMeta => ({
     ...spec,
     page,

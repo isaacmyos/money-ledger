@@ -43,6 +43,7 @@ import type { CycleDraft, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts"
 import { readLocalBudgetAct, type ActAgency, type LocalBudgetAct } from "./act.ts";
 import { DOCUMENTS, YEARS, actTitle, docId, revenueTitle, type DcYear } from "./documents.ts";
 import { revenueTable } from "./revenue.ts";
+import { capture } from "../../../shared/must.ts";
 
 const ALL_KEY = "local-budget-act-operating";
 const ALL_BASIS =
@@ -346,9 +347,9 @@ const MONTHS: Record<string, string> = {
 /** "June 9, 2026", "Sept. 15, 2026" -> "2026-06-09". */
 function isoDate(text: string): string {
   const m = /^([A-Z][a-z]+)\.? (\d{1,2}), (\d{4})$/.exec(text.trim());
-  const month = m ? MONTHS[(m[1] as string).slice(0, 3)] : undefined;
+  const month = m ? MONTHS[capture(m, 1).slice(0, 3)] : undefined;
   if (!m || !month) throw new Error(`not a date: ${text}`);
-  return `${m[3]}-${month}-${(m[2] as string).padStart(2, "0")}`;
+  return `${m[3]}-${month}-${capture(m, 2).padStart(2, "0")}`;
 }
 
 const DATE = "([A-Z][a-z]+\\.? \\d{1,2}, \\d{4})";
@@ -385,14 +386,14 @@ function history(ctx: PlaceContext, y: DcYear): History {
     events: [
       quotedEvent(ctx, {
         kind: "floor_vote",
-        date: isoDate(readings[1] as string),
+        date: isoDate(capture(readings, 1)),
         label: `The Council approves ${name} on first reading`,
         status: "held",
         receipt,
       }),
       quotedEvent(ctx, {
         kind: "adopted",
-        date: isoDate(readings[2] as string),
+        date: isoDate(capture(readings, 2)),
         label: `The Council adopts ${name} on second reading`,
         status: "held",
         receipt,

@@ -2,8 +2,8 @@
 // out the way pdftotext -layout prints MMB's statements: twelve figures per row, a column header
 // repeated on every page, groups of agencies closed by bill-area subtotals.
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { cfsTable, groupCfsRows, readCfsRows } from "../../pipeline/budgets/mn/cfs.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const HEADER = [
   "Consolidated Fund Statement",
@@ -42,9 +42,9 @@ const PAGES: Record<number, string> = {
   ].join("\n"),
 };
 
-const ctx = {
+const ctx = fakeContext({
   pageText: (_doc: string, page: number) => PAGES[page] ?? "",
-} as unknown as PlaceContext;
+});
 
 const AREAS = ["E-12 Education", "Transportation", "Public Safety and Judiciary"];
 const read = () =>
@@ -130,10 +130,10 @@ describe("Minnesota Consolidated Fund Statement reader", () => {
   });
 
   it("stops on a row with the wrong number of figures", () => {
-    const broken = {
+    const broken = fakeContext({
       ...ctx,
       pageText: () => [...HEADER, "ACTUAL & ESTIMATED USES", "Education 1 2 3"].join("\n"),
-    } as PlaceContext;
+    });
     expect(() =>
       readCfsRows(broken, {
         doc: "cfs",

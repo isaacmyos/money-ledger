@@ -47,6 +47,7 @@ import { quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { bookTable, type RowSpec } from "./books.ts";
 import { monthNumber } from "../../../shared/months.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const PUBLISHER = "City of Jacksonville, Finance and Administration, Budget Office";
 const COUNCIL = "City of Jacksonville, City Council, Finance Committee";
@@ -726,7 +727,7 @@ function financeEvents(ctx: PlaceContext, f: FinancePage): BudgetEvent[] {
     events.push(
       quotedEvent(ctx, {
         kind: "proposed_released",
-        date: isoOf(m[1] as string, m[2] as string, m[3] as string),
+        date: isoOf(itemAt(m, 1), itemAt(m, 2), itemAt(m, 3)),
         label: "The Mayor presents the proposed budget to a special meeting of the City Council",
         status: "scheduled",
         receipt: receipt(m[0]),
@@ -743,7 +744,7 @@ function financeEvents(ctx: PlaceContext, f: FinancePage): BudgetEvent[] {
     events.push(
       quotedEvent(ctx, {
         kind: "hearing",
-        date: isoOf(m[1] as string, m[2] as string, m[3] as string),
+        date: isoOf(itemAt(m, 1), itemAt(m, 2), itemAt(m, 3)),
         label: `Finance Committee budget hearing, meeting ${m[4]}`,
         status: "scheduled",
         receipt: receipt(m[0]),
@@ -815,7 +816,7 @@ function cycle(ctx: PlaceContext, fiscalYear: number): CycleDraft {
   const books = BOOKS.filter((b) => b.fiscalYear === fiscalYear);
   const order: Stage[] = ["proposed", "adopted"];
   books.sort((a, c) => order.indexOf(a.stage) - order.indexOf(c.stage));
-  const years = (books[0] as Book).years;
+  const years = itemAt(books, 0).years;
   const finance = FINANCE_PAGES.find((f) => f.fiscalYear === fiscalYear);
   const events = [
     ...(finance ? financeEvents(ctx, finance) : []),

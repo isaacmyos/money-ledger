@@ -10,38 +10,30 @@
 // submitted budget for FY 2021-2022."), never from a column heading. Datasets that hold two
 // editions side by side (a "proposed" and an "adopted" column, as the FY 2012-2022 compilations
 // do) name no single edition and are not read.
-import type { BudgetCite, BudgetLine, BudgetTable, BudgetValue } from "../../../schema/budgets.ts";
-import { lineOf, type TableMeta } from "../lib/build.ts";
+import type { BudgetTable, BudgetValue } from "../../../schema/budgets.ts";
+import type { TableMeta } from "../lib/build.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import {
+  decimalSum,
+  encodeQuery,
+  socrataMetadata,
+  socrataMetadataUrl,
+  socrataQueryUrl,
+  socrataRows,
+  socrataSum as sumOf,
+  socrataTable as tableOf,
+  sumQuery,
+  type SocrataCite,
+  type SocrataSumQuery,
+} from "../lib/socrata.ts";
 
 export const SOCRATA_HOST = "https://data.kcmo.org";
 
-export interface SocrataQuery {
-  /** The dataset's four-by-four id ("rgpj-fr97"). */
-  dataset: string;
-  /** The numeric column to sum (its API field name). */
-  field: string;
-  /** Group by this text column (its API field name); omit for a single sum. */
-  group?: string | undefined;
-  /** A SoQL filter, such as posted_at_fund_code='1000'. */
-  where?: string | undefined;
-}
+export type { SocrataCite } from "../lib/socrata.ts";
 
-const encode = (params: [string, string][]) =>
-  params.map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
-
-/**
- * The SODA query URL for a sum of `field`, grouped by `group` when given, ordered by the group so
- * the bytes are the same on every download. The sum is named `amount`.
- */
-export function socrataUrl(q: SocrataQuery): string {
-  const params: [string, string][] = [
-    ["$select", q.group ? `${q.group}, sum(${q.field}) AS amount` : `sum(${q.field}) AS amount`],
-  ];
-  if (q.where) params.push(["$where", q.where]);
-  if (q.group) params.push(["$group", q.group], ["$order", q.group], ["$limit", "5000"]);
-  return `${SOCRATA_HOST}/resource/${q.dataset}.json?${encode(params)}`;
-}
+/** The SODA query URL for a sum of `field`, grouped by `group` when given. */
+export const socrataUrl = (q: SocrataSumQuery): string =>
+  socrataQueryUrl(SOCRATA_HOST, sumQuery(q));
 
 /**
  * The SODA query URL that counts a dataset's rows by `fields` (each combination once), ordered by
@@ -52,7 +44,7 @@ export function countUrl(dataset: string, fields: string[], sumField?: string): 
   const select = sumField
     ? `${list}, count(*) AS rows, sum(${sumField}) AS amount`
     : `${list}, count(*) AS rows`;
-  return `${SOCRATA_HOST}/resource/${dataset}.json?${encode([
+  return `${SOCRATA_HOST}/resource/${dataset}.json?${encodeQuery([
     ["$select", select],
     ["$group", list],
     ["$order", list],
@@ -61,86 +53,26 @@ export function countUrl(dataset: string, fields: string[], sumField?: string): 
 }
 
 /** The dataset's metadata URL (name, description, owner), which names the edition. */
-export const metadataUrl = (dataset: string): string =>
-  `${SOCRATA_HOST}/api/views/metadata/v1/${dataset}`;
+export const metadataUrl = (dataset: string): string => socrataMetadataUrl(SOCRATA_HOST, dataset);
 
-/**
- * A sum as the API returns it: "2181028038", or "682707161.00" where the column is stored with
- * decimals. Money must be whole dollars (any cents stop the place, never rounded away).
- */
-export function sumValue(value: unknown, where: string): number {
-  if (typeof value !== "string" || !/^-?\d+(\.\d+)?$/.test(value))
-    throw new Error(`${where}: expected a numeric sum, got ${JSON.stringify(value)}`);
-  const [, fraction = ""] = value.split(".");
-  if (/[1-9]/.test(fraction)) throw new Error(`${where}: ${value} is not whole dollars`);
-  const amount = Number(value);
-  if (!Number.isFinite(amount) || Math.abs(amount) > Number.MAX_SAFE_INTEGER)
-    throw new Error(`${where}: ${value} is out of range`);
-  return Math.round(amount);
-}
+/** A sum as the API returns it; money must be whole dollars (cents stop the place). */
+export const sumValue = (value: unknown, where: string): number =>
+  decimalSum(value, where, "dollars");
 
-export function rowsOf(ctx: PlaceContext, doc: string): Record<string, unknown>[] {
-  const json = ctx.json(doc);
-  if (!Array.isArray(json) || !json.every((r) => typeof r === "object" && r !== null))
-    throw new Error(`${doc} is not a list of Socrata rows`);
-  return json as Record<string, unknown>[];
-}
-
-/** Where a figure from a query document is: no page, the query named as the page label. */
-export interface SocrataCite {
-  doc: string;
-  pageLabel: string;
-  table: string;
-  column: string;
-}
+export const rowsOf = socrataRows;
 
 /** The single figure of an ungrouped sum query. */
-export function socrataSum(ctx: PlaceContext, at: SocrataCite): BudgetValue {
-  const list = rowsOf(ctx, at.doc);
-  if (list.length !== 1) throw new Error(`${at.doc}: expected one row, got ${list.length}`);
-  const receipt: BudgetCite = {
-    doc: at.doc,
-    page: null,
-    pageLabel: at.pageLabel,
-    table: at.table,
-    row: null,
-    column: at.column,
-  };
-  return { amount: sumValue(list[0]?.amount, at.doc), receipt };
-}
+export const socrataSum = (ctx: PlaceContext, at: SocrataCite): BudgetValue =>
+  sumOf(ctx, at, sumValue);
 
-/**
- * A table from a grouped sum query (`meta.doc`), one line per group, and its total from the
- * ungrouped sum query over the same rows (`total`). A group summing to zero is left out (the
- * dataset lists a line with no amount that year); it changes no sum.
- */
+/** A grouped sum query's table of money, its total from the ungrouped query over the same rows. */
 export function socrataTable(
   ctx: PlaceContext,
   meta: TableMeta & { group: string; column: string; total: SocrataCite },
 ): BudgetTable {
-  if (meta.page !== null) throw new Error(`${meta.id}: a query document has no page`);
   if (meta.measure !== "spending" && meta.measure !== "revenue")
     throw new Error(`${meta.id}: only money is read from these datasets`);
-  const lines: BudgetLine[] = [];
-  for (const row of rowsOf(ctx, meta.doc)) {
-    const label = row[meta.group];
-    if (typeof label !== "string" || label.trim() === "")
-      throw new Error(`${meta.id}: a row of ${meta.doc} has no ${meta.group}`);
-    const amount = sumValue(row.amount, `${meta.doc} ${label}`);
-    if (amount === 0) continue;
-    lines.push(lineOf(meta, label, amount, meta.column));
-  }
-  return {
-    id: meta.id,
-    measure: meta.measure,
-    scope: meta.scope,
-    dimension: meta.dimension,
-    basisKey: meta.basisKey,
-    precision: meta.precision,
-    title: meta.title,
-    total: socrataSum(ctx, meta.total),
-    lines,
-  };
+  return tableOf(ctx, meta, sumValue);
 }
 
 /** A dataset's name and description, read from its metadata document. */
@@ -148,15 +80,10 @@ export function datasetMetadata(
   ctx: PlaceContext,
   doc: string,
 ): { id: string; name: string; description: string } {
-  const json = ctx.json(doc) as { id?: unknown; name?: unknown; description?: unknown } | null;
-  if (
-    !json ||
-    typeof json.id !== "string" ||
-    typeof json.name !== "string" ||
-    typeof json.description !== "string"
-  )
+  const { id, name, description } = socrataMetadata(ctx, doc);
+  if (id === null || name === null || description === null)
     throw new Error(`${doc} has no dataset id, name or description`);
-  return { id: json.id, name: json.name, description: json.description };
+  return { id, name, description };
 }
 
 /**

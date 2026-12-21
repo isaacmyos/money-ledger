@@ -1,3 +1,4 @@
+import { capture, firstItems, itemAt } from "../../../shared/must.ts";
 // The Governor's General Fund revenue schedule in Connecticut's budget book (OPM, Section A,
 // "GENERAL FUND REVENUES (In Millions)"): the revenue the Governor's proposal is built on, by
 // source, for both years of the biennium. It is the budgeted revenue estimate of the proposal.
@@ -39,15 +40,15 @@ function value(token: string): number {
 function labelledRow(line: string): RevenueRow | null {
   const m = /^\s*(\S.*?)\s{2,}(?=[$(\d-])(.*)$/.exec(line);
   if (!m) return null;
-  const figures = [...(m[2] as string).matchAll(FIGURE)].map((x) => value(x[0]));
-  return figures.length > 0 ? { label: (m[1] as string).trim(), figures } : null;
+  const figures = [...capture(m, 2).matchAll(FIGURE)].map((x) => value(x[0]));
+  return figures.length > 0 ? { label: capture(m, 1).trim(), figures } : null;
 }
 
 /** A second-page row: figures at the start of the line, before the explanation text. */
 function unlabelledRow(line: string): number[] | null {
   const m = /^\s*((?:\$?\s*(?:\(?[\d,]*\d\.\d\)?|-)(?:\s+|$))+)/.exec(line);
   if (!m) return null;
-  return [...(m[1] as string).matchAll(FIGURE)].map((x) => value(x[0]));
+  return [...capture(m, 1).matchAll(FIGURE)].map((x) => value(x[0]));
 }
 
 const close = (a: number, b: number) => Math.abs(a - b) <= 0.1 + 1e-9;
@@ -68,7 +69,7 @@ export function readGovernorRevenue(
     );
   const head = /^\s*Taxes((?:\s+FY \d{4})+)\s*$/m.exec(first);
   if (!head) throw new Error("Governor's revenue: no column header line (Taxes FY ...)");
-  const fys = [...(head[1] as string).matchAll(/FY (\d{4})/g)].map((x) => Number(x[1]));
+  const fys = [...capture(head, 1).matchAll(/FY (\d{4})/g)].map((x) => Number(x[1]));
   // Actual, estimated, current rates, proposed changes, net projected (and, in the 2025 book, the
   // second year's current rates).
   if (fys.length < 5 || fys[2] !== years[0] || fys[3] !== years[0] || fys[4] !== years[0])
@@ -117,20 +118,20 @@ export function readGovernorRevenue(
     );
 
   const rows = rowsA.map((a, i) => {
-    const b = rowsB[i] as number[];
-    const [cur1, chg1, net1] = a.figures.slice(2, 5) as [number, number, number];
+    const b = itemAt(rowsB, i);
+    const [cur1, chg1, net1] = firstItems(a.figures.slice(2, 5), 3);
     if (!close(cur1 + chg1, net1))
       throw new Error(
         `Governor's revenue: "${a.label}" FY ${years[0]} net is not current plus change`,
       );
     const [cur2, chg2, net2] = carried
-      ? [a.figures[5] as number, b[0] as number, b[1] as number]
-      : (b as [number, number, number]);
+      ? [itemAt(a.figures, 5), itemAt(b, 0), itemAt(b, 1)]
+      : firstItems(b, 3);
     if (!close(cur2 + chg2, net2))
       throw new Error(
         `Governor's revenue: "${a.label}" FY ${years[1]} net is not current plus change`,
       );
-    return { label: a.label, net: [net1, net2] as [number, number] };
+    return { label: a.label, net: firstItems([net1, net2], 2) };
   });
   return { years, rows };
 }

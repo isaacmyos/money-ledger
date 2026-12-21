@@ -14,6 +14,7 @@ import { figureValue } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 const FIGURE = /^\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?$/;
 const isFigure = (word: string) => FIGURE.test(word.replace(/\$/g, ""));
@@ -26,7 +27,7 @@ const isFigure = (word: string) => FIGURE.test(word.replace(/\$/g, ""));
 export function joinSplitFigures(words: string[]): string[] {
   const out: string[] = [];
   for (let i = 0; i < words.length; i++) {
-    const word = words[i] as string;
+    const word = itemAt(words, i);
     const next = words[i + 1];
     if (
       next !== undefined &&
@@ -56,8 +57,8 @@ export function splitLine(text: string, max = Infinity): { label: string; figure
       .filter((w) => w !== "" && w !== "$"),
   );
   const figures: string[] = [];
-  while (figures.length < max && words.length > 0 && isFigure(words.at(-1) as string))
-    figures.unshift(words.pop() as string);
+  while (figures.length < max && words.length > 0 && isFigure(itemAt(words, -1)))
+    figures.unshift(must(words.pop(), "an item of words"));
   return { label: words.join(" "), figures };
 }
 
@@ -95,7 +96,7 @@ export function summaryTable(
     pending = "";
     if (split.figures.length !== meta.columns || label === "")
       throw new Error(`${meta.id}: "${text.trim()}" has ${split.figures.length} figures`);
-    const amount = figureValue(split.figures[meta.column] as string);
+    const amount = figureValue(itemAt(split.figures, meta.column));
     if (meta.end.test(label)) {
       if (amount === null) throw new Error(`${meta.id}: the total row prints a dash`);
       return {
@@ -154,12 +155,12 @@ export function readAppendixPage(
   const lines = text.split("\n");
   const headerAt = lines.findIndex((l) => ARTICLE_HEADER.test(l));
   if (headerAt < 0) throw new Error(`p${at.page}: no article header line`);
-  const article = (ARTICLE_HEADER.exec(lines[headerAt] as string)?.[1] ?? "").trim();
+  const article = (ARTICLE_HEADER.exec(itemAt(lines, headerAt))?.[1] ?? "").trim();
   const figureAt = lines.findIndex((l) => /^\s*FIGURE B\d+\b/.test(l));
   const heading = lines.slice(figureAt + 1).find((l) => l.trim() !== "");
   if (figureAt < 0 || figureAt > headerAt || heading === undefined)
     throw new Error(`p${at.page}: no figure title above the table`);
-  const table = `${(lines[figureAt] as string).trim()}, ${heading.trim()}`;
+  const table = `${itemAt(lines, figureAt).trim()}, ${heading.trim()}`;
   const rows: AppendixRow[] = [];
   let last: { row: AppendixRow; indent: number } | null = null;
   for (const text of lines.slice(headerAt + 1)) {
@@ -340,7 +341,7 @@ export function rowFigure(
   const { figures } = splitLine(line);
   if (figures.length !== at.columns)
     throw new Error(`${at.doc} p${at.page}: ${figures.length} figures, expected ${at.columns}`);
-  const amount = figureValue(figures[at.columnIndex] as string);
+  const amount = figureValue(itemAt(figures, at.columnIndex));
   if (amount === null) throw new Error(`${at.doc} p${at.page}: ${at.match} prints a dash`);
   const cite: BudgetCite = {
     doc: at.doc,

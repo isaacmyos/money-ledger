@@ -61,6 +61,7 @@ import {
   type RevenueSection,
 } from "./appropriations.ts";
 import { readGovernorRevenue, REVENUE_SUBTOTAL, REVENUE_TOTAL } from "./governor-revenue.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const OPM = "Connecticut Office of Policy and Management";
 const CGA = "Connecticut General Assembly";
@@ -754,7 +755,7 @@ function governorRevenueTables(
       ? []
       : [lineFrom(r.label, normalizeLabel(r.label).name, amount, cite(r.label))];
   });
-  const total = schedule.rows[end] as { label: string; net: [number, number] };
+  const total = itemAt(schedule.rows, end);
   const table: BudgetTable = {
     id: "revenue-general-fund-by-source",
     measure: "revenue",

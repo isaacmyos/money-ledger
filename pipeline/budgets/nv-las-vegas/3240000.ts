@@ -52,6 +52,7 @@ import {
   type ColumnTableSpec,
   type PageRef,
 } from "./books.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const PUBLISHER = "City of Las Vegas, Nevada, Department of Finance";
 const TERMS =
@@ -438,7 +439,7 @@ function generalFundTables(
     basisKey: BASIS.gfRevenue.key,
     precision: 1,
     doc,
-    ...(revenuePages[0] as PageRef),
+    ...itemAt(revenuePages, 0),
     title:
       "Budgeted revenue estimate (Schedule B - 100000: General Fund, Revenues, totals by category)",
     aliases: ALIASES,

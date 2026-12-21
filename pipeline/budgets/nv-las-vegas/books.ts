@@ -13,6 +13,7 @@ import type { BudgetCite, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "0.6765", or a dash. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?|[-–—])$/;
@@ -68,7 +69,7 @@ export function columnCenters(
   if (at < 0) throw new Error(`column marker line ${spec.markerLine} not found on the page`);
   const flags = spec.marker.flags.includes("g") ? spec.marker.flags : `${spec.marker.flags}g`;
   const marker = new RegExp(spec.marker.source, flags);
-  const centers = [...(lines[at] as string).matchAll(marker)].map(
+  const centers = [...itemAt(lines, at).matchAll(marker)].map(
     (m) => m.index + (m[0].length - 1) / 2,
   );
   if (centers.length !== spec.columns)
@@ -96,12 +97,12 @@ export function readColumnRows(pageText: string, spec: ColumnTableSpec): ColumnR
   const rows: ColumnRow[] = [];
   let pending = "";
   for (let i = startAt + 1; i < lines.length; i++) {
-    if (spec.continues && spec.foot?.test(lines[i] as string)) return rows;
-    const words = tokens(lines[i] as string);
+    if (spec.continues && spec.foot?.test(itemAt(lines, i))) return rows;
+    const words = tokens(itemAt(lines, i));
     if (words.length === 0) continue;
     const figures: Token[] = [];
     while (words.length > 0) {
-      const last = words.at(-1) as Token;
+      const last = itemAt(words, -1);
       if (!FIGURE.test(last.text) && !PLACEHOLDER.test(last.text)) break;
       figures.unshift(last);
       words.pop();
@@ -123,7 +124,7 @@ export function readColumnRows(pageText: string, spec: ColumnTableSpec): ColumnR
       const center = f.start + (f.end - f.start - 1) / 2;
       let best = 0;
       for (const [c, x] of centers.entries())
-        if (Math.abs(x - center) < Math.abs((centers[best] as number) - center)) best = c;
+        if (Math.abs(x - center) < Math.abs(itemAt(centers, best) - center)) best = c;
       if (cells[best] !== null)
         throw new Error(`line ${i + 1} ("${full}") puts two figures under column ${best + 1}`);
       cells[best] = PLACEHOLDER.test(f.text) ? null : f.text;
@@ -205,7 +206,7 @@ export function columnTable(
     });
     const body = last ? rows.slice(0, -1) : rows;
     for (const row of body) if (!meta.lines || meta.lines(row)) picked.push({ row, at });
-    if (last) total = { row: rows.at(-1) as ColumnRow, at };
+    if (last) total = { row: itemAt(rows, -1), at };
   }
   if (!total) throw new Error(`${meta.id}: no total row`);
   const lines = picked.flatMap(({ row, at }) => {

@@ -18,6 +18,7 @@ import { checkJson } from "../../../shared/read-json.ts";
 import { sodaQueryUrl } from "../../lib/soda.ts";
 import type { ExecutionContext, ExecutionDocSpec } from "./execution.ts";
 import { normalizeLabel } from "./normalize.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 export interface SodaDataset {
   /** "https://data.lacity.org" */
@@ -160,7 +161,7 @@ export function sodaTable(
   confirmDefinitions(ctx, t);
   const rows = checkJson(ctx.json(docId(t, "lines")), z.array(row), docId(t, "lines"));
   const totals = checkJson(ctx.json(docId(t, "total")), z.array(row).length(1), docId(t, "total"));
-  return tableFromSums(t, rows, totals[0] as Record<string, string>, asOf);
+  return tableFromSums(t, rows, itemAt(totals, 0), asOf);
 }
 
 /**

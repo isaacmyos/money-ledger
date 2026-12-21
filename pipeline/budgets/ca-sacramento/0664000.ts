@@ -59,6 +59,7 @@ import {
   type LabelRepair,
   type ScheduleSpec,
 } from "./books.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const FINANCE = "City of Sacramento Department of Finance";
 const TERMS =
@@ -183,9 +184,9 @@ const BOOKS: Book[] = [
 const bookOf = (b: Book) => editionStage(b.edition);
 const docId = (b: Book) => `fy${bookOf(b).fiscalYear}-${bookOf(b).stage}`;
 /** "FY2026/27" */
-const fyLabel = (b: Book) => b.edition.split(" ")[0] as string;
+const fyLabel = (b: Book) => itemAt(b.edition.split(" "), 0);
 /** "Approved" or "Proposed" */
-const word = (b: Book) => b.edition.split(" ")[1] as string;
+const word = (b: Book) => itemAt(b.edition.split(" "), 1);
 
 const DOCUMENTS: DocumentSpec[] = BOOKS.map((b) => ({
   id: docId(b),
@@ -630,7 +631,7 @@ function snapshotOf(ctx: PlaceContext, b: Book): BudgetSnapshot {
     if (id !== revenueByFund.id)
       throw new Error(`${doc}: ${id} is not a table that may be left out`);
   const notes = [
-    `Read from the City of Sacramento ${word(b)} Budget for ${fyLabel(b)}, Budget Schedules 1A to 1D, 2A and 2B (${pageLabelOf(ctx, doc, p.s1a[0] as number)} onward). Figures are printed in thousands of dollars.`,
+    `Read from the City of Sacramento ${word(b)} Budget for ${fyLabel(b)}, Budget Schedules 1A to 1D, 2A and 2B (${pageLabelOf(ctx, doc, itemAt(p.s1a, 0))} onward). Figures are printed in thousands of dollars.`,
     "Revenue figures are budgeted revenue estimates, not collections.",
     "The City budgets the General Fund and the Measure U Fund (its one-cent general transactions and use tax) together and calls them its General Fund; figures for the two together carry their own basis, apart from the General Fund alone.",
     ...(b.unlabeledTotals ?? []).map((u) => u.note),

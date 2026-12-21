@@ -24,6 +24,7 @@
 // that the rows it keeps add up to the printed total. Anything unexpected throws, which blocks the
 // place.
 import { figureValue } from "../lib/layout.ts";
+import { capture, firstItems, itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "$1,234", "(1,234)", "(0.5%)", "-7.87%", "NA", or a dash. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)%?\)?%?|[-–—]|NA)$/;
@@ -52,7 +53,7 @@ export function splitRow(text: string, line: number, columns: number): Row | nul
   let dollar = false;
   let looseDollar = false;
   while (words.length > 0 && figures.length < columns) {
-    const last = words.at(-1) as string;
+    const last = itemAt(words, -1);
     if (last === "$") {
       words.pop();
       looseDollar = true;
@@ -149,14 +150,14 @@ export function readPrograms(pages: { page: number; text: string }[]): ProgramsT
     let pendingCode: string | null = null;
     let pendingName = "";
     for (let i = start + 1; i < lines.length; i++) {
-      const text = lines[i] as string;
+      const text = itemAt(lines, i);
       if (text.trim() === "") continue;
       const row = splitRow(text, i + 1, 5);
       if (!row) {
         const m = CODE.exec(text.trim());
         if (m && text.length - text.trimStart().length <= 3) {
-          pendingCode = m[1] as string;
-          pendingName = (m[2] as string).trim();
+          pendingCode = capture(m, 1);
+          pendingName = capture(m, 2).trim();
         }
         continue;
       }
@@ -172,8 +173,8 @@ export function readPrograms(pages: { page: number; text: string }[]): ProgramsT
       let name = row.label;
       const m = CODE.exec(row.label);
       if (m && row.indent <= 3) {
-        code = m[1] as string;
-        name = m[2] as string;
+        code = capture(m, 1);
+        name = capture(m, 2);
       } else if (pendingCode !== null && row.indent <= 12) {
         // "339 Mental Health and Substance Abuse" / "Services $ 783,210,500 ..."
         code = pendingCode;
@@ -255,7 +256,7 @@ export function readAppropriations(pages: { page: number; text: string }[]): App
     const start = lines.findIndex((l) => APPROP_HEADER.test(l));
     if (start < 0) throw new Error(`Departmental Comparison: no column header on page ${page}`);
     for (let i = start + 1; i < lines.length; i++) {
-      const t = lines[i] as string;
+      const t = itemAt(lines, i);
       if (t.trim() === "" || /^\s*[A-Z]-\d{1,3}\s*$/.test(t)) continue;
       const row = splitRow(t, i + 1, 12);
       const indent = t.length - t.trimStart().length;
@@ -279,7 +280,7 @@ export function readAppropriations(pages: { page: number; text: string }[]): App
   }
   const built: Built[] = [];
   for (let i = 0; i < items.length; i++) {
-    const it = items[i] as Item;
+    const it = itemAt(items, i);
     if (it.kind !== "row") continue;
     let name = it.text;
     let indent = it.indent;
@@ -296,7 +297,7 @@ export function readAppropriations(pages: { page: number; text: string }[]): App
   }
   const totalAt = built.findIndex((b) => /^Total( General Fund)?$/.test(b.name));
   if (totalAt < 0) throw new Error("Departmental Comparison: no Total row");
-  const total = built[totalAt] as Built;
+  const total = itemAt(built, totalAt);
   const body = built.slice(0, totalAt);
   const parentIndent = Math.min(...body.map((b) => b.indent));
   const rows = body.filter((b) => b.indent === parentIndent);
@@ -348,7 +349,7 @@ export function readStateBudget(text: string): StateBudgetTable {
   const rowsOf = (from: number, to: number) => {
     const out: (BlockRow & { dollar: boolean; caps: boolean })[] = [];
     for (let i = from; i < to; i++) {
-      const t = lines[i] as string;
+      const t = itemAt(lines, i);
       if (t.trim() === "" || /^\s*\d\s*$/.test(t)) continue;
       const row = splitRow(t, i + 1, 5);
       if (!row) throw new Error(`Total State Budget line ${i + 1}: no figures ("${t.trim()}")`);
@@ -403,7 +404,7 @@ export function readPositions(text: string): PositionsTable {
     return i;
   };
   const rowAt = (i: number, re: RegExp): BlockRow => {
-    const row = splitRow(lines[i] as string, i + 1, 4);
+    const row = splitRow(itemAt(lines, i), i + 1, 4);
     // "General Fund 1" prints a footnote number between the label and the figures.
     const label = row?.label.replace(/\s+\d$/, "") ?? "";
     if (!row || !re.test(label)) throw new Error(`Authorized Positions line ${i + 1}: not ${re}`);
@@ -470,11 +471,14 @@ export function readRequirements(text: string, fiscalYear: number): Requirements
   if (header < 0 || end < header) throw new Error("Appropriation Requirements: no part I");
   const rows: RequirementsRow[] = [];
   for (let i = header + 1; i < end; i++) {
-    const row = splitRow(lines[i] as string, i + 1, 3);
+    const row = splitRow(itemAt(lines, i), i + 1, 3);
     if (!row || row.label === "") continue;
     if (row.figures.length !== 3)
       throw new Error(`Appropriation Requirements line ${i + 1}: ${row.figures.length} figures`);
-    const [t, r, n] = row.figures.map((f) => value(f) ?? 0) as [number, number, number];
+    const [t, r, n] = firstItems(
+      row.figures.map((f) => value(f) ?? 0),
+      3,
+    );
     if (Math.abs(r + n - t) > 0.5)
       throw new Error(`Appropriation Requirements line ${i + 1}: ${r} + ${n} is not ${t}`);
     rows.push({ label: row.label, figures: row.figures, line: i + 1 });

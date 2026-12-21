@@ -13,6 +13,7 @@ import {
 } from "../../pipeline/budgets/ia-des-moines/books.ts";
 import { BOOKS, bookFor } from "../../pipeline/budgets/ia-des-moines/documents.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const HEADER = [
   "                                                          2024-25                           2025-26                          2026-27             2026-27",
@@ -98,7 +99,7 @@ describe("Des Moines book readers", () => {
   });
 
   it("joins each column's name with its fiscal year", () => {
-    expect(columnLabels(HEADER[0] as string, HEADER[1] as string)).toEqual([
+    expect(columnLabels(itemAt(HEADER, 0), itemAt(HEADER, 1))).toEqual([
       "2024-25 ACTUAL",
       "2025-26 ADOPTED",
       "2025-26 AMENDED",

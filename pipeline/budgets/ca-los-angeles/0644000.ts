@@ -46,9 +46,9 @@ import {
   pageLabelOf,
   readRows,
   rowValue,
-  type BookRow,
   type BookTableMeta,
 } from "./books.ts";
+import { firstItems, itemAt } from "../../../shared/must.ts";
 
 const CAO = "City of Los Angeles, Office of the City Administrative Officer";
 const CONTROLLER = "City of Los Angeles, Office of the City Controller";
@@ -362,7 +362,7 @@ function exhibitATable(ctx: PlaceContext, y: Year, stage: Stage, pages: [number,
     ],
     trail: 5,
   });
-  const total = rows.at(-1) as BookRow;
+  const total = itemAt(rows, -1);
   const lines = rows.slice(0, -1).filter((r) => !r.label.startsWith("Total-"));
   const m: BookTableMeta = {
     id: "spending-all-funds-by-department",
@@ -461,7 +461,7 @@ function exhibitCTable(ctx: PlaceContext, y: Year, stage: Stage): BudgetTable {
     ],
     trail: 2,
   });
-  const total = rows.at(-1) as BookRow;
+  const total = itemAt(rows, -1);
   return bookTable(
     ctx,
     {
@@ -584,7 +584,7 @@ function snapshot(ctx: PlaceContext, y: Year, stage: Stage): BudgetSnapshot {
     totals.push(total(a, BASIS.city));
   }
   if (stage === "adopted") {
-    const [gf, byFund] = fundingSourceTables(ctx, y) as [BudgetTable, BudgetTable];
+    const [gf, byFund] = firstItems(fundingSourceTables(ctx, y), 2);
     tables.push(gf, byFund);
     totals.push(total(gf, BASIS.generalFund));
     if (!book.exhibitA) {
@@ -610,11 +610,7 @@ function snapshot(ctx: PlaceContext, y: Year, stage: Stage): BudgetSnapshot {
       `General Fund spending is not recorded: the funding-source page of the Proposed Budget heads its budget-year column "Budget Appropriation ${y.label}", which the shared stage check reads as an adopted column. Its Total General Fund equals Total General Receipts in Exhibit B, recorded here as General Fund revenue.`,
     );
 
-  const [revGeneral, revSpecial, balances] = exhibitBTables(ctx, y, stage) as [
-    BudgetTable,
-    BudgetTable,
-    BudgetTable,
-  ];
+  const [revGeneral, revSpecial, balances] = firstItems(exhibitBTables(ctx, y, stage), 3);
   tables.push(revGeneral, revSpecial, balances);
   totals.push(
     total(revGeneral, BASIS.generalReceipts),

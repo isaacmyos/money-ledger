@@ -58,6 +58,7 @@ import {
 import { fileURLToPath } from "node:url";
 import { validatePlaceFile } from "../../../schema/validate.ts";
 import { parseJsonText } from "../../../shared/read-json.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const OBM = "City of Boston, Office of Budget Management";
 const TERMS =
@@ -415,8 +416,8 @@ function adoptedSnapshot(ctx: PlaceContext, b: AdoptedBook): BudgetSnapshot {
     departmentTable(ctx, {
       id: "spending-general-fund-by-department",
       doc,
-      page: (d.pages[0] as { page: number }).page,
-      pageLabel: `Operating Budget chapter, printed page ${(d.pages[0] as { folio: number }).folio}`,
+      page: itemAt(d.pages, 0).page,
+      pageLabel: `Operating Budget chapter, printed page ${itemAt(d.pages, 0).folio}`,
       measure: "spending",
       scope: "general_fund",
       dimension: "department",
@@ -859,7 +860,7 @@ function cycle(ctx: PlaceContext, year: Year): CycleDraft {
     notes.push(
       "No proposed snapshot: the Mayor's recommended budget for this year is no longer posted in a readable form (see the place file).",
     );
-  if (year === CENSUS_YEAR) notes.push(censusScaleNote(snapshots.at(-1) as BudgetSnapshot));
+  if (year === CENSUS_YEAR) notes.push(censusScaleNote(itemAt(snapshots, -1)));
   if (year === 2022)
     notes.push(
       "No dated events: the FY 2022 book's Executive Summary does not give the filing and adoption dates.",

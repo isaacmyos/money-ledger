@@ -43,6 +43,7 @@ import { rawConfirms } from "../lib/alternate-reading.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "$1,234", "4,884.20", or a dash for none. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?|[-–—])$/;
@@ -103,8 +104,8 @@ export function splitLine(text: string): { label: string; figures: string[] } {
     .filter((w) => w !== "" && w !== "$")
     .map((w) => (w.length > 1 && w.startsWith("$") ? w.slice(1) : w));
   const figures: string[] = [];
-  while (words.length > 0 && FIGURE.test(words.at(-1) as string))
-    figures.unshift(words.pop() as string);
+  while (words.length > 0 && FIGURE.test(itemAt(words, -1)))
+    figures.unshift(must(words.pop(), "an item of words"));
   return { label: words.join(" "), figures };
 }
 
@@ -275,7 +276,7 @@ export function yearColumn(
     const header = `${years.join(" ")} | ${versions.join(" ")}`;
     if (found && found.header !== header)
       throw new Error(`${spec.doc} p${page}: the header differs from the table's first page`);
-    found = { index: hits[0] as number, columns: years.length + 1, header };
+    found = { index: itemAt(hits, 0), columns: years.length + 1, header };
   }
   if (!found) throw new Error(`${spec.doc}: no pages`);
   const escaped = fy.replace(/[/]/g, "\\/");
@@ -340,7 +341,7 @@ export function scheduleTable(
   }
   const rows = readSchedule(ctx, spec);
   confirmRepairs(ctx, spec, rows, m);
-  const totalRow = rows.at(-1) as ScheduleRow;
+  const totalRow = itemAt(rows, -1);
   const lines: BudgetLine[] = [];
   for (const row of rows.slice(0, -1)) {
     if (row.skipped) continue;

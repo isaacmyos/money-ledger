@@ -88,6 +88,7 @@ import {
   type BillSection,
   type BlockMismatch,
 } from "./bill.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const LEGISLATURE = "Washington State Legislature";
 const TERMS =
@@ -783,7 +784,7 @@ function adoptedRevenue(
     column,
   });
   const lines: BudgetLine[] = read.rows.flatMap((r) => {
-    const amount = millions(r.figures[col] as string);
+    const amount = millions(itemAt(r.figures, col));
     return amount === 0
       ? []
       : [
@@ -804,7 +805,7 @@ function adoptedRevenue(
     basisKey: REVENUE_BASIS_KEY,
     precision: 1_000_000,
     title,
-    total: { amount: millions(read.total.figures[col] as string), receipt: cite(read.total.label) },
+    total: { amount: millions(itemAt(read.total.figures, col)), receipt: cite(read.total.label) },
     lines,
   };
   return {

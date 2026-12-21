@@ -57,6 +57,7 @@ import {
   type LbrFund,
   type ScheduleRow,
 } from "./readers.ts";
+import { itemAt, recordEntry } from "../../../shared/must.ts";
 
 const LBO = "Mississippi Legislative Budget Office";
 const JLBC = "Mississippi Joint Legislative Budget Committee (Legislative Budget Office)";
@@ -441,7 +442,7 @@ function findLine(ctx: PlaceContext, doc: string, row: RegExp): { page: number; 
     for (const line of clean(ctx.pageText(doc, p)).split("\n"))
       if (row.test(line)) found.push({ page: p, line });
   if (found.length !== 1) throw new Error(`${doc}: ${found.length} lines match ${row}, expected 1`);
-  return found[0] as { page: number; line: string };
+  return itemAt(found, 0);
 }
 
 const lastFigures = (line: string) =>
@@ -465,7 +466,7 @@ function vetoInputs(
     const at = findLine(ctx, doc, l.row);
     expectOnPage(ctx, doc, at.page, [v.schedule]);
     const figs = lastFigures(at.line);
-    if (amountOf(figs.at(-1) as string) !== l.amount)
+    if (amountOf(itemAt(figs, -1)) !== l.amount)
       throw new Error(`${doc} p${at.page}: vetoed line is not ${l.amount}`);
     cites.push(
       cite(
@@ -491,11 +492,11 @@ function vetoInputs(
     const rows = schedule.filter((r) => r.bill === bill && r.label === label);
     if (rows.length !== 1)
       throw new Error(`Schedule IV ${v.fy}: ${rows.length} rows ${bill} ${label}`);
-    return amountOf((rows[0] as ScheduleRow).figures[v.column]);
+    return amountOf(itemAt(rows, 0).figures[v.column]);
   };
   const parts = v.parts.reduce((acc, p) => {
     const at = findLine(ctx, doc, p.row);
-    return acc + amountOf(lastFigures(at.line).at(-1) as string);
+    return acc + amountOf(itemAt(lastFigures(at.line), -1));
   }, 0);
   const inSchedule =
     rowFigure(v.bill, v.label) +
@@ -553,11 +554,11 @@ function checkScheduleIA(ctx: PlaceContext, c: VetoCheck, schedule: ScheduleRow[
   );
   if (found.length !== 1)
     throw new Error(`${doc} Schedule IA: ${found.length} rows ${c.bill} ${c.label}`);
-  const ia = amountOf((found[0] as RegExpExecArray)[2] as string);
+  const ia = amountOf(itemAt(itemAt(found, 0), 2));
   const rows = schedule.filter((r) => r.bill === c.bill && r.label === c.label);
   if (rows.length !== 1)
     throw new Error(`${doc} Schedule IV: ${rows.length} rows ${c.bill} ${c.label}`);
-  const r = rows[0] as ScheduleRow;
+  const r = itemAt(rows, 0);
   const iv = amountOf(r.figures[0]) + amountOf(r.figures[1]);
   if (ia !== iv)
     throw new Error(
@@ -668,18 +669,16 @@ function adopted(ctx: PlaceContext, fy: number): BudgetSnapshot {
   );
   const fundItems: Item[] = [0, 1, 2, 3].map((c) => {
     const printed = totalCite(c);
-    const amount = amountOf(sched.total.figures[c] as string);
+    const amount = amountOf(itemAt(sched.total.figures, c));
     const v =
       veto && c === veto.column
         ? derive(printed, amount, "State Support Special Funds")
         : { amount, receipt: printed };
-    const name = [
-      "General Funds",
-      "State Support Special Funds",
-      "Federal Funds",
-      "Other Special Funds",
-    ][c] as string;
-    return { original: SCHEDULE_IV_COLUMNS[c] as string, display: name, section: "", ...v };
+    const name = itemAt(
+      ["General Funds", "State Support Special Funds", "Federal Funds", "Other Special Funds"],
+      c,
+    );
+    return { original: itemAt(SCHEDULE_IV_COLUMNS, c), display: name, section: "", ...v };
   });
   const byFund = tableOf(
     {
@@ -744,7 +743,7 @@ function adopted(ctx: PlaceContext, fy: number): BudgetSnapshot {
 
   // The bulletin's page of funding sources may print a different total from Schedule IV's (FY 2027).
   const chart = findLine(ctx, doc, /^\s*Total State Budget for Fiscal Year \d{4}\s/);
-  const chartTotal = amountOf(lastFigures(chart.line).at(-1) as string);
+  const chartTotal = amountOf(itemAt(lastFigures(chart.line), -1));
   const scheduleTotal = amountOf(sched.total.figures[4]);
   if (chartTotal !== scheduleTotal) {
     const chartText = clean(ctx.pageText(doc, chart.page));
@@ -760,8 +759,8 @@ function adopted(ctx: PlaceContext, fy: number): BudgetSnapshot {
         const line = chartText
           .split("\n")
           .find((l) => new RegExp(`^\\s*${label}\\s+\\$?\\s*[\\d,]+\\s*$`).test(l));
-        const printed = line ? amountOf(lastFigures(line).at(-1) as string) : null;
-        return { label, printed, schedule: amountOf(sched.total.figures[c] as string) };
+        const printed = line ? amountOf(itemAt(lastFigures(line), -1)) : null;
+        return { label, printed, schedule: amountOf(itemAt(sched.total.figures, c)) };
       })
       .filter((f) => f.printed !== f.schedule);
     notes.push(
@@ -849,11 +848,11 @@ function proposedJlbc(ctx: PlaceContext, m: Memo): BudgetSnapshot {
       original: e.name,
       display: e.name,
       section: e.section,
-      amount: amountOf(e.figures[f]),
+      amount: amountOf(recordEntry(e.figures, f)),
       receipt: rowCite(e, f),
     }));
   const grand = (f: LbrFund) => ({
-    amount: amountOf(report.grand.figures[f]),
+    amount: amountOf(recordEntry(report.grand.figures, f)),
     receipt: rowCite(report.grand, f),
   });
   const all = tableOf(
@@ -1010,7 +1009,7 @@ function proposedEbr(ctx: PlaceContext, e: Ebr): BudgetSnapshot {
   const pages = pagesWhere(ctx, doc, [/State Support Funds Only/, /Agencies \/ Budgets/]);
   for (const p of pages) expectOnPage(ctx, doc, p, [ebrTitle(e.fy), "State Support Funds Only"]);
   const headerWords = e.header.split(" ");
-  for (const w of headerWords) expectOnPage(ctx, doc, pages[0] as number, [w]);
+  for (const w of headerWords) expectOnPage(ctx, doc, itemAt(pages, 0), [w]);
   const { rows, total } = readEbr(pages.map((page) => ({ page, text: ctx.pageText(doc, page) })));
   const title = `${ebrTitle(e.fy)}, State Support Funds Only`;
   const column = `${ebrTitle(e.fy)}: ${e.header}`;

@@ -71,6 +71,7 @@ import {
   type TypedRow,
   type TypedTableSpec,
 } from "./readers.ts";
+import { firstItems } from "../../../shared/must.ts";
 
 const LFO = "Nebraska Legislative Fiscal Office";
 const DAS = "Nebraska Department of Administrative Services, State Budget Division";
@@ -1033,7 +1034,10 @@ function vetoes2017(ctx: PlaceContext): string[] {
   const totals = lineFigures(ctx.pageText(doc, 92), /^\s*Totals-Mainline\s/);
   if (totals.length !== 2)
     throw new Error(`${doc} p92: Totals-Mainline prints ${totals.length} figures`);
-  const [y1, y2] = totals.map((n) => -n) as [number, number];
+  const [y1, y2] = firstItems(
+    totals.map((n) => -n),
+    2,
+  );
   return [
     `Reflects the Governor's line-item vetoes of LB 327, all sustained ("all vetoes were sustained", LFO's report, PDF page 91): General Fund vetoes of ${fmt(y1)} in FY2017-18 and ${fmt(y2)} in FY2018-19 (the table's "Totals-Mainline", PDF page 92), with vetoes of cash fund appropriations the report describes by agency (for example the Nebraska Health Care Cash Fund, PDF page 97).`,
     "LFO's enacted tables already exclude the vetoed amounts: its General Fund Financial Status at the end of the 2017 session (PDF page 15) gives the enacted General Fund appropriations equal to the General Fund table's total, and its chronology counts the mainline vetoes in reaching the enacted budget (PDF page 23). Nothing is subtracted again here.",

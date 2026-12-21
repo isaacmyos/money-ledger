@@ -12,8 +12,9 @@ import type {
   CycleDraft,
   LoadedDocument,
   PlaceBudgetSpec,
-  PlaceContext,
 } from "../../pipeline/budgets/lib/place.ts";
+import { itemAt } from "../../shared/must.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const FIXTURE = join(dirname(fileURLToPath(import.meta.url)), "fixtures/sideways-table.pdf");
 const SHA = "d".repeat(64);
@@ -99,9 +100,9 @@ function spec(amount: number, fingerprint: boolean): PlaceBudgetSpec {
   };
 }
 
-const ctx = {} as PlaceContext;
+const ctx = fakeContext({});
 const assemble = (s: PlaceBudgetSpec, trusted?: Map<string, string>): BudgetCycleFile =>
-  assembleCycles(s, docs, ctx, true, trusted)[0] as BudgetCycleFile;
+  itemAt(assembleCycles(s, docs, ctx, true, trusted), 0);
 const secondReading = (f: BudgetCycleFile) => f.checks.find((c) => c.id === "second-reading");
 
 describe.skipIf(!hasPdfplumber())("second reading with a fingerprint", () => {
@@ -115,7 +116,7 @@ describe.skipIf(!hasPdfplumber())("second reading with a fingerprint", () => {
     const s = spec(1234, true);
     const check = secondReading(assemble(s));
     const expected = figureFingerprint(
-      s.cycles({} as PlaceContext)[0]?.snapshots ?? [],
+      s.cycles(fakeContext({}))[0]?.snapshots ?? [],
       new Map([["book", { format: "pdf", sha256: SHA }]]),
     );
     expect(check?.fingerprint).toBe(expected);
@@ -131,7 +132,7 @@ describe.skipIf(!hasPdfplumber())("second reading with a fingerprint", () => {
     // fingerprint means (the same figures were confirmed before). A different one is read again.
     const forged = spec(9999, true);
     const real = figureFingerprint(
-      forged.cycles({} as PlaceContext)[0]?.snapshots ?? [],
+      forged.cycles(fakeContext({}))[0]?.snapshots ?? [],
       new Map([["book", { format: "pdf", sha256: SHA }]]),
     ) as string;
     expect(secondReading(assemble(forged, new Map([["fy2027", real]])))?.fingerprint).toBe(real);

@@ -58,6 +58,7 @@ import type {
 import { quotedEvent, totalOf } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { agencyTable, bookTable, lineTotal, pageLabel, preparePage } from "./books.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const BBMR =
   "City of Baltimore, Department of Finance, Bureau of the Budget and Management Research";
@@ -285,7 +286,7 @@ function headerYears(ctx: PlaceContext, doc: string, page: number, start: RegExp
     .split("\n")
     .find((l) => start.test(l));
   if (!line) throw new Error(`${doc} p${page}: header ${start} not found`);
-  return [...line.matchAll(/FY(\d\d)/g)].map((m) => m[1] as string);
+  return [...line.matchAll(/FY(\d\d)/g)].map((m) => itemAt(m, 1));
 }
 
 /** The column whose header is FY<yy> of `fiscalYear`; refuses a header without it. */

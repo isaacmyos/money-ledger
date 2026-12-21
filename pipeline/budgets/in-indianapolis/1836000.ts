@@ -220,7 +220,7 @@ function departmentTable(ctx: PlaceContext, p: BookPages): BudgetTable {
   const at = must(p.departments, "p.departments");
   const [first, ...rest] = at.pages;
   return layoutTable(ctx, {
-    ...meta(ctx, b, first!, {
+    ...meta(ctx, b, must(first, "first"), {
       id: "all-funds-by-department",
       measure: "spending",
       scope: "all_funds",

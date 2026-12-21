@@ -19,6 +19,7 @@
 // reader checks itself: every fund's department figures must add up exactly to the GRAND TOTAL's
 // figure for that fund (and the TOTALS page's three rows to the GRAND TOTAL), or it stops.
 import { figureValue } from "../lib/layout.ts";
+import { capture, itemAt, oneOf } from "../../../shared/must.ts";
 
 export const FUNDS = ["TFO", "TFC", "NSF", "ASF", "GF"] as const;
 export type Fund = (typeof FUNDS)[number];
@@ -77,7 +78,7 @@ interface HeaderToken {
 
 function headerTokens(line: string): HeaderToken[] {
   return [...line.matchAll(FUND_TOKEN)].map((m) => ({
-    fund: m[1] as Fund,
+    fund: oneOf(capture(m, 1), FUNDS, "a fund"),
     end: m.index + m[0].length,
   }));
 }
@@ -114,11 +115,11 @@ export function departmentRows(text: string, page: number): Section1Row[] {
     const m = DEPARTMENT_TOTAL.exec(line);
     if (m?.index === undefined) continue;
     if (header === null) throw new Error(`page ${page}: a TOTAL row before the column header`);
-    let name = m[1] as string;
+    let name = capture(m, 1);
     const labelStart = m.index;
     // A long name wraps onto the next lines, indented under the label.
     for (let k = i + 1; k < lines.length; k++) {
-      const next = lines[k] as string;
+      const next = itemAt(lines, k);
       const indent = next.length - next.trimStart().length;
       if (!WRAPPED_NAME.test(next) || Math.abs(indent - (labelStart + 9)) > 8) break;
       name = `${name} ${next.trim()}`;
@@ -157,7 +158,7 @@ export function totalsRows(text: string, page: number): Section1Row[] {
         line,
       );
     if (m?.index === undefined) continue;
-    const label = m[1] as string;
+    const label = capture(m, 1);
     const where = `page ${page}, ${label}`;
     rows.push({
       page,
@@ -215,7 +216,7 @@ export function readSection1(pageText: (page: number) => string, pages: number):
   const departments: Section1Row[] = [];
   for (let p = firstPage; p < totalsPage; p++) departments.push(...departmentRows(pageText(p), p));
   const totals = totalsRows(pageText(totalsPage), totalsPage);
-  const grandTotal = totals[3] as Section1Row;
+  const grandTotal = itemAt(totals, 3);
   // The departments add up to the GRAND TOTAL, fund by fund, and so do the TOTALS rows.
   for (const kind of ["positions", "dollars"] as const)
     for (const fund of FUNDS) {

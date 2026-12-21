@@ -48,6 +48,7 @@ import {
   type Printed,
 } from "./books.ts";
 import { BOOKS, DOCUMENTS, bookFor } from "./documents.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 type Book = (typeof BOOKS)[number];
 
@@ -315,10 +316,10 @@ function snapshotOf(ctx: PlaceContext, s: SnapshotSpec): BudgetSnapshot {
   const gsTitle = pageTitle(ctx.pageText(s.book.id, gsPage), 4);
   const gfTitle = pageTitle(ctx.pageText(s.book.id, gfPage), 3);
   const rows = (table: ColumnTable["revenues"], col: number, page: number, column: string) =>
-    table.rows.map((r) => ({ page, printed: r[col] as Printed, column }));
+    table.rows.map((r) => ({ page, printed: itemAt(r, col), column }));
   const totalAt = (table: ColumnTable["revenues"], col: number, page: number, column: string) => ({
     page,
-    printed: table.total[col] as Printed,
+    printed: itemAt(table.total, col),
     column,
   });
 
@@ -327,8 +328,8 @@ function snapshotOf(ctx: PlaceContext, s: SnapshotSpec): BudgetSnapshot {
     printed.map((p, k) => ({
       page: ftPage,
       printed: p,
-      column: FUND_TYPES[k] as string,
-      original: FUND_TYPES[k] as string,
+      column: itemAt(FUND_TYPES, k),
+      original: itemAt(FUND_TYPES, k),
     }));
   const tables: BudgetTable[] = [];
   const allCategory = tableOf(ctx, s, {

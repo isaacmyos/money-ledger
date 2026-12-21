@@ -24,6 +24,7 @@ import type {
 import { lineOf, toPrecision, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { must } from "../../../shared/must.ts";
 
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
 const isFigure = (word: string) => FIGURE.test(word);
@@ -59,7 +60,7 @@ export function splitLine(
 ): { label: string; figures: string[] } | null {
   const w = words(text);
   const figures: string[] = [];
-  while (w.length > 0 && isFigure(w.at(-1) ?? "")) figures.unshift(w.pop() as string);
+  while (w.length > 0 && isFigure(w.at(-1) ?? "")) figures.unshift(must(w.pop(), "an item of w"));
   if (figures.length === 0) return null;
   // A footnote marker printed between the label and the figures: "City Council (1) 15,049,092 ...".
   if (figures.length === columns + 1 && /^\(\d\)$/.test(figures[0] ?? "") && w.length > 0)

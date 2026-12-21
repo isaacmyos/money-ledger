@@ -32,6 +32,7 @@ import { lineOf, toPrecision, type TableMeta } from "../lib/build.ts";
 import { tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 import { splitFigures } from "../lib/layout.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /**
  * A printed figure: "$1,234", "(1,234)", "4.8%", "1,486.20", or a dash. The FY 2023 resolve prints
@@ -147,7 +148,7 @@ export function section(rows: Row[], start: RegExp, end: RegExp): Row[] {
 export function findRow(rows: Row[], label: RegExp): Row {
   const found = rows.filter((r) => r.figures.length > 0 && label.test(r.label));
   if (found.length !== 1) throw new Error(`${found.length} rows match ${label}, expected 1`);
-  return found[0] as Row;
+  return itemAt(found, 0);
 }
 
 /** Group rows into accounts: a coded row opens a group; the group's last row is the account's own. */
@@ -156,7 +157,7 @@ export function accountRows(rows: Row[], column: number, closers: RegExp): Row[]
   let group: Row[] = [];
   const close = () => {
     if (group.length === 0) return;
-    const own = group.at(-1) as Row;
+    const own = itemAt(group, -1);
     if (group.length > 1) {
       const parts = group.slice(0, -1).reduce((acc, r) => acc + cell(r, column), 0);
       if (Math.abs(parts - cell(own, column)) > 0.5)

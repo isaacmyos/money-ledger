@@ -1,3 +1,4 @@
+import { firstItems, itemAt, must } from "../../../shared/must.ts";
 // Readers for Maryland's budget books, as pdftotext -layout prints them.
 //
 // The Department of Budget and Management's books leave cells blank where a fund or a year has no
@@ -49,7 +50,7 @@ export function splitLine(text: string): SplitLine {
   }));
   const cells: Cell[] = [];
   while (words.length > 0) {
-    const last = words.at(-1) as { text: string; start: number; end: number };
+    const last = itemAt(words, -1);
     if (!FIGURE.test(last.text)) break;
     const before = words.at(-2);
     if (before && !FIGURE.test(before.text) && last.start - before.end < 2) break;
@@ -80,8 +81,8 @@ export function columnEdges(rows: Cell[][], columns: number, header: string): nu
   const full = rows.filter((r) => r.length === columns);
   if (full.length > 0)
     return Array.from({ length: columns }, (_, i) => {
-      const ends = full.map((r) => (r[i] as Cell).end).sort((a, b) => a - b);
-      return ends[Math.floor(ends.length / 2)] as number;
+      const ends = full.map((r) => itemAt(r, i).end).sort((a, b) => a - b);
+      return itemAt(ends, Math.floor(ends.length / 2));
     });
   const headings = [...header.matchAll(/\S+(?: \S+)*/g)].map((m) => m.index + m[0].length);
   if (headings.length < columns)
@@ -103,12 +104,9 @@ export function placeCells(cells: Cell[], edges: number[]): (string | null)[] {
   for (const c of cells) {
     let best = -1;
     for (let i = from; i < edges.length; i++)
-      if (
-        best < 0 ||
-        Math.abs((edges[i] as number) - c.end) < Math.abs((edges[best] as number) - c.end)
-      )
+      if (best < 0 || Math.abs(itemAt(edges, i) - c.end) < Math.abs(itemAt(edges, best) - c.end))
         best = i;
-    if (best < 0 || Math.abs((edges[best] as number) - c.end) > DRIFT)
+    if (best < 0 || Math.abs(itemAt(edges, best) - c.end) > DRIFT)
       throw new Error(
         `figure ${c.text} ends at ${c.end}, in no column (edges ${edges.join(", ")})`,
       );
@@ -157,7 +155,7 @@ export function columnTable(pages: PageText[], spec: ColumnTableSpec): ColumnRow
     const edges = columnEdges(
       withFigures.map((s) => s.cells),
       spec.columns,
-      at < 0 ? "" : (lines[at] as string),
+      at < 0 ? "" : itemAt(lines, at),
     );
     for (const s of withFigures) {
       if (s.label === "") throw new Error(`p${p.page}: a row has figures but no label`);
@@ -231,8 +229,9 @@ const sameName = (a: string, b: string) =>
 function labelParts(label: string): { code: string | null; name: string } {
   const words = label.split(" ");
   let code: string | null = null;
-  if (words.length > 0 && ROW_CODE.test(words[0] as string)) code = words.shift() as string;
-  if (code !== null && words.length > 1 && STARS_CODE.test(words[0] as string)) words.shift();
+  if (words.length > 0 && ROW_CODE.test(itemAt(words, 0)))
+    code = must(words.shift(), "an item of words");
+  if (code !== null && words.length > 1 && STARS_CODE.test(itemAt(words, 0))) words.shift();
   return { code, name: words.join(" ") };
 }
 
@@ -250,7 +249,7 @@ export function readDigestSummary(pages: PageText[]): DigestSummary {
     if (!current) return;
     const { code, name, rows, total } = current;
     if (total) agencies.push({ code, name, row: total });
-    else if (rows.length === 1) agencies.push({ code, name, row: rows[0] as DigestRow });
+    else if (rows.length === 1) agencies.push({ code, name, row: itemAt(rows, 0) });
     else
       throw new Error(
         `agency ${code} ${name}: no total row and ${rows.length} program rows (expected one)`,
@@ -266,15 +265,15 @@ export function readDigestSummary(pages: PageText[]): DigestSummary {
     const edges = columnEdges(
       split.filter((s) => s.cells.length > 0).map((s) => s.cells),
       DIGEST_COLUMNS.length,
-      lines[at] as string,
+      itemAt(lines, at),
     );
     for (const s of split) {
       if (s.cells.length === 0) {
         const words = s.label.split(" ");
-        if (words.length > 1 && AGENCY_CODE.test(words[0] as string)) {
+        if (words.length > 1 && AGENCY_CODE.test(itemAt(words, 0))) {
           close();
           current = {
-            code: words[0] as string,
+            code: itemAt(words, 0),
             name: words.slice(1).join(" "),
             rows: [],
             total: null,
@@ -284,7 +283,7 @@ export function readDigestSummary(pages: PageText[]): DigestSummary {
       }
       if (grand) throw new Error(`p${p.page}: a row after the grand total: ${s.label}`);
       const amounts = placeCells(s.cells, edges).map((c) => figure(c) ?? 0);
-      const [gf, sf, ff, tf] = amounts as [number, number, number, number];
+      const [gf, sf, ff, tf] = firstItems(amounts, 4);
       if (gf + sf + ff !== tf)
         throw new Error(
           `p${p.page} "${s.label}": general ${gf} + special ${sf} + federal ${ff} is not the total ${tf}`,
@@ -312,7 +311,7 @@ export function readDigestSummary(pages: PageText[]): DigestSummary {
   if (!grand) throw new Error("the grand total row was not found");
   const total: DigestRow = grand;
   for (const [i, column] of DIGEST_COLUMNS.slice(0, 4).entries()) {
-    const sum = agencies.reduce((acc, a) => acc + (a.row.amounts[i] as number), 0);
+    const sum = agencies.reduce((acc, a) => acc + itemAt(a.row.amounts, i), 0);
     if (sum !== total.amounts[i])
       throw new Error(
         `${column}: the agencies add up to ${sum}, the grand total is ${total.amounts[i]}`,

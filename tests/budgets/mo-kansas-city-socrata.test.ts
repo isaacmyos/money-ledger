@@ -3,7 +3,6 @@
 // dataset's description, the single-edition check, and refusal of what it cannot read.
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { DOCUMENTS, KANSAS_CITY } from "../../pipeline/budgets/mo-kansas-city/2938000.ts";
 import {
   assertSingleEdition,
@@ -18,6 +17,7 @@ import {
 } from "../../pipeline/budgets/mo-kansas-city/socrata.ts";
 import { readValidated } from "../../shared/read-json.ts";
 import { validateBudgetCycle } from "../../schema/budgets.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const COLUMN = "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data)";
 
@@ -44,7 +44,7 @@ const DOCS: Record<string, unknown> = {
   ],
 };
 
-const ctx = { json: (doc: string) => DOCS[doc] } as unknown as PlaceContext;
+const ctx = fakeContext({ json: (doc: string) => DOCS[doc] });
 
 const cite = (doc: string) => ({
   doc,

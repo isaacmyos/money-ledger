@@ -46,6 +46,7 @@ import {
   type Printed,
 } from "./books.ts";
 import { BOOKS, NOTICES, bookFor, type OperatingBook } from "./documents.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** Renames that need judgment: none (names are kept as each book prints them). */
 const ALIASES: Readonly<Record<string, string>> = {};
@@ -84,7 +85,7 @@ export function editionStage(ctx: PlaceContext, b: OperatingBook): BudgetStage {
   );
   const m = detail ?? later;
   if (!m) throw new Error(`${b.id}: the cover reads "${cover.slice(0, 80)}"`);
-  const stage: BudgetStage = /recommended/i.test(m[1] as string) ? "proposed" : "adopted";
+  const stage: BudgetStage = /recommended/i.test(itemAt(m, 1)) ? "proposed" : "adopted";
   if (Number(m[2]) !== b.fiscalYear)
     throw new Error(`${b.id}: the cover names fiscal ${m[2]}, not ${b.fiscalYear}`);
   if (stage !== b.stage || !STAGE_WORD[stage].test(b.linkText))

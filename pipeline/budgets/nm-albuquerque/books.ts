@@ -28,6 +28,7 @@ import type { TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import { nameKey, tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "0", "-", "1.9%". */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
@@ -62,11 +63,10 @@ export interface ReadLine {
  */
 export function splitLine(text: string, line: number, maxFigures = Infinity): ReadLine {
   const tokens: Token[] = [];
-  for (const m of text.matchAll(/\S+/g))
-    tokens.push({ text: m[0], end: (m.index ?? 0) + m[0].length });
+  for (const m of text.matchAll(/\S+/g)) tokens.push({ text: m[0], end: m.index + m[0].length });
   const figures: Token[] = [];
   while (tokens.length > 0 && figures.length < maxFigures) {
-    const last = tokens.at(-1) as Token;
+    const last = itemAt(tokens, -1);
     const word = last.text.replace(/\$/g, "");
     if (word === "") {
       tokens.pop();
@@ -128,7 +128,7 @@ export function tableLines(
   if (at < 0) throw new Error(`table header ${start} not found on the page`);
   const out: ReadLine[] = [];
   for (let i = at + 1; i < lines.length; i++) {
-    const text = lines[i] as string;
+    const text = itemAt(lines, i);
     if (text.trim() === "") continue;
     const read = splitLine(text, i + 1, columns);
     out.push(read);
@@ -143,7 +143,7 @@ export function folioOf(pageText: string): string | null {
     .split("\n")
     .map((l) => l.trim())
     .filter((l) => /^\d{1,3}$/.test(l));
-  return folios.length === 1 ? (folios[0] as string) : null;
+  return folios.length === 1 ? itemAt(folios, 0) : null;
 }
 
 export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): string {
@@ -239,7 +239,7 @@ export function rowTable(
     meta.spec.end,
     meta.spec.columns,
   );
-  const totalLine = read.at(-1) as ReadLine;
+  const totalLine = itemAt(read, -1);
   const anchors = anchorsOf(totalLine, meta.spec.columns);
   const lines: BudgetLine[] = [];
   for (const r of read.slice(0, -1)) {
@@ -300,7 +300,7 @@ export function revenueTable(
     /^TOTAL CURRENT RESOURCES$/,
     columns,
   );
-  const totalLine = read.at(-1) as ReadLine;
+  const totalLine = itemAt(read, -1);
   const anchors = anchorsOf(totalLine, columns);
   const lines: BudgetLine[] = [];
   let group: string | null = null;
@@ -387,10 +387,10 @@ export function rowOf(
   label: RegExp,
 ): { row: PositionalRow; anchors: number[] } {
   const read = tableLines(pageText, spec.start, spec.end, spec.columns);
-  const anchors = anchorsOf(read.at(-1) as ReadLine, spec.columns);
+  const anchors = anchorsOf(itemAt(read, -1), spec.columns);
   const found = read.filter((r) => r.kind === "row" && label.test(r.label));
   if (found.length !== 1) throw new Error(`${found.length} rows match ${label}, expected 1`);
-  const r = found[0] as ReadLine;
+  const r = itemAt(found, 0);
   return { row: { label: r.label, cells: placeCells(r, anchors), line: r.line }, anchors };
 }
 
@@ -403,7 +403,7 @@ export function firstColumnHeader(pageText: string): string {
   const lines = pageText.split("\n");
   const at = lines.findIndex((l) => /\bELIMINATION\b/.test(l));
   if (at < 0) throw new Error("no INTERFUND ELIMINATION column header on the page");
-  const edge = (lines[at] as string).indexOf("ELIMINATION") - 2;
+  const edge = itemAt(lines, at).indexOf("ELIMINATION") - 2;
   const words = lines
     .slice(Math.max(0, at - 4), at + 1)
     .filter((l) => !/\(\$000/i.test(l) && !/^\s*COMBINED (APPROPRIATIONS|REVENUES)/.test(l))

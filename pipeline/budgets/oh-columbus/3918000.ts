@@ -56,6 +56,7 @@ import {
   type Misprint,
 } from "./books.ts";
 import { ADOPTED, BOOKS, adoptedFor, bookFor } from "./documents.ts";
+import { capture, itemAt, recordEntry } from "../../../shared/must.ts";
 
 /** Renames that need judgment, keyed by the tidied name. */
 const ALIASES: Readonly<Record<string, string>> = {
@@ -259,7 +260,7 @@ function rowFigure(
     throw new Error(`${at.doc} p${at.page}: ${found.length} rows match ${at.row}`);
   if (only.figures.length !== at.columns)
     throw new Error(`${at.doc} p${at.page}: "${only.label}" has ${only.figures.length} figures`);
-  const amount = figureValue(only.figures[at.index] as string);
+  const amount = figureValue(itemAt(only.figures, at.index));
   if (amount === null) throw new Error(`${at.doc} p${at.page}: "${only.label}" prints a dash`);
   return { amount, label: only.label };
 }
@@ -392,7 +393,7 @@ function proposedSnapshot(ctx: PlaceContext, year: number): BudgetSnapshot {
       throw new Error(
         `${year}: General Fund positions add up to ${sum}, not ${positions.total.amount}`,
       );
-    notes.push(POSITIONS_TOTAL_ONLY[year] as string);
+    notes.push(recordEntry(POSITIONS_TOTAL_ONLY, year));
   }
   const totals: BudgetTotal[] = [
     total(all, BASIS.allFunds.text),
@@ -476,7 +477,7 @@ function proposedSnapshot(ctx: PlaceContext, year: number): BudgetSnapshot {
     notes.push(
       `General Fund: the City Auditor's official estimate of General Operating Fund revenue (the Statement of Available Resources the Charter requires with the Mayor's estimate), ${headed ? 'its one column headed "Original Estimate"' : "printed with no column header"}; the stage comes from the book, and its total equals the revenue summary's GENERAL FUND line. Transfers in, encumbrance cancellations and the carried-over balance, which the statement adds to reach total available resources, are not revenue and are left out.`,
     );
-  } else notes.push(REVENUE_NOTES[year] as string);
+  } else notes.push(recordEntry(REVENUE_NOTES, year));
   notes.push(
     "Positions are budgeted full-time positions: the General Fund Personnel Summary counts full-time positions only, and the all-funds figure is the All Funds Personnel Summary's grand total.",
   );
@@ -695,7 +696,7 @@ function proposedEvent(ctx: PlaceContext, year: number): BudgetEvent {
     "November",
     "December",
   ];
-  const date = `${m[4]}-${String(months.indexOf(m[2] as string) + 1).padStart(2, "0")}-${String(m[3]).padStart(2, "0")}`;
+  const date = `${m[4]}-${String(months.indexOf(capture(m, 2)) + 1).padStart(2, "0")}-${String(m[3]).padStart(2, "0")}`;
   return quotedEvent(ctx, {
     kind: "proposed_filed",
     date,

@@ -53,6 +53,7 @@ import {
   type Schedule9,
   type ScheduleRow,
 } from "./schedules.ts";
+import { firstItems, itemAt, must } from "../../../shared/must.ts";
 
 const DOF = "California Department of Finance";
 const TERMS =
@@ -200,7 +201,7 @@ interface ScheduleTableSpec {
 /** A table of schedule rows, one column; rows printing a dash or zero are left out. */
 function scheduleTable(t: ScheduleTableSpec): BudgetTable {
   const amount = (row: ScheduleRow) => {
-    const figure = row.figures[t.column] as string;
+    const figure = itemAt(row.figures, t.column);
     return t.positions ? scheduleFigure(figure) : dollars(figure);
   };
   const lines: BudgetLine[] = t.rows
@@ -244,7 +245,7 @@ function scheduleSnapshot(
     const doc = docId(edition, n, fy);
     return { doc, title: scheduleTitle(ctx, doc) };
   };
-  const [s1, s4, s8, s9] = [sheet(1), sheet(4), sheet(8), sheet(9)] as [Sheet, Sheet, Sheet, Sheet];
+  const [s1, s4, s8, s9] = firstItems([sheet(1), sheet(4), sheet(8), sheet(9)], 4);
   const expected =
     edition === "gov"
       ? new RegExp(`^SCHEDULE \\d+ AT ${year} GOVERNOR'S BUDGET$`)
@@ -324,8 +325,8 @@ function scheduleSnapshot(
   // Schedule 9. The schedule prints no sum of the two, so each all-funds figure adds them.
   const stateAndFederal = (row: ScheduleRow, title: string): BudgetValue => ({
     amount:
-      dollars(row.figures[SCH9.budgetTotal] as string) +
-      dollars(row.figures[SCH9.federalFunds] as string),
+      dollars(itemAt(row.figures, SCH9.budgetTotal)) +
+      dollars(itemAt(row.figures, SCH9.federalFunds)),
     receipt: {
       ...cite(s9, row, title, col9("Budget Total + Federal Funds")),
       derived: {
@@ -374,7 +375,7 @@ function scheduleSnapshot(
   ).map(([c, name]) => ({
     ...normalizeLabel(name),
     original: name,
-    amount: dollars(sch9.grandTotal.figures[c] as string),
+    amount: dollars(itemAt(sch9.grandTotal.figures, c)),
     receipt: cite(s9, sch9.grandTotal, byFundTitle, col9(name)),
   }));
   const byFund: BudgetTable = {
@@ -482,14 +483,18 @@ function scheduleSnapshot(
   ];
 
   const s1Value = (row: ScheduleRow, index: number, sub: string): BudgetValue => ({
-    amount: dollars(row.figures[index] as string),
+    amount: dollars(itemAt(row.figures, index)),
     receipt: cite(s1, row, "General Budget Summary", column(s1, year, sub)),
   });
-  const first = (id: string) => tables.find((t) => t.id === id) as BudgetTable;
+  const first = (id: string) =>
+    must(
+      tables.find((t) => t.id === id),
+      "a match in tables",
+    );
   // Schedule 1's expenditure total is Schedule 9's Budget Total; refuse the edition if they differ.
   if (
-    scheduleFigure(sch1.expenditures.figures[4] as string) !==
-    scheduleFigure(sch9.grandTotal.figures[SCH9.budgetTotal] as string)
+    scheduleFigure(itemAt(sch1.expenditures.figures, 4)) !==
+    scheduleFigure(itemAt(sch9.grandTotal.figures, SCH9.budgetTotal))
   )
     throw new Error(`${s1.doc}: expenditure total differs from Schedule 9's Budget Total`);
   const totals: BudgetTotal[] = [
@@ -584,7 +589,7 @@ function mayRevisionSnapshot(
   const rows = mayRevisionRows(ctx, doc);
   const year = label(fy);
   const gt = gov.sch9.grandTotal;
-  const printed = (c: number) => scheduleFigure(gt.figures[c] as string);
+  const printed = (c: number) => scheduleFigure(itemAt(gt.figures, c));
   const sum = (f: (r: MayRevisionRow) => number) => rows.reduce((acc, r) => acc + f(r), 0);
   const january = [
     ["generalFundTotal", SCH9.generalFund],
@@ -808,8 +813,8 @@ const CENSUS_YEAR = 2024;
 const censusDifferences: string[] = [];
 
 function noteCensusDifferences(sch9: Schedule9): void {
-  const federal = dollars(sch9.grandTotal.figures[SCH9.federalFunds] as string);
-  const state = dollars(sch9.grandTotal.figures[SCH9.budgetTotal] as string);
+  const federal = dollars(itemAt(sch9.grandTotal.figures, SCH9.federalFunds));
+  const state = dollars(itemAt(sch9.grandTotal.figures, SCH9.budgetTotal));
   censusDifferences.length = 0;
   censusDifferences.push(
     `Both count federal money: the budget figure is DOF's Budget Total of state funds ($${state.toLocaleString("en-US")}) plus the federal funds Schedule 9 at the ${CENSUS_YEAR - 1} Budget Act prints beside it ($${federal.toLocaleString("en-US")}).`,

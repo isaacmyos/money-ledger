@@ -52,7 +52,7 @@ interface Token {
 }
 
 function tokens(line: string): Token[] {
-  return [...line.matchAll(/\S+/g)].map((m) => ({ text: m[0], end: (m.index ?? 0) + m[0].length }));
+  return [...line.matchAll(/\S+/g)].map((m) => ({ text: m[0], end: m.index + m[0].length }));
 }
 
 /** Split a line into its label and the figures printed after it (with their end positions). */

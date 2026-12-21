@@ -1,3 +1,4 @@
+import { capture, itemAt } from "../../../shared/must.ts";
 // Readers for the City of Virginia Beach's operating budget books (pdftotext -layout text).
 //
 // Two tables are read:
@@ -64,7 +65,7 @@ function splitLine(line: string): { label: string; figures: Chunk[] } {
   const parts = chunks(line.replace(/\$/g, " "));
   const figures: Chunk[] = [];
   while (parts.length > 0) {
-    const last = parts[parts.length - 1] as Chunk;
+    const last = itemAt(parts, parts.length - 1);
     if (last.text === "$") {
       parts.pop();
       continue;
@@ -78,7 +79,7 @@ function splitLine(line: string): { label: string; figures: Chunk[] } {
 
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
-  return s[Math.floor(s.length / 2)] as number;
+  return itemAt(s, Math.floor(s.length / 2));
 };
 
 /**
@@ -91,7 +92,7 @@ export function readPage(text: string, columns: number, what: string): PageLine[
   const full = split.filter((s) => s.figures.length === columns && s.label !== "");
   if (full.length === 0) throw new Error(`${what}: no row prints all ${columns} columns`);
   const edges = Array.from({ length: columns }, (_, i) =>
-    median(full.map((s) => (s.figures[i] as Chunk).end)),
+    median(full.map((s) => itemAt(s.figures, i).end)),
   );
   const out: PageLine[] = [];
   for (const [i, s] of split.entries()) {
@@ -107,10 +108,7 @@ export function readPage(text: string, columns: number, what: string): PageLine[
       let best = -1;
       for (let k = 0; k < columns; k++) {
         if (free && cells[k] !== null) continue;
-        if (
-          best < 0 ||
-          Math.abs(f.end - (edges[k] as number)) < Math.abs(f.end - (edges[best] as number))
-        )
+        if (best < 0 || Math.abs(f.end - itemAt(edges, k)) < Math.abs(f.end - itemAt(edges, best)))
           best = k;
       }
       return best;
@@ -118,7 +116,7 @@ export function readPage(text: string, columns: number, what: string): PageLine[
     // Figures first, each in the column whose right edge is nearest its own.
     for (const f of s.figures.filter((x) => !DASH.test(x.text))) {
       const best = nearest(f, false);
-      if (Math.abs(f.end - (edges[best] as number)) > 10)
+      if (Math.abs(f.end - itemAt(edges, best)) > 10)
         throw new Error(`${what} line ${i + 1}: "${f.text}" is in no column ("${text}")`);
       if (cells[best] !== null)
         throw new Error(`${what} line ${i + 1}: two figures in column ${best} ("${text}")`);
@@ -127,7 +125,7 @@ export function readPage(text: string, columns: number, what: string): PageLine[
     // Dashes (no figure) are often centred: each takes the nearest column still free.
     for (const f of s.figures.filter((x) => DASH.test(x.text))) {
       const best = nearest(f, true);
-      if (best >= 0 && Math.abs(f.end - (edges[best] as number)) <= 25) cells[best] = "-";
+      if (best >= 0 && Math.abs(f.end - itemAt(edges, best)) <= 25) cells[best] = "-";
       else throw new Error(`${what} line ${i + 1}: a dash in no free column ("${text}")`);
     }
     out.push({
@@ -196,8 +194,8 @@ export function readFundSummary(
           // the fund's heading repeated at the top of a continued page
         } else if (heading && section !== "all" && !/^\d{3}\s+\d/.test(l.text)) {
           fund = {
-            code: heading[1] as string,
-            heading: (heading[2] as string).trim(),
+            code: capture(heading, 1),
+            heading: capture(heading, 2).trim(),
             page,
             appropriations: [],
             appropriationTotal: null,
@@ -249,12 +247,12 @@ export function readFundSummary(
     const found = [...all.entries()].filter(([k]) => labels.test(k)).flatMap(([, v]) => v);
     if (found.length !== 1)
       throw new Error(`${what}: ${found.length} all-funds rows match ${labels}`);
-    return found[0] as Figure;
+    return itemAt(found, 0);
   };
   const two = (label: string): [Figure, Figure] => {
     const found = all.get(label) ?? [];
     if (found.length !== 2) throw new Error(`${what}: ${found.length} "${label}" rows, expected 2`);
-    return [found[0] as Figure, found[1] as Figure];
+    return [itemAt(found, 0), itemAt(found, 1)];
   };
   return {
     funds,

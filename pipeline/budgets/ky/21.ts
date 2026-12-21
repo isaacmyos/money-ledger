@@ -52,6 +52,7 @@ import {
   recordQuote,
   type Columns,
 } from "./readers.ts";
+import {} from "../../../shared/must.ts";
 
 const OSBD =
   "Kentucky Office of State Budget Director (Governor's Office for Policy and Management)";
@@ -981,10 +982,12 @@ function summaryTable(
   const totalValue = total?.values[col];
   if (!total || totalValue === null || totalValue === undefined)
     throw new Error(`${w.doc.id}: ${summary.title} ${s.title} prints no total for ${column}`);
-  const lines = rows
-    .slice(0, -1)
-    .filter((r) => r.values[col] !== null && r.values[col] !== 0)
-    .map((r) => lineOf(meta(r.page), r.label, r.values[col] as number, column));
+  const lines = rows.slice(0, -1).flatMap((r) => {
+    const v = r.values[col];
+    return v === null || v === undefined || v === 0
+      ? []
+      : [lineOf(meta(r.page), r.label, v, column)];
+  });
   const m = meta(total.page);
   return {
     id: m.id,
@@ -1056,9 +1059,10 @@ function gfSummary(
     title: `${title}: Appropriations`,
     aliases: BRANCH_ALIASES,
   };
-  const lines = lineRows
-    .filter((r) => r.values[col] !== null && r.values[col] !== 0)
-    .map((r) => lineOf(meta, r.label, r.values[col] as number, column));
+  const lines = lineRows.flatMap((r) => {
+    const v = r.values[col];
+    return v === null || v === undefined || v === 0 ? [] : [lineOf(meta, r.label, v, column)];
+  });
   const table: BudgetTable = {
     id: meta.id,
     measure: "spending",

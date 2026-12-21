@@ -50,6 +50,7 @@ import {
   socrataUrl,
   type SocrataCite,
 } from "./socrata.ts";
+import { firstItems, itemAt } from "../../../shared/must.ts";
 
 const OBM = "City of Chicago Office of Budget and Management (data.cityofchicago.org)";
 const CLERK = "Office of the City Clerk of Chicago (eLMS legislative record)";
@@ -608,7 +609,7 @@ function stageOf(ctx: PlaceContext, e: Edition): Stage {
       throw new Error(`${metaDocId(e, part)}: "${name}" is not fiscal ${e.fiscalYear}`);
     return found.stage;
   });
-  const stage = stages[0] as Stage;
+  const stage = itemAt(stages, 0);
   if (stages.some((s) => s !== stage))
     throw new Error(`FY ${e.fiscalYear} ${e.edition}: datasets disagree on the stage`);
   return stage;
@@ -675,7 +676,7 @@ function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
       "apCorporateTotal",
     ),
   ];
-  const [all, , , general] = tables as [BudgetTable, BudgetTable, BudgetTable, BudgetTable];
+  const [all, , , general] = firstItems(tables, 4);
   const sum = (q: QueryKey, kind: "dollars" | "count" = "dollars") =>
     socrataSum(ctx, cite(q), kind);
   const totals: BudgetTotal[] = [
@@ -727,8 +728,8 @@ function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
     ];
     tables.push(...revenue);
     totals.push(
-      totalOf(revenue[0] as BudgetTable, basis(stage, "revenue-all")),
-      totalOf(revenue[2] as BudgetTable, basis(stage, "revenue-general")),
+      totalOf(itemAt(revenue, 0), basis(stage, "revenue-all")),
+      totalOf(itemAt(revenue, 2), basis(stage, "revenue-general")),
     );
   }
   const pos = { measure: "authorized_positions", precision: 0.01 } as const;
@@ -748,8 +749,8 @@ function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
   ];
   tables.push(...positions);
   totals.push(
-    totalOf(positions[0] as BudgetTable, basis(stage, "positions-all")),
-    totalOf(positions[1] as BudgetTable, basis(stage, "positions-general")),
+    totalOf(itemAt(positions, 0), basis(stage, "positions-all")),
+    totalOf(itemAt(positions, 1), basis(stage, "positions-general")),
   );
   return {
     id: sid,
@@ -821,7 +822,7 @@ function actionEvent(
   );
   if (found.length !== 1)
     throw new Error(`${m.record}: ${found.length} actions match ${a.by} ${a.actionName}`);
-  const action = found[0] as ClerkAction;
+  const action = itemAt(found, 0);
   if (chicagoDate(action.actionDate) !== a.date)
     throw new Error(
       `${m.record}: ${action.actionName} is dated ${action.actionDate}, expected ${a.date}`,

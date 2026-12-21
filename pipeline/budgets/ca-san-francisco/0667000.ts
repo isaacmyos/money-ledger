@@ -50,6 +50,7 @@ import { quotedEvent, totalOf } from "../lib/build.ts";
 import { tidyName } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { gridFigure, gridTable, type GridSpec } from "./aao.ts";
+import { capture } from "../../../shared/must.ts";
 
 type Stage = BudgetSnapshot["stage"];
 
@@ -519,7 +520,7 @@ const canonical = (label: string): string => {
 const withoutCode = (label: string): string => {
   const m = /^[A-Z]{3} (.+)$/.exec(label);
   if (!m) throw new Error(`department "${label}" has no three-letter code`);
-  return canonical(m[1] as string);
+  return canonical(capture(m, 1));
 };
 
 interface YearRead {

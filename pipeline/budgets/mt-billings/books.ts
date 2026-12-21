@@ -13,6 +13,7 @@
 // places each figure under the column whose header it is printed beneath (the nearest right edge);
 // a row that cannot be placed that way stops the reader.
 import { figureValue } from "../lib/layout.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure with its row label and page. `amount` is null for a dash or a blank cell. */
 export interface Printed {
@@ -37,8 +38,8 @@ interface Token {
 function tokens(line: string): Token[] {
   return [...line.matchAll(/\S+/g)].map((m) => ({
     text: m[0],
-    start: m.index ?? 0,
-    end: (m.index ?? 0) + m[0].length,
+    start: m.index,
+    end: m.index + m[0].length,
   }));
 }
 
@@ -47,7 +48,7 @@ function splitLine(line: string): { label: string; figures: Token[] } {
   const words = tokens(line);
   const figures: Token[] = [];
   while (words.length > 0) {
-    const last = words[words.length - 1] as Token;
+    const last = itemAt(words, words.length - 1);
     if (last.text === "$") {
       words.pop();
       continue;
@@ -64,7 +65,7 @@ function splitLine(line: string): { label: string; figures: Token[] } {
 export function folio(text: string, page: number): string {
   const lines = text.split("\n").map((l) => l.trim());
   for (let i = lines.length - 1; i >= 0; i--) {
-    const l = lines[i] as string;
+    const l = itemAt(lines, i);
     if (l === "") continue;
     const m = /^(\d{1,3})$/.exec(l);
     if (m) return `printed page ${m[1]}`;
@@ -104,7 +105,7 @@ export function readColumnTable(p: PageText): ColumnTable {
   if (firstData < 0) throw new Error(`page ${p.page}: no FUND BALANCE BEGINNING row`);
   const header: Token[][] = [];
   for (let i = firstData - 1; i >= 0; i--) {
-    const line = lines[i] as string;
+    const line = itemAt(lines, i);
     if (line.trim() === "") {
       if (header.length > 0) break;
       continue;
@@ -135,11 +136,11 @@ export function readColumnTable(p: PageText): ColumnTable {
       let best = 0;
       for (let k = 1; k < anchorCenters.length; k++)
         if (
-          Math.abs(center(w) - (anchorCenters[k] as number)) <
-          Math.abs(center(w) - (anchorCenters[best] as number))
+          Math.abs(center(w) - itemAt(anchorCenters, k)) <
+          Math.abs(center(w) - itemAt(anchorCenters, best))
         )
           best = k;
-      (labels[best] as string[]).push(w.text);
+      itemAt(labels, best).push(w.text);
     }
   const columns = labels.map((l) => l.join(" "));
 
@@ -147,21 +148,21 @@ export function readColumnTable(p: PageText): ColumnTable {
     const { label, figures } = splitLine(line);
     const out: Printed[] = anchors.map(() => ({ label, amount: null, page: p.page }));
     if (figures.length === anchors.length) {
-      figures.forEach((f, k) => ((out[k] as Printed).amount = figureValue(f.text)));
+      figures.forEach((f, k) => (itemAt(out, k).amount = figureValue(f.text)));
       return out;
     }
     const used = new Set<number>();
     for (const f of figures) {
       let best = 0;
       for (let k = 1; k < anchors.length; k++)
-        if (Math.abs(f.end - (anchors[k] as number)) < Math.abs(f.end - (anchors[best] as number)))
+        if (Math.abs(f.end - itemAt(anchors, k)) < Math.abs(f.end - itemAt(anchors, best)))
           best = k;
-      if (used.has(best) || Math.abs(f.end - (anchors[best] as number)) > 9)
+      if (used.has(best) || Math.abs(f.end - itemAt(anchors, best)) > 9)
         throw new Error(
           `page ${p.page} line ${i + 1}: cannot place "${f.text}" ("${line.trim()}")`,
         );
       used.add(best);
-      (out[best] as Printed).amount = figureValue(f.text);
+      itemAt(out, best).amount = figureValue(f.text);
     }
     return out;
   };
@@ -171,11 +172,11 @@ export function readColumnTable(p: PageText): ColumnTable {
     if (from < 0) throw new Error(`page ${p.page}: no ${open} line`);
     const rows: Printed[][] = [];
     for (let i = from + 1; i < lines.length; i++) {
-      const line = lines[i] as string;
+      const line = itemAt(lines, i);
       if (line.trim() === "") continue;
       const row = place(i, line);
       if (close.test(line)) return { rows, total: row };
-      if ((row[0] as Printed).label === "")
+      if (itemAt(row, 0).label === "")
         throw new Error(`page ${p.page} line ${i + 1}: figures with no label`);
       rows.push(row);
     }
@@ -220,7 +221,7 @@ export function readFundTypeTotals(p: PageText): {
   const row = (re: RegExp): Printed[] => {
     const found = p.text.split("\n").filter((l) => re.test(l));
     if (found.length !== 1) throw new Error(`page ${p.page}: ${found.length} lines match ${re}`);
-    const { label, figures } = splitLine(found[0] as string);
+    const { label, figures } = splitLine(itemAt(found, 0));
     if (figures.length !== FUND_TYPES.length)
       throw new Error(`page ${p.page}: "${label}" has ${figures.length} figures, expected 7`);
     return figures.map((f) => ({ label, amount: figureValue(f.text), page: p.page }));

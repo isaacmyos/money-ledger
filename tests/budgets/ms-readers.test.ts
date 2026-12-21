@@ -22,6 +22,7 @@ import {
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { ROOT } from "./raw-cache.ts";
 import { readValidated } from "../../shared/read-json.ts";
+import { itemAt } from "../../shared/must.ts";
 
 // The FY 2024 memorandum's table, as printed (trimmed to three sources of each group; the
 // subtotals and total below are the trimmed rows' own, said where they are).
@@ -158,8 +159,8 @@ describe("Mississippi Schedule IV", () => {
 
   it("refuses rows that do not add up to the printed total", () => {
     const short = page.replace(
-      SCHEDULE_ROWS[2] as string,
-      (SCHEDULE_ROWS[2] as string).replace("2,316,226", "2,316,227").replace("215,258", "215,259"),
+      itemAt(SCHEDULE_ROWS, 2),
+      itemAt(SCHEDULE_ROWS, 2).replace("2,316,226", "2,316,227").replace("215,258", "215,259"),
     );
     expect(() => readScheduleIV(2027, [{ page: 27, text: short }])).toThrow(/add up/);
   });

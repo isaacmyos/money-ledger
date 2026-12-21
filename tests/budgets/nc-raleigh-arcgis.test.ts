@@ -2,7 +2,6 @@
 // URLs, tables read for one budget year with their totals from a separate sum query, refusal of
 // responses it cannot read, and the adopted-only stage of every snapshot.
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { RALEIGH } from "../../pipeline/budgets/nc-raleigh/3755000.ts";
 import {
   arcgisSum,
@@ -10,6 +9,7 @@ import {
   arcgisUrl,
   wholeDollars,
 } from "../../pipeline/budgets/nc-raleigh/arcgis.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const feature = (attributes: Record<string, unknown>) => ({ attributes });
 
@@ -45,7 +45,7 @@ const DOCS: Record<string, unknown> = {
   error: { error: { code: 400, message: "" } },
 };
 
-const ctx = { json: (doc: string) => DOCS[doc] } as unknown as PlaceContext;
+const ctx = fakeContext({ json: (doc: string) => DOCS[doc] });
 
 const cite = (doc: string) => ({
   doc,

@@ -26,7 +26,8 @@ import type {
 } from "../../../schema/budgets.ts";
 import { quotedEvent, totalOf } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
-import { bookTable, type Row, type Span } from "./books.ts";
+import type { BookRow, BookSpan } from "../lib/book-table.ts";
+import { bookTable } from "./books.ts";
 import { DOCUMENTS as BOOK_DOCUMENTS, TERMS, bookFor, fyLabel } from "./documents.ts";
 
 const REVENUE = (table: string) => `Budgeted revenue estimate (${table})`;
@@ -137,8 +138,8 @@ function tables(ctx: PlaceContext, fy: number, stage: BudgetStage): BudgetTable[
   const header = yearsHeader(fy);
   const columnLabel = `${word(stage)} FY${yy(fy)}`;
   const common = { column: 2, columnLabel };
-  const one = (page: number, start: RegExp = header): Span[] => [{ page, start }];
-  const fundSection = (r: Row, printedTwice: boolean) =>
+  const one = (page: number, start: RegExp = header): BookSpan[] => [{ page, start }];
+  const fundSection = (r: BookRow, printedTwice: boolean) =>
     STARRED.test(r.label) || printedTwice
       ? r.page === l.funds[0]
         ? "operating"

@@ -47,6 +47,7 @@ import {
   type DepartmentColumn,
   type PageText,
 } from "./gaa.ts";
+import { firstItems } from "../../../shared/must.ts";
 
 const EOG = "Executive Office of the Governor of Florida";
 const SENATE = "The Florida Senate (Florida Legislature)";
@@ -212,7 +213,7 @@ const enrolled = (
   chapter: string,
   pages: Pages,
 ): Year["act"] => {
-  const [kind, number] = bill.split(" ") as [string, string];
+  const [kind, number] = firstItems(bill.split(" "), 2);
   return {
     id: `gaa-fy${fy}`,
     title: `General Appropriations Act for Fiscal Year ${fyLabel(fy)}, ${bill} (${session}), enrolled; chapter ${chapter}, Laws of Florida`,
@@ -225,7 +226,7 @@ const enrolled = (
 };
 
 const billPage = (session: string, bill: string, title: string): Page => {
-  const [kind, number] = bill.split(" ") as [string, string];
+  const [kind, number] = firstItems(bill.split(" "), 2);
   const n = number.replace("-", "");
   return {
     id: `bill-${kind.toLowerCase()}${n.toLowerCase()}-${session.toLowerCase()}`,

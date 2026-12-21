@@ -17,6 +17,7 @@ import type { BudgetCite, BudgetLine, BudgetTable, BudgetValue } from "../../../
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 export const BUDGET_SITE = "https://budget.digital.mass.gov";
 export const CTHRU_HOST = "https://cthru.data.socrata.com";
@@ -244,7 +245,7 @@ export function section1aTable(
     const labels = rows.map((r) => visibleLabel(String(r.source)));
     let lastUnique = "";
     for (const [i, row] of rows.entries()) {
-      const label = labels[i] as string;
+      const label = itemAt(labels, i);
       if (label === "") throw new Error(`${meta.id}: a row of "${tableTitle}" has no source`);
       // FY 2020's tax initiatives print "Transferred to Off-Budget Trusts" under each initiative
       // whose revenue is transferred: such a repeated row is named for the row above it.
@@ -423,7 +424,7 @@ export function cthruTable(
   const aliases = { ...shoutingAliases(labels), ...(meta.aliases ?? {}) };
   const lines: BudgetLine[] = [];
   rows.forEach((row, i) => {
-    const label = labels[i] as string;
+    const label = itemAt(labels, i);
     const amount = socrataDollars(row.amount, `${meta.doc} ${label}`);
     if (amount !== 0) lines.push(lineOf({ ...meta, aliases }, label, amount, meta.column));
   });

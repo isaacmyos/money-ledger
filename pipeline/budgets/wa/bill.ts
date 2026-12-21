@@ -21,6 +21,7 @@
 // section it read. Pages are PDF indexes (1-based); each page's footer prints the bill's own folio
 // ("p. 83").
 import { collapse } from "../lib/normalize.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 /** One printed line of the bill, its line number removed and its spacing collapsed. */
 export interface BillLine {
@@ -66,7 +67,7 @@ export function billLines(pages: string[]): BillLine[] {
     for (const raw of text.split("\n")) {
       const m = /^\s{0,3}\d{1,2}\s(.*)$/.exec(raw);
       if (!m) continue;
-      const line = collapse(m[1] as string);
+      const line = collapse(capture(m, 1));
       if (line) out.push({ page: i + 1, text: line });
     }
   });
@@ -97,7 +98,7 @@ const INTRO = ":";
 const SUBHEAD = /^\((\d{1,2}|[a-z])\) ([^a-z]+)$/;
 
 function amountOf(m: RegExpExecArray): number {
-  const value = Number((m[2] as string).replace(/,/g, ""));
+  const value = Number(capture(m, 2).replace(/,/g, ""));
   if (m[1] === "(" && m[3] === ")") return -value;
   if (m[1] || m[3]) throw new Error(`unbalanced parentheses around $${m[2]}`);
   return value;
@@ -119,7 +120,7 @@ export function readBill(pages: string[]): BillReading {
   const starts: { index: number; number: number; rest: string }[] = [];
   lines.forEach((l, index) => {
     const m = SECTION.exec(l.text);
-    if (m) starts.push({ index, number: Number(m[2]), rest: m[3] as string });
+    if (m) starts.push({ index, number: Number(m[2]), rest: capture(m, 3) });
   });
   const sections: BillSection[] = [];
   starts.forEach((s, k) => {
@@ -141,7 +142,7 @@ export function readBill(pages: string[]): BillReading {
     /** Whether the last line read was a program heading in capitals, which may wrap. */
     let afterSubhead = false;
     for (; i < body.length; i++) {
-      const line = body[i] as BillLine;
+      const line = itemAt(body, i);
       const m = AMOUNT.exec(line.text);
       const continues = afterSubhead && !m && !/[a-z]/.test(line.text) && !SUBHEAD.test(line.text);
       afterSubhead = false;
@@ -154,7 +155,7 @@ export function readBill(pages: string[]): BillReading {
       }
       if (!m) {
         const intro = line.text.endsWith(INTRO) ? [...label, line.text] : null;
-        if (SUBHEAD.test(line.text) || (intro && /^\(\w{1,4}\) /.test(intro[0] as string))) {
+        if (SUBHEAD.test(line.text) || (intro && /^\(\w{1,4}\) /.test(itemAt(intro, 0)))) {
           // A program heading, or a subsection that introduces its own appropriations ("(2) There
           // is appropriated for ... retirement system:"), starts a new block.
           if (entries.length > 0) blocks.push({ program, entries, total: null });

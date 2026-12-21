@@ -53,6 +53,7 @@ import { DOCUMENTS, YEARS, ids, type DeYear } from "./documents.ts";
 import { readBillStatus, readRevenueResolution, type BillStatus } from "./status.ts";
 import { readFiscalOverview, readRevenueTable, type SummaryFigure } from "./summary.ts";
 import { monthNumber } from "../../../shared/months.ts";
+import { capture, entryOf } from "../../../shared/must.ts";
 
 type Stage = BudgetSnapshot["stage"];
 
@@ -157,7 +158,7 @@ function section1Snapshot(
   const labels = new Map<number, string>();
   const label = (page: number) => {
     if (!labels.has(page)) labels.set(page, pageLabel(ctx, bill.doc, page));
-    return labels.get(page) as string;
+    return entryOf(labels, page);
   };
   const cite = (row: Section1Row, column: string, title: string): BudgetCite => ({
     doc: bill.doc,
@@ -690,8 +691,8 @@ function approvalDate(
     const month = monthNumber(m[2] ?? "");
     if (month === 0) continue;
     return {
-      printed: m[1] as string,
-      iso: `${m[4]}-${String(month).padStart(2, "0")}-${(m[3] as string).padStart(2, "0")}`,
+      printed: capture(m, 1),
+      iso: `${m[4]}-${String(month).padStart(2, "0")}-${capture(m, 3).padStart(2, "0")}`,
       page,
     };
   }

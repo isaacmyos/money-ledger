@@ -4,6 +4,7 @@
 // known only from where it stands. Figures are right-aligned in their cells, so every figure of
 // one column ends at the same x.
 import { execFileSync } from "node:child_process";
+import { firstItems, itemAt } from "../../../shared/must.ts";
 
 export interface Word {
   x0: number;
@@ -25,12 +26,7 @@ export function parseTsv(tsv: string): Word[] {
   for (const row of tsv.split("\n").slice(1)) {
     const cols = row.split("\t");
     if (cols[0] !== "5" || cols.length < 12) continue;
-    const [left, top, width, height] = cols.slice(6, 10).map(Number) as [
-      number,
-      number,
-      number,
-      number,
-    ];
+    const [left, top, width, height] = firstItems(cols.slice(6, 10).map(Number), 4);
     const text = cols.slice(11).join("\t");
     if (text.trim() === "") continue;
     words.push({ x0: left, x1: left + width, top, bottom: top + height, text });
@@ -91,7 +87,7 @@ export function figureEdges(words: Word[], min: number, minX = 150): number[] {
   const clusters: number[][] = [];
   for (const x of xs) {
     const last = clusters.at(-1);
-    if (last && x - (last.at(-1) as number) <= 3) last.push(x);
+    if (last && x - itemAt(last, -1) <= 3) last.push(x);
     else clusters.push([x]);
   }
   return clusters.filter((c) => c.length >= min).map((c) => Math.max(...c));

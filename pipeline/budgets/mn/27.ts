@@ -30,6 +30,7 @@ import {
   type CfsRow,
   type CfsTableMeta,
 } from "./cfs.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 const MMB = "Minnesota Management and Budget";
 const REVISOR = "Minnesota Office of the Revisor of Statutes";
@@ -249,7 +250,7 @@ function snapshot(ctx: PlaceContext, s: SnapshotSpec): BudgetSnapshot {
   ): CfsTableMeta => ({ id, title, doc: st.id, column, columnLabel, ...fields });
   const read = (pages: number[], startAfter: RegExp, end: RegExp): CfsRow[] =>
     readCfsRows(ctx, { doc: st.id, pages, startAfter, end });
-  const plain = (rows: CfsRow[]) => ({ rows: rows.slice(0, -1), total: rows.at(-1) as CfsRow });
+  const plain = (rows: CfsRow[]) => ({ rows: rows.slice(0, -1), total: itemAt(rows, -1) });
 
   const TOTAL_EXP = /^Total Expenditures$/;
   const TOTAL_REV = /^Total Revenues$/;
@@ -359,7 +360,11 @@ function snapshot(ctx: PlaceContext, s: SnapshotSpec): BudgetSnapshot {
       gfRevTypes.total,
     ),
   ];
-  const first = (id: string) => tables.find((t) => t.id === id) as BudgetTable;
+  const first = (id: string) =>
+    must(
+      tables.find((t) => t.id === id),
+      "a match in tables",
+    );
   return {
     id: `fy${s.fiscalYear}-${s.stage}`,
     fiscalYear: s.fiscalYear,

@@ -22,6 +22,7 @@ import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "-", "12.94%", "-%". */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—]%?)$/;
@@ -41,7 +42,7 @@ function split(text: string): { label: string; figures: string[] } {
   const words = text.trim().split(/\s+/);
   const figures: string[] = [];
   while (words.length > 0) {
-    const word = (words.at(-1) as string).replace(/\$/g, "");
+    const word = itemAt(words, -1).replace(/\$/g, "");
     if (word === "") {
       words.pop();
       continue;
@@ -58,7 +59,7 @@ const FOOTER = /^\s*Page \d+\s*$/;
 /** The printed folio at the foot of a page ("Page 111"), or null. */
 export function folioOf(pageText: string): string | null {
   const m = [...pageText.matchAll(/^\s*Page (\d+)\s*$/gm)].at(-1);
-  return m ? (m[1] as string) : null;
+  return m ? itemAt(m, 1) : null;
 }
 
 export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): string {
@@ -103,7 +104,7 @@ export function readRows(
     let pending: string[] = [];
     let closed = false;
     for (let i = startAt + 1; i < lines.length; i++) {
-      const text = lines[i] as string;
+      const text = itemAt(lines, i);
       if (text.trim() === "" || FOOTER.test(text)) continue;
       const { label, figures } = split(text);
       if (figures.length === 0) {
@@ -119,7 +120,7 @@ export function readRows(
       if (label === "") {
         // A centred label: its second half is the next line, which prints no figures.
         let j = i + 1;
-        while (j < lines.length && (lines[j] as string).trim() === "") j++;
+        while (j < lines.length && itemAt(lines, j).trim() === "") j++;
         const next = lines[j];
         if (next !== undefined && !FOOTER.test(next) && split(next).figures.length === 0) {
           parts.push(next.trim());
@@ -161,7 +162,7 @@ export function readTable(
   spec: TableRead,
 ): BudgetTable {
   const rows = readRows(ctx, meta.doc, spec.pages, spec);
-  const total = rows.at(-1) as Row;
+  const total = itemAt(rows, -1);
   const at = (row: Row) => {
     const figure = row.figures[spec.column];
     if (figure === undefined) throw new Error(`"${row.label}" has no column ${spec.column}`);

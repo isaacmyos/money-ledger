@@ -1,3 +1,4 @@
+import { itemAt, matchGroup } from "../../../shared/must.ts";
 // Reader for the Budget in Brief's table "General Purpose Revenue Estimates Under Governor's
 // Recommendations" (Wisconsin Department of Administration): general purpose revenue (GPR) taxes
 // by tax, in millions to one decimal, for the last actual year, the current year and the two budget
@@ -47,7 +48,7 @@ export function readRevenueTable(pageText: string): RevenueTable {
   const lines = plain(pageText).split("\n");
   const titleAt = lines.findIndex((l) => TITLE.test(l));
   if (titleAt < 0) throw new Error("no GENERAL PURPOSE REVENUE ESTIMATES UNDER ... table");
-  const titleLines = [(lines[titleAt] as string).trim()];
+  const titleLines = [itemAt(lines, titleAt).trim()];
   const next = (lines[titleAt + 1] ?? "").trim();
   if (/^(GOVERNOR'S )?RECOMMENDATIONS?$/.test(next)) titleLines.push(next);
   const title = titleLines.join(" ");
@@ -60,14 +61,14 @@ export function readRevenueTable(pageText: string): RevenueTable {
   const years = YEARS.exec(yearsLine);
   if (upperAt < 0 || !years?.[1])
     throw new Error("no Actual/Estimate column headers over FY years");
-  const upper = (lines[upperAt] as string).trim().split(/\s+/);
+  const upper = itemAt(lines, upperAt).trim().split(/\s+/);
   const heads = [...yearsLine.matchAll(/FY\d\d/g)];
   if (heads.length !== upper.length)
     throw new Error(`${upper.length} header words over ${heads.length} years`);
   const columns = heads.map((m, i) => `${upper[i]} ${m[0]}`);
   // The figures' right edges, from the total row, which prints every column.
   const totalLine = lines.find((l, i) => i > yearsAt && /^\s*Total GPR Taxes\s/.test(l)) ?? "";
-  const edges = [...totalLine.matchAll(FIGURE)].map((m) => (m.index ?? 0) + m[0].length);
+  const edges = [...totalLine.matchAll(FIGURE)].map((m) => m.index + m[0].length);
   if (edges.length !== columns.length)
     throw new Error(`the total row prints ${edges.length} figures for ${columns.length} columns`);
 
@@ -89,7 +90,7 @@ export function readRevenueTable(pageText: string): RevenueTable {
     }
     const figures: (string | null)[] = columns.map(() => null);
     for (const m of matches) {
-      const right = (m.index ?? 0) + m[0].length;
+      const right = m.index + m[0].length;
       const distances = edges.map((e) => Math.abs(e - right));
       const col = distances.indexOf(Math.min(...distances));
       if (figures[col] !== null)
@@ -99,7 +100,7 @@ export function readRevenueTable(pageText: string): RevenueTable {
     const row = { label, group: group?.label ?? null, figures };
     if (TOTAL.test(label)) {
       if (figures.some((f) => f === null)) throw new Error("the total row leaves a column blank");
-      return { title, number: /TABLE (\d+)/.exec(title)?.[1] as string, columns, rows, total: row };
+      return { title, number: matchGroup(/TABLE (\d+)/, title, 1), columns, rows, total: row };
     }
     rows.push(row);
   }

@@ -3,7 +3,6 @@
 // edition-based stage, and the editions' publication dates against the release dates recorded.
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { EDITION_SPECS } from "../../pipeline/budgets/ny-new-york-city/3651000.ts";
 import {
   editionStage,
@@ -15,6 +14,7 @@ import {
 } from "../../pipeline/budgets/ny-new-york-city/socrata.ts";
 import { readValidated } from "../../shared/read-json.ts";
 import { validateBudgetCycle } from "../../schema/budgets.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const DOCS: Record<string, unknown> = {
   agency: [
@@ -28,7 +28,7 @@ const DOCS: Record<string, unknown> = {
   funding: [{ total: "100", city: "70", federal: "30", state: "0" }],
 };
 
-const ctx = { json: (doc: string) => DOCS[doc] } as unknown as PlaceContext;
+const ctx = fakeContext({ json: (doc: string) => DOCS[doc] });
 
 const cite = (doc: string, alias = "amount") => ({
   doc,

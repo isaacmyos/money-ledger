@@ -42,6 +42,7 @@ import {
   sumValue,
   type SocrataCite,
 } from "./socrata.ts";
+import { firstItems, isOneOf, itemAt } from "../../../shared/must.ts";
 
 const OMB = "City of Kansas City, Missouri, Office of Management and Budget (data.kcmo.org)";
 const DATA_TERMS =
@@ -311,9 +312,7 @@ function assertCategories(ctx: PlaceContext, e: Edition): void {
     if (typeof cat !== "string") throw new Error(`${categoryDocId(e)}: a row has no category`);
     const amount = sumValue(row.amount, `${categoryDocId(e)} ${cat}`);
     const known = e.spendingWhere
-      ? (SPENDING_CODES as readonly string[]).includes(cat) ||
-        /^\d{3}[A-Z]?$/.test(cat) ||
-        (cat === "0" && amount === 0)
+      ? isOneOf(SPENDING_CODES, cat) || /^\d{3}[A-Z]?$/.test(cat) || (cat === "0" && amount === 0)
       : FY2022_CATEGORIES.has(cat);
     if (!known) throw new Error(`${categoryDocId(e)}: unexpected category "${cat}" (${amount})`);
   }
@@ -391,7 +390,7 @@ function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
       "spGeneralTotal",
     ),
   ];
-  const [all, , , general] = tables as [BudgetTable, BudgetTable, BudgetTable, BudgetTable];
+  const [all, , , general] = firstItems(tables, 4);
   const totals: BudgetTotal[] = [
     totalOf(all, basis(e, "spending-all")),
     totalOf(general, basis(e, "spending-general")),
@@ -431,8 +430,8 @@ function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
     ];
     tables.push(...revenue);
     totals.push(
-      totalOf(revenue[0] as BudgetTable, basis(e, "revenue-all")),
-      totalOf(revenue[2] as BudgetTable, basis(e, "revenue-general")),
+      totalOf(itemAt(revenue, 0), basis(e, "revenue-all")),
+      totalOf(itemAt(revenue, 2), basis(e, "revenue-general")),
       {
         measure: "revenue",
         scope: "non_general_fund",

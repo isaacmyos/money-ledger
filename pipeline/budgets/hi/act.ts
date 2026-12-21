@@ -1,3 +1,4 @@
+import { capture, oneOf } from "../../../shared/must.ts";
 // Reader for Part II (section 3, "Program Appropriations") of Hawaii's General Appropriations Act
 // as printed in the Session Laws of Hawaii (data.capitol.hawaii.gov/slh/). Section 3 lists every
 // program of the executive branch as an item ("19. AGR141 - AGRICULTURAL RESOURCE MANAGEMENT"),
@@ -19,7 +20,8 @@
 // Every line of section 3 must be one the reader knows (item, name continuation, positions, amounts,
 // a replacement, page furniture); any other line stops the place.
 
-export type ActKind = "OPERATING" | "INVESTMENT CAPITAL";
+const ACT_KINDS = ["OPERATING", "INVESTMENT CAPITAL"] as const;
+export type ActKind = (typeof ACT_KINDS)[number];
 export type VetoLayout = "replacement-line" | "same-line" | "none";
 
 export interface ActVeto {
@@ -163,7 +165,7 @@ export function readActSection3(pages: ActPage[], vetoLayout: VetoLayout): ActIt
       }
       const alone = KIND_ALONE.exec(line);
       if (alone) {
-        kind = alone[1] as ActKind;
+        kind = oneOf(capture(alone, 1), ACT_KINDS, "an appropriation kind");
         naming = false;
         continue;
       }
@@ -186,7 +188,7 @@ export function readActSection3(pages: ActPage[], vetoLayout: VetoLayout): ActIt
         AMOUNT.exec(line) ?? (vetoLayout === "same-line" ? AMOUNT_VETOED.exec(line) : null);
       if (amt) {
         naming = false;
-        if (amt[1]) kind = amt[1] as ActKind;
+        if (amt[1]) kind = oneOf(amt[1], ACT_KINDS, "an appropriation kind");
         if (!kind)
           throw new Error(`p${page}: amount before OPERATING or INVESTMENT CAPITAL: "${line}"`);
         const vetoes: ActVeto[] = [];
@@ -210,7 +212,7 @@ export function readActSection3(pages: ActPage[], vetoLayout: VetoLayout): ActIt
           amount[y] = enacted;
         }
         const letters = [...lineText.matchAll(/(?<=[\d\s])([A-Z])(?=\s|\d|$)/g)].map(
-          (m) => m.index ?? 0,
+          (m) => m.index,
         );
         last = {
           kind,
@@ -233,7 +235,7 @@ export function readActSection3(pages: ActPage[], vetoLayout: VetoLayout): ActIt
         if (!last) throw new Error(`p${page}: replacement with no amount above it: "${line}"`);
         const found = [...lineText.matchAll(/(\d[\d,]*)\s+([A-Z])\s?1(?=\s|$)/g)];
         for (const m of found) {
-          const at = (m.index ?? 0) + m[0].indexOf(m[2] ?? "", (m[1] ?? "").length);
+          const at = m.index + m[0].indexOf(m[2] ?? "", (m[1] ?? "").length);
           const dist: number[] = (letterAt.get(last) ?? [-1, -1]).map((c) => Math.abs(c - at));
           const y: 0 | 1 = (dist[0] ?? Infinity) <= (dist[1] ?? Infinity) ? 0 : 1;
           if (Math.min(...dist) > 6)

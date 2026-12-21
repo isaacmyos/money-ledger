@@ -16,6 +16,7 @@
 //   - readGovernorTable: General Funds or All Funds by agency, seven figure columns.
 //   - readStatusRow: one row of the General Fund Financial Status.
 import { figureValue } from "../lib/layout.ts";
+import { capture, must, oneOf } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "-1.5%", "0", or a dash; "na" where a percent is undefined. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—]|na)$/;
@@ -181,7 +182,8 @@ export function readTypedTable(
 
 // ---- LFO: appropriations by agency, all funds (one block per agency) ----
 
-export type FundRow = "Gen" | "Cash" | "Fed" | "Rev" | "Total";
+const FUND_ROWS = ["Gen", "Cash", "Fed", "Rev", "Total"] as const;
+type FundRow = (typeof FUND_ROWS)[number];
 
 export interface Block {
   /** The agency number as printed ("3"), null for STATE TOTALS. */
@@ -221,7 +223,7 @@ export function readBlockTable(
         continue;
       }
       const prefix = (m[1] ?? "").trim();
-      const fund = m[2] as FundRow;
+      const fund = oneOf(capture(m, 2), FUND_ROWS, "a fund row");
       const where = `p${page} "${line.trim()}"`;
       if (!open) {
         if (fund === "Total") throw new Error(`${where}: a Total row outside a block`);
@@ -232,7 +234,7 @@ export function readBlockTable(
       }
       if (prefix !== "") open.parts.push(prefix);
       if (open.rows[fund]) throw new Error(`${where}: a second ${fund} row in one block`);
-      const values = pickColumns(figuresAfter(line, (m[0] ?? "").length), { ...spec, ends }, where);
+      const values = pickColumns(figuresAfter(line, m[0].length), { ...spec, ends }, where);
       open.rows[fund] = { values, page };
       if (fund === "Total") {
         const label = open.parts.join(" ").replace(/\s+/g, " ");
@@ -281,7 +283,7 @@ function splitRow(line: string): { label: string; figures: Token[] } {
   const all = tokens(line);
   const figures: Token[] = [];
   while (all.length > 0 && isFigure((all.at(-1)?.text ?? "").replace(/^\$/, ""))) {
-    const t = all.pop() as Token;
+    const t = must(all.pop(), "an item of all");
     figures.unshift({ ...t, text: t.text.replace(/^\$/, "") });
   }
   return { label: all.map((t) => t.text).join(" "), figures };
@@ -347,7 +349,8 @@ export function readStatusRow(text: string, row: RegExp): { label: string; figur
     throw new Error(`${lines.length} lines match ${row}, expected 1`);
   const words = tokens(line).map((t) => t.text.replace(/^\$/, ""));
   const figures: string[] = [];
-  while (words.length > 0 && isFigure(words.at(-1) ?? "")) figures.unshift(words.pop() as string);
+  while (words.length > 0 && isFigure(words.at(-1) ?? ""))
+    figures.unshift(must(words.pop(), "an item of words"));
   // The row's number ("8") opens the line; the label is the rest.
   const label = words.join(" ").replace(/^\d+[a-z]?\s+/, "");
   return { label, figures };

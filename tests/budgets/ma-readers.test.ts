@@ -2,7 +2,6 @@
 // (pipeline/budgets/ma/25.ts): budget.digital.mass.gov page data, Section 1A revenue, CTHRU query
 // URLs and sums, and refusal of anything they cannot read.
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { editionStage } from "../../pipeline/budgets/ma/25.ts";
 import {
   cthruTable,
@@ -15,6 +14,7 @@ import {
   summaryTable,
   visibleLabel,
 } from "../../pipeline/budgets/ma/readers.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const page = (content: unknown, title = "Summary FY27 Budget") => ({
   result: { data: { site: { siteMetadata: { title } }, content } },
@@ -102,7 +102,7 @@ const DOCS: Record<string, unknown> = {
   cents: [{ department_name: "X", amount: "12.50" }],
 };
 
-const ctx = { json: (doc: string) => DOCS[doc] } as unknown as PlaceContext;
+const ctx = fakeContext({ json: (doc: string) => DOCS[doc] });
 
 const meta = (doc: string) => ({
   id: "t",

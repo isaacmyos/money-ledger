@@ -41,6 +41,7 @@ import { quotedEvent, totalOf } from "../lib/build.ts";
 import { collapse } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { scheduleFigure, scheduleTable, type SchedulePage, type ScheduleSpec } from "./readers.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const DOB = "Kansas Division of the Budget";
 const LEG = "Kansas Legislature";
@@ -725,7 +726,7 @@ function proposedNotes(y: Year): string[] {
 }
 
 function adoptedNotes(ctx: PlaceContext, y: Year, pages: Pages, start: RegExp): string[] {
-  const last = pages.s21.at(-1) as number;
+  const last = itemAt(pages.s21, -1);
   const text = ctx.pageText(cmpId(y.fy), last);
   const row = /^Total Expenditures$/;
   const vetoes = scheduleFigure(text, { start, row, columns: 5, column: 3 }) ?? 0;

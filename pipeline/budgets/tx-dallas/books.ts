@@ -26,6 +26,8 @@ import type { BudgetLine, BudgetTable, BudgetValue } from "../../../schema/budge
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
+import { errorMessage } from "../../../shared/errors.ts";
 
 /** A printed figure: "$1,234", "(1,234)", "1,234.56", or a dash for none. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
@@ -109,7 +111,7 @@ export function linesOf(words: BoxWord[], tolerance = 1.5): BoxLine[] {
   const lines: BoxWord[][] = [];
   for (const w of sorted) {
     const last = lines.at(-1);
-    if (last && Math.abs((last[0] as BoxWord).yMin - w.yMin) <= tolerance) last.push(w);
+    if (last && Math.abs(itemAt(last, 0).yMin - w.yMin) <= tolerance) last.push(w);
     else lines.push([w]);
   }
   return lines.map((ws) => {
@@ -166,12 +168,8 @@ interface FigureLine {
 
 /** The table's rows, headings left out, the total row last. Throws on any row it cannot place. */
 export function readBoxTable(words: BoxWord[], spec: BoxTableSpec): BoxRow[] {
-  const inBand = spec.x
-    ? words.filter(
-        (w) =>
-          w.xMin >= (spec.x as [number, number])[0] && w.xMin <= (spec.x as [number, number])[1],
-      )
-    : words;
+  const x = spec.x;
+  const inBand = x ? words.filter((w) => w.xMin >= x[0] && w.xMin <= x[1]) : words;
   const lines = linesOf(inBand, spec.lineTolerance);
   const startAt = lines.findIndex((l) => spec.start.test(l.text));
   if (startAt < 0) throw new Error(`table header ${spec.start} not found on the page`);
@@ -182,7 +180,7 @@ export function readBoxTable(words: BoxWord[], spec: BoxTableSpec): BoxRow[] {
   for (const line of lines.slice(startAt + 1)) {
     const ws = line.words.filter((w) => w.text !== "$");
     let run = 0;
-    while (run < ws.length && isFigure((ws[ws.length - 1 - run] as BoxWord).text)) run++;
+    while (run < ws.length && isFigure(itemAt(ws, ws.length - 1 - run).text)) run++;
     const trailing = ws.slice(ws.length - run);
     if (run >= spec.columns) {
       const figs = trailing.slice(run - spec.columns);
@@ -238,7 +236,7 @@ export function readBoxTable(words: BoxWord[], spec: BoxTableSpec): BoxRow[] {
         y: l.yMin,
         message: `label line "${l.text}" is level with ${hits.length} lines of figures`,
       });
-    else if (hits.length === 1) (hits[0] as Cell).lines.push(l);
+    else if (hits.length === 1) itemAt(hits, 0).lines.push(l);
     else loose.push(l);
   }
   // Attach loose lines working outwards from each row, nearest first, so a label wrapped over
@@ -258,7 +256,7 @@ export function readBoxTable(words: BoxWord[], spec: BoxTableSpec): BoxRow[] {
         continue;
       }
       if (near.length === 1) {
-        (near[0] as Cell).lines.push(l);
+        itemAt(near, 0).lines.push(l);
         loose.splice(loose.indexOf(l), 1);
         attached = true;
       }
@@ -294,7 +292,7 @@ export function readBoxTable(words: BoxWord[], spec: BoxTableSpec): BoxRow[] {
     const row = { label, figures: c.figures.figures };
     if (spec.end.test(label)) {
       const above = problems.filter((p) => p.y < c.figures.yMax);
-      if (above.length > 0) throw new Error((above[0] as { message: string }).message);
+      if (above.length > 0) throw new Error(itemAt(above, 0).message);
       rows.push(row);
       return rows;
     }
@@ -304,7 +302,7 @@ export function readBoxTable(words: BoxWord[], spec: BoxTableSpec): BoxRow[] {
   if (spec.continues) {
     const lastFigures = Math.max(...cells.map((c) => c.figures.yMax));
     const above = problems.filter((p) => p.y < lastFigures);
-    if (above.length > 0) throw new Error((above[0] as { message: string }).message);
+    if (above.length > 0) throw new Error(itemAt(above, 0).message);
     return rows;
   }
   throw new Error(`total row ${spec.end} not found after the table header`);
@@ -323,7 +321,7 @@ export function boxRows(
   try {
     return readBoxTable(pageWords(d.absPath, page), spec);
   } catch (error) {
-    throw new Error(`${doc} p${page}: ${(error as Error).message}`, { cause: error });
+    throw new Error(`${doc} p${page}: ${errorMessage(error)}`, { cause: error });
   }
 }
 
@@ -411,7 +409,7 @@ export function boxFigure(
   },
 ): BudgetValue {
   const rows = boxRows(ctx, at.doc, at.page, { ...at.box, end: at.row });
-  const row = rows.at(-1) as BoxRow;
+  const row = itemAt(rows, -1);
   const amount = cellOf(row, at.column);
   if (amount === null) throw new Error(`${at.doc} p${at.page}: ${at.row} prints a dash`);
   return {

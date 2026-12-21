@@ -36,6 +36,7 @@ import type { BudgetEvent, BudgetSnapshot, BudgetTable } from "../../../schema/b
 import { quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { socrataSum, socrataTable, socrataUrl, type SocrataCite } from "./socrata.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const DOB = "New York State Division of the Budget (data.ny.gov)";
 const ASSEMBLY = "New York State Assembly";
@@ -342,8 +343,8 @@ function snapshot(ctx: PlaceContext, d: Dataset): BudgetSnapshot {
       "gfTotal",
     ),
   ];
-  const first = tables[0] as BudgetTable;
-  const general = tables[3] as BudgetTable;
+  const first = itemAt(tables, 0);
+  const general = itemAt(tables, 3);
   return {
     id: sid,
     fiscalYear: d.fiscalYear,

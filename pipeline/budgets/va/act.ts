@@ -12,6 +12,7 @@
 // Every reader returns the figures as printed with the page they are on, and throws when a block's
 // fund sources or positions do not add up to its printed total.
 import { execFileSync } from "node:child_process";
+import { capture, firstItems, itemAt } from "../../../shared/must.ts";
 
 /** A page's text, with its 1-based PDF page index. */
 export interface PageText {
@@ -125,7 +126,7 @@ export function totalBlocks(pages: PageText[], lineNumbers: boolean): TotalBlock
   const blocks: TotalBlock[] = [];
   let i = 0;
   while (i < lines.length) {
-    const start = lines[i] as Line;
+    const start = itemAt(lines, i);
     if (!start.text.startsWith("TOTAL FOR ")) {
       i++;
       continue;
@@ -159,13 +160,13 @@ function readBlock(
   i: number,
   labelLine: RegExp,
 ): { block: TotalBlock; next: number } {
-  const start = lines[i] as Line;
+  const start = itemAt(lines, i);
   // The label, over up to five lines, ends on the line that prints the two figures.
   const labelParts: string[] = [];
   let found: { label: string; figures: [string, string] } | null = null;
   let at = i;
   for (; at < lines.length && at < i + 5; at++) {
-    const text = (lines[at] as Line).text;
+    const text = itemAt(lines, at).text;
     found = twoFigures(text, true);
     if (found) {
       if (found.label) labelParts.push(found.label);
@@ -176,7 +177,7 @@ function readBlock(
     labelParts.push(text);
   }
   if (!found) throw new Error(`p${start.page}: "${start.text}" has no figures`);
-  const figureLine = lines[at] as Line;
+  const figureLine = itemAt(lines, at);
   // A label wrapped at a hyphen ("Hard-Of-" over "Hearing") is joined without a space.
   let label = labelParts
     .join(" ")
@@ -193,7 +194,7 @@ function readBlock(
     if (!/^\d+(\s+\d+)?$/.test(next) || tails.length > 0 || !joined.every((f) => MONEY.test(f)))
       throw new Error(`p${figureLine.page}: "${label}" prints ${figures.join(" ")}`);
     wrapped = figures;
-    figures = joined as [string, string];
+    figures = firstItems(joined, 2);
     at++;
   }
   // An agency's label may also end below its figures ("Total for Virginia Criminal Sentencing
@@ -218,7 +219,7 @@ function readBlock(
   };
   // Positions and fund sources follow, possibly across a page break.
   for (; at < lines.length; at++) {
-    const line = lines[at] as Line;
+    const line = itemAt(lines, at);
     const text = line.text;
     // A block continues at most onto the next page; the pages given need not be consecutive.
     if (line.page > figureLine.page + 1) break;
@@ -228,12 +229,12 @@ function readBlock(
         text,
       );
     if (pos && block.funds.length === 0) {
-      const [a, b] = [pos[2] as string, pos[3] as string];
+      const [a, b] = [capture(pos, 2), capture(pos, 3)];
       if (!FTE.test(a) || !FTE.test(b))
         throw new Error(`p${line.page}: "${label}" positions "${text}"`);
       block.positions.push({
         page: line.page,
-        label: pos[1] as string,
+        label: capture(pos, 1),
         values: [Number(a.replace(/,/g, "")), Number(b.replace(/,/g, ""))],
       });
       continue;
@@ -311,7 +312,7 @@ export function partOneAreas(blocks: TotalBlock[]): { areas: TotalBlock[]; part:
   const areas = blocks.filter((_, k) => k !== executive && k !== blocks.length - 1);
   for (const k of [0, 1] as const) {
     const exec = blocks.slice(judicial + 1, executive).reduce((acc, b) => acc + b.values[k], 0);
-    if (exec !== (blocks[executive] as TotalBlock).values[k])
+    if (exec !== itemAt(blocks, executive).values[k])
       throw new Error(`the executive areas add up to ${exec}, not the Executive Department total`);
     const all = areas.reduce((acc, b) => acc + b.values[k], 0);
     if (all !== part.values[k])
@@ -415,7 +416,7 @@ export function partOneAgencies(
       }
       agency = {
         label: sectionAgency(s.heading),
-        page: (itemFunds[0] as Pair).page,
+        page: itemAt(itemFunds, 0).page,
         values: [sum(0), sum(1)],
         wrapped: null,
         positions: [],
@@ -425,7 +426,7 @@ export function partOneAgencies(
         itemFunds,
       };
     } else {
-      const last = s.blocks.at(-1) as { block: TotalBlock; grand: boolean };
+      const last = itemAt(s.blocks, -1);
       const units = s.blocks.slice(0, -1);
       if (units.length > 0) {
         if (!last.grand || units.some((u) => u.grand))
@@ -445,14 +446,14 @@ export function partOneAgencies(
   };
   let i = 0;
   while (i < lines.length) {
-    const text = (lines[i] as Line).text;
+    const text = itemAt(lines, i).text;
     if (SECTION_HEADING.test(text)) {
       closeSection(i);
       // A heading may wrap, even onto the next page.
       let heading = text;
       let at = i + 1;
       for (let more = 0; !/\(\d+\)$/.test(heading) && more < 3 && at < lines.length; at++) {
-        const next = (lines[at] as Line).text;
+        const next = itemAt(lines, at).text;
         if (isPageFurniture(next)) continue;
         heading += ` ${next}`;
         more++;
@@ -494,10 +495,7 @@ export function partOneAgencies(
   }
   const same = (a: TotalBlock, b: TotalBlock) =>
     a.label === b.label && a.values[0] === b.values[0] && a.values[1] === b.values[1];
-  if (
-    closedAreas.length !== areas.length ||
-    closedAreas.some((a, k) => !same(a, areas[k] as TotalBlock))
-  )
+  if (closedAreas.length !== areas.length || closedAreas.some((a, k) => !same(a, itemAt(areas, k))))
     throw new Error("the area totals closing the agencies are not the areas of Part 1");
   return agencies;
 }
@@ -533,7 +531,7 @@ function threeFigures(line: string): { label: string; figures: [string, string, 
   if (words.length < 3) return null;
   const figures = words.slice(-3);
   if (!figures.every((f) => MONEY.test(f))) return null;
-  return { label: words.slice(0, -3).join(" "), figures: figures as [string, string, string] };
+  return { label: words.slice(0, -3).join(" "), figures: firstItems(figures, 3) };
 }
 
 /**
@@ -553,14 +551,14 @@ export function resources(pages: PageText[], lineNumbers: boolean): Resources {
   );
   if (start < 0) throw new Error("no § 3");
   const tables: ResourceTable[] = [];
-  let heading = (lines[start] as Line).text;
+  let heading = itemAt(lines, start).text;
   let rows: Pair[] = [];
   let pending: string[] = [];
   let inTable = false;
   let total: Pair | null = null;
   const biennialMismatches: string[] = [];
   for (let at = start + 1; at < lines.length && tables.length <= 2; at++) {
-    const { page, text } = lines[at] as Line;
+    const { page, text } = itemAt(lines, at);
     if (text === "" || /^\d{1,4}$/.test(text) || /^_+$/.test(text)) continue;
     if (text.startsWith("The appropriations made in this act from nongeneral fund")) {
       heading = text;
@@ -583,7 +581,7 @@ export function resources(pages: PageText[], lineNumbers: boolean): Resources {
     }
     const label = [...pending, row.label].join(" ").replace(/\s+/g, " ");
     pending = [];
-    const [a, b, both] = row.figures.map(money) as [number, number, number];
+    const [a, b, both] = firstItems(row.figures.map(money), 3);
     if (a + b !== both)
       biennialMismatches.push(
         `"${label}" (PDF page ${page}): ${row.figures[0]} plus ${row.figures[1]} is not the printed ${row.figures[2]}`,
@@ -594,11 +592,14 @@ export function resources(pages: PageText[], lineNumbers: boolean): Resources {
       break;
     }
     if (/^Total .*Available for Appropriation$/.test(label)) {
-      const adds = ([0, 1] as const).map(
-        (k) =>
-          Math.abs(rows.reduce((acc, r) => acc + r.values[k], 0) - pair.values[k]) <=
-          (rows.length + 1) / 2,
-      ) as [boolean, boolean];
+      const adds = firstItems(
+        ([0, 1] as const).map(
+          (k) =>
+            Math.abs(rows.reduce((acc, r) => acc + r.values[k], 0) - pair.values[k]) <=
+            (rows.length + 1) / 2,
+        ),
+        2,
+      );
       tables.push({ heading, rows, total: pair, adds });
       inTable = false;
       continue;

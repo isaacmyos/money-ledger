@@ -1,3 +1,4 @@
+import { capture, itemAt } from "../../../shared/must.ts";
 // Reader for Wisconsin's enacted biennial budget act as the Legislative Reference Bureau publishes
 // it (2023 Wisconsin Act 19, 2021 Wisconsin Act 58). Two parts of the act are read, from
 // pdftotext -layout text:
@@ -75,7 +76,7 @@ function rowOf(page: number, line: string, label: string): ActRow {
   const figures = amountsOn(line.slice(line.indexOf(label) + label.length));
   if (figures.length !== 2)
     throw new Error(`p${page}: "${line.trim()}" has ${figures.length} amounts, expected 2`);
-  return { page, label, figures: [figures[0] as string, figures[1] as string] };
+  return { page, label, figures: [itemAt(figures, 0), itemAt(figures, 1)] };
 }
 
 // ---- s. 20.005 (1): summary of appropriations, all funds ----
@@ -157,7 +158,7 @@ export function readSchedule(pageText: PageText, first: number, last: number): S
       const totals = DEPT_TOTALS.exec(line);
       if (totals) {
         if (open) throw new Error(`p${page}: ${open.number} totals block has no TOTAL−ALL SOURCES`);
-        open = { number: totals[1] as string, gpr: null };
+        open = { number: capture(totals, 1), gpr: null };
         continue;
       }
       if (/^\s*STATE TOTALS\s/.test(line)) {
@@ -171,8 +172,8 @@ export function readSchedule(pageText: PageText, first: number, last: number): S
         return { departments, stateTotal, stateGpr, pages: [first, page] };
       }
       const heading = HEADING.exec(line);
-      if (heading && !open && !headings.has(heading[1] as string))
-        headings.set(heading[1] as string, { name: (heading[2] as string).trim(), page });
+      if (heading && !open && !headings.has(capture(heading, 1)))
+        headings.set(capture(heading, 1), { name: capture(heading, 2).trim(), page });
       if (!open) continue;
       if (/^\s*GENERAL PURPOSE REVENUE\s/.test(line) && open.gpr === null)
         open.gpr = rowOf(page, line, "GENERAL PURPOSE REVENUE");
@@ -225,7 +226,7 @@ function onlyLine(text: string, re: RegExp, page: number): string {
   const found = text.split("\n").filter((l) => re.test(l));
   if (found.length !== 1)
     throw new Error(`p${page}: ${found.length} lines match ${re}, expected 1`);
-  return found[0] as string;
+  return itemAt(found, 0);
 }
 
 export function readVeto(pageText: PageText, veto: ScheduleVeto): VetoReading {
@@ -235,7 +236,7 @@ export function readVeto(pageText: PageText, veto: ScheduleVeto): VetoReading {
     throw new Error(
       `p${veto.page} ${veto.appropriation}: ${struckFigures.length} struck amounts, expected ${veto.struck.years.length}`,
     );
-  const struck = veto.struck.years.map((year, i) => ({ year, figure: struckFigures[i] as string }));
+  const struck = veto.struck.years.map((year, i) => ({ year, figure: itemAt(struckFigures, i) }));
   let written: { year: 0 | 1; figure: string }[] = [];
   if (veto.written) {
     const w = veto.written;

@@ -10,6 +10,8 @@
 // Cells are usually filled ("0" for none) but some are blank, so figures are placed by position
 // (words from pdftotext -tsv): every figure of a column ends at the same x on a page.
 import { columnOf, figureEdges, wordLines, type Word, type WordLine } from "./words.ts";
+import { itemAt } from "../../../shared/must.ts";
+import { errorMessage } from "../../../shared/errors.ts";
 
 export interface EbdRow {
   label: string;
@@ -83,10 +85,10 @@ export function readEbdTable(
     try {
       layout = ebdLayout(words, spec);
     } catch (error) {
-      throw new Error(`page ${page}: ${(error as Error).message}`, { cause: error });
+      throw new Error(`page ${page}: ${errorMessage(error)}`, { cause: error });
     }
     const { lines, start, edges } = layout;
-    const labelEnd = (edges[0] as number) - 40;
+    const labelEnd = itemAt(edges, 0) - 40;
     let pending: string[] = [];
     for (const line of lines.slice(start + 1)) {
       const cells: (string | null)[] = edges.map(() => null);
@@ -114,7 +116,7 @@ export function readEbdTable(
       if (full === "") throw new Error(`page ${page}: figures with no label ("${lineText(line)}")`);
       rows.push({ label: full, cells, page });
       if (spec.end.test(full)) {
-        const total = rows.at(-1) as EbdRow;
+        const total = itemAt(rows, -1);
         return { lines: rows.filter((r) => !isTotal(r.label)), total, rows };
       }
     }

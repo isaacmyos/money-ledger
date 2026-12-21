@@ -15,6 +15,7 @@ import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { firstItems } from "../../../shared/must.ts";
 
 const FIGURE = /^(\(?-?\d[\d,]*\)?|-)$/;
 const PERCENT = /^(-?\d[\d,]*(\.\d+)?%|n\/a)$/;
@@ -76,7 +77,7 @@ export function readSummaryPage(
   const yearsAt = lines.findIndex((l) => /SUPP\.\s+FY \d{4}\s+FISCAL \d{4}\s+FY \d{4}/.test(l));
   const m = /SUPP\.\s+FY (\d{4})\s+FISCAL (\d{4})\s+FY (\d{4})/.exec(lines[yearsAt] ?? "");
   if (!m) throw new Error("summary column header not found");
-  const years = [Number(m[1]), Number(m[2]), Number(m[3])] as [number, number, number];
+  const years = firstItems([Number(m[1]), Number(m[2]), Number(m[3])], 3);
   if (years[0] !== budgetYear - 2 || years[1] !== budgetYear - 1 || years[2] !== budgetYear)
     throw new Error(`summary header years ${years.join(", ")} are not those of FY ${budgetYear}`);
   if (!/ORIGINAL\s+CURRENT/.test(lines[yearsAt + 1] ?? ""))

@@ -13,6 +13,7 @@ import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import { tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "7,676.30", "31.7%", "(1.5%)", "-1.8%", or a dash. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
@@ -67,7 +68,7 @@ function tokens(line: string): { label: string; figures: Token[] } {
 
 const median = (xs: number[]): number => {
   const s = [...xs].sort((a, b) => a - b);
-  return s[Math.floor(s.length / 2)] as number;
+  return itemAt(s, Math.floor(s.length / 2));
 };
 
 /**
@@ -85,7 +86,7 @@ export function parseGrid(pageText: string, spec: GridSpec): GridRow[] {
   for (const [i, text] of lines.entries()) {
     if (i <= startAt || text.trim() === "") continue;
     const heading = spec.section?.exec(text);
-    if (heading) section = (heading[1] as string).replace(/\s+/g, " ").trim();
+    if (heading) section = capture(heading, 1).replace(/\s+/g, " ").trim();
     if (spec.skip?.test(text)) continue;
     const { label, figures } = tokens(text);
     if (figures.length === 0) continue;
@@ -105,7 +106,7 @@ export function parseGrid(pageText: string, spec: GridSpec): GridRow[] {
   const full = raw.filter((r) => r.figures.length === spec.columns);
   if (full.length === 0) throw new Error(`no row prints all ${spec.columns} columns`);
   const edges = Array.from({ length: spec.columns }, (_, c) =>
-    median(full.map((r) => (r.figures[c] as Token).end)),
+    median(full.map((r) => itemAt(r.figures, c).end)),
   );
   return raw.map((r) => {
     const cells: (string | null)[] = Array.from({ length: spec.columns }, () => null);
@@ -115,7 +116,7 @@ export function parseGrid(pageText: string, spec: GridSpec): GridRow[] {
       for (const [c, edge] of edges.entries())
         if (
           Math.abs(edge - f.end) <= TOLERANCE &&
-          (best < 0 || Math.abs(edge - f.end) < Math.abs((edges[best] as number) - f.end))
+          (best < 0 || Math.abs(edge - f.end) < Math.abs(itemAt(edges, best) - f.end))
         )
           best = c;
       if (best <= last)
@@ -188,7 +189,7 @@ export function gridTable(ctx: PlaceContext, meta: GridTableMeta): BudgetTable {
       if (amount === null || amount === 0) continue;
       body.push({ row, amount, page: p.page, pageLabel: p.pageLabel });
     }
-    if (last) total = { row: rows.at(-1) as GridRow, page: p.page, pageLabel: p.pageLabel };
+    if (last) total = { row: itemAt(rows, -1), page: p.page, pageLabel: p.pageLabel };
   }
   // A name printed in two sections (the Mayor's office under two service areas) is told apart by
   // its section.
@@ -266,7 +267,7 @@ export function gridFigure(
     throw new Error(
       `${at.doc} p${at.page}: "${only.label}" prints ${only.figures.length} figures, expected ${at.columns}`,
     );
-  const amount = figureValue((only.figures[at.index] as Token).text);
+  const amount = figureValue(itemAt(only.figures, at.index).text);
   if (amount === null) throw new Error(`${at.doc} p${at.page}: "${only.label}" prints a dash`);
   return {
     amount,

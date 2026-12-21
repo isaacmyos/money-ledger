@@ -31,7 +31,7 @@ export interface FundSummary {
 const moneyOf = (text: string): { amount: number; end: number }[] =>
   [...text.matchAll(MONEY)].map((m) => ({
     amount: figureValue((m[1] ?? "").replace(/,/g, "")) ?? NaN,
-    end: (m.index ?? 0) + m[0].length,
+    end: m.index + m[0].length,
   }));
 
 /**
@@ -153,7 +153,7 @@ export function readProfileFigure(text: string, row: RegExp, column: ProfileColu
     throw new Error(`profile: ${matches.length} rows match ${row}`);
   const figures = [...hit.l.matchAll(/\(?\$[\d,]+\)?/g)].map((m) => ({
     text: m[0],
-    end: (m.index ?? 0) + m[0].length,
+    end: m.index + m[0].length,
   }));
   const inColumn = figures.filter((f) => Math.abs(f.end - end) <= 4);
   const figure = inColumn[0];

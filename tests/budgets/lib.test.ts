@@ -15,6 +15,7 @@ import {
   parseScheduleA,
   parseScheduleB,
 } from "../../pipeline/budgets/tx-el-paso/el-paso-changes.ts";
+import { itemAt } from "../../shared/must.ts";
 
 describe("layout tables", () => {
   const page = [
@@ -308,7 +309,7 @@ describe("budget checks", () => {
   it("block figures from actual, estimated, amended or outlook columns", () => {
     for (const column of ["FY 2026 Amended Budget", "FY 2026 Estimate", "FY 2025 Actual"]) {
       const s = snapshot();
-      const t = s.tables[0] as BudgetTable;
+      const t = itemAt(s.tables, 0);
       const moved = { ...t, total: { ...t.total, receipt: { ...t.total.receipt, column } } };
       const problems = failures(checkCycle(cycle([{ ...s, tables: [moved] }]))).join("\n");
       expect(problems).toMatch(/is not a proposed or adopted budget/);
@@ -400,7 +401,7 @@ describe("budget checks", () => {
 
   it("reject receipts that cite an unknown document", () => {
     const s = snapshot();
-    const t = s.tables[0] as BudgetTable;
+    const t = itemAt(s.tables, 0);
     const stray = { ...t, total: { ...t.total, receipt: { ...t.total.receipt, doc: "missing" } } };
     expect(() =>
       validateBudgetCycle({

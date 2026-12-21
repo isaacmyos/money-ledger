@@ -53,12 +53,12 @@ export function splitLine(line: string): { label: string; figures: Placed[] } {
     if (!w) break;
     const text = w[0];
     if (text === "$") {
-      labelEnd = w.index ?? labelEnd;
+      labelEnd = w.index;
       continue;
     }
     if (!new RegExp(`^${FIGURE.source}$`).test(text)) break;
-    figures.unshift({ text, end: (w.index ?? 0) + text.length });
-    labelEnd = w.index ?? labelEnd;
+    figures.unshift({ text, end: w.index + text.length });
+    labelEnd = w.index;
   }
   return { label: line.slice(0, labelEnd).replace(/\s+/g, " ").trim(), figures };
 }
@@ -382,8 +382,8 @@ export function readVetoes(text: PageText, pages: number[], noise: RegExp): Veto
   for (const m of joined.matchAll(sentence)) {
     const figure = m[2] ?? m[5];
     if (!figure) throw new Error(`a veto names no state general funds amount: "${m[0]}"`);
-    const at = (m.index ?? 0) + m[0].lastIndexOf(figure);
-    const before = joined.slice(0, m.index ?? 0);
+    const at = m.index + m[0].lastIndexOf(figure);
+    const before = joined.slice(0, m.index);
     const itemStart = before.lastIndexOf(`Section ${m[4]}, pertaining to`);
     const item = itemStart >= 0 ? before.slice(itemStart) : "";
     const stated = /appropriat(?:e|ion of) (\$[\d,]+)/.exec(item);

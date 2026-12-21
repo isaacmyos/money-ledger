@@ -45,6 +45,7 @@ import {
   readDigestSummary,
   type DigestRow,
 } from "./readers.ts";
+import { entryOf, itemAt } from "../../../shared/must.ts";
 
 const DBM = "Maryland Department of Budget and Management";
 const MGA = "Maryland General Assembly";
@@ -486,9 +487,9 @@ function highlightsTable(
   for (const r of rows.slice(0, -1)) {
     const amount = value(r.cells[t.column] ?? null);
     if (amount === null || amount === 0) continue;
-    lines.push(line(meta, r.label, r.label, amount, r.page, labels.get(r.page) as string));
+    lines.push(line(meta, r.label, r.label, amount, r.page, entryOf(labels, r.page)));
   }
-  const totalRow = rows.at(-1) as (typeof rows)[number];
+  const totalRow = itemAt(rows, -1);
   const total = value(totalRow.cells[t.column] ?? null);
   if (total === null) throw new Error(`${doc} ${t.id}: the total row prints no figure`);
   return {
@@ -504,7 +505,7 @@ function highlightsTable(
       receipt: {
         doc,
         page: totalRow.page,
-        pageLabel: labels.get(totalRow.page) as string,
+        pageLabel: entryOf(labels, totalRow.page),
         table: t.title,
         row: totalRow.label,
         column: t.columnLabel,
@@ -622,7 +623,7 @@ function digestTables(
   const cite = (row: DigestRow, column: string): BudgetCite => ({
     doc,
     page: row.page,
-    pageLabel: labels.get(row.page) as string,
+    pageLabel: entryOf(labels, row.page),
     table: title,
     row: row.printed === "" ? null : row.printed,
     column,
@@ -633,10 +634,10 @@ function digestTables(
     scope: BudgetTable["scope"],
     basisKey: string,
   ): BudgetTable => {
-    const name = DIGEST_COLUMNS[column] as string;
+    const name = itemAt(DIGEST_COLUMNS, column);
     const lines: BudgetLine[] = [];
     for (const a of summary.agencies) {
-      const amount = a.row.amounts[column] as number;
+      const amount = itemAt(a.row.amounts, column);
       if (amount === 0) continue;
       const { name: tidy, key } = normalizeLabel(a.name);
       lines.push({ key, name: tidy, original: a.row.printed, amount, receipt: cite(a.row, name) });
@@ -650,7 +651,7 @@ function digestTables(
       precision: 1,
       title,
       total: {
-        amount: summary.total.amounts[column] as number,
+        amount: itemAt(summary.total.amounts, column),
         receipt: cite(summary.total, name),
       },
       lines,
@@ -667,17 +668,17 @@ function digestTables(
     precision: 1,
     title,
     total: {
-      amount: summary.total.amounts[3] as number,
+      amount: itemAt(summary.total.amounts, 3),
       receipt: cite(summary.total, "Total Funds"),
     },
     lines: [0, 1, 2].map((i) => {
-      const column = DIGEST_COLUMNS[i] as string;
+      const column = itemAt(DIGEST_COLUMNS, i);
       const { name, key } = normalizeLabel(column);
       return {
         key,
         name,
         original: column,
-        amount: summary.total.amounts[i] as number,
+        amount: itemAt(summary.total.amounts, i),
         receipt: cite(summary.total, column),
       };
     }),

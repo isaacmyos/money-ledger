@@ -17,6 +17,7 @@
 // the department's figure, every group to its units, and the units to the printed budget total. The
 // place file decides which book, which pages and which stage.
 import { collapse } from "../lib/normalize.ts";
+import { capture } from "../../../shared/must.ts";
 
 /**
  * A printed amount: "1,234", "(1,234)", "-1,234", "1,234.00", "(1,234.00)" or a dash; cents must be
@@ -59,7 +60,7 @@ function trailingAmount(
       line,
     );
   if (!m) return null;
-  const word = m[2] as string;
+  const word = capture(m, 2);
   if (DOTTED.test(word) && !dotted.includes(word)) throw new Error(`a figure printed "${word}"`);
   return { label: (m[1] ?? "").trim(), amount: printedAmount(word, dotted) };
 }
@@ -102,7 +103,7 @@ export function readReceipts(pageText: string): ReceiptsTable {
     );
   if (!whereas) throw new Error("the WHEREAS clause estimating the receipts is not on the page");
   const fiscalYear = Number(whereas[1]);
-  const stated = Number((whereas[2] as string).replace(/,/g, ""));
+  const stated = Number(capture(whereas, 2).replace(/,/g, ""));
 
   const lines = pageText.split("\n");
   // "made up as follows:" may wrap ("made up as" / "follows:"); the table runs to "NOW, THEREFORE"
@@ -235,7 +236,7 @@ export function readAcctUnitSummary(
       if (Number(grand[1]) !== fiscalYear) throw new Error(`budget total of FY ${grand[1]}`);
       if (unit) throw new Error(`account unit ${unit.code} has no TOTAL row`);
       if (group.length > 0) throw new Error("the last group has no TOTAL row");
-      const amount = printedAmount(grand[2] as string).value;
+      const amount = printedAmount(capture(grand, 2)).value;
       const sum = lines.reduce((acc, l) => acc + l.amount, 0);
       if (sum !== amount)
         throw new Error(`the account units add up to ${sum}, the budget total is ${amount}`);
@@ -272,13 +273,13 @@ export function readAcctUnitSummary(
     const heading = /^Acct-Unit (\d{3})-(\d{3,5}): (.+)$/.exec(t);
     if (heading) {
       if (unit) throw new Error(`account unit ${unit.code} has no TOTAL row`);
-      unit = { code: heading[2] as string, name: heading[3] as string, objects: 0 };
+      unit = { code: capture(heading, 2), name: capture(heading, 3), objects: 0 };
       continue;
     }
     const groupTotal = /^(.+) TOTAL: (\S+)$/.exec(t);
     if (groupTotal) {
       if (unit) throw new Error(`account unit ${unit.code} has no TOTAL row`);
-      const amount = printedAmount(groupTotal[2] as string).value;
+      const amount = printedAmount(capture(groupTotal, 2)).value;
       const sum = group.reduce((acc, x) => acc + x, 0);
       if (sum !== amount)
         throw new Error(`${groupTotal[1]}: its units add up to ${sum}, its total is ${amount}`);
@@ -355,8 +356,8 @@ export function readDepartmentSummary(pages: PageText[], fiscalYear: number): Ex
       close();
       const line: DepartmentLine = {
         label: found.label,
-        name: dept[2] as string,
-        code: dept[1] as string,
+        name: capture(dept, 2),
+        code: capture(dept, 1),
         amount: found.amount.value,
         page,
       };

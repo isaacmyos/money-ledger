@@ -1,3 +1,5 @@
+import { itemAt } from "../../../shared/must.ts";
+import { errorMessage } from "../../../shared/errors.ts";
 // Readers for Arizona's budget tables, as pdftotext -layout prints them.
 //
 // The Joint Legislative Budget Committee's Appropriations Report and the Governor's Executive
@@ -42,7 +44,7 @@ export function splitLine(text: string): SplitLine {
   }));
   const cells: Cell[] = [];
   while (words.length > 0) {
-    const last = words.at(-1) as { text: string; start: number; end: number };
+    const last = itemAt(words, -1);
     if (last.text === "$") {
       words.pop(); // a dollar sign set apart from its figure
       continue;
@@ -75,8 +77,8 @@ export function figure(text: string): number | null {
 export function columnEdges(fullRows: Cell[][], columns: number): number[] {
   if (fullRows.length === 0) throw new Error(`no row prints all ${columns} figures`);
   return Array.from({ length: columns }, (_, i) => {
-    const ends = fullRows.map((r) => (r[i] as Cell).end).sort((a, b) => a - b);
-    return ends[Math.floor(ends.length / 2)] as number;
+    const ends = fullRows.map((r) => itemAt(r, i).end).sort((a, b) => a - b);
+    return itemAt(ends, Math.floor(ends.length / 2));
   });
 }
 
@@ -108,12 +110,9 @@ export function placeCells(cells: Cell[], edges: number[]): (string | null)[] {
   for (const c of cells) {
     let best = -1;
     for (let i = from; i < edges.length; i++)
-      if (
-        best < 0 ||
-        Math.abs((edges[i] as number) - c.end) < Math.abs((edges[best] as number) - c.end)
-      )
+      if (best < 0 || Math.abs(itemAt(edges, i) - c.end) < Math.abs(itemAt(edges, best) - c.end))
         best = i;
-    if (best < 0 || Math.abs((edges[best] as number) - c.end) > DRIFT)
+    if (best < 0 || Math.abs(itemAt(edges, best) - c.end) > DRIFT)
       throw new Error(
         `figure ${c.text} ends at ${c.end}, in no column (edges ${edges.join(", ")})`,
       );
@@ -220,7 +219,7 @@ export function readColumnTable(
           ? split.cells.map((c) => c.text)
           : placeCells(split.cells, edges);
     } catch (e) {
-      throw new Error(`line ${b.line} ("${split.label}"): ${(e as Error).message}`, { cause: e });
+      throw new Error(`line ${b.line} ("${split.label}"): ${errorMessage(e)}`, { cause: e });
     }
     const printed = pending ? `${pending} ${split.label}` : split.label;
     pending = "";

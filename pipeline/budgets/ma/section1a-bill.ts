@@ -16,6 +16,7 @@
 // label text that is not on a figure's line must be a row label wrapped over lines, or the reader
 // stops.
 import { execFileSync } from "node:child_process";
+import { itemAt } from "../../../shared/must.ts";
 
 /** One row of the table: its label as printed (wrapped lines joined) and its figures, in millions. */
 export interface Section1ARow {
@@ -64,7 +65,7 @@ function figureValue(token: string): number {
 function split(line: string): { label: string; figures: number[] } {
   const tokens = line.split(/\s+/).filter((t) => t !== "");
   let i = tokens.length;
-  while (i > 0 && FIGURE.test(tokens[i - 1] as string)) i -= 1;
+  while (i > 0 && FIGURE.test(itemAt(tokens, i - 1))) i -= 1;
   // A label never ends in a lone "-": "Sales - Regular" keeps its dash inside the label.
   return { label: tokens.slice(0, i).join(" "), figures: tokens.slice(i).map(figureValue) };
 }
@@ -90,8 +91,8 @@ export function readSection1A(pages: { page: number; text: string }[]): Section1
     }
   // A negative figure split over two lines: "-" then "$1,463.5".
   for (let i = lines.length - 2; i >= 0; i -= 1) {
-    const a = lines[i] as { page: number; text: string };
-    const b = lines[i + 1] as { page: number; text: string };
+    const a = itemAt(lines, i);
+    const b = itemAt(lines, i + 1);
     if (a.text === "-" && /^\$\d/.test(b.text))
       lines.splice(i, 2, { page: a.page, text: `-${b.text}` });
   }
@@ -99,11 +100,11 @@ export function readSection1A(pages: { page: number; text: string }[]): Section1
   if (start < 0) throw new Error("Section 1A: no Alcoholic Beverages row");
   const end = lines.findIndex((l, i) => i > start && GRAND_TOTAL.test(split(l.text).label));
   if (end < 0) throw new Error("Section 1A: no Grand Total row");
-  const columns = split((lines[end] as { text: string }).text).figures.length;
+  const columns = split(itemAt(lines, end).text).figures.length;
   if (columns < 2) throw new Error("Section 1A: the Grand Total row prints fewer than two figures");
   let headerFrom = -1;
   for (let i = start - 1; i >= 0 && headerFrom < 0; i -= 1)
-    if (/^(Revenue )?Source$/.test((lines[i] as { text: string }).text)) headerFrom = i;
+    if (/^(Revenue )?Source$/.test(itemAt(lines, i).text)) headerFrom = i;
   const header = lines
     .slice(Math.max(headerFrom, 0), start)
     .map((l) => l.text)
@@ -134,7 +135,7 @@ export function readSection1A(pages: { page: number; text: string }[]): Section1
     } else if (pending.length > 0) {
       close();
       const parts = [...pending];
-      while (parts.length > 0 && HEADING.test(parts[0] as string)) parts.shift();
+      while (parts.length > 0 && HEADING.test(itemAt(parts, 0))) parts.shift();
       if (parts.length === 0) throw new Error(`Section 1A: figures with no label on p${l.page}`);
       open = { label: parts.join(" "), figures, page: l.page };
     } else if (open && open.figures.length + figures.length <= columns) {

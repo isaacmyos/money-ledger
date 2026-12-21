@@ -618,7 +618,7 @@ function actSection4(ctx: PlaceContext): {
     };
   });
   const figure = (i: number) => {
-    const v = thousands(grand?.figures[i] ?? "");
+    const v = thousands(grand.figures[i] ?? "");
     if (v === null) throw new Error("GRAND TOTAL prints a dash");
     return v;
   };

@@ -72,6 +72,7 @@ import {
   type CthruQuery,
 } from "./readers.ts";
 import { columnProblems, rawPageText, readSection1A } from "./section1a-bill.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const ANF =
   "Massachusetts Executive Office for Administration and Finance (budget.digital.mass.gov)";
@@ -803,7 +804,7 @@ function enactedRevenue(
       precision: m.precision,
       title,
       total: {
-        amount: section1aDollars(grand.figures[c.index] as number),
+        amount: section1aDollars(itemAt(grand.figures, c.index)),
         receipt: {
           doc,
           page: grand.page,

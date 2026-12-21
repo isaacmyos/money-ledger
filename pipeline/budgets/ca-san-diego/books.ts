@@ -37,6 +37,7 @@ import type {
 import { lineOf, toPrecision, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { firstOf, itemAt, matchGroup, must } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "(0.4%)", "4.1%", or a dash for none. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)%?\)?%?|[-–—])$/;
@@ -69,7 +70,7 @@ function wordsAt(line: string): Word[] {
   const out: Word[] = [];
   for (const m of line.matchAll(/\S+/g)) {
     const w = m[0];
-    const end = (m.index ?? 0) + w.length;
+    const end = m.index + w.length;
     if (w === "$") continue;
     const prev = out.at(-1);
     if (w === "%" && prev && FIGURE.test(`${prev.text}%`)) {
@@ -90,7 +91,8 @@ export function words(text: string): string[] {
 export function splitLine(text: string): { label: string; figures: string[]; ends: number[] } {
   const w = wordsAt(text);
   const figures: Word[] = [];
-  while (w.length > 0 && FIGURE.test(w.at(-1)?.text ?? "")) figures.unshift(w.pop() as Word);
+  while (w.length > 0 && FIGURE.test(w.at(-1)?.text ?? ""))
+    figures.unshift(must(w.pop(), "an item of w"));
   return {
     label: w.map((x) => x.text).join(" "),
     figures: figures.map((f) => f.text),
@@ -116,7 +118,7 @@ export function placeFigures(
   const out: (string | null)[] = edges.map(() => null);
   let lastCol = -1;
   for (const [i, figure] of figures.entries()) {
-    const end = ends[i] as number;
+    const end = itemAt(ends, i);
     if (isDash(figure) && i === figures.length - 1) {
       for (let c = lastCol + 1; c < edges.length; c++) out[c] = "-";
       break;
@@ -137,9 +139,8 @@ function columnEdges(rows: { ends: number[] }[], columns: number, where: string)
   if (full.length === 0) throw new Error(`${where}: no row prints every column`);
   return Array.from({ length: columns }, (_, c) => {
     const counts = new Map<number, number>();
-    for (const r of full)
-      counts.set(r.ends[c] as number, (counts.get(r.ends[c] as number) ?? 0) + 1);
-    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]?.[0] as number;
+    for (const r of full) counts.set(itemAt(r.ends, c), (counts.get(itemAt(r.ends, c)) ?? 0) + 1);
+    return firstOf([...counts.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]))[0];
   });
 }
 
@@ -344,7 +345,7 @@ export function scheduleTable(
   m: BookTableMeta,
 ): BudgetTable {
   const rows = readSchedule(ctx, spec);
-  const totalRow = rows.at(-1) as ScheduleRow;
+  const totalRow = itemAt(rows, -1);
   const lines: BudgetLine[] = [];
   for (const row of rows.slice(0, -1)) {
     if (m.subtotal?.test(row.label)) continue;
@@ -403,7 +404,7 @@ export function budgetColumn(
   misprints: FooterMisprint[] = [],
 ): string {
   const { fiscalYear } = editionStage(edition);
-  const word = / (Adopted|Proposed|Draft) Budget$/.exec(edition)?.[1] as string;
+  const word = matchGroup(/ (Adopted|Proposed|Draft) Budget$/, edition, 1);
   for (const [n, page] of spec.pages.entries()) {
     const where = `${spec.doc} p${page}`;
     const footer = footerOf(ctx, spec.doc, page);

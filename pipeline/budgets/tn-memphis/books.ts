@@ -13,10 +13,15 @@
 // take the trailing "-" of such a label for a dash figure, so this reader treats a line whose only
 // "figures" are dashes, fewer than the table's columns, as label text. Every other line must hold
 // no figure (label text) or exactly the table's number of figures; anything else stops the place.
-import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
-import { figureValue, splitFigures } from "../lib/layout.ts";
-import { lineOf, type TableMeta } from "../lib/build.ts";
-import { tidyName } from "../lib/normalize.ts";
+import type { BudgetTable } from "../../../schema/budgets.ts";
+import {
+  bookTableOf,
+  type BookRead,
+  type BookRow,
+  type BookSpan,
+  type BookTableSpec,
+} from "../lib/book-table.ts";
+import { splitFigures } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
@@ -25,22 +30,9 @@ const DASH = /^[-–—]$/;
 const FOOTER =
   /(\| Memphis\s+Page \d+$|Budget Book 20\d\d\s+Page \d+$|FISCAL YEAR\s+ADOPTED OPERATING BUDGET|^\d{1,2}\/\d{1,2}\/\d{2,4}\s+\d{1,2}:\d\d|Page \d+ of \d+$)/;
 
-export interface Row {
-  label: string;
-  figures: string[];
-  page: number;
+/** A row, with the line of the page its figures are printed on. */
+export interface Row extends BookRow {
   line: number;
-}
-
-export interface Span {
-  page: number;
-  /** The column-header line just above the first row on this page. */
-  start: RegExp;
-}
-
-export interface TableRead {
-  rows: Row[];
-  total: Row;
 }
 
 const split = (text: string) => splitFigures(text, FIGURE);
@@ -51,11 +43,11 @@ const split = (text: string) => splitFigures(text, FIGURE);
  */
 export function readTable(
   pageText: (page: number) => string,
-  spans: Span[],
+  spans: BookSpan[],
   end: RegExp,
   columns: number,
   skip?: RegExp,
-): TableRead {
+): BookRead<Row> {
   const rows: Row[] = [];
   let pending = "";
   for (const span of spans) {
@@ -92,37 +84,6 @@ export function readTable(
   throw new Error(`total row ${end} not found on p${spans.map((s) => s.page).join(", p")}`);
 }
 
-/** The figure in column `index` (0-based), or null for a dash. */
-export function cell(row: Row, index: number): number | null {
-  const f = row.figures[index];
-  if (f === undefined) throw new Error(`"${row.label}" has no column ${index}`);
-  return figureValue(f);
-}
-
-export interface TableSpec {
-  id: string;
-  title: string;
-  measure: TableMeta["measure"];
-  scope: TableMeta["scope"];
-  dimension: TableMeta["dimension"];
-  basisKey: string;
-  spans: Span[];
-  end: RegExp;
-  skip?: RegExp;
-  /** Figures per row. */
-  columns?: number;
-  /** 0-based figure column, and its header as printed. */
-  column: number;
-  columnLabel: string;
-  precision?: number;
-  /**
-   * A prefix the book prints before each name ("Division - ", an account number "430 "): the line's
-   * name drops it (an alias per label), so the same division or source lines up across books. The
-   * printed label is kept as the line's `original`.
-   */
-  dropPrefix?: RegExp;
-}
-
 /** "printed page 113" from the book's own running foot, or the PDF index where it prints none. */
 export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): string {
   const text = ctx.pageText(doc, page);
@@ -136,7 +97,7 @@ export function pageLabelOf(ctx: PlaceContext, doc: string, page: number): strin
 }
 
 /** A table with receipts: each line cites the page it is printed on. */
-export function bookTable(ctx: PlaceContext, doc: string, spec: TableSpec): BudgetTable {
+export function bookTable(ctx: PlaceContext, doc: string, spec: BookTableSpec): BudgetTable {
   const read = readTable(
     (p) => ctx.pageText(doc, p),
     spec.spans,
@@ -144,44 +105,5 @@ export function bookTable(ctx: PlaceContext, doc: string, spec: TableSpec): Budg
     spec.columns ?? 4,
     spec.skip,
   );
-  const aliases: Record<string, string> = {};
-  if (spec.dropPrefix)
-    for (const r of read.rows) {
-      const tidy = tidyName(r.label);
-      const name = tidy.replace(spec.dropPrefix, "").trim();
-      if (name !== tidy) aliases[tidy] = name;
-    }
-  const meta = (page: number): TableMeta => ({
-    id: spec.id,
-    measure: spec.measure,
-    scope: spec.scope,
-    dimension: spec.dimension,
-    basisKey: spec.basisKey,
-    precision: spec.precision ?? 1,
-    doc,
-    page,
-    pageLabel: pageLabelOf(ctx, doc, page),
-    title: spec.title,
-    aliases,
-  });
-  const lines: BudgetLine[] = [];
-  for (const r of read.rows) {
-    const v = cell(r, spec.column);
-    if (v === null || v === 0) continue;
-    lines.push(lineOf(meta(r.page), r.label, v, spec.columnLabel));
-  }
-  const total = cell(read.total, spec.column);
-  if (total === null) throw new Error(`${doc} ${spec.id}: the total row prints a dash`);
-  const t = lineOf(meta(read.total.page), read.total.label, total, spec.columnLabel);
-  return {
-    id: spec.id,
-    measure: spec.measure,
-    scope: spec.scope,
-    dimension: spec.dimension,
-    basisKey: spec.basisKey,
-    precision: spec.precision ?? 1,
-    title: spec.title,
-    total: { amount: total, receipt: t.receipt },
-    lines,
-  };
+  return bookTableOf(read, spec, { doc, pageLabel: (page) => pageLabelOf(ctx, doc, page) });
 }

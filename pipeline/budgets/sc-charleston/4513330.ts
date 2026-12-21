@@ -59,6 +59,7 @@ import {
   type BookRow,
 } from "./books.ts";
 import { DOC, DOCUMENTS, PLACE_ID } from "./documents.ts";
+import { recordEntry } from "../../../shared/must.ts";
 
 // ---- bases ----
 
@@ -649,7 +650,7 @@ function cycle2026(ctx: PlaceContext): CycleDraft {
     [
       adoptedSnapshot(
         ctx,
-        BOOK_PAGES[2026] as BookPages,
+        recordEntry(BOOK_PAGES, 2026),
         [
           "From 2025 the book's Comparative Expenditure Summary prints the General Fund by expense category (personnel, fringe benefits, operating, capital, transfers out); the General Fund by function is from the 2026 Approved Budget's summary page (column \"FY 2026 Adopted\"), whose total equals the book's.",
           SAME_AS_PROPOSED(
@@ -683,7 +684,7 @@ function cycle2025(ctx: PlaceContext): CycleDraft {
       proposedSnapshot(ctx, fy, [
         'Read from the file the City links as the "2025 General Fund-Enterprise Funds Approved Budget": its cover reads "2025 DRAFT BUDGET November 19, 2024" and its summary is headed "FY 2025 Proposed", so it is the proposal.',
       ]),
-      adoptedSnapshot(ctx, BOOK_PAGES[2025] as BookPages, [
+      adoptedSnapshot(ctx, recordEntry(BOOK_PAGES, 2025), [
         "From 2025 the book's Comparative Expenditure Summary prints the General Fund by expense category (personnel, fringe benefits, operating, capital, transfers out), not by function.",
         SAME_AS_PROPOSED(
           fy,
@@ -710,7 +711,7 @@ function cycle2024(ctx: PlaceContext): CycleDraft {
       yearStart(ctx, fy),
     ],
     [
-      adoptedSnapshot(ctx, BOOK_PAGES[2024] as BookPages, [
+      adoptedSnapshot(ctx, recordEntry(BOOK_PAGES, 2024), [
         "The 2024 book's Personnel Summary is printed as an image, so FTE are not recorded.",
         SAME_AS_PROPOSED(
           fy,
@@ -742,7 +743,7 @@ function cycle2023(ctx: PlaceContext): CycleDraft {
       proposedSnapshot(ctx, fy, [
         'Read from the file the City links as the "2023 General Fund and Enterprise Funds Approved Budget": its cover reads "2023 DRAFT BUDGET November 22, 2022" and its pages "2023 DRAFT BUDGET", so it is the proposal.',
       ]),
-      adoptedSnapshot(ctx, BOOK_PAGES[2023] as BookPages, [
+      adoptedSnapshot(ctx, recordEntry(BOOK_PAGES, 2023), [
         SAME_AS_PROPOSED(
           fy,
           "There were no changes to the approved budget and so for 2023, the proposed budget and the adopted budget are the same.",
@@ -795,7 +796,7 @@ function cycle2021(ctx: PlaceContext): CycleDraft {
       yearStart(ctx, fy),
     ],
     [
-      adoptedSnapshot(ctx, BOOK_PAGES[2021] as BookPages, [
+      adoptedSnapshot(ctx, recordEntry(BOOK_PAGES, 2021), [
         "At the first reading on December 1, 2020 the Mayor proposed an amendment to the proposed budget (a smaller millage increase, among other changes); the budget as amended was approved on December 15, 2020 (title page: \"Final Adoption by City Council on December 15, 2020\"). The Budget Message's first sentence gives December 18, 2020; the title page's and the narrative's December 15 is used.",
         'The proposal as presented on November 17, 2020 is not posted (the "2021 Draft Budget Document" is the draft as amended), so it is not recorded.',
       ]),
@@ -814,7 +815,7 @@ function cycle2020(ctx: PlaceContext): CycleDraft {
     ],
     [
       proposedSnapshot(ctx, fy, []),
-      adoptedSnapshot(ctx, BOOK_PAGES[2020] as BookPages, [
+      adoptedSnapshot(ctx, recordEntry(BOOK_PAGES, 2020), [
         "The 2020 book's Comparative Summaries list the Charleston Visitor Center among the Enterprise Funds, with no 2020 budget.",
       ]),
     ],

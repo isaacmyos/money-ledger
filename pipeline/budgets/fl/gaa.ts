@@ -21,6 +21,7 @@ import type { BudgetCite, BudgetLine, BudgetStage, BudgetValue } from "../../../
 import { figureValue } from "../lib/layout.ts";
 import { collapse, normalizeLabel } from "../lib/normalize.ts";
 import { aliasStage } from "../lib/stage-aliases.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 /** Page text by 1-based PDF page index (pdftotext -layout). */
 export type PageText = (page: number) => string;
@@ -77,7 +78,7 @@ interface Token {
 function tokens(line: string): Token[] {
   return [...line.matchAll(/\S+/g)].map((m) => ({
     text: m[0],
-    end: (m.index ?? 0) + m[0].length,
+    end: m.index + m[0].length,
   }));
 }
 
@@ -88,15 +89,15 @@ function tokens(line: string): Token[] {
 function splitRow(line: string, max = Infinity): { label: string; figures: Token[] } {
   const words = tokens(line);
   const figures: Token[] = [];
-  while (figures.length < max && words.length > 0 && FIGURE.test((words.at(-1) as Token).text))
-    figures.unshift(words.pop() as Token);
+  while (figures.length < max && words.length > 0 && FIGURE.test(itemAt(words, -1).text))
+    figures.unshift(must(words.pop(), "an item of words"));
   const label = collapse(words.map((w) => w.text).join(" ")).replace(/(\s*\.)+$/, "");
   return { label, figures };
 }
 
 /** The end column of each run of dashes under a column header. */
 function columnEnds(dashes: string): number[] {
-  return [...dashes.matchAll(/-{6,}/g)].map((m) => (m.index ?? 0) + m[0].length);
+  return [...dashes.matchAll(/-{6,}/g)].map((m) => m.index + m[0].length);
 }
 
 /** Which column each figure sits under: the nearest column end, at most 4 characters away. */
@@ -130,7 +131,7 @@ function scheduleColumn(lines: string[], where: string): { header: string; at: n
   const info = lines.findIndex((l) => l.trim() === "(FOR INFORMATION ONLY)");
   if (info < 0) throw new Error(`${where}: no "(FOR INFORMATION ONLY)" line`);
   for (let i = info + 1; i < lines.length; i++) {
-    const t = collapse(lines[i] as string);
+    const t = collapse(itemAt(lines, i));
     if (t !== "") return { header: t, at: i };
   }
   throw new Error(`${where}: no column header`);
@@ -171,7 +172,7 @@ export function readActTotals(pageText: PageText, page: number, doc: string): Ac
     if (!row) continue;
     if (f.length !== 1) throw new Error(`${where}: "${row}" has ${f.length} figures`);
     const receipt: BudgetCite = { doc, page, pageLabel, table: ACT_TOTAL, row, column };
-    figures[row] = { amount: value((f[0] as Token).text, where), receipt };
+    figures[row] = { amount: value(itemAt(f, 0).text, where), receipt };
   }
   for (const row of ACT_ROWS)
     if (!figures[row]) throw new Error(`${where}: no "${row}" under "${ACT_TOTAL}"`);
@@ -232,8 +233,7 @@ export function readAllSections(pageText: PageText, pages: number[], doc: string
       if (!label.startsWith("TOTAL ") || figures.length === 0) continue;
       const placed = placeFigures(figures, ends, `${where} "${label}"`);
       const values: Partial<Record<AllSectionsColumn, number>> = {};
-      for (const [c, f] of placed)
-        values[ALL_SECTIONS_COLUMNS[c] as AllSectionsColumn] = value(f, where);
+      for (const [c, f] of placed) values[itemAt(ALL_SECTIONS_COLUMNS, c)] = value(f, where);
       const row = { label, page, pageLabel, values };
       if (label === "TOTAL ALL SECTIONS")
         return {
@@ -354,8 +354,7 @@ export function readDepartments(
         throw new Error(`${where}: "${label}" has ${figures.length} figures, expected 7`);
       const placed = placeFigures(figures, ends, `${where} "${label}"`);
       const values: Partial<Record<DepartmentColumn, number>> = {};
-      for (const [c, f] of placed)
-        values[DEPARTMENT_COLUMNS[c] as DepartmentColumn] = value(f, where);
+      for (const [c, f] of placed) values[itemAt(DEPARTMENT_COLUMNS, c)] = value(f, where);
       const row = { label, page, pageLabel, values };
       if (label === "TOTAL OPERATING AND FCO") {
         for (const [s, rowsOf] of sections) {

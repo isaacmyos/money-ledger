@@ -9,6 +9,7 @@
 //
 // Figures are placed by where they end on the line (pdftotext -layout keeps columns right-aligned).
 import { figureValue } from "../lib/layout.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 export interface SummaryFigure {
   label: string;
@@ -21,9 +22,9 @@ const NUMBER = /\(?-?\d{1,3}(?:,\d{3})*(?:\.\d+)?\)?|-(?=\s|$)/g;
 function figuresWithEnds(line: string): { text: string; end: number }[] {
   const out: { text: string; end: number }[] = [];
   for (const m of line.matchAll(NUMBER)) {
-    const before = line[(m.index ?? 0) - 1];
+    const before = line[m.index - 1];
     if (before !== undefined && before !== " ") continue;
-    out.push({ text: m[0], end: (m.index ?? 0) + m[0].length });
+    out.push({ text: m[0], end: m.index + m[0].length });
   }
   return out;
 }
@@ -53,7 +54,7 @@ export function readGeneralFundSources(pageText: string, fy: number): GeneralFun
     throw new Error(`General Fund Summary: the last column is FY ${years.at(-1)}, not FY ${fy}`);
   if (!/Governor's\s/.test(head) || !head.includes("Recommended"))
     throw new Error("General Fund Summary: no Governor's Recommended column");
-  const totalLine = lines[end] as string;
+  const totalLine = itemAt(lines, end);
   const totalFigures = figuresWithEnds(totalLine);
   const last = totalFigures.at(-1);
   if (!last) throw new Error("General Fund Summary: Total Sources prints no figure");
@@ -134,5 +135,5 @@ export function readPresentedDate(pageText: string): { quote: string; iso: strin
     );
   if (!m) return null;
   const month = m[1] === "January" ? "01" : "02";
-  return { quote: m[0], iso: `${m[3]}-${month}-${(m[2] as string).padStart(2, "0")}` };
+  return { quote: m[0], iso: `${m[3]}-${month}-${capture(m, 2).padStart(2, "0")}` };
 }

@@ -62,6 +62,7 @@ import {
   rowFigures,
   type AgencyTable,
 } from "./readers.ts";
+import { itemAt, recordEntry } from "../../../shared/must.ts";
 
 const LFD = "Montana Legislative Fiscal Division";
 const OBPP = "Montana Governor's Office of Budget and Program Planning";
@@ -314,7 +315,7 @@ function derivedTotal(
     row: r.row,
     column: r.column,
   }));
-  const first = inputs[0] as BudgetCite;
+  const first = itemAt(inputs, 0);
   return {
     amount,
     receipt: {
@@ -705,7 +706,7 @@ function requireBienniumTotals(
     const f = rowFigures(ctx.pageText(FR27_VOL1.id, page), "Grand Total");
     if (f.length !== 5)
       throw new Error(`Volume 1 p${page}: Grand Total prints ${f.length} figures`);
-    return figureAmount(f[index] as string) as number;
+    return figureAmount(itemAt(f, index)) as number;
   };
   const all = grand(32);
   const general = grand(37);
@@ -1029,8 +1030,8 @@ function lfdCycle(ctx: PlaceContext, b: LfdBiennium): CycleDraft {
       what: "HB 2 as the Legislature adopted it, as the Legislative Fiscal Report prints it",
       sections: ALL_SECTIONS,
     });
-    adoptedYears.push({ all: a.totals[0] as BudgetTotal, general: a.totals[1] as BudgetTotal });
-    const posReading = b.adopted.positions ? (b.adopted.positions[i] as AgencyReading) : aReading;
+    adoptedYears.push({ all: itemAt(a.totals, 0), general: itemAt(a.totals, 1) });
+    const posReading = b.adopted.positions ? itemAt(b.adopted.positions, i) : aReading;
     const aPos = positionsByAgency(ctx, posReading, {
       stage: "adopted",
       year,
@@ -1144,7 +1145,7 @@ const CYCLE_2025: LfdBiennium = {
   legislature: "68th Legislature (2023 Session)",
   adopted: { pages: pagesIn(FR25, PAGES_FR25), positions: null, positionsRow: "FTE" },
   proposed: {
-    pages: BA25_FILES.map(([, , page, code]) => ({ doc: BA25[code] as DocumentSpec, page, code })),
+    pages: BA25_FILES.map(([, , page, code]) => ({ doc: recordEntry(BA25, code), page, code })),
     positionsRow: "FTE",
   },
   revenue: {
@@ -1194,11 +1195,8 @@ function cycle2029(ctx: PlaceContext): CycleDraft {
     throw new Error(`HB2 All Funds Summary: ${summary.agencies.length} agencies, expected 29`);
   for (const a of summary.agencies)
     for (let c = 0; c < 4; c++) {
-      const funds = a.funds.reduce(
-        (acc, f) => acc + (figureAmount(f.figures[c] as string) ?? 0),
-        0,
-      );
-      if (funds !== (figureAmount(a.figures[c] as string) ?? 0))
+      const funds = a.funds.reduce((acc, f) => acc + (figureAmount(itemAt(f.figures, c)) ?? 0), 0);
+      if (funds !== (figureAmount(itemAt(a.figures, c)) ?? 0))
         throw new Error(
           `HB2 All Funds Summary: ${a.label}'s fund rows do not add up in column ${c}`,
         );
@@ -1207,13 +1205,13 @@ function cycle2029(ctx: PlaceContext): CycleDraft {
   const balanceTitle = "State of Montana 2029 Biennium Governor's General Fund Budget (Millions $)";
   const snapshots: BudgetSnapshot[] = [];
   for (const [i, year] of [2028, 2029].entries()) {
-    const column = summary.header[2 + i] as string;
+    const column = itemAt(summary.header, 2 + i);
     if (column !== `${String(year).slice(2)} Total Proposed`)
       throw new Error(`HB2 All Funds Summary: column ${2 + i} is "${column}"`);
     const lines: BudgetLine[] = summary.agencies.map((a) => {
       const code = GOV_SUMMARY_AGENCIES[a.label];
       if (!code) throw new Error(`HB2 All Funds Summary: unknown agency "${a.label}"`);
-      return agencyLine(code, a.label, figureAmount(a.figures[2 + i] as string) as number, {
+      return agencyLine(code, a.label, figureAmount(itemAt(a.figures, 2 + i)) as number, {
         doc: GOV29_HB2.id,
         page: a.page,
         pageLabel: `page ${a.page}`,
@@ -1234,7 +1232,7 @@ function cycle2029(ctx: PlaceContext): CycleDraft {
       },
       lines.filter((l) => l.amount !== 0),
       {
-        amount: figureAmount(summary.grandTotal.figures[2 + i] as string) as number,
+        amount: figureAmount(itemAt(summary.grandTotal.figures, 2 + i)) as number,
         receipt: {
           doc: GOV29_HB2.id,
           page: summary.grandTotal.page,

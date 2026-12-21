@@ -53,6 +53,8 @@ import { figureValue, type LayoutTableSpec } from "../lib/layout.ts";
 import { collapse, nameKey } from "../lib/normalize.ts";
 import type { CycleDraft, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { BOOKS, NEWS, bookFor, newsFor, type AdoptedBook } from "./documents.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
+import { errorMessage } from "../../../shared/errors.ts";
 
 const YEARS = [2027, 2026, 2025, 2024, 2023, 2022] as const;
 
@@ -97,7 +99,7 @@ export function footerEdition(text: string): { fiscalYear: number; edition: stri
     /\bFY ?(20\d\d) (Adopted) Budget\b/i.exec(collapse(text)) ??
     /\b(Adopted) FY ?(20\d\d) Budget\b/i.exec(collapse(text));
   if (!m) return null;
-  const [year, edition] = /^\d/.test(m[1] as string) ? [m[1], m[2]] : [m[2], m[1]];
+  const [year, edition] = /^\d/.test(capture(m, 1)) ? [m[1], m[2]] : [m[2], m[1]];
   return { fiscalYear: Number(year), edition: (edition as string).toLowerCase() };
 }
 
@@ -265,7 +267,7 @@ export function staffingFigure(
   }
   const found = lines.filter((l) => row.test(l));
   if (found.length === 0) throw new Error(`no line matches ${row}`);
-  const line = after ? (found[0] as string) : found.length === 1 ? (found[0] as string) : null;
+  const line = after ? itemAt(found, 0) : found.length === 1 ? itemAt(found, 0) : null;
   if (line === null) throw new Error(`${found.length} lines match ${row}, expected 1`);
   const words = line
     .trim()
@@ -295,7 +297,7 @@ function positionTotals(ctx: PlaceContext, b: AdoptedBook): BudgetTotal[] {
     try {
       f = staffingFigure(text, row, after);
     } catch (error) {
-      throw new Error(`${b.id} p${page}: ${(error as Error).message}`, { cause: error });
+      throw new Error(`${b.id} p${page}: ${errorMessage(error)}`, { cause: error });
     }
     const value: BudgetValue = {
       amount: f.amount,
@@ -464,7 +466,7 @@ const PROPOSED: ProposedSpec[] = [
 export function newsFigure(text: string, match: RegExp): number {
   const found = [...text.matchAll(new RegExp(match.source, "g"))];
   if (found.length !== 1) throw new Error(`${found.length} sentences match ${match}, expected 1`);
-  const amount = figureValue((found[0] as RegExpMatchArray)[1] as string);
+  const amount = figureValue(itemAt(itemAt(found, 0), 1));
   if (amount === null || !Number.isInteger(amount)) throw new Error(`${match} prints no figure`);
   return amount;
 }

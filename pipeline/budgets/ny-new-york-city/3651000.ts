@@ -40,6 +40,7 @@ import {
   type SocrataCite,
   type SocrataQuery,
 } from "./socrata.ts";
+import { recordEntry } from "../../../shared/must.ts";
 
 const OMB = "New York City Office of Management and Budget (NYC Open Data)";
 const COUNCIL = "New York City Council";
@@ -228,7 +229,7 @@ const QUERIES = {
       dataset: FUNDING.id,
       sums: [
         ["total", "total_financial_plan_amount"],
-        ...FUNDING_LINES.map((l) => [l.alias, FUNDING_FIELDS[l.alias] as string] as const),
+        ...FUNDING_LINES.map((l) => [l.alias, recordEntry(FUNDING_FIELDS, l.alias)] as const),
       ],
       where: expenseWhere(e),
     }),
@@ -490,7 +491,7 @@ function snapshot(ctx: PlaceContext, e: EditionSpec): BudgetSnapshot {
   const stage = editionStage(e.edition);
   const cite = (q: QueryKey, alias: string, row: string | null = null): SocrataCite => ({
     doc: docId(e, q),
-    pageLabel: `NYC Open Data query: ${QUERIES[q].label}, where ${(QUERIES[q] as QuerySpec).build(e).where}`,
+    pageLabel: `NYC Open Data query: ${QUERIES[q].label}, where ${recordEntry(QUERIES, q).build(e).where}`,
     table: `${editionTitle(e, q)}: ${QUERIES[q].label}`,
     column: QUERIES[q].column,
     alias,
@@ -519,7 +520,8 @@ function snapshot(ctx: PlaceContext, e: EditionSpec): BudgetSnapshot {
     fields: Pick<TableMeta, "measure" | "scope" | "dimension" | "basisKey" | "precision">,
     aliases: Readonly<Record<string, string>> = {},
   ): BudgetTable => {
-    const group = (QUERIES[q] as QuerySpec).build(e).group;
+    const spec: QuerySpec = recordEntry(QUERIES, q);
+    const group = spec.build(e).group;
     if (!group) throw new Error(`${q} is not a grouped query`);
     return socrataTable(ctx, {
       ...meta(id, q, fields),

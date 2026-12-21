@@ -1,3 +1,4 @@
+import { capture, itemAt } from "../../../shared/must.ts";
 // Reader for the Missouri Office of Administration's department summaries: the Governor's "Budget
 // Summary" and "Budget FTE Summary" and the "Totals by Department" posted after the Governor signs
 // the appropriation bills. All print the same layout: a block per department, headed by the House
@@ -55,8 +56,7 @@ interface Token {
 
 function tokens(line: string): Token[] {
   const out: Token[] = [];
-  for (const m of line.matchAll(/\S+/g))
-    out.push({ text: m[0], end: (m.index ?? 0) + m[0].length });
+  for (const m of line.matchAll(/\S+/g)) out.push({ text: m[0], end: m.index + m[0].length });
   return out;
 }
 
@@ -84,7 +84,11 @@ function splitLine(line: string): { label: string; figures: Token[]; mixed: bool
   return { label: label.join(" "), figures, mixed };
 }
 
-const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)] as number;
+const median = (xs: number[]) =>
+  itemAt(
+    [...xs].sort((a, b) => a - b),
+    Math.floor(xs.length / 2),
+  );
 
 /** The blocks printed on one page, from the line after `start` to the `end` block or the page's end. */
 export function readBlocks(pageText: string, page: number, spec: BlockPageSpec): Block[] {
@@ -97,12 +101,12 @@ export function readBlocks(pageText: string, page: number, spec: BlockPageSpec):
 
   // Right edges of the columns, from the rows that print every column.
   const parsed = lines.map((l, i) =>
-    i > head ? splitLine(l) : { label: "", figures: [] as Token[], mixed: false },
+    i > head ? splitLine(l) : { label: "", figures: new Array<Token>(), mixed: false },
   );
   const full = parsed.filter((p) => ROW.test(p.label) && p.figures.length === spec.columns);
   if (full.length === 0) throw new Error(`page ${page}: no row prints all ${spec.columns} columns`);
   const edges = Array.from({ length: spec.columns }, (_, k) =>
-    median(full.map((p) => (p.figures[k] as Token).end)),
+    median(full.map((p) => itemAt(p.figures, k).end)),
   );
 
   const blocks: Block[] = [];
@@ -111,7 +115,7 @@ export function readBlocks(pageText: string, page: number, spec: BlockPageSpec):
   let rows: Partial<Record<FundRow, BlockRow>> = {};
   let next = 0;
   for (let i = head + 1; i < lines.length; i++) {
-    const text = lines[i] as string;
+    const text = itemAt(lines, i);
     if (text.trim() === "") continue;
     const lone = /^\s*(\d{1,3})\s*$/.exec(text);
     if (lone) {
@@ -120,10 +124,10 @@ export function readBlocks(pageText: string, page: number, spec: BlockPageSpec):
         break;
       if (next > 0 || bill !== null)
         throw new Error(`page ${page} line ${i + 1}: unexpected number "${text.trim()}"`);
-      bill = lone[1] as string;
+      bill = capture(lone, 1);
       continue;
     }
-    const { label, figures, mixed } = parsed[i] as ReturnType<typeof splitLine>;
+    const { label, figures, mixed } = itemAt(parsed, i);
     if (mixed)
       throw new Error(`page ${page} line ${i + 1}: words after a figure: "${text.trim()}"`);
     if (ROW.test(label) && heading.length > 0) {
@@ -135,9 +139,8 @@ export function readBlocks(pageText: string, page: number, spec: BlockPageSpec):
       for (const f of figures) {
         let k = 0;
         for (let j = 1; j < edges.length; j++)
-          if (Math.abs((edges[j] as number) - f.end) < Math.abs((edges[k] as number) - f.end))
-            k = j;
-        if (Math.abs((edges[k] as number) - f.end) > TOLERANCE)
+          if (Math.abs(itemAt(edges, j) - f.end) < Math.abs(itemAt(edges, k) - f.end)) k = j;
+        if (Math.abs(itemAt(edges, k) - f.end) > TOLERANCE)
           throw new Error(`page ${page} line ${i + 1}: figure ${f.text} is under no column`);
         if (cells[k] !== null)
           throw new Error(`page ${page} line ${i + 1}: two figures in column ${k}`);
@@ -168,8 +171,8 @@ export function readBlocks(pageText: string, page: number, spec: BlockPageSpec):
     if (withBill) {
       if (bill !== null)
         throw new Error(`page ${page} line ${i + 1}: two bill numbers for one block`);
-      bill = withBill[1] as string;
-      heading.push((withBill[2] as string).trim().replace(/\s+/g, " "));
+      bill = capture(withBill, 1);
+      heading.push(capture(withBill, 2).trim().replace(/\s+/g, " "));
     } else heading.push(label);
   }
   if (heading.length > 0 || next > 0)

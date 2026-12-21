@@ -52,6 +52,8 @@ import {
   type ColumnRow,
   type ColumnTableSpec,
 } from "./readers.ts";
+import { itemAt, recordEntry } from "../../../shared/must.ts";
+import { errorMessage } from "../../../shared/errors.ts";
 
 const JLBC = "Arizona Joint Legislative Budget Committee";
 const OSPB = "Arizona Governor's Office of Strategic Planning and Budgeting";
@@ -196,7 +198,7 @@ function readTable(
     try {
       read = readColumnTable(text, spec, heading);
     } catch (e) {
-      throw new Error(`${doc} p${page}: ${(e as Error).message}`, { cause: e });
+      throw new Error(`${doc} p${page}: ${errorMessage(e)}`, { cause: e });
     }
     heading = read.heading;
     out.push({ page, pageLabel: folio(text, page), rows: read.rows });
@@ -298,7 +300,7 @@ const flatten = (doc: string, pages: PageRows[]): Where[] =>
 function rowNamed(rows: Where[], name: RegExp, what: string): { at: number; where: Where } {
   const at = rows.findIndex((w) => name.test(w.row.name));
   if (at < 0) throw new Error(`${what}: no row ${name}`);
-  return { at, where: rows[at] as Where };
+  return { at, where: itemAt(rows, at) };
 }
 
 // ---- adopted: the Appropriations Report ----
@@ -566,7 +568,7 @@ function adopted(ctx: PlaceContext, fy: Year): BudgetSnapshot {
     stageLabel: "Enacted (General Appropriations Act, as summarized by JLBC)",
     role: "budget_year",
     columnLabel: `FY ${fy} Appropriations Report: ${col}`,
-    totals: tables.map((t) => totalOf(t, basisFor[t.basisKey] as string)),
+    totals: tables.map((t) => totalOf(t, recordEntry(basisFor, t.basisKey))),
     tables,
     notes,
   };

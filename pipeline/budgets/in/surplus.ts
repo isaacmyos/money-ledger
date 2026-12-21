@@ -15,6 +15,7 @@
 // heading and its total must be a row with one figure per column, or a footnote mark.
 import { figureValue } from "../lib/layout.ts";
 import { plainText } from "./summary.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 export interface SurplusRow {
   /** The label as printed, footnote mark included. */
@@ -69,8 +70,8 @@ export function readSurplusRevenues(pageText: string): SurplusRevenues {
   const upperAt = lines.findIndex((l, i) => UPPER.test(l) && YEARS.test(lines[i + 1] ?? ""));
   if (upperAt < 0) throw new Error("no column headers (Actual/Estimated over FY years)");
   // One word per column above one year per column (the 2025 statement sets some a single space apart).
-  const upper = (lines[upperAt] as string).trim().split(/\s+/);
-  const years = (lines[upperAt + 1] as string).match(/FY \d{4}/g) ?? [];
+  const upper = itemAt(lines, upperAt).trim().split(/\s+/);
+  const years = itemAt(lines, upperAt + 1).match(/FY \d{4}/g) ?? [];
   if (upper.length !== years.length)
     throw new Error(`${upper.length} header words over ${years.length} years`);
   const columns = upper.map((u, i) => `${u} ${years[i]}`);

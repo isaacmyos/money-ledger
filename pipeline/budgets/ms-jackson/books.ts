@@ -18,6 +18,7 @@ import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import { tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 // ---------------------------------------------------------------------------------------------
 // Page labels
@@ -62,12 +63,12 @@ const OVERVIEW_FIGURE = /^\$?(\d{1,3}(?:,\d{3})*|-)$/;
 function trailingFigures(raw: string): Positioned[] {
   const words = [...raw.matchAll(/\S+/g)].map((m) => ({
     text: m[0],
-    start: m.index ?? 0,
-    end: (m.index ?? 0) + m[0].length,
+    start: m.index,
+    end: m.index + m[0].length,
   }));
   const out: Positioned[] = [];
   for (let i = words.length - 1; i >= 0; i--) {
-    const w = words[i] as { text: string; start: number; end: number };
+    const w = itemAt(words, i);
     if (w.text === "$") continue;
     if (!OVERVIEW_FIGURE.test(w.text)) break;
     const text = w.text.replace(/^\$/, "");
@@ -107,18 +108,18 @@ export function readOverview(pageText: string): OverviewRead {
   const yearLine = lines[yearAt] ?? "";
   const yearTokens = [...yearLine.matchAll(/\d{4}-\d{2}/g)].map((m) => ({
     text: m[0],
-    start: m.index ?? 0,
-    end: (m.index ?? 0) + m[0].length,
+    start: m.index,
+    end: m.index + m[0].length,
   }));
   if (yearTokens.length !== 2) throw new Error("Budget Overview: expected two year columns");
   // The words printed above each year ("Adopted" / "Budget"), from the lines between the title and
   // the year line, matched to the nearer year column by position.
-  const headings = yearTokens.map(() => [] as string[]);
+  const headings = yearTokens.map(() => new Array<string>());
   for (let i = 0; i < yearAt; i++) {
     const l = lines[i] ?? "";
     if (l.includes("BUDGET OVERVIEW")) continue;
     for (const m of l.matchAll(/\S+/g)) {
-      const start = m.index ?? 0;
+      const start = m.index;
       const mid = start + m[0].length / 2;
       const col = nearest(
         yearTokens.map((y) => (y.start + y.end) / 2),
@@ -181,7 +182,7 @@ export function checkOverview(read: OverviewRead, col: number): void {
   const find = (re: RegExp) => {
     const hits = read.rows.filter((r) => re.test(r.label));
     if (hits.length !== 1) throw new Error(`Budget Overview: ${hits.length} rows match ${re}`);
-    return hits[0] as OverviewRow;
+    return itemAt(hits, 0);
   };
   const problems: string[] = [];
   const expect = (what: string, printed: number, sum: number) => {
@@ -209,7 +210,7 @@ export function checkOverview(read: OverviewRead, col: number): void {
   if (srAt >= 0 && srEnd > srAt)
     expect(
       "special revenue funds subtotal",
-      v(rows[srEnd] as OverviewRow),
+      v(itemAt(rows, srEnd)),
       sumOf(
         rows
           .slice(srAt + 1, srEnd)
@@ -222,7 +223,7 @@ export function checkOverview(read: OverviewRead, col: number): void {
   if (prAt >= 0 && prEnd > prAt)
     expect(
       "Total Proprietary Funds",
-      v(rows[prEnd] as OverviewRow),
+      v(itemAt(rows, prEnd)),
       sumOf(
         rows
           .slice(prAt + 1, prEnd)
@@ -302,9 +303,15 @@ export function overviewTables(ctx: PlaceContext, spec: OverviewSpec): OverviewT
     };
   };
   const leaves = read.rows.filter((r) => r.kind === "leaf");
-  const total = read.rows.find((r) => r.kind === "total") as OverviewRow;
+  const total = must(
+    read.rows.find((r) => r.kind === "total"),
+    "a match in read.rows",
+  );
   const gfRows = read.rows.filter((r) => /^(General Fund|G\/F - State Tort Fund)$/.test(r.label));
-  const gfTotal = read.rows.find((r) => r.label === "Total General Fund") as OverviewRow;
+  const gfTotal = must(
+    read.rows.find((r) => r.label === "Total General Fund"),
+    "a match in read.rows",
+  );
   return {
     byFund: table(meta("spending-by-fund", "all_funds", ALL_FUNDS_BASIS_KEY), leaves, total),
     generalFund: table(

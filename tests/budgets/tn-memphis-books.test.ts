@@ -5,7 +5,8 @@
 // page, the Authorized Complement Summary's section headings and subtotals, and an Exhibit D page
 // of a Mayor's proposed operating budget.
 import { describe, expect, it } from "vitest";
-import { cell, readTable } from "../../pipeline/budgets/tn-memphis/books.ts";
+import { cell } from "../../pipeline/budgets/lib/book-table.ts";
+import { readTable } from "../../pipeline/budgets/tn-memphis/books.ts";
 import { BOOKS, DOCUMENTS, bookFor } from "../../pipeline/budgets/tn-memphis/documents.ts";
 import { itemAt } from "../../shared/must.ts";
 

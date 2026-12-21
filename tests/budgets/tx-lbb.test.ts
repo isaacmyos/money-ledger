@@ -4,7 +4,6 @@
 // the article total subtracts, and notes after the table.
 import { describe, expect, it } from "vitest";
 import type { BudgetTable } from "../../schema/budgets.ts";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import {
   appendixAgencyTable,
   expandLigatures,
@@ -15,6 +14,8 @@ import {
   splitLine,
   summaryTable,
 } from "../../pipeline/budgets/tx/lbb.ts";
+import { recordEntry } from "../../shared/must.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const HEAD = (article: string, heading: string) => [
   "APPENDIX B – SUMMARY OF STATE BUDGET BY FISCAL YEAR",
@@ -83,13 +84,13 @@ const PAGES: Record<number, string> = {
   ].join("\n"),
 };
 
-const ctx = {
+const ctx = fakeContext({
   pageText: (_doc: string, page: number) => {
     const text = PAGES[page];
     if (text === undefined) throw new Error(`no page ${page}`);
     return text;
   },
-} as unknown as PlaceContext;
+});
 
 const meta = {
   measure: "spending",
@@ -162,7 +163,7 @@ describe("statewide summary", () => {
 
 describe("Appendix B article pages", () => {
   it("joins wrapped labels, passes over headings and stops at the notes", () => {
-    const rows = readAppendixPage(PAGES[2] as string, { page: 2, pageLabel: "p", columns: 4 });
+    const rows = readAppendixPage(recordEntry(PAGES, 2), { page: 2, pageLabel: "p", columns: 4 });
     expect(rows.map((r) => r.label)).toEqual([
       "Oﬃce of the Attorney General",
       "Trusteed Programs within the Oﬃce of the Governor",
@@ -174,7 +175,7 @@ describe("Appendix B article pages", () => {
     ]);
     expect(rows[1]?.figures).toEqual(["$30", "$5,376", "$30", "$28"]);
     expect(rows[0]?.table).toBe("FIGURE B1 (CONTINUED), ALL FUNDS – GENERAL GOVERNMENT");
-    const edu = readAppendixPage(PAGES[3] as string, { page: 3, pageLabel: "p", columns: 4 });
+    const edu = readAppendixPage(recordEntry(PAGES, 3), { page: 3, pageLabel: "p", columns: 4 });
     expect(edu.map((r) => r.label)).toEqual([
       "Texas Education Agency",
       "Retirement and Group Insurance",
@@ -188,7 +189,7 @@ describe("Appendix B article pages", () => {
       ["ARTICLE III – AGENCIES OF EDUCATION", 3],
       ["ARTICLE XII – ARPA", 1],
     ]);
-    const original = PAGES[2] as string;
+    const original = recordEntry(PAGES, 2);
     PAGES[2] = original.replace("$55 ", "$65 ");
     try {
       expect(() => readAppendixFigure(ctx, FIGURE)).toThrow(/lines add to/);

@@ -61,6 +61,7 @@ import {
   workforceRows,
   type OmbRow,
 } from "./readers.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const OMB = "New Jersey Department of the Treasury, Office of Management and Budget";
 const OLS = "New Jersey Legislature, Office of Legislative Services";
@@ -523,7 +524,7 @@ const TABLE2_ROWS = [
 function proposedSnapshot(ctx: PlaceContext, p: Proposal): BudgetSnapshot {
   const doc = p.doc.id;
   const column = `Year Ending June 30, ${p.fy}: Recommended`;
-  const recommended = (row: OmbRow) => thousands(row.right[2] as string);
+  const recommended = (row: OmbRow) => thousands(itemAt(row.right, 2));
 
   // Table II: by fund and the General Fund by category.
   const t2Title = `Table II: Summary of Fiscal Year ${fmtFy(p.fy)} Appropriation Recommendations`;
@@ -548,10 +549,10 @@ function proposedSnapshot(ctx: PlaceContext, p: Proposal): BudgetSnapshot {
   // A fund with no recommendation prints a dash (the Gubernatorial Elections Fund in FY 2027).
   const t2Lines = (rows: OmbRow[]) =>
     rows.flatMap((r) =>
-      figure(r.right[2] as string) === null ? [] : [line(r.label, recommended(r), t2Cite(r.label))],
+      figure(itemAt(r.right, 2)) === null ? [] : [line(r.label, recommended(r), t2Cite(r.label))],
     );
-  const generalRow = t2[5] as OmbRow;
-  const grandRow = t2[10] as OmbRow;
+  const generalRow = itemAt(t2, 5);
+  const grandRow = itemAt(t2, 10);
   const grand: BudgetValue = { amount: recommended(grandRow), receipt: t2Cite(grandRow.label) };
   const general: BudgetValue = {
     amount: recommended(generalRow),
@@ -633,7 +634,7 @@ function proposedSnapshot(ctx: PlaceContext, p: Proposal): BudgetSnapshot {
     if (r.value === null) throw new Error(`FY ${p.fy} resources: ${r.label} prints a dash`);
     return r.value * 1e6;
   };
-  const rrTotal = rr.at(-1) as (typeof rr)[number];
+  const rrTotal = itemAt(rr, -1);
   const revenue = table(
     {
       id: "state-revenue-by-source",
@@ -660,14 +661,14 @@ function proposedSnapshot(ctx: PlaceContext, p: Proposal): BudgetSnapshot {
     row,
     column: wfColumn,
   });
-  const wfTotal = wf.at(-1) as OmbRow;
+  const wfTotal = itemAt(wf, -1);
   // A division ("- Parole Board") is named with its department ("Corrections: Parole Board").
   let parent = "";
   const positionsLines = wf.slice(0, -1).flatMap((r) => {
     const division = r.label.startsWith("- ");
     if (!division) parent = njName(r.label.replace(/\s*\((Balance|Total)\)$/, "")).name;
     if (/^HUMAN SERVICES \(Total\)$|^SUBTOTAL, EXECUTIVE BRANCH$/.test(r.label)) return [];
-    const v = figure(r.right[2] as string);
+    const v = figure(itemAt(r.right, 2));
     if (v === null) return [];
     const name = division
       ? `${parent}: ${njName(r.label.slice(2), ALIASES).name}`
@@ -685,7 +686,7 @@ function proposedSnapshot(ctx: PlaceContext, p: Proposal): BudgetSnapshot {
       title: `${wfTitle} (the Human Services total is left out; its divisions are listed)`,
     },
     positionsLines,
-    { amount: figure(wfTotal.right[2] as string) as number, receipt: wfCite(wfTotal.label) },
+    { amount: figure(itemAt(wfTotal.right, 2)) as number, receipt: wfCite(wfTotal.label) },
   );
 
   return {
@@ -728,9 +729,9 @@ function summaryFigure(ctx: PlaceContext, e: Enactment, row: RegExp): BudgetValu
     .filter((s) => row.test(s.label) && s.right.length === 4);
   if (found.length !== 1)
     throw new Error(`FY ${e.fy} summary: ${found.length} rows match ${row}, expected 1`);
-  const s = found[0] as ReturnType<typeof splitLine>;
+  const s = itemAt(found, 0);
   return {
-    amount: thousands(s.right[2] as string),
+    amount: thousands(itemAt(s.right, 2)),
     receipt: {
       doc,
       page: 1,
@@ -864,7 +865,7 @@ function adoptedSnapshot(ctx: PlaceContext, e: Enactment): BudgetSnapshot {
     column: hbColumn,
   });
   const major = majorTaxRows(ctx.pageText(hb, e.revenuePages.major));
-  const majorTotal = major.at(-1) as { label: string; value: number };
+  const majorTotal = itemAt(major, -1);
   const misc = handbookFigure(
     ctx.pageText(hb, e.revenuePages.misc),
     /^Total Miscellaneous Taxes, Fees, Revenues$/,

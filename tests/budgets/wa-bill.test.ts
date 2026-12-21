@@ -14,6 +14,7 @@ import {
   pageFolio,
   readBill,
 } from "../../pipeline/budgets/wa/bill.ts";
+import { itemAt, must } from "../../shared/must.ts";
 
 /** A bill page: numbered lines, then the folio footer. */
 const page = (lines: string[], folio: number) =>
@@ -112,11 +113,13 @@ describe("Washington operating budget bills", () => {
       "(2) INSTITUTIONAL SERVICES",
     ]);
     expect(
-      generalFundState(dd!)
+      generalFundState(must(dd, "dd"))
         .get(2026)
         ?.map((e) => e.amount),
     ).toEqual([1000000, 400000]);
-    expect(generalFundState(bySection(701)!).get(2027)?.[0]?.amount).toBe(-839000);
+    expect(generalFundState(must(bySection(701), "bySection(701)")).get(2027)?.[0]?.amount).toBe(
+      -839000,
+    );
     expect(bySection(702)?.blocks[0]?.program).toBe(
       "(1) There is appropriated for contributions to the judicial retirement system:",
     );
@@ -235,7 +238,7 @@ describe("Washington budget outlook", () => {
       "March 2019 Revenue Forecast",
       "Addtl Revenue Based on 4.5% Growth Rate Assumption",
     ]);
-    expect(millions(r.rows[0]?.figures[3] as string)).toBe(24_715_000_000);
+    expect(millions(itemAt(must(r.rows[0], "the first row").figures, 3))).toBe(24_715_000_000);
   });
 
   it("refuses a block row with too few figures", () => {

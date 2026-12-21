@@ -40,6 +40,7 @@ import type { BudgetEvent, BudgetSnapshot, BudgetTotal } from "../../../schema/b
 import { quotedEvent, totalOf } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { bookFigure, bookTable, type BookTableSpec, type RowSpec } from "./books.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const BMO = "City and County of Denver, Department of Finance, Budget and Management Office";
 const TERMS =
@@ -358,7 +359,7 @@ function tablesOf(b: Book): BookTables {
       dimension: "fund",
       basisKey: "fte",
       title: "Personnel Comparison (all funds, by fund type)",
-      pages: [b.pages.fte.at(-1) as number],
+      pages: [itemAt(b.pages.fte, -1)],
       rows: {
         start: FTE_HEADER,
         end: /^Total Citywide Personnel \(All Funds\)$/,
@@ -466,8 +467,8 @@ function snapshotOf(ctx: PlaceContext, b: Book): BudgetSnapshot {
 const FY_QUOTE = "Denver’s fiscal year is January 1 – December 31.";
 
 function events2027(ctx: PlaceContext): BudgetEvent[] {
-  const sept = BOOKS[0] as Book;
-  const oct = BOOKS[1] as Book;
+  const sept = itemAt(BOOKS, 0);
+  const oct = itemAt(BOOKS, 1);
   return [
     quotedEvent(ctx, {
       kind: "proposed_released",
@@ -536,7 +537,7 @@ function events2027(ctx: PlaceContext): BudgetEvent[] {
 }
 
 function events2026(ctx: PlaceContext): BudgetEvent[] {
-  const book = BOOKS[2] as Book;
+  const book = itemAt(BOOKS, 2);
   return [
     quotedEvent(ctx, {
       kind: "proposed_released",
@@ -603,7 +604,7 @@ function cycle2027(ctx: PlaceContext): CycleDraft {
     cycleLabel: "Fiscal year 2027 (January 1 to December 31, 2027)",
     cadence: "annual",
     events: events2027(ctx),
-    snapshots: [snapshotOf(ctx, BOOKS[0] as Book), snapshotOf(ctx, BOOKS[1] as Book)],
+    snapshots: [snapshotOf(ctx, itemAt(BOOKS, 0)), snapshotOf(ctx, itemAt(BOOKS, 1))],
     notes: [
       "Two versions of the Mayor's proposal: the September Draft submitted on September 10, 2026, and the October Draft posted after the Mayor's October 16 answer to City Council's budget recommendations. Both are proposals; neither is the adopted budget.",
       NOT_ADOPTED_2027,
@@ -618,7 +619,7 @@ function cycle2026(ctx: PlaceContext): CycleDraft {
     cycleLabel: "Fiscal year 2026 (January 1 to December 31, 2026)",
     cadence: "annual",
     events: events2026(ctx),
-    snapshots: [snapshotOf(ctx, BOOKS[2] as Book)],
+    snapshots: [snapshotOf(ctx, itemAt(BOOKS, 2))],
     notes: [
       "The Mayor's revised proposal (October Draft), as posted with the Mayor's October 20, 2025 answer to City Council. The September 2025 draft and the adopted 2026 book are linked only from pages denvergov.org's robots.txt disallows, so they are not recorded; the 2026 'Appropriated' columns of the 2027 books are the budget as revised during 2026, not the adopted budget.",
       "The file posted under this name is the fifth version of the document on denvergov.org (its PDF metadata gives November 14, 2025); every page read prints '2026 Proposed Budget - October Draft' and its cover says 'Mayor’s Proposed 2026 Budget October Draft', so it is recorded as the proposal.",

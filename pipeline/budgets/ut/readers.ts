@@ -32,8 +32,8 @@ const isPercent = (text: string) => /%\)?$/.test(text);
 function words(line: string): Word[] {
   return [...line.matchAll(/\S+/g)].map((m) => ({
     text: m[0],
-    start: m.index ?? 0,
-    end: (m.index ?? 0) + m[0].length,
+    start: m.index,
+    end: m.index + m[0].length,
   }));
 }
 

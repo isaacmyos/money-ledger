@@ -21,14 +21,10 @@
 //   lines around their figures and prints a reason after them; it is read by column position.
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { layoutTable, type TableMeta } from "../lib/build.ts";
-import {
-  figureValue,
-  parseLayoutTable,
-  type LayoutRow,
-  type LayoutTableSpec,
-} from "../lib/layout.ts";
+import { figureValue, parseLayoutTable, type LayoutTableSpec } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** Joins a label's trailing number to it while a row is read (see the header). */
 const JOIN = "\u2060";
@@ -128,7 +124,7 @@ export function trialRevenueRows(
   const head = lines.findIndex((l) => l.includes("GF Revenue") && l.includes(years.budget));
   if (head < 0)
     throw new Error(`trial revenue table: no "GF Revenue" header naming ${years.budget}`);
-  const header = lines[head] as string;
+  const header = itemAt(lines, head);
   if (!header.includes(years.prior) || header.indexOf(years.prior) > header.indexOf(years.budget))
     throw new Error(
       `trial revenue table: the header does not print ${years.prior} before ${years.budget}`,
@@ -201,7 +197,7 @@ export function trialRevenueTable(
     column: meta.columnLabel,
   });
   const body = rows.slice(0, -1);
-  const total = rows.at(-1) as TrialRow;
+  const total = itemAt(rows, -1);
   return {
     id: meta.id,
     measure: meta.measure,
@@ -210,14 +206,14 @@ export function trialRevenueTable(
     basisKey: meta.basisKey,
     precision: meta.precision,
     title: meta.title,
-    total: { amount: millions(total.figures[1] as string), receipt: cite(total.label) },
+    total: { amount: millions(itemAt(total.figures, 1)), receipt: cite(total.label) },
     lines: body.map((r) => {
       const { name, key } = normalizeLabel(r.label, meta.aliases);
       return {
         key,
         name,
         original: r.label,
-        amount: millions(r.figures[1] as string),
+        amount: millions(itemAt(r.figures, 1)),
         receipt: cite(r.label),
       };
     }),
@@ -239,5 +235,5 @@ export function rowFigures(
   const found = rows.filter((r) => label.test(restore(r.label)));
   if (found.length !== 1)
     throw new Error(`${doc} p${page}: ${found.length} rows match ${label}, expected 1`);
-  return (found[0] as LayoutRow).figures.map((f) => figureValue(f));
+  return itemAt(found, 0).figures.map((f) => figureValue(f));
 }

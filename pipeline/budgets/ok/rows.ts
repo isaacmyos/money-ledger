@@ -48,9 +48,9 @@ export function moneyValue(text: string): number | null {
 /** The label and the figures of one line. The label is the text before the first figure. */
 export function splitLine(text: string): { label: string; tokens: Token[] } {
   const found: { index: number; text: string }[] = [];
-  for (const m of text.matchAll(MONEY)) found.push({ index: m.index ?? 0, text: m[0] });
+  for (const m of text.matchAll(MONEY)) found.push({ index: m.index, text: m[0] });
   for (const m of text.matchAll(BLANK)) {
-    const at = m.index ?? 0;
+    const at = m.index;
     if (!found.some((f) => at >= f.index && at < f.index + f.text.length))
       found.push({ index: at, text: m[0] });
   }

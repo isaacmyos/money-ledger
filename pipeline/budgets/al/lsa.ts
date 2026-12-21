@@ -12,6 +12,7 @@
 // between the column to its left and its own right edge) equals the place file's header exactly.
 import type { Word, WordLine } from "./words.ts";
 import { wordLines } from "./words.ts";
+import { entryOf, itemAt } from "../../../shared/must.ts";
 
 /** A figure as the sheets print it: "1,234", "-1,234", "(1,234)". */
 const FIGURE = /^\(?-?\d{1,3}(,\d{3})*\)?$/;
@@ -82,7 +83,7 @@ export function columnEdges(pages: Word[][], min = 5): number[] {
   const clusters: number[][] = [];
   for (const x of xs) {
     const last = clusters.at(-1);
-    if (last && x - (last.at(-1) as number) <= 3) last.push(x);
+    if (last && x - itemAt(last, -1) <= 3) last.push(x);
     else clusters.push([x]);
   }
   return clusters.filter((c) => c.length >= min).map((c) => Math.max(...c));
@@ -99,8 +100,8 @@ function headerIndex(lines: WordLine[]): number {
 export function columnHeaderText(words: Word[], edges: number[], k: number): string {
   const lines = wordLines(words, 5);
   const header = headerIndex(lines);
-  const right = (edges[k] as number) + 3;
-  const left = k > 0 ? (edges[k - 1] as number) + 3 : right - 110;
+  const right = itemAt(edges, k) + 3;
+  const left = k > 0 ? itemAt(edges, k - 1) + 3 : right - 110;
   return lines
     .slice(1, header + 1)
     .filter((l) => !l.words.every((w) => COLUMN_LETTERS.test(w.text)))
@@ -145,24 +146,24 @@ export function readLsaSheet(
     .map((_, k) => k)
     .filter((k) => all.every((ws) => columnHeaderText(ws, edges, k) === spec.columnHeader));
   if (matches.length !== 1) {
-    const seen = edges.map((_, k) => columnHeaderText(all[0] as Word[], edges, k));
+    const seen = edges.map((_, k) => columnHeaderText(itemAt(all, 0), edges, k));
     throw new Error(
       `${matches.length} columns are headed "${spec.columnHeader}" on every page; page ${pages[0]} has: ${seen.map((s) => `"${s}"`).join(", ")}`,
     );
   }
-  const k = matches[0] as number;
-  const edge = edges[k] as number;
+  const k = itemAt(matches, 0);
+  const edge = itemAt(edges, k);
   const nearEdge = (w: Word) => FIGURE.test(w.text) && edges.some((e) => Math.abs(w.x1 - e) <= 3);
 
   const rows: LsaRow[] = [];
   for (const [i, words] of all.entries()) {
-    const page = pages[i] as number;
+    const page = itemAt(pages, i);
     const lines = wordLines(words, 5);
     let pending: { text: string; x: number }[] = [];
     let numberedNoFigures: { text: string; x: number } | null = null;
     // Data rows run from below the header row to the last numbered row; the footer is below.
     let lastNumbered = lines.length - 1;
-    while (lastNumbered >= 0 && !numberedLine(lines[lastNumbered] as WordLine)) lastNumbered--;
+    while (lastNumbered >= 0 && !numberedLine(itemAt(lines, lastNumbered))) lastNumbered--;
     for (const line of lines.slice(headerIndex(lines) + 1, lastNumbered + 1)) {
       const numbered = numberedLine(line);
       // A merged cell can carry two row numbers on one printed line.
@@ -170,7 +171,7 @@ export function readLsaSheet(
       while (isRowNumber(line.words[lead], line.words[lead + 1])) lead++;
       const ws = line.words.slice(lead);
       const figures = ws.filter(nearEdge);
-      const labelWords = ws.filter((w) => !nearEdge(w) && w.x1 < (edges[0] as number) - 20);
+      const labelWords = ws.filter((w) => !nearEdge(w) && w.x1 < itemAt(edges, 0) - 20);
       // Note marks in the margin column ("#", "(1", "0)") are not part of the label.
       while (labelWords[0] && !/\p{L}/u.test(labelWords[0].text)) labelWords.shift();
       const label = labelWords.map((w) => w.text).join(" ");
@@ -230,14 +231,14 @@ export function readLsaSheet(
   }
   let anyCase = false;
   for (const r of body) {
-    const indented = r.x > (base.get(r.page) as number) + 0.6;
+    const indented = r.x > entryOf(base, r.page) + 0.6;
     if (isTotalLabel(r.label)) r.kind = "total";
     else if (!indented && (anyCase || (isCapitals(r.label) && !UNIT_PREFIX.test(r.label))))
       r.kind = "line";
     else r.kind = "item";
     if (spec.anyCaseAfter?.test(r.label)) anyCase = true;
   }
-  const total = body[endAt] as LsaRow;
+  const total = itemAt(body, endAt);
   if (total.amount === null) throw new Error(`the total row ${spec.end} is blank`);
   return {
     columnLabel: spec.columnHeader,

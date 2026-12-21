@@ -13,6 +13,7 @@
 // is never passed over.
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "(.30)", "3.8", "$10,022,038"; "--" is a cell with no amount. */
 const FIGURE = /^\$?\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?$/;
@@ -46,8 +47,8 @@ export function splitRow(text: string): { label: string; figures: string[] } {
     .split(/\s+/)
     .filter((w) => w !== "$" && w !== "%" && w !== "");
   const figures: string[] = [];
-  while (words.length > 0 && isFigure(words.at(-1) as string))
-    figures.unshift((words.pop() as string).replace(/%$/, ""));
+  while (words.length > 0 && isFigure(itemAt(words, -1)))
+    figures.unshift(must(words.pop(), "an item of words").replace(/%$/, ""));
   return { label: words.join(" "), figures };
 }
 
@@ -71,7 +72,7 @@ export function scheduleRows(
   }
   const rows: Row[] = [];
   for (let i = at + 1; i < lines.length; i++) {
-    const text = lines[i] as string;
+    const text = itemAt(lines, i);
     if (text.trim() === "" || /^\s*\d{1,3}\s*$/.test(text)) continue;
     const { label, figures } = splitRow(text);
     rows.push({ label, figures, line: i + 1 });
@@ -153,10 +154,10 @@ export function readSchedule(
       if (heading === null) return;
       // An agency heading must be closed by its own total row (or carry a single part).
       if (parts.length !== 1) throw new Error(`${where}: "${heading}" has no total row`);
-      const only = parts[0] as Row;
+      const only = itemAt(parts, 0);
       lines.push({
         label: heading,
-        value: figureOf(only.figures[spec.column] as string),
+        value: figureOf(itemAt(only.figures, spec.column)),
         page: p,
         row: only,
       });
@@ -181,7 +182,7 @@ export function readSchedule(
       if (spec.end.test(row.label)) {
         closeHeading();
         if (!last) throw new Error(`${where}: the grand total is not on the last page`);
-        const value = figureOf(row.figures[spec.column] as string);
+        const value = figureOf(itemAt(row.figures, spec.column));
         if (value === null) throw new Error(`${where}: the grand total prints a dash`);
         total = { label: row.label, value, page: p, row };
         break;
@@ -193,7 +194,7 @@ export function readSchedule(
       if (heading !== null && row.label.startsWith("Total--")) {
         lines.push({
           label: heading,
-          value: figureOf(row.figures[spec.column] as string),
+          value: figureOf(itemAt(row.figures, spec.column)),
           page: p,
           row,
         });
@@ -205,7 +206,7 @@ export function readSchedule(
       if (spec.subtotal.test(row.label)) continue;
       lines.push({
         label: row.label,
-        value: figureOf(row.figures[spec.column] as string),
+        value: figureOf(itemAt(row.figures, spec.column)),
         page: p,
         row,
       });
@@ -271,8 +272,8 @@ export function scheduleFigure(
     opts.row.test(r.label),
   );
   if (rows.length < 1) throw new Error(`no row ${opts.row}`);
-  const row = rows[0] as Row;
+  const row = itemAt(rows, 0);
   if (row.figures.length !== opts.columns)
     throw new Error(`row ${opts.row} has ${row.figures.length} figures, expected ${opts.columns}`);
-  return figureOf(row.figures[opts.column] as string);
+  return figureOf(itemAt(row.figures, opts.column));
 }

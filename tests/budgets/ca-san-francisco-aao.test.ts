@@ -2,7 +2,6 @@
 // and its stage alias (pipeline/budgets/ca-san-francisco/aliases.ts): figures placed in columns by
 // where they end on the line, blank cells, section headings, and the proposed edition's name.
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import {
   cellAmount,
@@ -11,6 +10,8 @@ import {
   parseGrid,
   type GridSpec,
 } from "../../pipeline/budgets/ca-san-francisco/aao.ts";
+import { itemAt, recordEntry } from "../../shared/must.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 // The layout of the 2020 ordinance's department schedule, blank cells included: each figure ends
 // at its column's right edge, as pdftotext -layout prints them.
@@ -18,7 +19,7 @@ const EDGES = [60, 80, 100, 120, 140, 160];
 function row(label: string, cells: (string | null)[]): string {
   let line = `          ${label}`;
   for (const [i, cell] of cells.entries())
-    if (cell !== null) line = line.padEnd((EDGES[i] as number) - cell.length) + cell;
+    if (cell !== null) line = line.padEnd(itemAt(EDGES, i) - cell.length) + cell;
   return line;
 }
 
@@ -94,7 +95,9 @@ const DEPT: GridSpec = {
 };
 
 const ctx = (pages: Record<number, string>) =>
-  ({ pageText: (_doc: string, page: number) => pages[page] as string }) as unknown as PlaceContext;
+  fakeContext({
+    pageText: (_doc: string, page: number) => recordEntry(pages, page),
+  });
 
 describe("San Francisco ordinance reader", () => {
   it("places each figure in its column by where it ends, leaving blank cells empty", () => {

@@ -56,6 +56,7 @@ import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "..
 import { readEbdTable, type EbdRow } from "./ebd.ts";
 import { readLsaSheet, type LsaRow } from "./lsa.ts";
 import { figureValue, pdfPageWords, wordLines } from "./words.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const EBO = "Alabama Executive Budget Office (Department of Finance)";
 const LSA = "Alabama Legislative Services Agency, Fiscal Division";
@@ -621,7 +622,7 @@ function ebdSnapshot(ctx: PlaceContext, y: Year): BudgetSnapshot {
         throw new Error(`${doc} p${p}: no "${recommendation}" header`);
     }
     const column = `${recommendation} ${fund === "sgf" ? "GENERAL FUND" : "ETF"}`;
-    const title = ebdTitle(ctx, doc, pages[0] as number);
+    const title = ebdTitle(ctx, doc, itemAt(pages, 0));
     const printed = (r: EbdRow): PrintedRow => ({
       original: r.label,
       amount: r.cells[6] ? figureValue(r.cells[6]) : 0,

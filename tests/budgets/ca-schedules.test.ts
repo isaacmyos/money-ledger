@@ -1,7 +1,6 @@
 // California Department of Finance summary schedule readers (pipeline/budgets/ca/schedules.ts), on
 // page text laid out the way pdftotext -layout prints DOF's schedules.
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import {
   editionStage,
   readSchedule1,
@@ -12,9 +11,10 @@ import {
   scheduleTitle,
   splitScheduleLine,
 } from "../../pipeline/budgets/ca/schedules.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const ctxOf = (pages: Record<number, string>) =>
-  ({ pageText: (_doc: string, page: number) => pages[page] ?? "" }) as unknown as PlaceContext;
+  fakeContext({ pageText: (_doc: string, page: number) => pages[page] ?? "" });
 
 /** Fifteen figures: three years of General Fund, special, bond, budget total and federal. */
 const fifteen = (gf: number, sf: number, prefix = "") =>

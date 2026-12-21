@@ -25,6 +25,7 @@ import { manifestSchema, readManifest, type Manifest } from "../../lib/manifest.
 import { readJson } from "../../../shared/read-json.ts";
 import { fetchBudgetFile } from "./fetch.ts";
 import { pdfPageCount, pdfPageText } from "../../lib/pdf.ts";
+import { entryOf } from "../../../shared/must.ts";
 
 export interface ExecutionDocSpec {
   id: string;
@@ -146,7 +147,7 @@ export function executionContext(
       if (page < 1 || page > (d.document.pages ?? 0)) throw new Error(`${id} has no page ${page}`);
       const key = `${id}#${page}`;
       if (!pages.has(key)) pages.set(key, pdfPageText(d.absPath, page));
-      return pages.get(key) as string;
+      return entryOf(pages, key);
     },
     document: (id) => doc(id).document,
   };

@@ -1,3 +1,4 @@
+import { itemAt } from "../../../shared/must.ts";
 // Reader for the revenue block of the Legislature's four-year budget outlook for the operating
 // budget ("Funds Subject to Outlook", in millions of dollars), as the fiscal committees post it on
 // fiscal.wa.gov for the conference budget each biennium. The outlook's columns are fiscal years and
@@ -43,7 +44,7 @@ export function readOutlookRevenue(pageText: string): OutlookRevenue {
   const lines = pageText.split("\n");
   const headerAt = lines.findIndex((l) => HEADER.test(l) && /FY \d{4}/.test(l));
   if (headerAt < 0) throw new Error("no column header line (FY years and bienniums)");
-  const columns = (lines[headerAt] as string).match(COLUMN) ?? [];
+  const columns = itemAt(lines, headerAt).match(COLUMN) ?? [];
   // The title: the non-blank lines above the header, less a line of bienniums over the columns.
   const title = lines
     .slice(0, headerAt)
@@ -54,13 +55,11 @@ export function readOutlookRevenue(pageText: string): OutlookRevenue {
     (l, i) => i > headerAt && BLOCK.test(l.trim().split(/\s{2,}/)[0] ?? ""),
   );
   if (startAt < 0) throw new Error('no "Forecasted Revenues" or "Current Revenues" row');
-  const total = row(lines[startAt] as string, columns.length);
+  const total = row(itemAt(lines, startAt), columns.length);
   if (!total)
-    throw new Error(
-      `"${(lines[startAt] as string).trim()}" does not print ${columns.length} figures`,
-    );
+    throw new Error(`"${itemAt(lines, startAt).trim()}" does not print ${columns.length} figures`);
   const indent = (l: string) => l.length - l.trimStart().length;
-  const base = indent(lines[startAt] as string);
+  const base = indent(itemAt(lines, startAt));
   const rows: OutlookRow[] = [];
   for (const line of lines.slice(startAt + 1)) {
     if (line.trim() === "") continue;

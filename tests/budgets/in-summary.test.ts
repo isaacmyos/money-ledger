@@ -252,10 +252,10 @@ describe("Indiana General Fund Surplus Statement", () => {
       "Ongoing Revenue Impacts from HEA 1001-2025",
     ]);
     expect(r.rows[1]?.printed).toBe("Governor's Recommended Tax Cuts and Credits1");
-    expect(r.rows.map((x) => millions(x.figures[2] as string))).toEqual([
+    expect(r.rows.map((x) => millions(itemAt(x.figures, 2)))).toEqual([
       23_192_400_000, -265_900_000, 1_700_000, 390_300_000,
     ]);
-    expect(millions(r.total.figures[3] as string)).toBe(23_229_000_000);
+    expect(millions(itemAt(r.total.figures, 3))).toBe(23_229_000_000);
   });
 
   it("drops footnote marks, and only footnote marks", () => {

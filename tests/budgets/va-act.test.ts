@@ -13,6 +13,7 @@ import {
   resources,
   totalBlocks,
 } from "../../pipeline/budgets/va/act.ts";
+import { firstItems } from "../../shared/must.ts";
 
 const page = (n: number, lines: string[]) => ({ page: n, text: lines.join("\n") });
 const row = (label: string, a: string, b: string, indent = 16) =>
@@ -159,7 +160,7 @@ describe("totalBlocks and partOneAreas (Part 1 of the act)", () => {
   it("refuses areas that do not add up to the Part 1 total", () => {
     const blocks = totalBlocks(pages, false);
     const changed = blocks.map((b, k) =>
-      k === 0 ? { ...b, values: [101, 110] as [number, number] } : b,
+      k === 0 ? { ...b, values: firstItems([101, 110], 2) } : b,
     );
     expect(() => partOneAreas(changed)).toThrow(/Part 1 total is 1155/);
   });

@@ -40,6 +40,7 @@ import { nameKey } from "../lib/normalize.ts";
 import type { CycleDraft, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { readFundSummary, readPositions, type Figure, type Fund } from "./books.ts";
 import { DOCUMENTS, bookFor, fyLabel, type Book } from "./documents.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const ADOPTED_YEARS = [2027, 2026, 2025, 2024, 2023, 2022] as const;
 
@@ -300,7 +301,7 @@ function snapshot(ctx: PlaceContext, fy: number, stage: "proposed" | "adopted"):
   );
   const gf = s.funds.filter((f) => f.code === "100");
   if (gf.length !== 1) throw new Error(`${b.id}: ${gf.length} General Funds`);
-  const general = gf[0] as Fund;
+  const general = itemAt(gf, 0);
   if (!general.appropriationTotal || !general.revenueTotal)
     throw new Error(`${b.id}: the General Fund has no totals`);
   const gfSpending = tableOf(

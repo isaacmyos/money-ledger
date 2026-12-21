@@ -15,6 +15,7 @@
 // does, and the readers check what they read against the page (the column's header, the
 // headings, the totals).
 import { figureValue } from "../lib/layout.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "72,915,646", "-1,126,000", "2,240.00", "0.95%", or a dash. */
 const FIGURE = /^(-?\(?\d[\d,]*(\.\d+)?\)?%?|[-–—])$/;
@@ -87,7 +88,7 @@ export function columnIndex(text: string, columns: number, wanted: string): numb
   const found = headers.flatMap((h, i) => (h === wanted ? [i] : []));
   if (found.length !== 1)
     throw new Error(`column "${wanted}" found ${found.length} times in ${headers.join(" | ")}`);
-  return found[0] as number;
+  return itemAt(found, 0);
 }
 
 export interface SummaryRow {

@@ -21,6 +21,7 @@ import type { BudgetTable, BudgetValue } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { cellValue, parseLayoutTable, type LayoutRow } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 export interface TablePage {
   page: number;
@@ -75,7 +76,7 @@ function joinLabelsBelow(lines: string[]): string[] {
   const out = [...lines];
   let row = -1;
   for (let i = 0; i < out.length; i++) {
-    const line = out[i] as string;
+    const line = itemAt(out, i);
     if (line.trim() === "") continue;
     if (ROW_WITH_FIGURES.test(line)) {
       row = i;
@@ -83,7 +84,7 @@ function joinLabelsBelow(lines: string[]): string[] {
     }
     const text = line.trim();
     if (row >= 0 && !/\d/.test(text) && text.length <= 40 && !text.endsWith(":")) {
-      const m = ROW_WITH_FIGURES.exec(out[row] as string);
+      const m = ROW_WITH_FIGURES.exec(itemAt(out, row));
       if (m) {
         out[row] = `${m[1]} ${text}${m[2]}`;
         out[i] = "";
@@ -106,8 +107,8 @@ export function preparePageText(text: string, rowNumbers = false, wrapAfter = fa
   // A wrapped label that breaks after its hyphen ("ALL OTHER -" over "INTERGOVERNMENTAL") would
   // read as a label with one dash figure: join it to the next line, a label without figures too.
   for (let i = 0; i + 1 < lines.length; i++) {
-    const line = lines[i] as string;
-    const next = lines[i + 1] as string;
+    const line = itemAt(lines, i);
+    const next = itemAt(lines, i + 1);
     if (/^\s*[A-Za-z][^\d]*\s-\s*$/.test(line) && /[A-Za-z]/.test(next) && !/\d/.test(next)) {
       lines[i] = `${line.trimEnd()} ${next.trim()}`;
       lines[i + 1] = "";

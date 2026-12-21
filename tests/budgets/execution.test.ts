@@ -27,6 +27,7 @@ import {
   totalQuery,
   type SodaTableSpec,
 } from "../../pipeline/budgets/lib/execution-soda.ts";
+import { must } from "../../shared/must.ts";
 
 const SPEC: SodaTableSpec = {
   id: "fy2025-general-fund-department",
@@ -195,7 +196,10 @@ describe("a Socrata table", () => {
   it("refuses a definition that isn't the publisher's, word for word", () => {
     const wrong = {
       ...SPEC,
-      columns: { ...SPEC.columns, spent: { ...SPEC.columns.spent!, definition: "Paid" } },
+      columns: {
+        ...SPEC.columns,
+        spent: { ...must(SPEC.columns.spent, "SPEC.columns.spent"), definition: "Paid" },
+      },
     };
     expect(() => sodaTable(ctx, wrong, AS_OF)).toThrow(/definition/);
   });

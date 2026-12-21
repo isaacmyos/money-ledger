@@ -12,6 +12,7 @@
 // counts the general revenue claims awarded in Section 8 (printed there in words and figures).
 // Every page line starts with its line number in the margin, which is removed first.
 import { execFileSync } from "node:child_process";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 /** Whole pages of a PDF in one pdftotext run, split at form feeds (index 0 is page 1). */
 export function wholeDocumentPages(absPath: string): string[] {
@@ -84,7 +85,7 @@ function amountAfter(lines: Line[], from: number, span = 8): { amount: number; p
   const starts: { at: number; page: number }[] = [];
   let seen = 0;
   for (let i = from; i < lines.length && seen < span; i++) {
-    const line = lines[i] as Line;
+    const line = itemAt(lines, i);
     if (line.text.trim() === "") continue;
     seen++;
     starts.push({ at: joined.length, page: line.page });
@@ -94,7 +95,7 @@ function amountAfter(lines: Line[], from: number, span = 8): { amount: number; p
   if (!m) throw new Error(`no amount after line "${lines[from]?.text.trim()}"`);
   const digitsAt = m.index + m[0].length - 1;
   const page = [...starts].reverse().find((s) => s.at <= digitsAt)?.page as number;
-  return { amount: amountOf(m[1] as string), page };
+  return { amount: amountOf(capture(m, 1)), page };
 }
 
 /**
@@ -136,7 +137,7 @@ export function readGeneralRevenue(pages: string[]): GeneralRevenueSection {
   };
 
   for (let i = 0; i < lines.length; i++) {
-    const { page, text } = lines[i] as Line;
+    const { page, text } = itemAt(lines, i);
     if (/Total TITLE II, Section 1\b/.test(text)) {
       close();
       const found = amountAfter(lines, i);
@@ -150,8 +151,8 @@ export function readGeneralRevenue(pages: string[]): GeneralRevenueSection {
     if (heading && !LEADERS.test(text)) {
       close();
       current = {
-        number: heading[1] as string,
-        name: (heading[2] as string).trim(),
+        number: capture(heading, 1),
+        name: capture(heading, 2).trim(),
         fund: "",
         amount: -1,
         page,
@@ -166,12 +167,12 @@ export function readGeneralRevenue(pages: string[]): GeneralRevenueSection {
       const fund = FUND.exec(text);
       if (fund) {
         current.header = false;
-        current.fund = fund[1] as string;
+        current.fund = capture(fund, 1);
         // pdftotext sometimes runs the Fund line into the first item ("... Org 0512Capital Outlay").
         const rest =
           ITEM.exec(fund[4] ?? "") ??
           /\s(?:\d{5}|x{5})\s+\$?\s*(\d{1,3}(?:,\d{3})*)\s*$/.exec(fund[4] ?? "");
-        if (rest) current.items.push({ amount: amountOf(rest[1] as string), page });
+        if (rest) current.items.push({ amount: amountOf(capture(rest, 1)), page });
       } else if (/^\s{10,}\S/.test(text) && !/^\s*\(/.test(text) && !LEADERS.test(text))
         current.name = `${current.name} ${text.trim()}`.replace(/\s+/g, " ");
       continue;
@@ -180,14 +181,14 @@ export function readGeneralRevenue(pages: string[]): GeneralRevenueSection {
     if (tot) {
       if (current.fromTotal)
         throw new Error(`account ${current.number} (${current.name}): two Total lines`);
-      current.amount = amountOf(tot[1] as string);
+      current.amount = amountOf(capture(tot, 1));
       current.page = page;
       current.fromTotal = true;
       continue;
     }
     if (current.fromTotal) continue;
     const item = ITEM.exec(text);
-    if (item) current.items.push({ amount: amountOf(item[1] as string), page });
+    if (item) current.items.push({ amount: amountOf(capture(item, 1)), page });
   }
   if (!total) throw new Error("Total TITLE II, Section 1 not found");
   const claims = readClaims(pages);
@@ -217,14 +218,14 @@ export function readClaims(pages: string[]): BillFigure {
       .filter((l) => !/^\d+$/.test(l) && !/^(Enr|Engr|Com\. Sub|Introduced)\b/.test(l))
       .join(" ")
       .replace(/\s+/g, " ");
-  const first = pages[startPage] as string;
+  const first = itemAt(pages, startPage);
   const head = flat(first.slice(first.indexOf("Sec. 8. Awards for claims")));
   const joined = `${head} ${flat(pages[startPage + 1] ?? "")}`.replace(/\s+/g, " ");
   const sentence = joined.slice(0, joined.search(/Sec\. 9\.|$/));
   const m = /general revenue funds in the amount of \$(\d{1,3}(?:,\d{3})*)/.exec(sentence);
   if (!m) return { label, amount: 0, page: startPage + 1 };
   const onFirst = m.index + m[0].length <= head.trim().length;
-  return { label, amount: amountOf(m[1] as string), page: startPage + (onFirst ? 1 : 2) };
+  return { label, amount: amountOf(capture(m, 1)), page: startPage + (onFirst ? 1 : 2) };
 }
 
 export interface SectionTotal extends BillFigure {
@@ -239,11 +240,11 @@ export function readSectionTotals(pages: string[]): SectionTotal[] {
   const lines = linesOf(pages);
   const out: SectionTotal[] = [];
   for (let i = 0; i < lines.length; i++) {
-    const text = (lines[i] as Line).text;
+    const text = itemAt(lines, i).text;
     const m = /Total TITLE II, Section (\d+)\s*[–-]\s*(.*)$/.exec(text);
     if (!m) continue;
     // The name may wrap ("Section 12 – Special Revenue" / "Appropriations ......").
-    let name = (m[2] as string)
+    let name = capture(m, 2)
       .replace(/\.{2,}.*$/, "")
       .replace(/\$.*$/, "")
       .trim();
@@ -281,9 +282,9 @@ export function statementLine(
   const lines = pageText.split("\n");
   const hits = lines.map((l, i) => (row.test(l) ? i : -1)).filter((i) => i >= 0);
   if (hits.length !== 1) throw new Error(`${hits.length} lines match ${row}, expected 1`);
-  const at = hits[0] as number;
+  const at = itemAt(hits, 0);
   const FIG = /\s\(?\$?\s*\(?(\d{1,3}(?:,\d{3})+)(?:\.00)?\)?\s*$/;
-  let text = (lines[at] as string).trim();
+  let text = itemAt(lines, at).trim();
   let m = FIG.exec(` ${text}`);
   if (!m) {
     const next = (lines.slice(at + 1).find((l) => l.trim() !== "") ?? "").trim();
@@ -298,7 +299,7 @@ export function statementLine(
     .replace(/\s+\$?\s*$/, "")
     .replace(/\s+/g, " ")
     .trim();
-  return { label, amount: amountOf(m[1] as string), deduction: figure.includes("(") };
+  return { label, amount: amountOf(capture(m, 1)), deduction: figure.includes("(") };
 }
 
 /**
@@ -311,7 +312,7 @@ export function revenueBySourceColumn(pageText: string, fy: number): number {
   const lines = pageText.split("\n");
   const at = lines.findIndex((l) => /^\s*Sources? of Revenue\s+Collections/.test(l));
   if (at < 0) throw new Error("the revenue-by-source header is not on the page");
-  const words = (lines[at] as string).trim().split(/\s+/).slice(-9);
+  const words = itemAt(lines, at).trim().split(/\s+/).slice(-9);
   const years = lines
     .slice(Math.max(0, at - 4), at)
     .filter((l) => !l.includes("Through")) // the table's subtitle "FY 2018 Through FY 2026"

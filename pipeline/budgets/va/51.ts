@@ -68,6 +68,7 @@ import {
   type Resources,
   type TotalBlock,
 } from "./act.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const LIS =
   "Virginia General Assembly, Legislative Information System (Division of Legislative Automated Systems)";
@@ -645,9 +646,9 @@ function agencyTables(
     const inputs = rows.map((f) =>
       cite(r, doc, f.page, table, `${a.section}, ${f.label}`, col.details),
     );
-    if (inputs.length === 1) return inputs[0] as BudgetCite;
+    if (inputs.length === 1) return itemAt(inputs, 0);
     return {
-      ...(inputs[0] as BudgetCite),
+      ...itemAt(inputs, 0),
       row: a.section,
       derived: {
         method: `${r.stage} ${what} of ${areaName(a.label).name} = the sum of the ${rows.length} fund-source lines its items print; the ${r.stage === "proposed" ? "bill" : "act"} prints no "Total for" line for this agency`,

@@ -30,6 +30,7 @@ import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "0", or a dash for none. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
@@ -64,7 +65,7 @@ function cellsOf(text: string): Cell[] {
   const out: Cell[] = [];
   for (const m of text.replace(/\$(?=\s)/g, " ").matchAll(/\S+(?: \S+)*/g)) {
     const bare = m[0].replace(/^\$/, "");
-    out.push({ text: FIGURE.test(bare) ? bare : m[0], end: (m.index ?? 0) + m[0].length });
+    out.push({ text: FIGURE.test(bare) ? bare : m[0], end: m.index + m[0].length });
   }
   return out;
 }
@@ -72,7 +73,7 @@ function cellsOf(text: string): Cell[] {
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   const mid = Math.floor(s.length / 2);
-  return s.length % 2 ? (s[mid] as number) : ((s[mid - 1] as number) + (s[mid] as number)) / 2;
+  return s.length % 2 ? itemAt(s, mid) : (itemAt(s, mid - 1) + itemAt(s, mid)) / 2;
 };
 
 /**
@@ -90,8 +91,8 @@ export function readRows(pageText: string, page: number, spec: RowSpec, continue
     if (i <= startAt || text.trim() === "" || !/\d/.test(text) || spec.skip?.test(text)) continue;
     const cells = cellsOf(text.replace(/ \([a-z]\)(?= |$)/g, ""));
     let figures: Cell[] = [];
-    while (cells.length > 0 && FIGURE.test((cells.at(-1) as Cell).text))
-      figures.unshift(cells.pop() as Cell);
+    while (cells.length > 0 && FIGURE.test(itemAt(cells, -1).text))
+      figures.unshift(must(cells.pop(), "an item of cells"));
     // A page number printed on a row's line: the row's figures are on the next line.
     if (figures.length === 1 && cells.length > 0 && figures[0]?.text === String(page)) figures = [];
     // A label set one space from its figures.
@@ -101,10 +102,10 @@ export function readRows(pageText: string, page: number, spec: RowSpec, continue
       const peeled: string[] = [];
       while (
         words.length > 1 &&
-        FIGURE.test(words.at(-1) as string) &&
+        FIGURE.test(itemAt(words, -1)) &&
         figures.length + peeled.length < spec.columns
       )
-        peeled.unshift(words.pop() as string);
+        peeled.unshift(must(words.pop(), "an item of words"));
       if (figures.length + peeled.length === spec.columns) {
         let end = last.end;
         const split: Cell[] = [];
@@ -139,7 +140,7 @@ export function readRows(pageText: string, page: number, spec: RowSpec, continue
   if (!ended && !continues) throw new Error(`total row ${spec.end} not found on page ${page}`);
   const full = raw.filter((r) => r.figures.length === spec.columns);
   const ends = Array.from({ length: spec.columns }, (_, k) =>
-    full.length > 0 ? median(full.map((r) => (r.figures[k] as Cell).end)) : Number.NaN,
+    full.length > 0 ? median(full.map((r) => itemAt(r.figures, k).end)) : Number.NaN,
   );
   return raw.map((r) => {
     if (r.figures.length === spec.columns)
@@ -150,9 +151,8 @@ export function readRows(pageText: string, page: number, spec: RowSpec, continue
     for (const f of r.figures) {
       let best = 0;
       for (let k = 1; k < spec.columns; k++)
-        if (Math.abs((ends[k] as number) - f.end) < Math.abs((ends[best] as number) - f.end))
-          best = k;
-      if (Math.abs((ends[best] as number) - f.end) > 4 || cells[best] !== null)
+        if (Math.abs(itemAt(ends, k) - f.end) < Math.abs(itemAt(ends, best) - f.end)) best = k;
+      if (Math.abs(itemAt(ends, best) - f.end) > 4 || cells[best] !== null)
         throw new Error(
           `page ${page} line ${r.line} ("${r.label}"): figure ${f.text} fits no column`,
         );
@@ -192,7 +192,7 @@ export function bookTable(
       if (value === null || value === 0) continue;
       lines.push(lineOf(pageMeta, row.label, value, meta.columnLabel));
     }
-    if (last) total = { row: rows.at(-1) as Row, meta: pageMeta };
+    if (last) total = { row: itemAt(rows, -1), meta: pageMeta };
   }
   if (!total) throw new Error(`${meta.id}: no total row`);
   const amount = cellAmount(total.row.cells[meta.column] ?? null);

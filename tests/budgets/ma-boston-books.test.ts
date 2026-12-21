@@ -12,6 +12,7 @@ import {
   type DepartmentPageBounds,
 } from "../../pipeline/budgets/ma-boston/books.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
+import { itemAt } from "../../shared/must.ts";
 
 function context(pages: Record<number, string>): PlaceContext {
   return {
@@ -163,7 +164,7 @@ const EDGES = [318, 389, 454, 521, 584];
 
 function figures(top: number, cells: (string | null)[]): W[] {
   return cells.flatMap((c, i): W[] =>
-    c === null ? [] : [[(EDGES[i] as number) - 6 * c.length, EDGES[i] as number, top, top + 8, c]],
+    c === null ? [] : [[itemAt(EDGES, i) - 6 * c.length, itemAt(EDGES, i), top, top + 8, c]],
   );
 }
 function label(top: number, text: string, x = 150): W[] {

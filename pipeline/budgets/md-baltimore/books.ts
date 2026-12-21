@@ -27,6 +27,7 @@ import { lineOf, type TableMeta } from "../lib/build.ts";
 import { figureValue, splitFigures } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure, as lib/layout.ts reads one: "$1,234", "(1,234)", "-1%", or a dash. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
@@ -105,7 +106,7 @@ export function tableRows(text: string, spec: Omit<BookTableSpec, keyof TableMet
   const rows: Row[] = [];
   let pending = "";
   for (let i = startAt + 1; i < lines.length; i++) {
-    const text = lines[i] as string;
+    const text = itemAt(lines, i);
     if (text.trim() === "" || spec.skip?.test(text)) continue;
     const row = splitRow(text, i + 1);
     if (row.figures.length === 0) {
@@ -139,14 +140,14 @@ function amountOf(figure: string, scale: number): number | null {
 export function bookTable(ctx: PlaceContext, spec: BookTableSpec): BudgetTable {
   const scale = spec.scale ?? 1;
   const rows = tableRows(ctx.pageText(spec.doc, spec.page), spec);
-  const total = rows.at(-1) as Row;
+  const total = itemAt(rows, -1);
   const lines: BudgetLine[] = [];
   for (const row of rows.slice(0, -1)) {
-    const amount = amountOf(row.figures[spec.column] as string, scale);
+    const amount = amountOf(itemAt(row.figures, spec.column), scale);
     if (amount === null || amount === 0) continue;
     lines.push(lineOf(spec, row.label, amount, spec.columnLabel));
   }
-  const totalAmount = amountOf(total.figures[spec.column] as string, scale);
+  const totalAmount = amountOf(itemAt(total.figures, spec.column), scale);
   if (totalAmount === null) throw new Error(`${spec.id}: the total row prints a dash`);
   return {
     id: spec.id,
@@ -217,7 +218,7 @@ export function agencyTable(ctx: PlaceContext, spec: AgencyTableSpec): BudgetTab
     const startAt = lines.findIndex((l) => spec.start.test(l));
     if (startAt < 0) throw new Error(`${spec.id}: table header ${spec.start} not on page ${page}`);
     for (let i = startAt + 1; i < lines.length && !total; i++) {
-      const text = lines[i] as string;
+      const text = itemAt(lines, i);
       if (text.trim() === "" || NOT_A_ROW.test(text)) continue;
       const row = splitRow(text, i + 1);
       if (row.figures.length === 0) {
@@ -255,7 +256,7 @@ export function agencyTable(ctx: PlaceContext, spec: AgencyTableSpec): BudgetTab
     }
   }
   if (!total) throw new Error(`${spec.id}: grand total row ${spec.total} not found`);
-  const value = (r: Row) => figureValue(r.figures[spec.column] as string) ?? 0;
+  const value = (r: Row) => figureValue(itemAt(r.figures, spec.column)) ?? 0;
   const lines: BudgetLine[] = [];
   const keys = new Set<string>();
   const mismatches: string[] = [];
@@ -275,7 +276,7 @@ export function agencyTable(ctx: PlaceContext, spec: AgencyTableSpec): BudgetTab
     } else {
       if (a.rows.length !== 1)
         throw new Error(`${spec.id}: ${a.name} has ${a.rows.length} rows and no Agency Total`);
-      at = a.rows[0] as { row: Row; page: number };
+      at = itemAt(a.rows, 0);
     }
     const amount = value(at.row);
     if (amount === 0) continue;

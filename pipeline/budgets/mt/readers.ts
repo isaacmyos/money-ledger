@@ -1,3 +1,4 @@
+import { capture, itemAt, must } from "../../../shared/must.ts";
 // Readers for Montana's budget documents, on page text as pdftotext -layout prints it:
 // - the Legislative Fiscal Division's (LFD) agency summary tables, "Agency Actuals and Budget
 //   Comparison" and "Agency Base Budget Comparison", one per agency, in the Budget Analysis (the
@@ -41,8 +42,8 @@ export function splitRow(
     .split(/\s+/)
     .filter((w) => w !== "$" && w !== "");
   const figures: string[] = [];
-  while (figures.length < max && words.length > 0 && isFigure(words[words.length - 1] as string))
-    figures.unshift((words.pop() as string).replace(/\$/g, ""));
+  while (figures.length < max && words.length > 0 && isFigure(itemAt(words, words.length - 1)))
+    figures.unshift(must(words.pop(), "an item of words").replace(/\$/g, ""));
   return { label: words.join(" "), figures };
 }
 
@@ -87,17 +88,17 @@ export function readAgencyTable(text: string, title: string): AgencyTable {
     );
   if (starts.length !== 1)
     throw new Error(`${who[1]}: ${starts.length} tables titled "${title}" on the page, expected 1`);
-  const at = (starts[0] as { i: number }).i;
-  const itemAt = lines.findIndex((l, i) => i > at && /^\s*Budget Item\b/.test(l));
+  const at = itemAt(starts, 0).i;
+  const itemLine = lines.findIndex((l, i) => i > at && /^\s*Budget Item\b/.test(l));
   const groupLine = lines
-    .slice(at + 1, itemAt)
+    .slice(at + 1, itemLine)
     .filter((l) => l.trim() !== "")
     .join(" ");
   const groups = [...groupLine.matchAll(GROUP_WORDS)].map((m) => m[0]);
-  const columns = [...(lines[itemAt] as string).matchAll(COLUMN_WORDS)].map((m) => m[0]);
+  const columns = [...itemAt(lines, itemLine).matchAll(COLUMN_WORDS)].map((m) => m[0]);
   const rows = new Map<string, string[]>();
   let closed = false;
-  for (const line of lines.slice(itemAt + 1, itemAt + 45)) {
+  for (const line of lines.slice(itemLine + 1, itemLine + 45)) {
     if (line.trim() === "") continue;
     const { label, figures } = splitRow(line);
     if (figures.length > 0 && label !== "" && !rows.has(label)) rows.set(label, figures);
@@ -108,8 +109,8 @@ export function readAgencyTable(text: string, title: string): AgencyTable {
   }
   if (!closed) throw new Error(`${who[1]}: "${title}" does not close with a Total OTO row`);
   return {
-    code: who[1] as string,
-    agency: (who[2] as string).trim(),
+    code: capture(who, 1),
+    agency: capture(who, 2).trim(),
     groups,
     columns,
     rows,
@@ -130,7 +131,7 @@ export function agencyFigure(
     throw new Error(
       `${table.code} ${table.agency}: row "${label}" prints ${figures.length} figures, expected ${count}`,
     );
-  return figures[index] as string;
+  return itemAt(figures, index);
 }
 
 export interface ColumnRow {
@@ -159,7 +160,7 @@ export function readColumnByPosition(
     (l, i) => i > titleAt && l.trimStart().startsWith(opts.headerStart),
   );
   if (headerAt < 0) throw new Error(`"${opts.title}": no "${opts.headerStart}" header line`);
-  const header = lines[headerAt] as string;
+  const header = itemAt(lines, headerAt);
   const hits = [
     ...header.matchAll(new RegExp(opts.column.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")),
   ];
@@ -170,16 +171,16 @@ export function readColumnByPosition(
     [...line.matchAll(/\S+/g)].filter((m) => Math.abs(m.index + m[0].length - end) <= 4);
   // The group word over the column ("Estimated", "Actual") on the line above the header.
   const groupWords = near(lines[headerAt - 1] ?? "");
-  const group = groupWords.length === 1 ? (groupWords[0] as RegExpMatchArray)[0] : "";
+  const group = groupWords.length === 1 ? itemAt(groupWords, 0)[0] : "";
   const rows: ColumnRow[] = [];
   for (let i = headerAt + 1; i < lines.length; i++) {
-    const line = lines[i] as string;
+    const line = itemAt(lines, i);
     if (line.trim() === "") continue;
     const { label } = splitRow(line);
     const words = near(line).filter((m) => isFigure(m[0]));
     if (words.length > 1)
       throw new Error(`"${opts.title}" line ${i + 1}: two figures under ${opts.column}`);
-    const figure = words.length === 1 ? (words[0] as RegExpMatchArray)[0].replace(/\$/g, "") : null;
+    const figure = words.length === 1 ? itemAt(words, 0)[0].replace(/\$/g, "") : null;
     rows.push({ label, figure, line: i + 1 });
     if (opts.end.test(label)) return { group, groupLine: lines[headerAt - 1] ?? "", rows };
   }
@@ -201,7 +202,7 @@ export function readBiennialComparison(
   );
   if (headAt < 0) throw new Error("Biennial Comparison: no header line naming the biennia");
   const bienniums = [
-    ...(lines[headAt] as string)
+    ...itemAt(lines, headAt)
       .replace(/Biennium(?=20)/g, "Biennium ")
       .matchAll(/20\d\d Biennium/g),
   ].map((m) => m[0]);
@@ -217,14 +218,14 @@ export function readBiennialComparison(
   if (hb2At < 0) throw new Error('Biennial Comparison: no "HB 2" heading');
   const rows: { label: string; figure: string; line: number }[] = [];
   for (let i = hb2At + 1; i < lines.length; i++) {
-    const line = lines[i] as string;
+    const line = itemAt(lines, i);
     if (line.trim() === "") continue;
     const { label, figures } = splitRow(line, bienniums.length + 2);
     if (figures.length !== bienniums.length + 2)
       throw new Error(
         `Biennial Comparison line ${i + 1}: ${figures.length} figures, expected ${bienniums.length + 2}`,
       );
-    rows.push({ label, figure: figures[index] as string, line: i + 1 });
+    rows.push({ label, figure: itemAt(figures, index), line: i + 1 });
     if (label === "Subtotal HB 2") return { header: `Appropriated ${biennium}`, rows };
   }
   throw new Error('Biennial Comparison: no "Subtotal HB 2" row');

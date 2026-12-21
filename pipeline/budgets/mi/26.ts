@@ -51,6 +51,7 @@ import { quotedEvent } from "../lib/build.ts";
 import { collapse, normalizeLabel, tidyName } from "../lib/normalize.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { cell, editionStage, folio, readRows, type SheetRow } from "./fiscal.ts";
+import { itemAt, recordEntry } from "../../../shared/must.ts";
 
 const HFA = "Michigan House Fiscal Agency";
 const SFA = "Michigan Senate Fiscal Agency";
@@ -413,7 +414,7 @@ function readFunds(ctx: PlaceContext, e: Edition): FundsRead {
     `^\\s*Department/Budget Area\\s+${t.headers.length === 8 ? "Gross\\s+IDG/IDT" : "Gross\\s+IDGs"}`,
   );
   const rows = readRows(text, { start: header, end: t.total, columns: t.headers.length });
-  const total = rows.at(-1) as SheetRow;
+  const total = itemAt(rows, -1);
   const body = rows.slice(0, -1);
   const col = (name: string) => {
     const i = t.headers.indexOf(name);
@@ -421,7 +422,7 @@ function readFunds(ctx: PlaceContext, e: Edition): FundsRead {
     return i;
   };
   const label = (name: string) => `${t.columnPrefix}: ${name}`;
-  const gfName = t.headers.at(-1) as string;
+  const gfName = itemAt(t.headers, -1);
   const amount = (row: SheetRow, name: string) => cell(row, col(name));
 
   const departmentTable = (
@@ -514,7 +515,7 @@ function readPositions(ctx: PlaceContext, e: Edition): { table: BudgetTable; tot
     end: t.total,
     columns: 4,
   });
-  const total = rows.at(-1) as SheetRow;
+  const total = itemAt(rows, -1);
   const lines: BudgetLine[] = [];
   for (const r of rows.slice(0, -1)) {
     const a = cell(r, 1);
@@ -593,7 +594,7 @@ function readRevenue(
   const title = `Budgeted revenue estimate (${t.title}, ${t.conference} Consensus Revenue Estimating Conference, millions of dollars)`;
   const millions = (n: number) => Math.round(n * 1_000_000);
   const lines: BudgetLine[] = [];
-  const total = rows.at(-1) as SheetRow;
+  const total = itemAt(rows, -1);
   for (const r of rows.slice(0, -1)) {
     const a = cell(r, 1);
     if (a === null || a === 0) continue;
@@ -727,7 +728,7 @@ interface Year {
 }
 
 const SFA_2020_EDITION: Edition = {
-  doc: SFA_INITIAL[2020] as DocumentSpec,
+  doc: recordEntry(SFA_INITIAL, 2020),
   stageLabel: "Initial appropriations (as enacted)",
   funds: {
     page: 16,
@@ -810,7 +811,7 @@ const YEARS: Year[] = [
         ctx,
         2026,
         "2025-02-05",
-        SFA_INITIAL[2026] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2026),
         9,
         "On February 5, 2025, Governor Gretchen Whitmer presented her Executive Budget recommendations",
       ),
@@ -818,7 +819,7 @@ const YEARS: Year[] = [
         ctx,
         "2025-10-03",
         "The Legislature passes the Education omnibus (Senate Bill 166) and the General omnibus (House Bill 4706)",
-        SFA_INITIAL[2026] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2026),
         "On October 3, 2025, the Legislature passed the FY 2025-26 Education omnibus budget bill",
       ),
       fromBill(
@@ -849,7 +850,7 @@ const YEARS: Year[] = [
         ctx,
         2025,
         "2024-02-07",
-        SFA_INITIAL[2025] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2025),
         9,
         "On February 7, 2024, Governor Gretchen Whitmer presented her Executive Budget recommendations",
       ),
@@ -857,7 +858,7 @@ const YEARS: Year[] = [
         ctx,
         "2024-06-27",
         "The Legislature passes the Education omnibus (House Bill 5507) and the General omnibus (Senate Bill 747)",
-        SFA_INITIAL[2025] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2025),
         "On June 27, 2024, the Legislature passed the FY 2024-25 Education omnibus budget bill (House Bill 5507)",
       ),
       fromBill(
@@ -884,7 +885,7 @@ const YEARS: Year[] = [
         ctx,
         2024,
         "2023-02-08",
-        SFA_INITIAL[2024] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2024),
         9,
         "On February 8, 2023, Governor Gretchen Whitmer presented her Executive Budget recommendations",
       ),
@@ -892,7 +893,7 @@ const YEARS: Year[] = [
         ctx,
         "2023-06-28",
         "The Legislature passes the Education omnibus (Senate Bill 173) and the General omnibus (House Bill 4437)",
-        SFA_INITIAL[2024] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2024),
         "On June 28, 2023, the Legislature passed the FY 2023-24 Education omnibus budget bill (Senate Bill 173)",
       ),
       fromBill(
@@ -919,7 +920,7 @@ const YEARS: Year[] = [
         ctx,
         2023,
         "2022-02-09",
-        SFA_INITIAL[2023] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2023),
         9,
         "On February 9, 2022, Governor Gretchen Whitmer presented her Executive Budget recommendations",
       ),
@@ -927,14 +928,14 @@ const YEARS: Year[] = [
         ctx,
         "2022-06-30",
         "The Legislature passes the Education omnibus (Senate Bill 845)",
-        SFA_INITIAL[2023] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2023),
         "On June 30, 2022, the Legislature passed the FY 2022-23 Education omnibus budget bill (Senate Bill 845)",
       ),
       passedSfa(
         ctx,
         "2022-07-01",
         "The Legislature passes the General omnibus (House Bill 5783)",
-        SFA_INITIAL[2023] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2023),
         "In the early morning hours of July 1, 2022, the Legislature passed the remainder of the general budget",
       ),
       fromBill(
@@ -961,7 +962,7 @@ const YEARS: Year[] = [
         ctx,
         2022,
         "2021-02-10",
-        SFA_INITIAL[2022] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2022),
         9,
         "On February 10, 2021, Governor Gretchen Whitmer presented her fiscal year (FY) 2021-22 budget",
       ),
@@ -969,28 +970,28 @@ const YEARS: Year[] = [
         ctx,
         "2021-06-30",
         "The Legislature passes the FY 2021-22 School Aid budget bill",
-        SFA_INITIAL[2022] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2022),
         "On June 30, 2021, the Legislature passed the FY 2021-22 School Aid budget bill",
       ),
       passedSfa(
         ctx,
         "2021-07-13",
         "Governor Whitmer signs the School Aid budget bill, with two vetoes",
-        SFA_INITIAL[2022] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2022),
         "was signed on July 13, 2021, with two vetoes",
       ),
       passedSfa(
         ctx,
         "2021-09-22",
         "The Legislature passes the Higher Education and Community Colleges budgets (House Bill 4400) and the General omnibus (Senate Bill 82)",
-        SFA_INITIAL[2022] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2022),
         "on September 22, 2021, the Legislature passed the FY 2021-22 Higher Education and Community Colleges budgets (in HB 4400) and the remainder of the general budget (in SB 82)",
       ),
       passedSfa(
         ctx,
         "2021-09-29",
         "Governor Whitmer signs the remaining Education omnibus and the General omnibus, with vetoes",
-        SFA_INITIAL[2022] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2022),
         "both were signed on September 29, 2021, with vetoes",
       ),
     ],
@@ -1008,7 +1009,7 @@ const YEARS: Year[] = [
         ctx,
         2021,
         "2020-02-06",
-        SFA_INITIAL[2021] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2021),
         9,
         "On February 6, 2020, Governor Gretchen Whitmer presented her fiscal year (FY) 2020-21",
       ),
@@ -1016,14 +1017,14 @@ const YEARS: Year[] = [
         ctx,
         "2020-09-23",
         "The Legislature passes the Education omnibus (Senate Bill 927) and the General omnibus (House Bill 5396)",
-        SFA_INITIAL[2021] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2021),
         "On September 23, 2020, the Legislature passed the FY 2020-21 School Aid Act and general budget omnibus bills",
       ),
       passedSfa(
         ctx,
         "2020-09-30",
         "Governor Whitmer signs the budget bills (Public Acts 165 and 166 of 2020)",
-        SFA_INITIAL[2021] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2021),
         "The budget bills presented to the Governor were signed on September 30, 2020",
       ),
     ],
@@ -1040,7 +1041,7 @@ const YEARS: Year[] = [
         ctx,
         2020,
         "2019-03-05",
-        SFA_INITIAL[2020] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2020),
         9,
         "On March 5, 2019, Governor Gretchen Whitmer presented her fiscal year (FY) 2019-20",
       ),
@@ -1048,21 +1049,21 @@ const YEARS: Year[] = [
         ctx,
         "2019-09-12",
         "The Legislature passes the FY 2019-20 School Aid budget bill",
-        SFA_INITIAL[2020] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2020),
         "On September 12, 2019, the Legislature passed the FY 2019-20 School Aid Fund (SAF) budget bill",
       ),
       passedSfa(
         ctx,
         "2019-09-19",
         "The Legislature passes the remaining FY 2019-20 budget bills",
-        SFA_INITIAL[2020] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2020),
         "on September 19, 2019, the Legislature passed the remaining FY 2019-20 budget bills",
       ),
       passedSfa(
         ctx,
         "2019-09-30",
         "Governor Whitmer signs the budget bills (Public Acts 52 to 67 of 2019), with line-item vetoes",
-        SFA_INITIAL[2020] as DocumentSpec,
+        recordEntry(SFA_INITIAL, 2020),
         "The budget bills presented to the Governor were signed on September 30, 2019, with veto messages returned to the Legislature",
       ),
     ],

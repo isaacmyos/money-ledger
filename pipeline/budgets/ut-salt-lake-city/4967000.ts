@@ -54,6 +54,7 @@ import {
   type Printed,
 } from "./books.ts";
 import { BOOKS, bookFor, type BudgetBook } from "./documents.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 const YEARS = [2027, 2026, 2025, 2024, 2023, 2022] as const;
 
@@ -191,7 +192,9 @@ function pagesOf(ctx: PlaceContext, b: BudgetBook, [first, last]: [number, numbe
 
 /** The table's title as printed above its first page's column header. */
 function coTitle(pages: PageText[]): string {
-  const lines = (pages[0] as PageText).text.split("\n").map((l) => l.trim());
+  const lines = itemAt(pages, 0)
+    .text.split("\n")
+    .map((l) => l.trim());
   const at = lines.findIndex((l) => /^ANNUAL FISCAL PERIOD 20\d\d-\d\d$/.test(l));
   const above = lines[at - 1];
   if (
@@ -357,18 +360,20 @@ function generalFundFigures(
       columns: g.columns,
     });
     title = "General Fund Expenditures";
-    lines = t.rows
-      .map((r) => ({ r, v: dollars(r.figures[g.column] as string, `${b.id} ${r.label}`) }))
-      .filter(({ v }) => v !== null && v !== 0)
-      .map(({ r, v }) => line(ctx, b, r.page, title, r.label, r.label, v as number, g.columnLabel));
-    const amount = dollars(t.total.figures[g.column] as string, `${b.id} Total`);
+    lines = t.rows.flatMap((r) => {
+      const v = dollars(itemAt(r.figures, g.column), `${b.id} ${r.label}`);
+      return v === null || v === 0
+        ? []
+        : [line(ctx, b, r.page, title, r.label, r.label, v, g.columnLabel)];
+    });
+    const amount = dollars(itemAt(t.total.figures, g.column), `${b.id} Total`);
     if (amount === null) throw new Error(`${b.id}: the General Fund total prints a dash`);
     total = { amount, receipt: cite(ctx, b, t.total.page, title, t.total.label, g.columnLabel) };
   } else {
     // FY 2022 proposed: the Capital and Operating Budget's totals by fund type.
     const g = co.generalByFundType;
     if (!g) throw new Error(`${b.id}: no TOTAL GENERAL FUND: under the totals by fund type`);
-    title = `${coTitle(pagesOf(ctx, b, b.capitalOperating as [number, number]))}: Governmental Fund Type, TOTAL GENERAL FUND:`;
+    title = `${coTitle(pagesOf(ctx, b, must(b.capitalOperating, "the Capital and Operating Budget pages")))}: Governmental Fund Type, TOTAL GENERAL FUND:`;
     lines = g.rows
       .filter((r: Printed) => r.amount !== 0)
       .map((r) => line(ctx, b, r.page, title, r.label, r.label, whole(b, r), co.column));
@@ -412,7 +417,7 @@ function positionFigures(ctx: PlaceContext, b: BudgetBook, out: Built): void {
     return v;
   };
   const lines = summary.general
-    .map((r) => ({ r, v: fte(r.figures[2] as string) }))
+    .map((r) => ({ r, v: fte(itemAt(r.figures, 2)) }))
     .filter(({ v }) => v !== null && v !== 0)
     .map(({ r, v }) => line(ctx, b, r.page, title, r.label, r.label, v as number, s.columnLabel));
   const gf = table(
@@ -426,7 +431,7 @@ function positionFigures(ctx: PlaceContext, b: BudgetBook, out: Built): void {
       title,
     },
     {
-      amount: value(summary.generalTotal.figures[2] as string, "GENERAL FUND TOTAL"),
+      amount: value(itemAt(summary.generalTotal.figures, 2), "GENERAL FUND TOTAL"),
       receipt: cite(ctx, b, s.page, title, summary.generalTotal.label, s.columnLabel),
     },
     lines,
@@ -446,7 +451,7 @@ function positionFigures(ctx: PlaceContext, b: BudgetBook, out: Built): void {
     basisKey: BASIS.positions.key,
     basis: `${BASIS.positions.text}: TOTAL POSITIONS, every fund and the Community Reinvestment Agency`,
     value: {
-      amount: value(summary.total.figures[2] as string, "TOTAL POSITIONS"),
+      amount: value(itemAt(summary.total.figures, 2), "TOTAL POSITIONS"),
       receipt: cite(ctx, b, s.page, title, summary.total.label, s.columnLabel),
     },
   });

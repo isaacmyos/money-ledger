@@ -1,3 +1,4 @@
+import { capture, itemAt } from "../../../shared/must.ts";
 // Connecticut's budget bills, read from their printed text: the Governor's proposed appropriations
 // (Section C of the Governor's budget book) and the enacted budget act share one layout. Each fund
 // has a section ("Sec. 1. ... The following sums are appropriated from the GENERAL FUND for the
@@ -116,7 +117,7 @@ interface Token {
 function tokens(line: string): Token[] {
   return [...line.matchAll(/\S+/g)].map((m) => ({
     text: m[0],
-    end: (m.index ?? 0) + m[0].length,
+    end: m.index + m[0].length,
   }));
 }
 
@@ -142,20 +143,17 @@ function columnEdges(lines: BillLine[]): (page: number) => [number, number] {
   }
   const median = (xs: number[]) => {
     const s = [...xs].sort((x, y) => x - y);
-    return s[Math.floor(s.length / 2)] as number;
+    return itemAt(s, Math.floor(s.length / 2));
   };
   const all = [...byPage.values()].flat();
   if (all.length === 0) throw new Error("no line prints two year columns");
   const fallback: [number, number] = [
-    median(all.map((x) => x[0] as number)),
-    median(all.map((x) => x[1] as number)),
+    median(all.map((x) => itemAt(x, 0))),
+    median(all.map((x) => itemAt(x, 1))),
   ];
   const edges = new Map<number, [number, number]>();
   for (const [page, list] of byPage)
-    edges.set(page, [
-      median(list.map((x) => x[0] as number)),
-      median(list.map((x) => x[1] as number)),
-    ]);
+    edges.set(page, [median(list.map((x) => itemAt(x, 0))), median(list.map((x) => itemAt(x, 1)))]);
   return (page) => edges.get(page) ?? fallback;
 }
 
@@ -171,7 +169,7 @@ function figureRow(line: BillLine, edges: [number, number]): BillFigureRow | nul
   let found = 0;
   let column = 2;
   while (t.length > 0) {
-    const last = t.at(-1) as Token;
+    const last = itemAt(t, -1);
     if (last.text === "$") {
       t.pop();
       continue;
@@ -223,7 +221,7 @@ function leadIn(lines: BillLine[], start: number): { text: string; next: number 
   let text = "";
   let i = start;
   for (; i < lines.length; i++) {
-    text += ` ${(lines[i] as BillLine).text.trim()}`;
+    text += ` ${itemAt(lines, i).text.trim()}`;
     if (/(described|as follows)[.:]\s*$/.test(text)) return { text: text.trim(), next: i + 1 };
     if (i - start > 6) break;
   }
@@ -241,7 +239,7 @@ export function readFundSections(pages: BillPages): FundSection[] {
   let i = lines.findIndex((l) => SECTION_START.test(l.text.trim()));
   if (i < 0) throw new Error("no section in the page range");
   while (i < lines.length) {
-    const head = SECTION_START.exec((lines[i] as BillLine).text.trim());
+    const head = SECTION_START.exec(itemAt(lines, i).text.trim());
     if (!head) {
       i++;
       continue;
@@ -253,7 +251,7 @@ export function readFundSections(pages: BillPages): FundSection[] {
     if (!fund) break;
     const section: FundSection = {
       section: Number(head[1]),
-      fund: (fund[1] as string).replace(/\s+/g, " ").replace(/’/g, "'"),
+      fund: capture(fund, 1).replace(/\s+/g, " ").replace(/’/g, "'"),
       agencies: [],
       unattached: [],
       total: null,
@@ -277,7 +275,7 @@ export function readFundSections(pages: BillPages): FundSection[] {
         return;
       }
       if (accounts.length === 1)
-        section.agencies.push({ agency: heading.join(" "), row: accounts[0] as BillFigureRow });
+        section.agencies.push({ agency: heading.join(" "), row: itemAt(accounts, 0) });
       else if (accounts.length > 1)
         throw new Error(
           `section ${section.section}: ${heading.join(" ")} has ${accounts.length} accounts and no AGENCY TOTAL`,
@@ -288,7 +286,7 @@ export function readFundSections(pages: BillPages): FundSection[] {
     const edgesOf = columnEdges(sectionLines(lines, next));
     i = next;
     for (; i < lines.length; i++) {
-      const line = lines[i] as BillLine;
+      const line = itemAt(lines, i);
       const trimmed = line.text.trim();
       if (SECTION_START.test(trimmed)) break;
       if (
@@ -389,7 +387,7 @@ export function readRevenueSections(pages: BillPages): RevenueSection[] {
   const sections: RevenueSection[] = [];
   let i = 0;
   while (i < lines.length) {
-    const head = SECTION_START.exec((lines[i] as BillLine).text.trim());
+    const head = SECTION_START.exec(itemAt(lines, i).text.trim());
     if (!head) {
       i++;
       continue;
@@ -410,7 +408,7 @@ export function readRevenueSections(pages: BillPages): RevenueSection[] {
     let wrapping: BillFigureRow | null = null;
     i = next;
     for (; i < lines.length; i++) {
-      const line = lines[i] as BillLine;
+      const line = itemAt(lines, i);
       const trimmed = line.text.trim();
       if (SECTION_START.test(trimmed)) break;
       if (
@@ -465,7 +463,7 @@ export function readRevenueSections(pages: BillPages): RevenueSection[] {
     if (!total) throw new Error(`revenue section ${head[1]} (${fund[1]}) has no total row`);
     sections.push({
       section: Number(head[1]),
-      fund: (fund[1] as string).replace(/\s+/g, " ").replace(/’/g, "'"),
+      fund: capture(fund, 1).replace(/\s+/g, " ").replace(/’/g, "'"),
       lines: items,
       total,
     });

@@ -26,7 +26,7 @@ function figuresOf(line: string): Token[] {
   return [...line.matchAll(FIGURE)].map((m) => {
     const text = m[0];
     const value = figureValue(text) ?? 0;
-    const start = m.index ?? 0;
+    const start = m.index;
     return { text, value, start, end: start + text.length };
   });
 }
@@ -148,8 +148,7 @@ const COLUMN_HEADS =
 /** Where each of the six column headings ends on the header line. */
 function columnEnds(line: string): number[] {
   const ends: number[] = [];
-  for (const m of line.matchAll(/General Fund|Total Funds/g))
-    ends.push((m.index ?? 0) + m[0].length);
+  for (const m of line.matchAll(/General Fund|Total Funds/g)) ends.push(m.index + m[0].length);
   return ends;
 }
 
@@ -207,7 +206,7 @@ export function readLegislativeAppropriations(pages: string[], minRows = 50): Ag
       if (cells[3] === null && cells[2] === null && cells[1] === null)
         throw new Error(`appropriations: "${label}" has no figures`);
       rows.push({
-        number: m[1] ?? "",
+        number: m[1],
         label,
         general: cells[2] ?? 0,
         total: cells[3] ?? 0,

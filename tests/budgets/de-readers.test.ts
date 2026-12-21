@@ -17,6 +17,7 @@ import {
 } from "../../pipeline/budgets/de/status.ts";
 import { readFiscalOverview, readRevenueTable } from "../../pipeline/budgets/de/summary.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const TOTALS_2027 = [
   "                                                                                          Year ending June 30, 2027",
@@ -204,7 +205,7 @@ describe("Section 1 of the budget act", () => {
     const first =
       " 1                          (01-00-00) LEGISLATIVE\n 4   NSF       ASF       GF                                                 ASF        GF             ASF         GF\n43                      115.0   TOTAL -- LEGISLATIVE                                                                    30,397.5";
     const pages = [first, TOTALS_2027];
-    expect(() => readSection1((p) => pages[p - 1] as string, 2)).toThrow(/GRAND TOTAL is/);
+    expect(() => readSection1((p) => itemAt(pages, p - 1), 2)).toThrow(/GRAND TOTAL is/);
   });
 });
 

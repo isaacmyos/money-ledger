@@ -1,3 +1,4 @@
+import { capture, firstItems, itemAt, oneOf } from "../../../shared/must.ts";
 // Readers for Mississippi's budget documents, as pdftotext -layout prints them:
 // - the Legislative Budget Office's Budget Bulletin, Schedule IV "Fiscal Year <yyyy> Total State
 //   Appropriations" (every appropriation of the session by bill and agency, in five columns);
@@ -95,8 +96,8 @@ export function readScheduleIV(fy: number, pages: { page: number; text: string }
         } else parent = { label: t, indent };
         continue;
       }
-      const label = (m[3] as string).trim();
-      const figures = m.slice(4, 9) as [string, string, string, string, string];
+      const label = capture(m, 3).trim();
+      const figures = firstItems(m.slice(4, 9), 5);
       if (/^TOTAL\b/.test(label)) {
         if (m[1]) throw new Error(`page ${page}: a total row with a bill number: ${line}`);
         if (label === "TOTAL STATE APPROPRIATIONS") total = { page, label, figures };
@@ -104,7 +105,7 @@ export function readScheduleIV(fy: number, pages: { page: number; text: string }
         continue;
       }
       if (!m[1]) throw new Error(`page ${page}: a row with no bill number: ${line}`);
-      const indent = (m[2] as string).length;
+      const indent = capture(m, 2).length;
       // An indented row sits under the heading printed above it (pdftotext keeps the indent).
       const under = parent !== null && indent > 1 ? parent.label : null;
       rows.push({ page, bill: m[1], label, parent: under, section, figures });
@@ -112,15 +113,15 @@ export function readScheduleIV(fy: number, pages: { page: number; text: string }
   }
   if (!total) throw new Error(`Schedule IV for ${fy}: no TOTAL STATE APPROPRIATIONS row`);
   for (let c = 0; c < 5; c++) {
-    const sum = rows.reduce((acc, r) => acc + amountOf(r.figures[c] as string), 0);
-    const printed = amountOf(total.figures[c] as string);
+    const sum = rows.reduce((acc, r) => acc + amountOf(itemAt(r.figures, c)), 0);
+    const printed = amountOf(itemAt(total.figures, c));
     if (sum !== printed)
       throw new Error(
         `Schedule IV for ${fy}: ${SCHEDULE_IV_COLUMNS[c]} rows add up to ${sum}, the total is ${printed}`,
       );
   }
   for (const r of rows) {
-    const [g, s, f, o, t] = r.figures.map(amountOf) as [number, number, number, number, number];
+    const [g, s, f, o, t] = firstItems(r.figures.map(amountOf), 5);
     if (g + s + f + o !== t) throw new Error(`Schedule IV ${fy}: ${r.label} does not add across`);
   }
   return { rows, total };
@@ -137,7 +138,8 @@ export interface LbrEntry {
   /** The heading in capitals the agency is listed under ("JUDICIARY AND JUSTICE"). */
   section: string;
   /** Each fund row's figure in the budget year's LBR column, as printed, and the label printed for SSSF ("SSS" in older reports). */
-  figures: Record<LbrFund, string>;
+  /** A fund's figure as printed; a fund the agency doesn't print is missing. */
+  figures: Partial<Record<LbrFund, string>>;
   sssLabel: string;
 }
 
@@ -197,15 +199,16 @@ export function readLbr(fy: number, pages: { page: number; text: string }[]): Lb
         else throw new Error(`page ${page}: unread line "${t}"`);
         continue;
       }
-      const label = (m[1] as string).trim();
-      const fund = (m[2] as string) === "SSS" ? "SSSF" : (m[2] as LbrFund);
-      const lbr = m[6] as string;
+      const label = capture(m, 1).trim();
+      const printed = capture(m, 2);
+      const fund = printed === "SSS" ? "SSSF" : oneOf(printed, LBR_FUNDS, "a fund");
+      const lbr = capture(m, 6);
       if (fund === "GF") {
         const entry: LbrEntry = {
           page,
           name: label,
           section,
-          figures: {} as Record<LbrFund, string>,
+          figures: {},
           sssLabel: "SSSF",
         };
         entry.figures.GF = lbr;
@@ -225,7 +228,7 @@ export function readLbr(fy: number, pages: { page: number; text: string }[]): Lb
         if (current.figures[fund] !== undefined)
           throw new Error(`page ${page}: ${current.name} prints ${fund} twice`);
         current.figures[fund] = lbr;
-        if ((m[2] as string) === "SSS") current.sssLabel = "SSS";
+        if (printed === "SSS") current.sssLabel = "SSS";
       }
     }
   }
@@ -284,8 +287,8 @@ export function readEbr(pages: { page: number; text: string }[]): {
     for (const line of lines.slice(header + 1)) {
       const m = EBR_ROW.exec(line);
       if (!m) continue;
-      const name = (m[1] as string).trim();
-      const figures = [m[2], m[3], m[4]] as [string, string, string];
+      const name = capture(m, 1).trim();
+      const figures: [string, string, string] = [capture(m, 2), capture(m, 3), capture(m, 4)];
       if (name === "Total State Support Agencies") {
         total = { page, name, figures };
         break;
@@ -354,9 +357,9 @@ export function readRevenueEstimate(fy: number, text: string): RevenueEstimate {
       pending = pending ? `${pending} ${t}` : t;
       continue;
     }
-    const label = `${pending} ${(m[1] as string).trim()}`.trim();
+    const label = `${pending} ${capture(m, 1).trim()}`.trim();
     pending = "";
-    const figure = m[6] as string;
+    const figure = capture(m, 6);
     if (label === "Total General Fund") {
       total = { label, figure };
       break;
@@ -374,10 +377,7 @@ export function readRevenueEstimate(fy: number, text: string): RevenueEstimate {
     group.push(millionsOf(figure));
   }
   if (!total || subtotals.length !== 2) throw new Error("revenue estimate: no subtotals or total");
-  if (
-    Math.abs((subtotals[0] as number) + (subtotals[1] as number) - millionsOf(total.figure)) >
-    150_000
-  )
+  if (Math.abs(itemAt(subtotals, 0) + itemAt(subtotals, 1) - millionsOf(total.figure)) > 150_000)
     throw new Error("revenue estimate: the subtotals do not add to Total General Fund");
   return { header: `FY${yy} ${est}`, rows, total };
 }
@@ -390,8 +390,13 @@ export function statementFigure(text: string, row: RegExp): { label: string; fig
     .split("\n")
     .filter((l) => row.test(l));
   if (lines.length !== 1) throw new Error(`${lines.length} lines match ${row}, expected 1`);
-  const line = (lines[0] as string).trim();
+  const line = itemAt(lines, 0).trim();
   const m = new RegExp(String.raw`^(.*?)\s+\$?\s*(${FIG})\s*$`).exec(line);
   if (!m) throw new Error(`no figure on "${line}"`);
-  return { label: (m[1] as string).replace(/\s+\$$/, "").trim(), figure: m[2] as string };
+  return {
+    label: capture(m, 1)
+      .replace(/\s+\$$/, "")
+      .trim(),
+    figure: capture(m, 2),
+  };
 }

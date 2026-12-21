@@ -46,6 +46,7 @@ import {
   type ColumnRow,
   type ColumnTableSpec,
 } from "./readers.ts";
+import { recordEntry } from "../../../shared/must.ts";
 
 const SUBTOTAL = /^(TOTAL|Sub-?Total|Subtotal)\b|^PUBLIC SCHOOL FUND$/i;
 
@@ -749,7 +750,7 @@ function adoptedCycle(ctx: PlaceContext, y: AdoptedYear): CycleDraft {
     cadence: "annual",
     events,
     snapshots,
-    notes: NO_PROPOSAL[y.fy] ? [NO_PROPOSAL[y.fy] as string] : [],
+    notes: NO_PROPOSAL[y.fy] ? [recordEntry(NO_PROPOSAL, y.fy)] : [],
   };
 }
 

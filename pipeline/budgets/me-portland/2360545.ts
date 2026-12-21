@@ -44,6 +44,7 @@ import {
   type Row,
   type TableSpec,
 } from "./reader.ts";
+import { itemAt, recordEntry } from "../../../shared/must.ts";
 
 export { DOCUMENTS };
 
@@ -260,11 +261,14 @@ function readSummary(ctx: PlaceContext, e: Edition, column: number): Read {
   );
   const funds = accountRows(entSpending.slice(0, -1), column, /^$/);
   const school = e.hasSchools
-    ? (section(
-        rows,
-        /^School Department Expenditures$/i,
-        /^(Total School Expenses|Public Schools)$/i,
-      ).at(-1) as Row)
+    ? itemAt(
+        section(
+          rows,
+          /^School Department Expenditures$/i,
+          /^(Total School Expenses|Public Schools)$/i,
+        ),
+        -1,
+      )
     : null;
   return {
     rows,
@@ -282,7 +286,7 @@ function readSummary(ctx: PlaceContext, e: Edition, column: number): Read {
   };
 }
 
-const last = (rows: Row[]) => rows.at(-1) as Row;
+const last = (rows: Row[]) => itemAt(rows, -1);
 
 function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
   const fy = e.book.fiscalYear;
@@ -413,7 +417,7 @@ function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
         basisKey: KEY.positionsGeneral,
       },
       rows.slice(0, gfEnd).filter((x) => !SUB.test(x.label)),
-      rows[gfEnd] as Row,
+      itemAt(rows, gfEnd),
     );
     const ent = rows.slice(gfEnd + 1, entEnd).filter((x) => !SUB.test(x.label));
     const entTable = rowsTable(
@@ -423,7 +427,7 @@ function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
         basisKey: KEY.positionsEnterprise,
       },
       ent,
-      rows[entEnd] as Row,
+      itemAt(rows, entEnd),
     );
     const all = rowsTable(
       {
@@ -503,7 +507,7 @@ const NOTES: Record<string, string[]> = {
  * recommendation.
  */
 function requireAdopted(ctx: PlaceContext, fy: number): void {
-  const e = ADOPTED[fy] as Edition;
+  const e = recordEntry(ADOPTED, fy);
   const mine = readSummary(ctx, e, e.column);
   const next = ADOPTED[fy + 1];
   const figures = (r: Read, col: number) => [
@@ -598,7 +602,7 @@ function cycle(ctx: PlaceContext, fy: number): CycleDraft {
   const snapshots: BudgetSnapshot[] = [];
   const p = PROPOSED[fy];
   if (p) snapshots.push(snapshot(ctx, p));
-  snapshots.push(snapshot(ctx, ADOPTED[fy] as Edition));
+  snapshots.push(snapshot(ctx, recordEntry(ADOPTED, fy)));
   return {
     cycle: `fy${fy}`,
     cycleLabel: `Fiscal year ${fy} (July 1, ${fy - 1} to June 30, ${fy})`,

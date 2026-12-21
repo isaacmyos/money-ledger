@@ -24,7 +24,8 @@ import type {
 } from "../../../schema/budgets.ts";
 import { quotedEvent, totalOf } from "../lib/build.ts";
 import type { CycleDraft, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
-import { bookTable, pageLabelOf, type Span, type TableSpec } from "./books.ts";
+import type { BookSpan, BookTableSpec } from "../lib/book-table.ts";
+import { bookTable, pageLabelOf } from "./books.ts";
 import { DOCUMENTS, HEARING_SCHEDULE_2027, bookFor, fyLabel } from "./documents.ts";
 
 const REVENUE = (table: string) => `Budgeted revenue estimate (${table})`;
@@ -52,7 +53,7 @@ interface AdoptedLayout {
   /** The budget year's column (0-based) and its header as printed. */
   column: number;
   columnLabel: string;
-  tables: TableSpec[];
+  tables: BookTableSpec[];
   positions?: { page: number; column: number; columnLabel: string } | { skip: string };
 }
 
@@ -79,8 +80,8 @@ function digitalBook(
     spendingByFund: RegExp;
     spending: RegExp;
   },
-): Omit<TableSpec, "column" | "columnLabel">[] {
-  const spans = (pages: number[]): Span[] => pages.map((page) => ({ page, start: header }));
+): Omit<BookTableSpec, "column" | "columnLabel">[] {
+  const spans = (pages: number[]): BookSpan[] => pages.map((page) => ({ page, start: header }));
   return [
     {
       id: "spending-by-fund",
@@ -152,10 +153,10 @@ function digitalBook(
 }
 
 const withColumn = (
-  tables: Omit<TableSpec, "column" | "columnLabel">[],
+  tables: Omit<BookTableSpec, "column" | "columnLabel">[],
   column: number,
   columnLabel: string,
-): TableSpec[] => tables.map((t) => ({ ...t, column, columnLabel }));
+): BookTableSpec[] => tables.map((t) => ({ ...t, column, columnLabel }));
 
 const FY27_TABLES = digitalBook(
   /^Category\s+FY 2025 Actual\s+FY 2026 Adopted\s+FY 2026 Estimated\s+FY 2027 Adopted$/,

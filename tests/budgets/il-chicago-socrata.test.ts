@@ -2,7 +2,6 @@
 // (pipeline/budgets/il-chicago/aliases.ts) and the edition-based stage: query URLs, sums with and
 // without decimals, grouped tables with their totals, and refusal of what it cannot read.
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { ALIASES } from "../../pipeline/budgets/il-chicago/aliases.ts";
 import { chicagoDate } from "../../pipeline/budgets/il-chicago/1714000.ts";
@@ -15,6 +14,7 @@ import {
   socrataUrl,
   sumValue,
 } from "../../pipeline/budgets/il-chicago/socrata.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const COLUMN = "Budget - 2026 Budget Ordinance - Appropriations: 2026 ORDINANCE (AMOUNT $)";
 
@@ -36,7 +36,7 @@ const DOCS: Record<string, unknown> = {
   metadata: { id: "6694-f78c", name: "Budget - 2026 Budget Ordinance - Appropriations" },
 };
 
-const ctx = { json: (doc: string) => DOCS[doc] } as unknown as PlaceContext;
+const ctx = fakeContext({ json: (doc: string) => DOCS[doc] });
 
 const cite = (doc: string) => ({
   doc,

@@ -45,6 +45,7 @@ import {
   type OrdinanceTable,
   type OrdinanceTableSpec,
 } from "./ordinance.ts";
+import { itemAt, recordEntry } from "../../../shared/must.ts";
 
 const PUBLISHER =
   "Metropolitan Government of Nashville and Davidson County, Department of Finance, Office of Management and Budget";
@@ -387,9 +388,9 @@ function readTable(
   const doc = bookId(book.fiscalYear);
   const where = `${doc} ${meta.id}`;
   const table = readOrdinanceTable(ctx.doc(doc).absPath, spec, where);
-  const pageLabel = ordinancePageLabel(spec.pages[0] as number);
+  const pageLabel = ordinancePageLabel(itemAt(spec.pages, 0));
   return {
-    meta: { ...meta, doc, page: spec.pages[0] as number, pageLabel, precision: 1 },
+    meta: { ...meta, doc, page: itemAt(spec.pages, 0), pageLabel, precision: 1 },
     column,
     table,
     lines,
@@ -493,7 +494,7 @@ const BASIS_OF: Record<string, string> = {
 };
 
 const totalsOf = (tables: BudgetTable[]): BudgetTotal[] =>
-  tables.map((t) => totalOf(t, BASIS_OF[t.basisKey] as string));
+  tables.map((t) => totalOf(t, recordEntry(BASIS_OF, t.basisKey)));
 
 /**
  * FY 2027 only: the Finance Director's presentation of the recommended budget, slide 21, "Summary of
@@ -532,7 +533,7 @@ function presentationTable(ctx: PlaceContext): BudgetTable {
     const first = words.findIndex((w) => /^\$?\d/.test(w));
     if (first <= 0) break;
     const label = words.slice(0, first).join(" ");
-    const amount = figureAmount(words.at(-1) as string);
+    const amount = figureAmount(itemAt(words, -1));
     if (amount === null) throw new Error(`${PRESENTATION_27}: ${label} prints no 2027 figure`);
     if (/^Total\*?$/.test(label)) {
       total = {

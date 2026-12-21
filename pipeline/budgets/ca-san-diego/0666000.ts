@@ -52,6 +52,7 @@ import {
   type FooterMisprint,
   type ScheduleSpec,
 } from "./books.ts";
+import { matchGroup } from "../../../shared/must.ts";
 
 const FINANCE = "City of San Diego Department of Finance";
 const TERMS =
@@ -359,7 +360,7 @@ function lineAmount(t: BudgetTable, name: RegExp): number {
 function snapshotOf(ctx: PlaceContext, b: Book): BudgetSnapshot {
   const { stage, fiscalYear } = bookOf(b);
   const doc = docId(b);
-  const word = / (Adopted|Proposed|Draft) Budget$/.exec(b.edition)?.[1] as string;
+  const word = matchGroup(/ (Adopted|Proposed|Draft) Budget$/, b.edition, 1);
   const spec = (k: keyof typeof SPECS) => SPECS[k](doc, b.pages);
   const table = (
     k: keyof typeof SPECS,

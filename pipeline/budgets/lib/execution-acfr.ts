@@ -3,6 +3,7 @@
 // figure is one printed row and column of one page: the page must carry the schedule's title, the
 // row must be printed once, and the amount is converted from the unit the schedule states.
 import type { ExecutionContext } from "./execution.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 export interface AcfrCell {
   doc: string;
@@ -42,7 +43,7 @@ export function acfrFigure(
   const lines = text.split("\n").filter((l) => cell.row.test(l.trim()));
   if (lines.length !== 1)
     throw new Error(`${cell.doc} p${cell.page}: ${lines.length} rows match ${cell.row}`);
-  const line = (lines[0] as string).trim();
+  const line = itemAt(lines, 0).trim();
   const label = line.replace(/\s{2,}.*$/, "").trim();
   const tokens = line
     .slice(label.length)

@@ -11,6 +11,7 @@
 // Each reader returns the rows as printed with the page they are on, and throws when a row does
 // not have the figures its table prints or when a printed total does not match its parts.
 import { figureValue } from "../lib/layout.ts";
+import { firstItems, itemAt } from "../../../shared/must.ts";
 
 /** A page's text, with its 1-based PDF page index. */
 export interface PageText {
@@ -229,7 +230,7 @@ export function recFunctionTable(page: PageText): { lines: Row[]; total: Row } {
     if (figures.length === 0) continue;
     if (figures.length !== 2 || !figures[1]?.endsWith("%"))
       throw new Error(`p${page.page}: "${raw.trim()}" is not a function line`);
-    const row: Row = { label, figures: [figures[0] as string], page: page.page };
+    const row: Row = { label, figures: [itemAt(figures, 0)], page: page.page };
     if (label !== "Total General Fund Budget") {
       lines.push(row);
       continue;
@@ -315,7 +316,7 @@ export function jccrRevenue(page: PageText): SourceTable {
     if (figures.length !== 4)
       throw new Error(`p${page.page}: "${raw.trim()}" has ${figures.length} figures`);
     const row: Row = { label, figures, page: page.page };
-    const [a, b, c, d] = figures.map(money) as [number, number, number, number];
+    const [a, b, c, d] = firstItems(figures.map(money), 4);
     if (a + b + c !== d) throw new Error(`p${page.page}: "${label}" does not add across`);
     if (label.startsWith("Subtotal")) subtotals.push(row);
     else if (label === "Total - General Fund Revenues") {
@@ -404,7 +405,7 @@ export function jccrFte(pages: PageText[]): SourceTable {
       if (figures.length !== 4)
         throw new Error(`p${page}: "${raw.trim()}" has ${figures.length} figures`);
       const row: Row = { label, figures, page };
-      const [a, b, c, d] = figures.map(cents) as [number, number, number, number];
+      const [a, b, c, d] = firstItems(figures.map(cents), 4);
       if (a + b + c !== d) throw new Error(`p${page}: "${label}" does not add across`);
       if (label === "Total General Fund Budget") {
         const sum = lines.reduce((acc, l) => acc + cents(l.figures[3]), 0);

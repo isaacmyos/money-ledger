@@ -57,6 +57,7 @@ import type {
 import { quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { boxFigure, boxTable, type BoxTableSpec } from "./books.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 const PUBLISHER = "City of Dallas, Budget and Management Services";
 const TERMS =
@@ -766,7 +767,7 @@ function bookEvents(ctx: PlaceContext, b: Book): BudgetEvent[] {
     const pages = b.calendar.filter((p) => flat(ctx.pageText(doc, p)).includes(flat(quote)));
     if (pages.length !== 1)
       throw new Error(`${doc}: "${quote.slice(0, 40)}..." is on ${pages.length} calendar pages`);
-    return pages[0] as number;
+    return itemAt(pages, 0);
   };
   const calendar = (
     kind: BudgetEvent["kind"],
@@ -795,8 +796,8 @@ function bookEvents(ctx: PlaceContext, b: Book): BudgetEvent[] {
   const dateOf = (quote: string) => {
     const m = /^(August|September|October) (\d{1,2}) /.exec(quote);
     if (!m) throw new Error(`no date at the start of "${quote}"`);
-    const month = { August: "08", September: "09", October: "10" }[m[1] as "August"];
-    return `${y}-${month}-${(m[2] as string).padStart(2, "0")}`;
+    const month = { August: "08", September: "09", October: "10" }[itemAt(m, 1)];
+    return `${y}-${month}-${capture(m, 2).padStart(2, "0")}`;
   };
   const adoptedOn = new Date(`${b.adopted}T12:00:00Z`).toLocaleDateString("en-US", {
     month: "long",

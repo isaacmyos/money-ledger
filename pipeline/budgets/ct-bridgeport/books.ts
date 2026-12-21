@@ -18,6 +18,7 @@ import type { TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import { nameKey, tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "-1,234", ".5", or a dash for none. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
@@ -66,13 +67,11 @@ export function readRows(pageText: string, spec: RowSpec): Row[] {
   const rows: Row[] = [];
   let pending = "";
   for (let i = startAt + 1; i < lines.length; i++) {
-    const text = withoutControls(lines[i] as string)
-      .replace(/\s+/g, " ")
-      .trim();
+    const text = withoutControls(itemAt(lines, i)).replace(/\s+/g, " ").trim();
     if (text === "" || spec.skip?.test(text)) continue;
     const words = wordsOf(text);
     let n = 0;
-    while (n < words.length && FIGURE.test(words[words.length - 1 - n] as string)) n++;
+    while (n < words.length && FIGURE.test(itemAt(words, words.length - 1 - n))) n++;
     if (n === words.length && n > 0 && n !== spec.columns)
       throw new Error(`line ${i + 1} ("${text}") has figures but no label`);
     if (n === 0) {
@@ -190,12 +189,12 @@ function receipt(spec: BookTableSpec, row: string) {
 export function bookTable(ctx: PlaceContext, spec: BookTableSpec): BudgetTable {
   confirmHeader(ctx, spec.doc, spec.page, spec.rows.start, spec.columnLabel, spec.headerLines);
   const rows = readRows(ctx.pageText(spec.doc, spec.page), spec.rows);
-  const totalRow = rows.at(-1) as Row;
+  const totalRow = itemAt(rows, -1);
   const seen = new Set<string>();
   const lines: BudgetLine[] = [];
   for (const r of rows.slice(0, -1)) {
     // A dash or zero: no budget in that row this year, and no line (it changes no sum).
-    const amount = figureValue(r.figures[spec.column] as string);
+    const amount = figureValue(itemAt(r.figures, spec.column));
     if (amount === null || amount === 0) continue;
     const name = nameOf(spec, r.label, seen);
     seen.add(nameKey(name));
@@ -207,7 +206,7 @@ export function bookTable(ctx: PlaceContext, spec: BookTableSpec): BudgetTable {
       receipt: receipt(spec, r.label),
     });
   }
-  const total = figureValue(totalRow.figures[spec.column] as string);
+  const total = figureValue(itemAt(totalRow.figures, spec.column));
   if (total === null) throw new Error(`${spec.id}: the total row prints a dash`);
   return {
     id: spec.id,
@@ -226,8 +225,8 @@ export function bookTable(ctx: PlaceContext, spec: BookTableSpec): BudgetTable {
 export function totalFigure(ctx: PlaceContext, spec: BookTableSpec): BudgetValue {
   confirmHeader(ctx, spec.doc, spec.page, spec.rows.start, spec.columnLabel, spec.headerLines);
   const rows = readRows(ctx.pageText(spec.doc, spec.page), spec.rows);
-  const totalRow = rows.at(-1) as Row;
-  const amount = figureValue(totalRow.figures[spec.column] as string);
+  const totalRow = itemAt(rows, -1);
+  const amount = figureValue(itemAt(totalRow.figures, spec.column));
   if (amount === null) throw new Error(`${spec.id}: the total row prints a dash`);
   return { amount, receipt: receipt(spec, totalRow.label) };
 }

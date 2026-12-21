@@ -44,6 +44,7 @@ import {
   type TrackingRunSpec,
 } from "./books.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { capture, firstItems, itemAt } from "../../../shared/must.ts";
 
 const OB = "Pennsylvania Office of the Budget";
 const LEGIS = "Pennsylvania General Assembly (palegis.us)";
@@ -204,7 +205,7 @@ const billPage = (
   year: number,
   name = `General Appropriation Act of ${year}`,
 ): Doc => {
-  const [kind, number] = bill.split(" ") as [string, string];
+  const [kind, number] = firstItems(bill.split(" "), 2);
   const chamber = kind === "SB" ? "Senate Bill" : "House Bill";
   const prefix = name.startsWith("General Appropriation Act") ? "gaa" : "act";
   return {
@@ -813,7 +814,7 @@ function bookTables(ctx: PlaceContext, y: Year) {
       title,
       total: byProgram.total,
       lines: FUND_COLUMNS.flatMap((fund, i) => {
-        const printed = totals.figures[i] as string;
+        const printed = itemAt(totals.figures, i);
         if (/^[-–—]$/.test(printed)) return [];
         const amount = Number(printed.replace(/[$,]/g, "")) * 1000;
         const { name, key } = normalizeLabel(fund);
@@ -894,7 +895,7 @@ function actFigure(
     m = amountOn(ctx.pageText(doc, onPage).split("\n"));
   }
   if (!m) throw new Error(`${doc} p${page}: no state appropriation after ${heading}`);
-  return { amount: Number((m[1] as string).replace(/,/g, "")), page: onPage };
+  return { amount: Number(capture(m, 1).replace(/,/g, "")), page: onPage };
 }
 
 /**
@@ -1093,7 +1094,7 @@ function adopted(ctx: PlaceContext, y: Year): BudgetSnapshot {
 }
 
 const longDate = (iso: string) => {
-  const [yy, mm, dd] = iso.split("-").map(Number) as [number, number, number];
+  const [yy, mm, dd] = firstItems(iso.split("-").map(Number), 3);
   return `${MONTHS[mm - 1]} ${dd}, ${yy}`;
 };
 

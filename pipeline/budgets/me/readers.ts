@@ -13,6 +13,7 @@
 // - readBillCover and readBillDisposition: the Legislature's printed bill and its bill page.
 import { collapse } from "../lib/normalize.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "$1,234", "(1,234)", "($1,234)", "-$1,234", "0", "1,433.000". */
 const FIGURE = /^\(?-?\$?\(?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?\)?$/;
@@ -60,7 +61,7 @@ function cellsByPosition(line: string, ends: number[], where: string): (Cell | n
   for (const m of line.matchAll(/\S+/g)) {
     const value = figureValue(m[0]);
     if (value === null) continue;
-    const end = (m.index ?? 0) + m[0].length;
+    const end = m.index + m[0].length;
     let best = -1;
     let gap = Infinity;
     for (const [i, e] of ends.entries())
@@ -97,7 +98,7 @@ export function readPartA(pages: string[], label: string): PartADepartment[] {
     if (!years || !KIND_HEADER.test(lines[yearAt - 1] ?? ""))
       throw new Error(`${where}: no "Actual Current Budgeted Budgeted" column header`);
     const header = lines[yearAt] ?? "";
-    const ends = [...header.matchAll(/\d{4}-\d{2}/g)].map((m) => (m.index ?? 0) + m[0].length);
+    const ends = [...header.matchAll(/\d{4}-\d{2}/g)].map((m) => m.index + m[0].length);
     const kinds = ["Actual", "Current", "Budgeted", "Budgeted"];
     const columns = years.slice(1, 5).map((y, k) => `${kinds[k]} ${y}`);
     const blocks: PartABlock[] = [];
@@ -267,13 +268,13 @@ export function readGfStatus(text: string, label: string): GfStatus {
     if (words.length <= n) return null;
     const figs = words.slice(-n);
     const values = figs.map(figureValue);
-    if (values.some((v) => v === null)) return null;
+    if (!values.every((v) => v !== null)) return null;
     const rest = words.slice(0, -n).join(" ");
     if (!/[A-Za-z]/.test(rest)) return null;
     return {
       // A footnote marker printed after the label ("Other Bills Enacted 2") is not part of it.
       label: rest.replace(/\s[1-9]$/, ""),
-      cells: figs.map((p, k) => ({ printed: p, value: values[k] as number })),
+      cells: figs.map((p, k) => ({ printed: p, value: itemAt(values, k) })),
     };
   };
   const revenueAt = lines.findIndex((l) => /^\s*Undedicated Revenue:\s*$/.test(l));

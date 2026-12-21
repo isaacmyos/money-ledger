@@ -7,7 +7,6 @@
 // recommended Schedule E (blank cells) under a constructed total.
 import { describe, expect, it } from "vitest";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { ALIASES } from "../../pipeline/budgets/az-tucson/aliases.ts";
 import {
   DOCUMENTS,
@@ -24,6 +23,7 @@ import {
   scheduleATotals,
   type FormTableMeta,
 } from "../../pipeline/budgets/az-tucson/forms.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const PAGE_A = [
   "                                                                  Schedule A Resolution No. 24129",
@@ -169,13 +169,13 @@ const PAGES: Record<number, string> = {
   6: PAGE_G,
   7: PAGE_E_BLANKS,
 };
-const ctx = {
+const ctx = fakeContext({
   pageText: (_doc: string, page: number) => {
     const text = PAGES[page];
     if (text === undefined) throw new Error(`no page ${page}`);
     return text;
   },
-} as unknown as PlaceContext;
+});
 
 const meta = (id: string): FormTableMeta => ({
   id,

@@ -1,13 +1,13 @@
 // New York's data.ny.gov reader (pipeline/budgets/ny/socrata.ts): query URLs, grouped tables with
 // their totals from a separate sum query, and refusal of rows it cannot read.
 import { describe, expect, it } from "vitest";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import {
   socrataSum,
   socrataTable,
   socrataUrl,
   wholeDollars,
 } from "../../pipeline/budgets/ny/socrata.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const DOCS: Record<string, unknown> = {
   agency: [
@@ -21,9 +21,9 @@ const DOCS: Record<string, unknown> = {
   decimal: [{ agency_name: "X", amount: "12.50" }],
 };
 
-const ctx = {
+const ctx = fakeContext({
   json: (doc: string) => DOCS[doc],
-} as unknown as PlaceContext;
+});
 
 const cite = (doc: string) => ({
   doc,

@@ -25,6 +25,7 @@ import type { TableMeta } from "../lib/build.ts";
 import { figureValue } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: "1,234", "(1,234)", "1,234.00", or a dash. */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?|[-–—])$/;
@@ -42,11 +43,11 @@ export interface Row {
 
 /** A line's label and trailing figures (a lone "$" before a figure is dropped). */
 export function splitLine(text: string): { label: string; figures: string[]; rightEdge: number } {
-  const words = [...text.matchAll(/\S+/g)].map((m) => ({ word: m[0], at: m.index ?? 0 }));
+  const words = [...text.matchAll(/\S+/g)].map((m) => ({ word: m[0], at: m.index }));
   const figures: string[] = [];
   let rightEdge = 0;
   while (words.length > 0) {
-    const last = words.at(-1) as { word: string; at: number };
+    const last = itemAt(words, -1);
     const word = last.word.replace(/\$/g, "");
     if (word === "") {
       words.pop();
@@ -106,10 +107,10 @@ function pick(row: Row, how: ColumnPick): number | null | undefined {
       throw new Error(
         `p${row.page} line ${row.line} ("${row.label}") has ${row.figures.length} figures, expected ${how.columns}`,
       );
-    return figureValue(row.figures[how.index] as string);
+    return figureValue(itemAt(row.figures, how.index));
   }
   if (row.rightEdge < edgeOf(how, row.page) - RIGHT_EDGE_SLACK) return undefined;
-  return figureValue(row.figures.at(-1) as string);
+  return figureValue(itemAt(row.figures, -1));
 }
 
 function edgeOf(how: { rightEdge: Record<number, number> }, page: number): number {
@@ -365,7 +366,7 @@ export function listTable(ctx: PlaceContext, spec: ListTableSpec): BudgetTable {
   for (const row of rows) {
     if (row.figures.length !== 1)
       throw new Error(`${meta.id}: "${row.label}" has ${row.figures.length} figures, expected 1`);
-    const raw = figureValue(row.figures[0] as string);
+    const raw = figureValue(itemAt(row.figures, 0));
     if (raw === null) continue;
     const amount = Math.round(raw);
     if (amount !== raw) throw new Error(`${meta.id}: "${row.label}" is not whole dollars`);

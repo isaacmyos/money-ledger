@@ -10,6 +10,7 @@
 // "Revenues Anticipated" pages print a label, a dot leader and one figure. The Office of
 // Legislative Services' scoresheets are plain label-then-figures tables (lib/layout.ts reads them).
 import { normalizeLabel } from "../lib/normalize.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 /** A printed figure: digits with commas, optionally negative ("--23,549", "(1,198,500)", "-5"). */
 const NUMBER = /^\(?(?:-{1,2})?\$?\d[\d,]*\)?$/;
@@ -107,7 +108,7 @@ export function ombDepartmentTotal(text: string): OmbRow {
     end: /^Total Appropriation\s*,/,
     columns: 3,
   });
-  const row = rows.at(-1) as OmbRow;
+  const row = itemAt(rows, -1);
   if (rows.length !== 1) throw new Error(`"${row.label}": rows before the department total`);
   return row;
 }
@@ -163,8 +164,8 @@ export function leaderRows(text: string, end: RegExp): LeaderRow[] {
         ? /^\s{0,6}(\S.*?\S)\s{2,}(?:\$\s*)?(\(?[\d,]+\)?)(?:\s|$)/.exec(line)
         : null);
     if (!m) continue;
-    const label = (m[1] as string).trim();
-    const token = m[2] as string;
+    const label = capture(m, 1).trim();
+    const token = capture(m, 2);
     if (!isFigure(token)) throw new Error(`"${line.trim()}": no figure after the leader`);
     rows.push({ label, value: figure(token), printed: token });
     if (end.test(label)) return rows;
@@ -197,12 +198,12 @@ export function handbookFigure(text: string, label: RegExp): { label: string; va
   for (const line of text.split("\n")) {
     const { left, label: l, right } = splitLine(line);
     if (left.length > 0 || right.length !== 1 || !label.test(l)) continue;
-    const value = figure(right[0] as string);
+    const value = figure(itemAt(right, 0));
     if (value === null) throw new Error(`${l} prints a dash`);
     found.push({ label: l, value });
   }
   if (found.length !== 1) throw new Error(`${found.length} rows match ${label}, expected 1`);
-  return found[0] as { label: string; value: number };
+  return itemAt(found, 0);
 }
 
 /**
@@ -226,7 +227,7 @@ export function majorTaxRows(text: string): { label: string; value: number }[] {
     if (right.length !== 1) throw new Error(`"${line.trim()}" has ${right.length} figures`);
     const full = `${pending} ${label}`.trim();
     pending = "";
-    const value = figure(right[0] as string);
+    const value = figure(itemAt(right, 0));
     if (value === null) continue;
     rows.push({ label: full, value });
     if (/^Total Major Taxes$/.test(full)) return rows;

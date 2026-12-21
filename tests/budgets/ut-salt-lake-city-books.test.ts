@@ -11,6 +11,7 @@ import {
 } from "../../pipeline/budgets/ut-salt-lake-city/books.ts";
 import { BOOKS, bookFor } from "../../pipeline/budgets/ut-salt-lake-city/documents.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const HEADER = [
   "Salt Lake City Capital and Operating Budget",
@@ -239,9 +240,9 @@ describe("readStaffingSummary", () => {
 
 describe("editionStage and folio", () => {
   const ctx = (pages: string[]): PlaceContext =>
-    ({
+    fakeContext({
       pageText: (_id: string, page: number) => pages[page - 1] ?? "",
-    }) as unknown as PlaceContext;
+    });
   it("reads the stage from the cover, or the table of contents' heading where the cover is an image", () => {
     expect(
       editionStage(

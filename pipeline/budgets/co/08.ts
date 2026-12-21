@@ -63,6 +63,8 @@ import {
   type Row,
   type Sheet,
 } from "./readers.ts";
+import { isOneOf, itemAt } from "../../../shared/must.ts";
+import { errorMessage } from "../../../shared/errors.ts";
 
 const JBC = "Colorado Joint Budget Committee staff";
 const OSPB = "Colorado Governor's Office of State Planning and Budgeting";
@@ -398,7 +400,7 @@ function readPdfTable(
     try {
       rows = readRows(ctx.pageText(doc, p.page), { ...spec, start: p.start, continues: !last });
     } catch (e) {
-      throw new Error(`${doc} p${p.page}: ${(e as Error).message}`, { cause: e });
+      throw new Error(`${doc} p${p.page}: ${errorMessage(e)}`, { cause: e });
     }
     out.push(...rows.map((row) => ({ doc, page: p.page, pageLabel: p.pageLabel, row })));
   }
@@ -498,8 +500,8 @@ function adopted(ctx: PlaceContext, fy: AdoptedYear): BudgetSnapshot {
     column,
   });
   const fundLines = [1, 2, 3, 4].flatMap((c) => {
-    const head = spec.headers[c] as string;
-    const value = figureNumber(total.row.figures[c] as string);
+    const head = itemAt(spec.headers, c);
+    const value = figureNumber(itemAt(total.row.figures, c));
     return value === null || value === 0
       ? []
       : [line(fundMeta, head, fundName(head), Math.round(value), fundCite(head))];
@@ -598,8 +600,7 @@ const COMMON_LABELS = [
   label("All Other"),
 ];
 
-const isRevenueYear = (fy: number): fy is RevenueYear =>
-  (REVENUE_YEARS as readonly number[]).includes(fy);
+const isRevenueYear = (fy: number): fy is RevenueYear => isOneOf(REVENUE_YEARS, fy);
 
 const REVENUE_TITLE =
   "Budgeted revenue estimate (Sources of General Fund Revenue: Projected General Fund Revenue)";
@@ -958,7 +959,7 @@ function billEvents(ctx: PlaceContext, fy: AdoptedYear): BudgetEvent[] {
     const found = historyEntries(text, pattern);
     if (found.length !== 1)
       throw new Error(`${doc}: ${found.length} entries for ${what}, expected 1`);
-    return found[0] as RegExpExecArray;
+    return itemAt(found, 0);
   };
   for (const chamber of ["House", "Senate"] as const) {
     const committee = one(
@@ -970,7 +971,7 @@ function billEvents(ctx: PlaceContext, fy: AdoptedYear): BudgetEvent[] {
     events.push(
       quotedEvent(ctx, {
         kind: "committee_report",
-        date: isoDate(committee[1] as string),
+        date: isoDate(itemAt(committee, 1)),
         label: `The ${chamber} Appropriations Committee reports the Long Bill (${bill}) to the ${chamber} Committee of the Whole`,
         status: "held",
         receipt: where(committee[0]),
@@ -985,7 +986,7 @@ function billEvents(ctx: PlaceContext, fy: AdoptedYear): BudgetEvent[] {
     events.push(
       quotedEvent(ctx, {
         kind: "floor_vote",
-        date: isoDate(third[1] as string),
+        date: isoDate(itemAt(third, 1)),
         label: `The ${chamber} passes the Long Bill (${bill}) on third reading`,
         status: "held",
         receipt: where(third[0]),
@@ -1000,7 +1001,7 @@ function billEvents(ctx: PlaceContext, fy: AdoptedYear): BudgetEvent[] {
     events.push(
       quotedEvent(ctx, {
         kind: "floor_vote",
-        date: isoDate(conference[1] as string),
+        date: isoDate(itemAt(conference, 1)),
         label: `The ${chamber} adopts the conference committee report and repasses the Long Bill (${bill})`,
         status: "held",
         receipt: where(conference[0]),
@@ -1011,7 +1012,7 @@ function billEvents(ctx: PlaceContext, fy: AdoptedYear): BudgetEvent[] {
   events.push(
     quotedEvent(ctx, {
       kind: "adopted",
-      date: isoDate(signed[1] as string),
+      date: isoDate(itemAt(signed, 1)),
       label: `The Governor signs the FY ${fyLabel(fy)} Long Bill (${bill})`,
       status: "held",
       receipt: where(signed[0]),
@@ -1054,10 +1055,8 @@ function requestEvent(ctx: PlaceContext, fy: ProposedYear): BudgetEvent {
 
 // ---- cycles ----
 
-const isAdopted = (fy: number): fy is AdoptedYear =>
-  (ADOPTED_YEARS as readonly number[]).includes(fy);
-const isProposed = (fy: number): fy is ProposedYear =>
-  (PROPOSED_YEARS as readonly number[]).includes(fy);
+const isAdopted = (fy: number): fy is AdoptedYear => isOneOf(ADOPTED_YEARS, fy);
+const isProposed = (fy: number): fy is ProposedYear => isOneOf(PROPOSED_YEARS, fy);
 
 function cycle(ctx: PlaceContext, fy: CycleYear): CycleDraft {
   const events: BudgetEvent[] = [];

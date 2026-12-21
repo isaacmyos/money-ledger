@@ -17,6 +17,7 @@ import type { BudgetLine, BudgetTable, BudgetValue } from "../../../schema/budge
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { collapse } from "../lib/normalize.ts";
 import { monthNumber } from "../../../shared/months.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 /** pdftotext prints some books' spaces as control characters and their hyphens as "Ǧ" or "‐". */
 export function clean(text: string): string {
@@ -37,7 +38,7 @@ export function millions(figure: string): number {
   const negative = figure.includes("(");
   const m = /^\(?\$?([\d,]+)\.(\d)\)?$/.exec(figure);
   if (!m) throw new Error(`not a figure in millions: ${figure}`);
-  const tenths = Number(`${(m[1] as string).replace(/,/g, "")}${m[2] as string}`);
+  const tenths = Number(`${capture(m, 1).replace(/,/g, "")}${capture(m, 2)}`);
   return (negative ? -tenths : tenths) * 100_000;
 }
 
@@ -82,15 +83,15 @@ export function appropriationRows(
   if (start < 0) throw new Error("the table's column header (as of 12/01/..) is not on the page");
   const rows: AppropriationRow[] = [];
   for (let i = start + 1; i < lines.length; i++) {
-    const text = (lines[i] as string).trim();
+    const text = itemAt(lines, i).trim();
     if (text === "" || FOOTER.test(text)) continue;
     const m = APPROPRIATION_ROW.exec(text);
     if (!m) throw new Error(`line ${i + 1} ("${text}") is not a row of the table`);
     const row: AppropriationRow = {
-      label: collapse(m[1] as string),
-      eob: dollars(m[2] as string),
-      year: dollars(m[3] as string),
-      change: dollars(m[4] as string),
+      label: collapse(capture(m, 1)),
+      eob: dollars(capture(m, 2)),
+      year: dollars(capture(m, 3)),
+      change: dollars(capture(m, 4)),
       percent: m[5] ?? "",
       line: i + 1,
     };
@@ -202,12 +203,12 @@ export function comparativeRevenue(
   if (start < 0) throw new Error("the Comparative Statement has no REVENUE block");
   const rows: ComparativeRow[] = [];
   for (let i = start + 1; i < lines.length; i++) {
-    const t = (lines[i] as string).trim();
+    const t = itemAt(lines, i).trim();
     if (t === "") continue;
     const m = COMPARATIVE_ROW.exec(t);
     if (!m) throw new Error(`line ${i + 1} ("${t}") is not a row of the REVENUE block`);
-    const label = collapse((m[1] as string).replace(/(\s*\(\d{1,2}\))+$/, ""));
-    const row = { label, amount: millions(m[4] as string) };
+    const label = collapse(capture(m, 1).replace(/(\s*\(\d{1,2}\))+$/, ""));
+    const row = { label, amount: millions(capture(m, 4)) };
     if (/^TOTAL ?FUNDS ?AVAILABLE$/.test(label)) return { rows, total: row };
     rows.push(row);
   }
@@ -248,15 +249,15 @@ export function generalFundRevenue(pageText: string): GeneralFundRevenue {
   const numeric = /RECasof(?:\$[\d,]+?(?=\d{1,2}\/))?(\d{1,2})\/(\d{1,2})\/(\d{4})/.exec(flat);
   const named = /(?:REC|RevenueEstimatingConference)asof([A-Z][a-z]+)(\d{1,2}),(\d{4})/.exec(flat);
   if (numeric)
-    conference = `${numeric[3]}-${(numeric[1] as string).padStart(2, "0")}-${(numeric[2] as string).padStart(2, "0")}`;
+    conference = `${numeric[3]}-${capture(numeric, 1).padStart(2, "0")}-${capture(numeric, 2).padStart(2, "0")}`;
   else if (named) {
     const month = monthNumber(named[1] ?? "");
     if (month === 0) throw new Error(`unknown month ${named[1]}`);
-    conference = `${named[3]}-${String(month).padStart(2, "0")}-${(named[2] as string).padStart(2, "0")}`;
+    conference = `${named[3]}-${String(month).padStart(2, "0")}-${capture(named, 2).padStart(2, "0")}`;
   }
   if (!conference)
     throw new Error("the page does not date its Revenue Estimating Conference forecast");
-  const label = (total[1] as string)
+  const label = itemAt(total, 1)
     .replace(/\s+/g, "")
     .replace(/^TOTALSTATEGENERALFUNDREVENUES/, "TOTAL STATE GENERAL FUND REVENUES")
     .replace(/ESTIMATED$/, " ESTIMATED");
@@ -267,10 +268,10 @@ export function generalFundRevenue(pageText: string): GeneralFundRevenue {
   const veto = vetoLines[0];
   return {
     label,
-    amount: dollars(total[3] as string),
+    amount: dollars(itemAt(total, 3)),
     conference,
     vetoedTransfer: veto
-      ? { label: (veto[1] as string).trim(), amount: dollars(veto[2] as string) }
+      ? { label: itemAt(veto, 1).trim(), amount: dollars(itemAt(veto, 2)) }
       : null,
   };
 }
@@ -301,8 +302,8 @@ export function trackerRows(pageText: string): { rows: TrackerRow[]; grandTotal:
   for (const l of clean(pageText).split("\n")) {
     const m = /^\s*(\S.*?)\s+\$\s*(\(?[\d,]+\)?|-)\s/.exec(l);
     if (!m) continue;
-    const label = collapse(m[1] as string);
-    const generalFund = m[2] === "-" ? 0 : dollars(m[2] as string);
+    const label = collapse(capture(m, 1));
+    const generalFund = m[2] === "-" ? 0 : dollars(capture(m, 2));
     if (/^STATE BUDGET GRAND TOTAL$/.test(label)) grandTotal = generalFund;
     else rows.push({ label, generalFund });
   }
@@ -384,7 +385,7 @@ export function billHistory(htmlText: string): HistoryEntry[] {
   return found.map(({ at, head }, i) => {
     const raw = body.slice(at, found[i + 1]?.at ?? body.length).trim();
     return {
-      mmdd: head[1] as string,
+      mmdd: itemAt(head, 1),
       chamber: head[2] as "H" | "S",
       quote: raw,
       action: raw.slice(head[0].length),
@@ -490,5 +491,5 @@ export function vetoCount(text: string): number {
 export function supplementalAct(pageText: string): string {
   const m = /^\s*((Act|HB) \d+)\s*:/m.exec(clean(pageText));
   if (!m) throw new Error("the supplemental summary names no act or bill");
-  return m[1] as string;
+  return capture(m, 1);
 }

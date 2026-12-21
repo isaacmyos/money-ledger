@@ -20,6 +20,7 @@
 // agency's all-funds figure is then its one nonzero fund row, which is not an addition; see
 // agencyAllFunds. Every line of the page must be recognised, so a change of layout stops the reader.
 import { figureValue } from "../lib/layout.ts";
+import { isOneOf } from "../../../shared/must.ts";
 
 export type PageText = (page: number) => string;
 
@@ -150,7 +151,7 @@ export function readAgencySummary(
       const row = splitRow(line, page, columns);
       if (!row) throw new Error(`p${page}: unexpected line "${line}"`);
       if (!block) throw new Error(`p${page}: row "${line}" before any agency`);
-      if ((TOTAL_ROWS as readonly string[]).includes(row.label)) {
+      if (isOneOf(TOTAL_ROWS, row.label)) {
         if (block.total) throw new Error(`p${page}: two total rows in one block`);
         block.total = row;
       } else {

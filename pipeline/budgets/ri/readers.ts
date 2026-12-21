@@ -14,6 +14,8 @@ import type {
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { cellValue, parseLayoutTable, totalRowOf, type LayoutRow } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import {} from "../../../shared/must.ts";
+import { errorMessage } from "../../../shared/errors.ts";
 
 /** Hyphen-like dashes some books print for "none" (U+2010 to U+2012), read as a plain dash. */
 export function plainDashes(text: string): string {
@@ -168,7 +170,7 @@ export function readSummaryRows(ctx: PlaceContext, spec: SummaryTableSpec): Prin
         continues: !last,
       });
     } catch (error) {
-      throw new Error(`${spec.doc} p${page} (${spec.id}): ${(error as Error).message}`, {
+      throw new Error(`${spec.doc} p${page} (${spec.id}): ${errorMessage(error)}`, {
         cause: error,
       });
     }

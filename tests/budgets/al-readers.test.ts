@@ -9,6 +9,7 @@ import { readEbdTable, tidyLabel } from "../../pipeline/budgets/al/ebd.ts";
 import { isCapitals, readLsaSheet } from "../../pipeline/budgets/al/lsa.ts";
 import { parseTsv, wordLines, type Word } from "../../pipeline/budgets/al/words.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
+import { itemAt, recordEntry } from "../../shared/must.ts";
 
 /** A word starting at x0. */
 const at = (text: string, x0: number, top: number): Word => ({
@@ -77,7 +78,7 @@ describe("LSA comparison sheet", () => {
   const row = (n: number, top: number, text: string, figures: (string | null)[], x = 60) => [
     at(String(n), 40, top),
     ...(text ? label(text, x, top) : []),
-    ...figures.flatMap((f, i) => (f === null ? [] : [fig(f, EDGES[i] as number, top)])),
+    ...figures.flatMap((f, i) => (f === null ? [] : [fig(f, itemAt(EDGES, i), top)])),
   ];
   const header = [
     ...label(
@@ -198,7 +199,7 @@ describe("Executive Budget tables", () => {
   const EDGES = [300, 360, 420, 480, 540, 600, 660, 720];
   const row = (top: number, text: string, figures: (string | null)[]) => [
     ...(text ? label(text, 20, top) : []),
-    ...figures.flatMap((f, i) => (f === null ? [] : [fig(f, EDGES[i] as number, top)])),
+    ...figures.flatMap((f, i) => (f === null ? [] : [fig(f, itemAt(EDGES, i), top)])),
   ];
   const eight = (gf: string | null) => ["1", "0", "1", "0", "1", "0", gf, "0"];
   const page = [
@@ -227,7 +228,7 @@ describe("Executive Budget tables", () => {
     ...row(100, "Port Authority", eight("3,500,000")),
   ];
   const pages: Record<number, Word[]> = { 1: page, 2: page2 };
-  const table = readEbdTable((p) => pages[p] as Word[], [1, 2], {
+  const table = readEbdTable((p) => recordEntry(pages, p), [1, 2], {
     header: /^FUND FUNDS FUND FUNDS/,
     columns: 8,
     end: /^Total Appropriations$/,

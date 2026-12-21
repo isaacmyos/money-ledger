@@ -12,6 +12,7 @@
 // Both work on page text and check themselves (the sources add up to Total Revenue, Total Revenue
 // less refunds is NET REVENUE, NET REVENUE plus the adjustments is the TOTAL), or stop.
 import { figureValue } from "../lib/layout.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 export interface SummaryFigure {
   /** The row label as printed (wrapped lines joined). */
@@ -65,15 +66,19 @@ function budgetYearHeader(
   words: RegExp,
 ): { at: number; column: string } {
   for (let i = 0; i + 2 < lines.length; i++) {
-    const years = (lines[i + 1] as string).trim().split(/\s+/);
-    const kinds = (lines[i + 2] as string).trim().split(/\s+/);
+    const years = itemAt(lines, i + 1)
+      .trim()
+      .split(/\s+/);
+    const kinds = itemAt(lines, i + 2)
+      .trim()
+      .split(/\s+/);
     if (
-      (lines[i] as string).includes("Fiscal Year") &&
+      itemAt(lines, i).includes("Fiscal Year") &&
       years.length === 3 &&
       years.join(" ") === `${fy - 2} ${fy - 1} ${fy}` &&
       kinds.length === 3 &&
       kinds[0] === "Actual" &&
-      words.test(kinds[2] as string)
+      words.test(itemAt(kinds, 2))
     )
       return { at: i + 2, column: `Fiscal Year ${fy} ${kinds[2]}` };
   }
@@ -96,7 +101,7 @@ export function readRevenueTable(text: string, fy: number): RevenueTable {
   let inAdjustments = false;
   const parsed = lines.slice(at + 1).map(parseLine);
   for (let i = 0; i < parsed.length; i++) {
-    const line = parsed[i] as Line;
+    const line = itemAt(parsed, i);
     if (/^(The Delaware Economic|Note:|\*)/.test(line.text.trim())) break;
     if (line.figures.length === 0) {
       if (/^ADJUSTMENTS:$/.test(line.label)) inAdjustments = true;
@@ -115,7 +120,7 @@ export function readRevenueTable(text: string, fy: number): RevenueTable {
       }
     }
     pending = [];
-    const last = line.figures.at(-1) as { printed: string; end: number };
+    const last = itemAt(line.figures, -1);
     const figure = { label, printed: last.printed, value: value(last.printed) };
     if (!inAdjustments) {
       if (line.figures.length !== 3)

@@ -19,6 +19,7 @@ import {
   trackerRows,
   vetoCount,
 } from "../../pipeline/budgets/la/books.ts";
+import { recordEntry } from "../../shared/must.ts";
 
 const row = (label: string, ...figures: string[]) =>
   label.padEnd(48) + figures.map((f) => f.padStart(18)).join("");
@@ -85,7 +86,7 @@ describe("OPB Appropriations and Requirements", () => {
       "32                                                                                  STATE BUDGET FY2021 - 2022",
     ].join("\n");
     const texts: Record<number, string> = { 43: first, 44: second };
-    const table = appropriationTable((p) => texts[p] as string, {
+    const table = appropriationTable((p) => recordEntry(texts, p), {
       id: "general-fund-by-department",
       measure: "spending",
       scope: "general_fund",

@@ -61,6 +61,7 @@ import {
   type SummaryRow,
 } from "./summary.ts";
 import { millions, readSurplusRevenues, type SurplusRow } from "./surplus.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const SBA = "Indiana State Budget Agency";
 const TERMS =
@@ -609,7 +610,7 @@ function revenueTable(
   });
   const lines: BudgetLine[] = [];
   for (const r of read.rows) {
-    const amount = millions(r.figures[col] as string);
+    const amount = millions(itemAt(r.figures, col));
     if (amount === 0) continue;
     const { name, key } = normalizeLabel(r.label, REVENUE_ALIASES);
     lines.push({ key, name, original: r.printed, amount, receipt: cite(r) });
@@ -622,7 +623,7 @@ function revenueTable(
     basisKey: REVENUE_BASIS_KEY,
     precision: 100_000,
     title: REVENUE_TITLE,
-    total: { amount: millions(read.total.figures[col] as string), receipt: cite(read.total) },
+    total: { amount: millions(itemAt(read.total.figures, col)), receipt: cite(read.total) },
     lines,
   };
   const stage = editionStage(e.edition);

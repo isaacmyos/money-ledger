@@ -30,6 +30,7 @@ import { collapse } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 import { z } from "zod";
 import { parseJson } from "../../../shared/read-json.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -60,12 +61,12 @@ function splitFigures(text: string): { label: string; figures: string[] } {
     .split(/\s+/)
     .filter((w) => w !== "" && w !== "$");
   const figures: string[] = [];
-  while (words.length > 0 && FIGURE.test((words.at(-1) as string).replace(/\$/g, ""))) {
-    figures.unshift((words.pop() as string).replace(/\$/g, ""));
+  while (words.length > 0 && FIGURE.test(itemAt(words, -1).replace(/\$/g, ""))) {
+    figures.unshift(must(words.pop(), "an item of words").replace(/\$/g, ""));
   }
   // A label line ending in a footnote marker and no figures ("Boston Public Health Commission (2)").
-  if (words.length > 0 && figures.length === 1 && /^\(\d\)$/.test(figures[0] as string))
-    return { label: `${words.join(" ")} ${figures[0] as string}`, figures: [] };
+  if (words.length > 0 && figures.length === 1 && /^\(\d\)$/.test(itemAt(figures, 0)))
+    return { label: `${words.join(" ")} ${itemAt(figures, 0)}`, figures: [] };
   return { label: words.join(" "), figures };
 }
 
@@ -95,12 +96,13 @@ export function readSummaryRows(pageText: string, spec: SummarySpec): SummaryRow
   const rows: SummaryRow[] = [];
   let pending = "";
   for (let i = startAt + 1; i < lines.length; i++) {
-    const text = lines[i] as string;
+    const text = itemAt(lines, i);
     if (text.trim() === "" || FOOTNOTE_LINE.test(text)) continue;
     const split = splitFigures(text);
     // A footnote marker ending the label ("City Appropriations (2)  1,720.8 ...") is not a figure.
-    if (split.figures.length === spec.columns + 1 && /^\(\d\)$/.test(split.figures[0] as string))
-      split.label = `${split.label} ${split.figures.shift() as string}`.trim();
+    if (split.figures.length === spec.columns + 1 && /^\(\d\)$/.test(itemAt(split.figures, 0)))
+      split.label =
+        `${split.label} ${must(split.figures.shift(), "an item of split.figures")}`.trim();
     if (split.figures.length === 0 && spec.continuesAbove?.test(split.label)) {
       const last = rows.at(-1);
       if (!last || pending !== "") throw new Error(`line ${i + 1}: no row above to continue`);
@@ -115,8 +117,8 @@ export function readSummaryRows(pageText: string, spec: SummarySpec): SummaryRow
     if (label === "" && spec.labelBelow) {
       // The label is the next non-blank line, if that line holds a label and no figures.
       let j = i + 1;
-      while (j < lines.length && (lines[j] as string).trim() === "") j++;
-      const next = j < lines.length ? splitFigures(lines[j] as string) : null;
+      while (j < lines.length && itemAt(lines, j).trim() === "") j++;
+      const next = j < lines.length ? splitFigures(itemAt(lines, j)) : null;
       if (next && next.label !== "" && next.figures.length === 0) {
         label = next.label;
         i = j;
@@ -164,14 +166,14 @@ function dollars(figure: string, scale: number): number | null {
 export function summaryTable(ctx: PlaceContext, spec: SummaryTableSpec): BudgetTable {
   if (spec.page === null) throw new Error(`${spec.id}: a PDF table needs a page`);
   const rows = readSummaryRows(ctx.pageText(spec.doc, spec.page), spec);
-  const total = rows.at(-1) as SummaryRow;
+  const total = itemAt(rows, -1);
   const lines = [];
   for (const row of rows.slice(0, -1)) {
-    const amount = dollars(row.figures[spec.column] as string, spec.scale);
+    const amount = dollars(itemAt(row.figures, spec.column), spec.scale);
     if (amount === null || amount === 0) continue;
     lines.push(lineOf(spec, row.label, amount, spec.columnLabel));
   }
-  const totalAmount = dollars(total.figures[spec.column] as string, spec.scale);
+  const totalAmount = dollars(itemAt(total.figures, spec.column), spec.scale);
   if (totalAmount === null) throw new Error(`${spec.id}: the total row prints a dash`);
   return {
     id: spec.id,
@@ -228,7 +230,7 @@ export function rowFigure(
     throw new Error(`${at.doc} p${at.page}: ${found.length} lines match ${at.match}, expected 1`);
   if (line.figures.length !== at.columns)
     throw new Error(`${at.doc} p${at.page}: "${line.label}" has ${line.figures.length} figures`);
-  const amount = figureValue(line.figures[at.index] as string);
+  const amount = figureValue(itemAt(line.figures, at.index));
   if (amount === null) throw new Error(`${at.doc} p${at.page}: ${at.match} prints a dash`);
   return {
     amount,
@@ -294,7 +296,7 @@ function wordLines(words: Word[], tolerance = 3): Word[][] {
   const lines: Word[][] = [];
   for (const w of sorted) {
     const line = lines.at(-1);
-    if (line && Math.abs((line[0] as Word)[2] - w[2]) <= tolerance) line.push(w);
+    if (line && Math.abs(itemAt(line, 0)[2] - w[2]) <= tolerance) line.push(w);
     else lines.push([w]);
   }
   return lines.map((l) => l.sort((a, b) => a[0] - b[0]));
@@ -343,7 +345,7 @@ const HEADER_DEPT = /^department$/i;
 function joinSplitFigures(line: Word[], columns: number): Word[] {
   const out = [...line].sort((a, b) => a[0] - b[0]);
   for (let i = 0; out.length > columns && i < out.length - 1; i++) {
-    const [a, b] = [out[i] as Word, out[i + 1] as Word];
+    const [a, b] = [itemAt(out, i), itemAt(out, i + 1)];
     const joined = `${a[4]}${b[4]}`;
     if (/^\d{1,2}$/.test(a[4]) && b[0] - a[1] < 3 && /^\d{1,3}(,\d{3})+$/.test(joined)) {
       out.splice(i, 2, [a[0], b[1], Math.min(a[2], b[2]), Math.max(a[3], b[3]), joined]);
@@ -364,10 +366,13 @@ export function departmentRows(
   let top = bounds.top;
   if (top === undefined || deptX === undefined) {
     const header = wordLines(words).find(
-      (l) => HEADER_FIRST.test((l[0] as Word)[4]) && l.some((w) => HEADER_DEPT.test(w[4])),
+      (l) => HEADER_FIRST.test(itemAt(l, 0)[4]) && l.some((w) => HEADER_DEPT.test(w[4])),
     );
     if (!header) throw new Error(`p${page}: no header line (Cabinet ... Department)`);
-    const dept = header.find((w) => HEADER_DEPT.test(w[4])) as Word;
+    const dept = must(
+      header.find((w) => HEADER_DEPT.test(w[4])),
+      "a match in header",
+    );
     deptX ??= dept[0] - 10;
     top ??= Math.max(...header.map((w) => w[3])) - 1;
   }
@@ -385,8 +390,8 @@ export function departmentRows(
   const full = clusters.filter((c) => c.length === spec.columns);
   if (full.length === 0) throw new Error(`p${page}: no line prints all ${spec.columns} figures`);
   const edges = Array.from({ length: spec.columns }, (_, i) => {
-    const xs = full.map((c) => (c[i] as Word)[1]).sort((a, b) => a - b);
-    return xs[Math.floor(xs.length / 2)] as number;
+    const xs = full.map((c) => itemAt(c, i)[1]).sort((a, b) => a - b);
+    return itemAt(xs, Math.floor(xs.length / 2));
   });
   /**
    * The column whose right edge a word ends under, or -1. A dash may be printed anywhere in its
@@ -394,12 +399,12 @@ export function departmentRows(
    */
   const columnOf = (w: Word) =>
     w[4] === "-"
-      ? edges.findIndex((x, i) => w[1] <= x + 2 && (i === 0 || w[0] > (edges[i - 1] as number) + 2))
+      ? edges.findIndex((x, i) => w[1] <= x + 2 && (i === 0 || w[0] > itemAt(edges, i - 1) + 2))
       : edges.findIndex((x) => Math.abs(x - w[1]) <= 12);
   /** Whether a word lies across the column read (a broken figure there stops the reading). */
   const inReadColumn = (w: Word) =>
-    w[1] > (edges[spec.read] as number) - 55 && w[0] < (edges[spec.read] as number) + 2;
-  const figureLeft = Math.min(...full.map((c) => (c[0] as Word)[0])) - 12;
+    w[1] > itemAt(edges, spec.read) - 55 && w[0] < itemAt(edges, spec.read) + 2;
+  const figureLeft = Math.min(...full.map((c) => itemAt(c, 0)[0])) - 12;
   // A word in the figure columns that is not a figure is a figure broken by the text layer
   // (",697,853"); one in the column read stops the reading, any other is passed over.
   const broken = body.filter(
@@ -428,7 +433,7 @@ export function departmentRows(
     return cells;
   };
   for (let i = 0; i < clusters.length; i++) {
-    const c = clusters[i] as Word[];
+    const c = itemAt(clusters, i);
     const cTop = Math.min(...c.map((w) => w[2]));
     const cells = cellsOf(c);
     const next = clusters[i + 1];
@@ -533,7 +538,7 @@ export function departmentTable(ctx: PlaceContext, spec: DepartmentTableSpec): B
       unlabeledSubtotals: spec.unlabeledSubtotals === true,
     };
     for (const row of departmentRows(words.get(p.page) ?? [], p, pageSpec)) {
-      const f = row.figures[spec.column] as string;
+      const f = itemAt(row.figures, spec.column);
       if (f !== "-" && !tokens.has(f))
         throw new Error(
           `${spec.id} p${p.page}: "${f}" (${row.label}) is not in the pdftotext reading`,
@@ -544,7 +549,7 @@ export function departmentTable(ctx: PlaceContext, spec: DepartmentTableSpec): B
       }
       if (total) throw new Error(`${spec.id}: rows after the total row`);
       if (spec.subtotal.test(row.label)) continue;
-      const value = figureValue(row.figures[spec.column] as string);
+      const value = figureValue(itemAt(row.figures, spec.column));
       if (value === null || value === 0) continue;
       lines.push(
         lineOf(
@@ -557,7 +562,7 @@ export function departmentTable(ctx: PlaceContext, spec: DepartmentTableSpec): B
     }
   }
   if (!total) throw new Error(`${spec.id}: total row ${spec.end} not found`);
-  const amount = figureValue(total.row.figures[spec.column] as string);
+  const amount = figureValue(itemAt(total.row.figures, spec.column));
   if (amount === null) throw new Error(`${spec.id}: the total row prints a dash`);
   return {
     id: spec.id,

@@ -15,6 +15,7 @@ import type { TableMeta } from "../lib/build.ts";
 import { cellValue, parseLayoutTable, type LayoutTableSpec } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** The fund-type columns of the "by fund type" summary, left to right, as printed. */
 export const FUND_TYPE_COLUMNS = [
@@ -62,7 +63,7 @@ export function layoutRow(
 ): { label: string; figures: string[] } {
   const rows = parseLayoutTable(pageText, layout).filter((r) => label.test(r.label));
   if (rows.length !== 1) throw new Error(`${where}: ${rows.length} rows match ${label}`);
-  return rows[0] as { label: string; figures: string[] };
+  return itemAt(rows, 0);
 }
 
 /**

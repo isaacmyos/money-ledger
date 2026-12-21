@@ -49,6 +49,8 @@ import {
 } from "./books.ts";
 import { DOCUMENTS } from "./documents.ts";
 import { monthNumber } from "../../../shared/months.ts";
+import { capture } from "../../../shared/must.ts";
+import { errorMessage } from "../../../shared/errors.ts";
 
 type Stage = BudgetSnapshot["stage"];
 
@@ -680,7 +682,7 @@ function hearings(ctx: PlaceContext, fiscalYear: number, adoptedOn: string | nul
       /^\s*((?:Monday|Tuesday|Wednesday|Thursday|Friday), ([A-Z][a-z]+) (\d{1,2}), (20\d\d))\s*$/gm,
     )) {
       const date = iso(Number(m[4]), monthNumber(m[2] ?? ""), Number(m[3]));
-      if (!first.has(date)) first.set(date, { page, quote: m[1] as string });
+      if (!first.has(date)) first.set(date, { page, quote: capture(m, 1) });
     }
   }
   const out: BudgetEvent[] = [];
@@ -779,7 +781,7 @@ function cycle(ctx: PlaceContext, fiscalYear: number): CycleDraft {
       try {
         return snapshot(ctx, b);
       } catch (error) {
-        throw new Error(`${b.id}: ${(error as Error).message}`, { cause: error });
+        throw new Error(`${b.id}: ${errorMessage(error)}`, { cause: error });
       }
     }),
     notes,

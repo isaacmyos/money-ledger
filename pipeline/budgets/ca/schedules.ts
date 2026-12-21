@@ -21,6 +21,7 @@
 // heading or the wrapped end of the label above it. Every group is added up against its printed
 // total in every column before anything is returned, so a row read wrongly stops the place.
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** A row: its label as printed (wrapped parts joined), and its figures ("--" for none). */
 export interface ScheduleRow {
@@ -75,7 +76,7 @@ export function splitScheduleLine(text: string): { label: string; figures: strin
   const ws = words(text);
   const figures: string[] = [];
   while (ws.length > 0) {
-    const last = ws.at(-1) as string;
+    const last = itemAt(ws, -1);
     if (last !== DASH && !NUMBER.test(last)) break;
     figures.unshift(last);
     ws.pop();
@@ -147,7 +148,7 @@ function addsUp(what: string, parts: ScheduleRow[], total: ScheduleRow): void {
   const slack = (parts.length + 1) / 2 + 1e-6;
   total.figures.forEach((figure, c) => {
     const want = scheduleFigure(figure);
-    const sum = parts.reduce((acc, r) => acc + scheduleFigure(r.figures[c] as string), 0);
+    const sum = parts.reduce((acc, r) => acc + scheduleFigure(itemAt(r.figures, c)), 0);
     if (Math.abs(sum - want) > slack)
       throw new Error(
         `${what}: column ${c + 1} of ${parts.length} rows adds up to ${sum}, "${total.label}" prints ${want}`,
@@ -377,13 +378,13 @@ export function readSchedule4(ctx: PlaceContext, doc: string, page: number): Sch
     .slice(0, end)
     .filter((r) => !r.label.startsWith("SUBTOTAL,"))
     .map(strip);
-  const grandTotal = strip(rows[end] as RowItem);
+  const grandTotal = strip(itemAt(rows, end));
   for (const a of agencies)
     if (a.label === "") throw new Error(`${doc}: a row of figures with no label`);
   // Positions are printed to tenths and dollars to thousands; allow half a unit per figure.
   grandTotal.figures.forEach((figure, c) => {
     const slack = ((agencies.length + 1) / 2) * (c < 3 ? 0.1 : 1) + 1e-6;
-    const sum = agencies.reduce((acc, r) => acc + scheduleFigure(r.figures[c] as string), 0);
+    const sum = agencies.reduce((acc, r) => acc + scheduleFigure(itemAt(r.figures, c)), 0);
     if (Math.abs(sum - scheduleFigure(figure)) > slack)
       throw new Error(
         `${doc}: Schedule 4 column ${c + 1} adds up to ${sum}, GRAND TOTAL prints ${figure}`,

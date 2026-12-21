@@ -57,6 +57,7 @@ import {
   type RequirementsRow,
 } from "./books.ts";
 import { EVENTS, RELEASES } from "./events.ts";
+import { entryOf, itemAt } from "../../../shared/must.ts";
 
 const FA = "Tennessee Department of Finance and Administration";
 const TERMS =
@@ -335,17 +336,17 @@ function departmental(
       precision: 1,
       doc,
       page: approp.total.page,
-      pageLabel: apLabel.get(approp.total.page) as string,
+      pageLabel: entryOf(apLabel, approp.total.page),
       title: `Departmental Comparison of Appropriations from State Revenues, Recurring and Non-Recurring, for Fiscal Years ${yearLabel(b.fy - 1)} and ${yr}`,
       aliases: ALIASES,
     },
     approp.rows.map((r) => ({
       name: r.name,
-      figure: r.figures[10] as string,
+      figure: itemAt(r.figures, 10),
       page: r.page,
-      pageLabel: apLabel.get(r.page) as string,
+      pageLabel: entryOf(apLabel, r.page),
     })),
-    { row: approp.total.name, figure: approp.total.figures[10] as string },
+    { row: approp.total.name, figure: itemAt(approp.total.figures, 10) },
     apColumn,
   );
   // The Departmental Comparison's total is Total General Fund Requirements plus the Facilities
@@ -384,7 +385,7 @@ function proposed(ctx: PlaceContext, b: Book): BudgetSnapshot {
     ]);
   const programs = readPrograms(progPages.map((p) => ({ page: p.page, text: p.text })));
   const labelOf = new Map(progPages.map((p) => [p.page, p.label]));
-  const last = progPages.at(-1) as (typeof progPages)[number];
+  const last = itemAt(progPages, -1);
   const byDepartment = tableOf(
     {
       id: "spending-all-funds-by-department",
@@ -401,11 +402,11 @@ function proposed(ctx: PlaceContext, b: Book): BudgetSnapshot {
     },
     programs.rows.map((r) => ({
       name: r.name,
-      figure: r.figures[2] as string,
+      figure: itemAt(r.figures, 2),
       page: r.page,
-      pageLabel: labelOf.get(r.page) as string,
+      pageLabel: entryOf(labelOf, r.page),
     })),
-    { row: programs.total.name, figure: programs.total.figures[2] as string },
+    { row: programs.total.name, figure: itemAt(programs.total.figures, 2) },
     column,
   );
 
@@ -435,8 +436,8 @@ function proposed(ctx: PlaceContext, b: Book): BudgetSnapshot {
       dimension: "category",
       title: "Total State Budget, Comparison of Programs and Revenue Sources: I. Programs",
     },
-    state.programs.map((r) => ({ name: r.name, figure: r.figures[2] as string })),
-    { row: state.programsTotal.name, figure: state.programsTotal.figures[2] as string },
+    state.programs.map((r) => ({ name: r.name, figure: itemAt(r.figures, 2) })),
+    { row: state.programsTotal.name, figure: itemAt(state.programsTotal.figures, 2) },
     column,
   );
   const bySource = tableOf(
@@ -446,8 +447,8 @@ function proposed(ctx: PlaceContext, b: Book): BudgetSnapshot {
       dimension: "source",
       title: "Total State Budget, Comparison of Programs and Revenue Sources: II. Revenue Sources",
     },
-    state.sources.map((r) => ({ name: r.name, figure: r.figures[2] as string })),
-    { row: state.total.name, figure: state.total.figures[2] as string },
+    state.sources.map((r) => ({ name: r.name, figure: itemAt(r.figures, 2) })),
+    { row: state.total.name, figure: itemAt(state.total.figures, 2) },
     column,
   );
 
@@ -458,7 +459,7 @@ function proposed(ctx: PlaceContext, b: Book): BudgetSnapshot {
     const found = reqRows.filter((r) => re.test(r.label));
     if (found.length !== 1)
       throw new Error(`${doc} p${b.budgetRequirements}: ${found.length} rows match ${re}`);
-    return found[0] as RequirementsRow;
+    return itemAt(found, 0);
   };
   const gfRow = reqRow(/^Total General Fund Requirements$/);
   const reqTitle = `General Fund and Education Fund, Comparison of Appropriation Requirements and State Revenues, Fiscal Year ${yr}`;
@@ -552,8 +553,8 @@ function proposed(ctx: PlaceContext, b: Book): BudgetSnapshot {
       title: "Comparison of Authorized Positions, State Agencies and Higher Education",
       aliases: ALIASES,
     },
-    pos.rows.map((r) => ({ name: r.name, figure: r.figures[2] as string })),
-    { row: pos.total.name, figure: pos.total.figures[2] as string },
+    pos.rows.map((r) => ({ name: r.name, figure: itemAt(r.figures, 2) })),
+    { row: pos.total.name, figure: itemAt(pos.total.figures, 2) },
     positionsColumn,
   );
 
@@ -605,7 +606,7 @@ function adopted(ctx: PlaceContext, next: Book): BudgetSnapshot {
   );
   if (actRows.length !== 1)
     throw new Error(`${doc} p${next.currentRequirements}: no Appropriation Act work program row`);
-  const act = actRows[0] as RequirementsRow;
+  const act = itemAt(actRows, 0);
   const actYear = Number(act.label.slice(0, 4));
   if (actYear !== fy - 1)
     throw new Error(

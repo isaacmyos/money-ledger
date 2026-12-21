@@ -58,6 +58,7 @@ import {
   type PageText,
 } from "./books.ts";
 import { BOOKS, bookFor, type OrdinanceBook } from "./documents.ts";
+import { capture } from "../../../shared/must.ts";
 
 const YEARS = [2027, 2026, 2025, 2024, 2023, 2022, 2021] as const;
 
@@ -444,7 +445,7 @@ function adoptionEvent(ctx: PlaceContext, fy: number): BudgetEvent[] {
       /MAKING AN APPROPRIATION OF [^$]*\(\$([\d,]+)\)+,? FOR THE FISCAL YEAR ENDING JUNE 30, (\d{4})/.exec(
         flat,
       );
-    if (!m || Number((m[1] as string).replace(/,/g, "")) !== a.restates || Number(m[2]) !== fy)
+    if (!m || Number(capture(m, 1).replace(/,/g, "")) !== a.restates || Number(m[2]) !== fy)
       throw new Error(
         `FY ${fy}: ${a.doc}'s title does not restate the FY ${fy} appropriation of ${a.restates}`,
       );

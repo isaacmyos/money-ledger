@@ -47,7 +47,7 @@ function tokensOf(line: string): Token[] {
   for (const m of line.matchAll(/\S+/g)) {
     const text = m[0].replace(/\$/g, "");
     if (text === "") continue; // a lone "$"
-    const start = (m.index ?? 0) + (m[0].length - m[0].replace(/^\$+/, "").length);
+    const start = m.index + (m[0].length - m[0].replace(/^\$+/, "").length);
     out.push({ text, start, end: start + text.length });
   }
   return out;

@@ -13,6 +13,7 @@ import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { figureValue } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 const LINES: RegExp[] = [
   /^Taxes(?: \(net\))?$/,
@@ -30,8 +31,8 @@ const FIGURE = /^(?:\(?-?[\d,]+\)?|-)$/;
 function rowOf(line: string): { label: string; figures: string[] } {
   const tokens = line.trim().split(/\s+/);
   const figures: string[] = [];
-  while (tokens.length > 0 && FIGURE.test(tokens.at(-1) as string))
-    figures.unshift(tokens.pop() as string);
+  while (tokens.length > 0 && FIGURE.test(itemAt(tokens, -1)))
+    figures.unshift(must(tokens.pop(), "an item of tokens"));
   return { label: tokens.join(" "), figures };
 }
 

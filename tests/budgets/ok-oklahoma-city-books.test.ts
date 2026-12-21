@@ -5,9 +5,10 @@
 // Transfers (1)" row whose footnote mark is not a figure), the Budgeted Positions by Department
 // table (percents in parentheses, "N/A"), and the Revenue Detail Table's category totals.
 import { describe, expect, it } from "vitest";
-import { bookTable, cell, readRows } from "../../pipeline/budgets/ok-oklahoma-city/books.ts";
+import { cell } from "../../pipeline/budgets/lib/book-table.ts";
+import { bookTable, readRows } from "../../pipeline/budgets/ok-oklahoma-city/books.ts";
 import { BOOKS, DOCUMENTS, bookFor } from "../../pipeline/budgets/ok-oklahoma-city/documents.ts";
-import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
+import { fakeContext } from "../support/budget-context.ts";
 
 const HEADER = [
   "                                          Actual        Adopted         Adopted",
@@ -135,9 +136,9 @@ describe("readRows", () => {
   });
 });
 
-const ctx = {
+const ctx = fakeContext({
   pageText: (_doc: string, page: number) => text(page),
-} as unknown as PlaceContext;
+});
 
 describe("bookTable", () => {
   it("names a fund printed in both sections by section, and drops zero rows", () => {

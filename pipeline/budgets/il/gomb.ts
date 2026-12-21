@@ -20,7 +20,7 @@ import { figureValue } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import { z } from "zod";
 import { parseJson } from "../../../shared/read-json.ts";
-import { itemAt } from "../../../shared/must.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -80,7 +80,8 @@ export function dropFootnoteLetter(label: string): string {
 export function splitPdfLine(text: string): { label: string; figures: string[] } {
   const words = text.trim().split(/\s+/);
   const figures: string[] = [];
-  while (words.length > 0 && PDF_FIGURE.test(words.at(-1) ?? "")) figures.unshift(words.pop()!);
+  while (words.length > 0 && PDF_FIGURE.test(words.at(-1) ?? ""))
+    figures.unshift(must(words.pop(), "words.pop(…)"));
   return { label: words.join(" "), figures };
 }
 
@@ -225,7 +226,11 @@ export function readTableIASheet(
         throw new Error(`${pageLabel}: ${current.label} has two "${fund}" rows`);
       current.funds[fund] = cells();
       // Rows after the GRAND TOTAL list agencies with no appropriation in either year; not read.
-      if (current.kind === "grand" && FUND_GROUPS.every((f) => current!.funds[f].length > 0)) break;
+      if (
+        current.kind === "grand" &&
+        FUND_GROUPS.every((f) => must(current, "current").funds[f].length > 0)
+      )
+        break;
       continue;
     }
     const agency = row[1] === "X" || row[1] === "x" || row[0] === "REV";
@@ -344,7 +349,10 @@ function line(m: TableIAMeta, original: string, cell: Cell, row: string): Budget
 }
 
 function grandOf(entities: Entity[]): Entity {
-  return entities.find((e) => e.kind === "grand")!;
+  return must(
+    entities.find((e) => e.kind === "grand"),
+    "entities.find(…)",
+  );
 }
 
 /** All funds by agency: each agency's total (the revolving funds line is negative), and the GRAND TOTAL. */
