@@ -466,6 +466,7 @@ export const LAYERS: readonly Layer[] = [
       sources: ["data/sources/federal.json"],
       manifests: ["data/raw-manifests/federal.json"],
     },
+    raw: ["data/raw/federal/"],
     tests: ["tests/federal/*.test.ts"],
     method: "docs/federal-spot-checks.md",
     knobs: [

@@ -88,6 +88,7 @@ export async function refreshLayer(
 
     const tests = opts.tests && !failed ? await runTests(layer, places, runs, opts, log) : null;
     const changes = compare(before ?? after, after, opts.labelOf);
+    changes.outside.push(...outside);
     changes.look.push(...outside.map((p) => `${p} changed, outside the layer's declared outputs`));
     return {
       layer,

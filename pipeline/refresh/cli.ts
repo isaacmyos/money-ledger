@@ -16,6 +16,8 @@
 //   --check           run no pipeline: validate the files, run the checks and the tests
 //   --only            don't also rebuild the derived datasets that read these
 //   --no-tests        skip the tests (validation and checks still run)
+//   --unchanged       fail if a run changed any file: a rebuild on unchanged inputs must be a
+//                     no-op (`all --offline --no-tests --unchanged` checks every cached layer)
 //   --plan            print what would run, and stop
 //   --summary <file>  also write the summary as Markdown (for a pull request)
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -37,7 +39,7 @@ import {
 import { refreshLayer, testFiles } from "./run.ts";
 import { receiptFiles, takeSnapshot } from "./snapshot.ts";
 import { renderStatus, runsWords, statusOf } from "./status.ts";
-import { markdown, needsALook, render, type LayerReport } from "./summary.ts";
+import { changedFiles, markdown, needsALook, render, type LayerReport } from "./summary.ts";
 import { itemAt } from "../../shared/must.ts";
 
 const ROOT = resolve(import.meta.dirname, "..", "..");
@@ -51,6 +53,7 @@ const OPTIONS = {
   check: { type: "boolean" },
   only: { type: "boolean" },
   "no-tests": { type: "boolean" },
+  unchanged: { type: "boolean" },
   plan: { type: "boolean" },
   summary: { type: "string" },
   all: { type: "boolean" },
@@ -168,12 +171,16 @@ async function refresh(
     mkdirSync(dirname(path), { recursive: true });
     writeFileSync(path, markdown(reports, labelOf));
   }
+  const changed = (r: LayerReport) => (flags.unchanged === true ? changedFiles(r.changes) : []);
+  for (const r of reports.filter((x) => changed(x).length > 0))
+    print(`\n${r.layer.id} changed what it rebuilt:\n  ${changed(r).join("\n  ")}`);
   const failed = reports.filter(
     (r) =>
       r.outcome === "failed" ||
       r.problems.length > 0 ||
       r.checks.some((c) => !c.ok) ||
-      (r.tests !== null && !r.tests.ok),
+      (r.tests !== null && !r.tests.ok) ||
+      changed(r).length > 0,
   );
   if (failed.length > 0)
     print(`\nFailed: ${failed.map((r) => r.layer.id).join(", ")}. Logs: ${LOG_DIR}/`);
@@ -269,6 +276,7 @@ function usage(): string {
   --offline         rebuild from the cache          --fresh     fetch cached answers again
   --check           validate, check and test only   --only      skip the derived datasets
   --no-tests        skip the tests                  --plan      show what would run
+  --unchanged       fail if the run changed any file (a rebuild of unchanged inputs)
   --summary <file>  also write the summary as Markdown
 
   Also: group:<name>, all --check, docs [--check], plan --schedule <cron>.

@@ -30,6 +30,8 @@ export interface Changes {
   downloads: { total: number; added: number; changedUpstream: number };
   series: SeriesChange[];
   gaps: { added: number; changed: number; removed: number };
+  /** Files the run changed outside the layer's declared outputs and receipts. */
+  outside: string[];
   /** What a reviewer should open, in words. */
   look: string[];
 }
@@ -101,8 +103,24 @@ export function compare(
       changed: regapped.length,
       removed: missingFrom(before.gaps, after.gaps),
     },
+    outside: [],
     look,
   };
+}
+
+/**
+ * What a run changed, file by file: for `--unchanged`, where a rebuild on unchanged inputs must
+ * change nothing (a date taken from the clock, an unstable order, a file written twice).
+ */
+export function changedFiles({ files, gaps, outside }: Changes): string[] {
+  const regapped = gaps.added + gaps.changed + gaps.removed;
+  return [
+    ...files.changed,
+    ...files.added.map((p) => `${p} (new)`),
+    ...files.removed.map((p) => `${p} (removed)`),
+    ...(regapped > 0 ? [`data/gaps.json (${plural(regapped, "entry", "entries")})`] : []),
+    ...outside,
+  ];
 }
 
 const missingFrom = (m: ReadonlyMap<string, unknown>, other: ReadonlyMap<string, unknown>) =>

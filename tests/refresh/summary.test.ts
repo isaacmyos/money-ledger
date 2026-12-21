@@ -8,6 +8,7 @@ import type { Layer } from "../../pipeline/layers.ts";
 import { series, type Series } from "../../pipeline/refresh/series.ts";
 import { takeSnapshot } from "../../pipeline/refresh/snapshot.ts";
 import {
+  changedFiles,
   compare,
   markdown,
   needsALook,
@@ -167,6 +168,12 @@ describe("the change summary", () => {
     const md = markdown([report], labelOf);
     expect(md).toMatch(/^## Needs a look\n\n- fixture: /);
     expect(md).toContain("```text\nfixture  npx tsx pipeline/fixture/run.ts --offline");
+  });
+
+  it("lists every file the run changed, for --unchanged, and none when it changed nothing", () => {
+    expect(changedFiles(changes)).toEqual(["data/fixture/27.json", "data/sources/fixture.json"]);
+    expect(changedFiles({ ...changes, outside: ["docs/fixture.md"] })).toContain("docs/fixture.md");
+    expect(changedFiles(compare(after, after, labelOf))).toEqual([]);
   });
 
   it("says none when nothing needs a look", () => {

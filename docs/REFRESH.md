@@ -42,11 +42,12 @@ The rule behind every step: **a new year must reconcile to the source's own publ
 | `--fresh` | Fetch cached answers again (`ML_FETCH_MODE=fresh`), for datasets that read it; the others say so and reuse their cache |
 | `--check` | Run no pipeline: validate the files, run the checks and the tests |
 | `--only` | Don't also rebuild the derived datasets that read these (agencies, anomalies, transparency scores) |
+| `--unchanged` | Fail if the run changed any file: a rebuild on unchanged inputs must be a no-op |
 | `--no-tests`, `--plan`, `--summary <file>` | Skip the tests; print what would run and stop; write the summary as Markdown |
 
 Also: `list [<dataset>]` (every dataset, or one with its places and settings), `group:<name>` (what the scheduled workflow runs in a group), `all --check` (validate and test everything), `docs` (rewrite the generated part of this page and of the workflow).
 
-Name several datasets and the command runs them in the order they read each other (`npm run refresh -- census cities workforce pensions`), then the derived datasets that read them. Each pipeline is idempotent: a rerun rewrites only files whose content changed, so after one online run, iterate with `--offline`.
+Name several datasets and the command runs them in the order they read each other (`npm run refresh -- census cities workforce pensions`), then the derived datasets that read them. Each pipeline is idempotent: a rerun rewrites only files whose content changed, and a file's dates come from its receipts, not the clock, so after one online run, iterate with `--offline`. `npm run refresh -- all --offline --no-tests --unchanged` proves it for every dataset whose cache you have (a dataset with no cache fails for want of it); `tests/refresh/rebuild.test.ts` proves it in CI for the datasets rebuilt from committed files alone.
 
 ## What runs by itself
 
