@@ -17,6 +17,7 @@ import {
   splitRow,
   staffingRows,
 } from "../../pipeline/budgets/me-portland/reader.ts";
+import { lastOf } from "../../shared/must.ts";
 
 const HEADER = [
   "                                              CITY OF PORTLAND, MAINE",
@@ -136,7 +137,7 @@ describe("Portland, Maine reader", () => {
       "Total Finance",
       "Debt Service",
     ]);
-    expect(departments.reduce((a, r) => a + cell(r, 1), 0)).toBe(cell(gf.at(-1)!, 1));
+    expect(departments.reduce((a, r) => a + cell(r, 1), 0)).toBe(cell(lastOf(gf), 1));
     expect(cell(findRow(rows, /^Total City Expenditures$/i), 1)).toBe(165770630);
   });
 
@@ -181,7 +182,7 @@ describe("Portland, Maine reader", () => {
         columnLabel: "Fiscal Year 2026 Appropriation Resolve: FY26",
       },
       accountRows(gf.slice(0, -1), 1, /^Total General Fund Expenditures$/i),
-      gf.at(-1)!,
+      lastOf(gf),
     );
     expect(table.lines.map((l) => [l.name, l.original, l.receipt.page])).toEqual([
       ["City Council", "City Council", 1],
@@ -195,7 +196,7 @@ describe("Portland, Maine reader", () => {
     const rows = staffingRows(ctxOf({ 6: STAFFING }), "fy2026-resolve", 6, 7);
     expect(rows.map((r) => r.label)).toContain("General Fund Total:");
     expect(rows.at(-1)?.label).toBe("Total City Employees:");
-    expect(cell(rows.at(-1)!, 5)).toBe(477.8);
+    expect(cell(lastOf(rows), 5)).toBe(477.8);
   });
 });
 

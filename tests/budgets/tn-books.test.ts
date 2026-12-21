@@ -15,6 +15,7 @@ import {
   splitRow,
   value,
 } from "../../pipeline/budgets/tn/books.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const row = (label: string, figures: string[], width = 12) =>
   label.padEnd(48) + figures.map((f) => f.padStart(width + 6)).join("");
@@ -105,7 +106,10 @@ describe("Comparison of Programs", () => {
   });
 
   it("refuses departments that do not add up to the General Fund's grand total", () => {
-    const broken = [{ page: 43, text: p1.join("\n").replace("$ 1,200", "$ 1,201") }, pages[1]!];
+    const broken = [
+      { page: 43, text: p1.join("\n").replace("$ 1,200", "$ 1,201") },
+      itemAt(pages, 1),
+    ];
     expect(() => readPrograms(broken)).toThrow(/General Fund departments add up/);
   });
 

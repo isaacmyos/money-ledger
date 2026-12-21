@@ -8,7 +8,7 @@ import type { ExecutionTable } from "../../../schema/budgets.ts";
 import { checkJson } from "../../../shared/read-json.ts";
 import type { ExecutionContext, ExecutionDocSpec } from "./execution.ts";
 import { docId, tableFromSums, type SodaTableSpec } from "./execution-soda.ts";
-import { scalarText } from "../../../shared/must.ts";
+import { firstOf, scalarText } from "../../../shared/must.ts";
 
 export interface ArcgisLayer {
   /** The layer's REST address, ending in /FeatureServer/<n>. */
@@ -135,5 +135,5 @@ export function arcgisTable(
   confirmFieldDefinitions(ctx, t);
   const total = sumsOf(ctx, docId(t, "total"), t);
   if (total.length !== 1) throw new Error(`${t.id}: the total query answered ${total.length} rows`);
-  return tableFromSums(t, sumsOf(ctx, docId(t, "lines"), t), total[0]!, asOf);
+  return tableFromSums(t, sumsOf(ctx, docId(t, "lines"), t), firstOf(total), asOf);
 }

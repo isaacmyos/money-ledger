@@ -24,7 +24,7 @@
 // every figure is confirmed by the pdfplumber second reading on its page.
 import type { BudgetCite, BudgetLine, BudgetTable, BudgetTotal } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
-import { figureValue } from "../lib/layout.ts";
+import { figureValue, splitFigures } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
@@ -48,19 +48,7 @@ export interface Row {
 /** A line's label and the figures at its right end. */
 export function splitRow(text: string, line = 0): Row {
   const indent = text.length - text.trimStart().length;
-  const words = text.trim().split(/\s+/);
-  const figures: string[] = [];
-  for (let last = words.at(-1); last !== undefined; last = words.at(-1)) {
-    const word = last.replace(/\$/g, "");
-    if (word === "") {
-      words.pop();
-      continue;
-    }
-    if (!FIGURE.test(word)) break;
-    figures.unshift(word);
-    words.pop();
-  }
-  return { label: words.join(" "), figures, indent, line };
+  return { ...splitFigures(text, FIGURE), indent, line };
 }
 
 /** The printed page number at the foot of a page ("printed page 21"), or the PDF page. */

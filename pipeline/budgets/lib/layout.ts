@@ -47,17 +47,25 @@ function dropTrailingText(text: string, columns: number): string {
   return text;
 }
 
-function splitFigures(text: string): { label: string; figures: string[] } {
+/**
+ * A printed line split into its label and the figures at its right end: the trailing words that
+ * `figure` accepts once any "$" is dropped (a lone "$" is passed over), each written by `as`.
+ */
+export function splitFigures(
+  text: string,
+  figure: RegExp = FIGURE,
+  as: (word: string) => string = (word) => word,
+): { label: string; figures: string[] } {
   const words = text.trim().split(/\s+/);
   const figures: string[] = [];
   for (let last = words.at(-1); last !== undefined; last = words.at(-1)) {
     const word = last.replace(/\$/g, "");
     if (word === "") {
-      words.pop(); // a lone "$" before its number
+      words.pop();
       continue;
     }
-    if (!FIGURE.test(word)) break;
-    figures.unshift(word);
+    if (!figure.test(word)) break;
+    figures.unshift(as(word));
     words.pop();
   }
   return { label: words.join(" "), figures };

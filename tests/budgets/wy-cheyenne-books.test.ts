@@ -11,6 +11,7 @@ import {
 } from "../../pipeline/budgets/wy-cheyenne/5613900.ts";
 import { BOOKS, DOCUMENTS } from "../../pipeline/budgets/wy-cheyenne/documents.ts";
 import { cellValue, parseLayoutTable, totalRowOf } from "../../pipeline/budgets/lib/layout.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 // FY 2025-26 book, printed page 48 ("BUDGET BY FUND"), shortened.
 const BY_FUND_PAGE = [
@@ -62,10 +63,10 @@ describe("Cheyenne by-fund summary layout", () => {
   it("reads the prior year's adopted column (index 2), and the lines add to the total", () => {
     const lines = rows.slice(0, -1).map((r) => cellValue(r, 2) ?? 0);
     expect(lines.reduce((a, b) => a + b, 0)).toBe(cellValue(totalRowOf(rows), 2));
-    expect(cellValue(rows[0]!, 2)).toBe(71_647_647);
+    expect(cellValue(firstOf(rows), 2)).toBe(71_647_647);
   });
   it("reads a dash as no figure", () => {
-    expect(cellValue(rows[2]!, 0)).toBeNull();
+    expect(cellValue(itemAt(rows, 2), 0)).toBeNull();
   });
 });
 

@@ -15,6 +15,7 @@ import {
 } from "../../schema/budgets.ts";
 import { figureFingerprint } from "../../pipeline/budgets/lib/fingerprint.ts";
 import { checkCycle, failures } from "../../pipeline/budgets/lib/checks.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const cite = (
   row: string | null,
@@ -290,7 +291,7 @@ describe("second reading fingerprint", () => {
       figureFingerprint(a, new Map([["act", { format: "pdf", sha256: "b".repeat(64) }]])),
     ).not.toBe(f);
     const moved = structuredClone(a);
-    (moved[1] as BudgetBienniumSnapshot).totals[0]!.value.receipt.page = 4;
+    firstOf((moved[1] as BudgetBienniumSnapshot).totals).value.receipt.page = 4;
     expect(figureFingerprint(moved, docs)).not.toBe(f);
   });
 

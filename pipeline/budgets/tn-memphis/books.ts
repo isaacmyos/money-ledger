@@ -14,7 +14,7 @@
 // "figures" are dashes, fewer than the table's columns, as label text. Every other line must hold
 // no figure (label text) or exactly the table's number of figures; anything else stops the place.
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
-import { figureValue } from "../lib/layout.ts";
+import { figureValue, splitFigures } from "../lib/layout.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import { tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
@@ -43,21 +43,7 @@ export interface TableRead {
   total: Row;
 }
 
-function split(text: string): { label: string; figures: string[] } {
-  const words = text.trim().split(/\s+/);
-  const figures: string[] = [];
-  for (let last = words.at(-1); last !== undefined; last = words.at(-1)) {
-    const word = last.replace(/\$/g, "");
-    if (word === "") {
-      words.pop();
-      continue;
-    }
-    if (!FIGURE.test(word)) break;
-    figures.unshift(word);
-    words.pop();
-  }
-  return { label: words.join(" "), figures };
-}
+const split = (text: string) => splitFigures(text, FIGURE);
 
 /**
  * The rows of a table that starts after `start` on the first span's page and may run on to later

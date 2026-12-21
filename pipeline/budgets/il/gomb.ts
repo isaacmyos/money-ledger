@@ -20,6 +20,7 @@ import { figureValue } from "../lib/layout.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
 import { z } from "zod";
 import { parseJson } from "../../../shared/read-json.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 
@@ -190,7 +191,7 @@ export function readTableIASheet(
     r.some((c) => typeof c === "string" && c.startsWith("Agency")),
   );
   if (headerAt < 0) throw new Error("Table I-A workbook: no header row");
-  const header = rows[headerAt]!.map((c) => (typeof c === "string" ? c.trim() : c));
+  const header = itemAt(rows, headerAt).map((c) => (typeof c === "string" ? c.trim() : c));
   const indexes = headers.map((h) => {
     const i = header.indexOf(h.trim());
     if (i < 0) throw new Error(`Table I-A workbook: no column "${h}"`);
@@ -270,7 +271,7 @@ export function checkEntities(entities: Entity[], unit: number): void {
       if (e.funds[f].length !== e.total.length)
         throw new Error(`Table I-A: ${e.label} has no "${f}" row`);
     e.total.forEach((t, c) => {
-      const sum = FUND_GROUPS.reduce((acc, f) => acc + e.funds[f][c]!.value, 0);
+      const sum = FUND_GROUPS.reduce((acc, f) => acc + itemAt(e.funds[f], c).value, 0);
       if (off(sum, t.value, 4))
         throw new Error(
           `Table I-A: ${e.label}, column ${c}: fund rows add to ${sum}, total ${t.value}`,
@@ -286,7 +287,7 @@ export function checkEntities(entities: Entity[], unit: number): void {
     }
     if (e.kind === "subtotal" && /^Total Before\b/.test(e.label)) {
       e.total.forEach((t, c) => {
-        const sum = subtotals.reduce((acc, s) => acc + s.total[c]!.value, 0);
+        const sum = subtotals.reduce((acc, s) => acc + itemAt(s.total, c).value, 0);
         if (off(sum, t.value, subtotals.length + 1))
           throw new Error(`Table I-A: the group totals add to ${sum}, "${e.label}" is ${t.value}`);
       });
@@ -294,7 +295,7 @@ export function checkEntities(entities: Entity[], unit: number): void {
     }
     if (e.kind === "subtotal") {
       e.total.forEach((t, c) => {
-        const sum = group.reduce((acc, a) => acc + a.total[c]!.value, 0);
+        const sum = group.reduce((acc, a) => acc + itemAt(a.total, c).value, 0);
         if (off(sum, t.value, group.length + 1))
           throw new Error(
             `Table I-A: the agencies above "${e.label}" add to ${sum}, not ${t.value}`,
@@ -350,8 +351,8 @@ function grandOf(entities: Entity[]): Entity {
 export function allFundsByAgency(entities: Entity[], m: TableIAMeta, id: string): BudgetTable {
   const grand = grandOf(entities);
   const lines = entities
-    .filter((e) => e.kind === "agency" && dollars(e.total[m.column]!.value) !== 0)
-    .map((e) => line(m, e.label, e.total[m.column]!, e.label));
+    .filter((e) => e.kind === "agency" && dollars(itemAt(e.total, m.column).value) !== 0)
+    .map((e) => line(m, e.label, itemAt(e.total, m.column), e.label));
   return {
     id,
     measure: "spending",
@@ -361,8 +362,8 @@ export function allFundsByAgency(entities: Entity[], m: TableIAMeta, id: string)
     precision: m.precision,
     title: m.title,
     total: {
-      amount: dollars(grand.total[m.column]!.value),
-      receipt: receipt(m, grand.total[m.column]!, grand.label),
+      amount: dollars(itemAt(grand.total, m.column).value),
+      receipt: receipt(m, itemAt(grand.total, m.column), grand.label),
     },
     lines,
   };
@@ -376,7 +377,7 @@ export function generalFundsByAgency(
   basisKey: string,
 ): BudgetTable {
   const grand = grandOf(entities);
-  const gf = (e: Entity) => e.funds["General Funds"][m.column]!;
+  const gf = (e: Entity) => itemAt(e.funds["General Funds"], m.column);
   const lines = entities
     .filter((e) => e.kind === "agency" && dollars(gf(e).value) !== 0)
     .map((e) => line(m, e.label, gf(e), `${e.label} / General Funds`));
@@ -399,9 +400,9 @@ export function generalFundsByAgency(
 /** All funds by fund group: the GRAND TOTAL's three fund-group rows. */
 export function allFundsByFundGroup(entities: Entity[], m: TableIAMeta, id: string): BudgetTable {
   const grand = grandOf(entities);
-  const lines = FUND_GROUPS.filter((f) => dollars(grand.funds[f][m.column]!.value) !== 0).map((f) =>
-    line(m, f, grand.funds[f][m.column]!, `${grand.label} / ${f}`),
-  );
+  const lines = FUND_GROUPS.filter(
+    (f) => dollars(itemAt(grand.funds[f], m.column).value) !== 0,
+  ).map((f) => line(m, f, itemAt(grand.funds[f], m.column), `${grand.label} / ${f}`));
   return {
     id,
     measure: "spending",
@@ -411,8 +412,8 @@ export function allFundsByFundGroup(entities: Entity[], m: TableIAMeta, id: stri
     precision: m.precision,
     title: m.title,
     total: {
-      amount: dollars(grand.total[m.column]!.value),
-      receipt: receipt(m, grand.total[m.column]!, grand.label),
+      amount: dollars(itemAt(grand.total, m.column).value),
+      receipt: receipt(m, itemAt(grand.total, m.column), grand.label),
     },
     lines,
   };

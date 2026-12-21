@@ -65,6 +65,7 @@ import type {
 import { layoutTable, quotedEvent, totalOf, type TableMeta } from "../lib/build.ts";
 import type { LayoutTableSpec } from "../lib/layout.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
+import { must } from "../../../shared/must.ts";
 
 const PUBLISHER = "City of Indianapolis and Marion County, Office of Finance and Management";
 const TERMS =
@@ -216,7 +217,7 @@ const later = (ctx: PlaceContext, b: Book, pages: number[]) =>
 
 function departmentTable(ctx: PlaceContext, p: BookPages): BudgetTable {
   const b = p.book;
-  const at = p.departments!;
+  const at = must(p.departments, "p.departments");
   const [first, ...rest] = at.pages;
   return layoutTable(ctx, {
     ...meta(ctx, b, first!, {
@@ -237,7 +238,7 @@ function departmentTable(ctx: PlaceContext, p: BookPages): BudgetTable {
 
 function fundTable(ctx: PlaceContext, p: BookPages): BudgetTable {
   const b = p.book;
-  const at = p.funds!;
+  const at = must(p.funds, "p.funds");
   return layoutTable(ctx, {
     ...meta(ctx, b, at.city, {
       id: "all-funds-by-fund",
@@ -257,7 +258,7 @@ function fundTable(ctx: PlaceContext, p: BookPages): BudgetTable {
 
 function generalTable(ctx: PlaceContext, p: BookPages): BudgetTable {
   const b = p.book;
-  const at = p.general!;
+  const at = must(p.general, "p.general");
   return layoutTable(ctx, {
     ...meta(ctx, b, at.page, {
       id: "city-general-operating-funds",
@@ -281,7 +282,7 @@ function generalTable(ctx: PlaceContext, p: BookPages): BudgetTable {
 
 function usesTable(ctx: PlaceContext, p: BookPages): BudgetTable {
   const b = p.book;
-  const at = p.uses!;
+  const at = must(p.uses, "p.uses");
   return layoutTable(ctx, {
     ...meta(ctx, b, at.page, {
       id: "all-funds-by-service-area",
@@ -300,7 +301,7 @@ function usesTable(ctx: PlaceContext, p: BookPages): BudgetTable {
 
 function revenueTable(ctx: PlaceContext, p: BookPages): BudgetTable {
   const b = p.book;
-  const at = p.revenue!;
+  const at = must(p.revenue, "p.revenue");
   return layoutTable(ctx, {
     ...meta(ctx, b, at.page, {
       id: "all-funds-revenue-by-source",
@@ -331,7 +332,7 @@ export function positionsSpec(columns: number): LayoutTableSpec {
 
 function positionsTable(ctx: PlaceContext, p: BookPages): BudgetTable {
   const b = p.book;
-  const at = p.positions!;
+  const at = must(p.positions, "p.positions");
   return layoutTable(ctx, {
     ...meta(ctx, b, at.page, {
       id: "positions-by-department",

@@ -11,6 +11,7 @@ import {
   type PrefetchDeps,
   type PrefetchDocument,
 } from "../../pipeline/budgets/lib/prefetch.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const PLACE = "9999999";
 const docs: PrefetchDocument[] = [
@@ -95,7 +96,7 @@ describe("prefetchDocuments", () => {
   });
 
   it("does not wait for or fetch a cached document, and refreshes its label by default", async () => {
-    cache(docs[0]!, "Old title");
+    cache(firstOf(docs), "Old title");
     await prefetchDocuments({ placeId: PLACE, documents: docs, delayMs: 5, only: [] }, deps());
     expect(events).toEqual([
       "relabel https://a.example/a.pdf",
@@ -106,8 +107,8 @@ describe("prefetchDocuments", () => {
   });
 
   it("leaves a cached document's entry alone with refreshLabels: false", async () => {
-    cache(docs[0]!, "Old title");
-    cache(docs[1]!, "Old B");
+    cache(firstOf(docs), "Old title");
+    cache(itemAt(docs, 1), "Old B");
     const before = readFileSync(manifestPath(), "utf8");
     await prefetchDocuments(
       { placeId: PLACE, documents: docs, delayMs: 5, refreshLabels: false, only: [] },
@@ -118,10 +119,10 @@ describe("prefetchDocuments", () => {
   });
 
   it("re-downloads a cached file whose sha256 no longer matches", async () => {
-    cache(docs[0]!, "Book A");
+    cache(firstOf(docs), "Book A");
     writeFileSync(join(root, "data", "raw", "budgets", PLACE, "a.pdf"), "changed");
     await prefetchDocuments(
-      { placeId: PLACE, documents: [docs[0]!], delayMs: 5, refreshLabels: false, only: [] },
+      { placeId: PLACE, documents: [firstOf(docs)], delayMs: 5, refreshLabels: false, only: [] },
       deps(),
     );
     // Not cached any more, so it waits first; the real downloader then sees the mismatch and
@@ -155,14 +156,14 @@ describe("prefetchDocuments", () => {
   it("retries a failed download after the retry delay, and gives up after the last attempt", async () => {
     const retry = { attempts: 3, delayMs: 45 };
     await prefetchDocuments(
-      { placeId: PLACE, documents: [docs[0]!], delayMs: 5, retry, only: [] },
+      { placeId: PLACE, documents: [firstOf(docs)], delayMs: 5, retry, only: [] },
       deps(2),
     );
     expect(events).toEqual(["sleep 5", "sleep 45", "sleep 45", "download https://a.example/a.pdf"]);
     events = [];
     await expect(
       prefetchDocuments(
-        { placeId: PLACE, documents: [docs[1]!], delayMs: 5, retry, only: [] },
+        { placeId: PLACE, documents: [itemAt(docs, 1)], delayMs: 5, retry, only: [] },
         deps(3),
       ),
     ).rejects.toThrow("connection reset");

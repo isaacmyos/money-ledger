@@ -16,6 +16,7 @@ import {
 import { BIENNIUM_ONLY_UNAVAILABLE, censusCrosscheck } from "../../pipeline/budgets/lib/census.ts";
 import { checkCycle, failures } from "../../pipeline/budgets/lib/checks.ts";
 import type { PlaceBudgetSpec } from "../../pipeline/budgets/lib/place.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const cite = (row: string, column: string): BudgetCite => ({
   doc: "summary",
@@ -203,7 +204,7 @@ describe("the checks", () => {
     // The proposed snapshot cites the adopted column: the stage check and the distinct check catch it.
     const b = same.biennium?.snapshots[0];
     if (b === undefined) throw new Error("fixture");
-    b.totals[0]!.value.receipt = cite("GF", ENACTED);
+    firstOf(b.totals).value.receipt = cite("GF", ENACTED);
     expect(failures(checkCycle(same)).join("\n")).toMatch(/cite the same printed figure/);
   });
 });

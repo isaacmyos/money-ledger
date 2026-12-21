@@ -29,7 +29,6 @@ export const FUND_ROWS = [
   "Federal Funds",
   "Local Funds",
 ] as const;
-export type FundRowLabel = (typeof FUND_ROWS)[number];
 const TOTAL_ROWS = ["Funding Total", "Total Funding", "Total"] as const;
 
 /** One printed row: its label, its figures as printed, the page it is on. */

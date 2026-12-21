@@ -18,6 +18,7 @@ import {
   withoutFootnote,
 } from "../../pipeline/budgets/in/surplus.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const row = (label: string, figures: string[]) =>
   `                General Fund`.replace("General Fund", label).padEnd(56) +
@@ -172,7 +173,7 @@ describe("Indiana Agency Summary reader", () => {
     expect(tech && agencyAllFunds(tech, 6)).toMatchObject({ amount: 7_100_000 });
     // A printed total that is its rows' sum is used as printed; negative actuals are read.
     expect(personnel && agencyAllFunds(personnel, 5).row.label).toBe("Funding Total");
-    expect(personnel && amountAt(personnel.funds[1]!, 0)).toBe(-17_284);
+    expect(personnel && amountAt(itemAt(personnel.funds, 1), 0)).toBe(-17_284);
     const all = s.agencies.reduce((acc, a) => acc + agencyAllFunds(a, 5).amount, 0);
     expect(all).toBe(amountAt(s.grand.total, 5));
   });

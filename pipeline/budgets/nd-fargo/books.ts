@@ -19,6 +19,7 @@
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
 import type { PlaceContext } from "../lib/place.ts";
+import { splitFigures } from "../lib/layout.ts";
 
 /** A printed figure: "$1,234", "(1,234)", "4.8%", or a dash (ASCII, en, em or U+2010 hyphen). */
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—‐])$/;
@@ -32,21 +33,8 @@ export interface Row {
   line: number;
 }
 
-export function splitRow(text: string): { label: string; figures: string[] } {
-  const words = text.trim().split(/\s+/);
-  const figures: string[] = [];
-  for (let last = words.at(-1); last !== undefined; last = words.at(-1)) {
-    const word = last.replace(/\$/g, "");
-    if (word === "") {
-      words.pop(); // a lone "$" before its number
-      continue;
-    }
-    if (!FIGURE.test(word)) break;
-    figures.unshift(DASH.test(word) ? "-" : word);
-    words.pop();
-  }
-  return { label: words.join(" "), figures };
-}
+export const splitRow = (text: string) =>
+  splitFigures(text, FIGURE, (word) => (DASH.test(word) ? "-" : word));
 
 /** A figure as a number; null for a dash. Parentheses and a leading minus are negative. */
 export function figureValue(figure: string): number | null {

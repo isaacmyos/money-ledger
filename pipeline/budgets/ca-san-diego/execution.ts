@@ -27,6 +27,7 @@ import {
   type ExecutionPlaceSpec,
 } from "../lib/execution.ts";
 import { normalizeLabel } from "../lib/normalize.ts";
+import { capture, entryOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 
 /** "2026-07-31" as "July 31, 2026": reader text never shows ISO dates. */
 const inWords = (iso: string): string => {
@@ -49,7 +50,7 @@ const doc = (
   url: string,
   format: ExecutionDocSpec["format"],
   coversYear: number,
-): ExecutionDocSpec => ({ id, title, url, format, file: url.split("/").at(-1)!, coversYear });
+): ExecutionDocSpec => ({ id, title, url, format, file: lastOf(url.split("/")), coversYear });
 
 const DOCUMENTS: ExecutionDocSpec[] = [
   doc(
@@ -123,16 +124,16 @@ function cents(s: string, where: string): number {
 function* quotedRows(text: string, docId: string): Generator<Record<string, string>> {
   const field = /"((?:[^"]|"")*)"(?:,|$)/g;
   const split = (line: string): string[] =>
-    [...line.matchAll(field)].map((m) => m[1]!.replace(/""/g, '"'));
+    [...line.matchAll(field)].map((m) => capture(m, 1).replace(/""/g, '"'));
   const lines = text.split(/\r?\n/);
   const header = split(lines[0] ?? "");
   for (let i = 1; i < lines.length; i++) {
-    const line = lines[i]!;
+    const line = itemAt(lines, i);
     if (line === "") continue;
     const cells = split(line);
     if (cells.length !== header.length)
       throw new Error(`${docId}: line ${i + 1} has ${cells.length} fields`);
-    yield Object.fromEntries(header.map((h, k) => [h, cells[k]!]));
+    yield Object.fromEntries(header.map((h, k) => [h, itemAt(cells, k)]));
   }
 }
 
@@ -154,7 +155,7 @@ function sums(ctx: ExecutionContext): Map<string, Sums> {
   const at = (fy: number, scope: string) => {
     const k = `${fy}|${scope}`;
     if (!out.has(k)) out.set(k, { budget: new Map(), spent: new Map() });
-    return out.get(k)!;
+    return entryOf(out, k);
   };
   const add = (m: Map<string, number>, dept: string, c: number) =>
     m.set(dept, (m.get(dept) ?? 0) + c);
@@ -261,8 +262,8 @@ export const sanDiegoExecution: ExecutionPlaceSpec = {
   },
   documents: DOCUMENTS,
   build(ctx) {
-    confirm(ctx, "budget-dictionary", "amount", BUDGET.definition!);
-    confirm(ctx, "actuals-dictionary", "amount", SPENT.definition!);
+    confirm(ctx, "budget-dictionary", "amount", must(BUDGET.definition, "BUDGET.definition"));
+    confirm(ctx, "actuals-dictionary", "amount", must(SPENT.definition, "SPENT.definition"));
     confirm(ctx, "budget-dictionary", "account_number", EXPENSE_RULE);
     confirm(ctx, "actuals-dictionary", "account_number", EXPENSE_RULE);
     const asOf = lastUpdated(ctx);

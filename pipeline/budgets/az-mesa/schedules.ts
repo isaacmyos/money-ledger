@@ -9,7 +9,7 @@
 // never assumed), the number of figures in every row, and they throw on anything unexpected.
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import type { TableMeta } from "../lib/build.ts";
-import { figureValue } from "../lib/layout.ts";
+import { figureValue, splitFigures } from "../lib/layout.ts";
 import { collapse, normalizeLabel } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
@@ -17,21 +17,7 @@ import type { PlaceContext } from "../lib/place.ts";
 const FIGURE = /^(\(?-?(\d[\d,]*(\.\d+)?|\.\d+)\)?%?|[-–—])$/;
 
 /** A line split into its label and the figures at its right end. */
-export function splitRow(line: string): { label: string; figures: string[] } {
-  const words = line.trim().split(/\s+/);
-  const figures: string[] = [];
-  for (let last = words.at(-1); last !== undefined; last = words.at(-1)) {
-    const word = last.replace(/\$/g, "");
-    if (word === "") {
-      words.pop();
-      continue;
-    }
-    if (!FIGURE.test(word)) break;
-    figures.unshift(word);
-    words.pop();
-  }
-  return { label: words.join(" "), figures };
-}
+export const splitRow = (line: string) => splitFigures(line, FIGURE);
 
 /**
  * The page's edition line, "Fiscal Year 2026/27 - Tentative", must be printed; returns it. The

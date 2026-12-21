@@ -10,6 +10,7 @@ import {
   folio,
   readRows,
 } from "../../pipeline/budgets/mi/fiscal.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const row = (label: string, figures: string[]) =>
   `${label.padEnd(50)}${figures.map((f) => f.padStart(16)).join("")}`;
@@ -53,10 +54,10 @@ describe("readRows", () => {
       "Tech., Mgmt. & Budget: Operations",
       "TOTAL APPROPRIATIONS",
     ]);
-    expect(cell(rows[0]!, 0)).toBe(148047700);
-    expect(cell(rows.at(-1)!, 2)).toBe(382853200);
+    expect(cell(firstOf(rows), 0)).toBe(148047700);
+    expect(cell(lastOf(rows), 2)).toBe(382853200);
     const sum = rows.slice(0, -1).reduce((a, r) => a + (cell(r, 0) ?? 0), 0);
-    expect(sum).toBe(cell(rows.at(-1)!, 0));
+    expect(sum).toBe(cell(lastOf(rows), 0));
   });
 
   const POSITIONS = [
@@ -86,8 +87,8 @@ describe("readRows", () => {
       ["State Police", "3,575.0"],
       ["TOTAL POSITIONS", "6,425.3"],
     ]);
-    expect(cell(rows[2]!, 3)).toBeNull();
-    expect(cell(rows[3]!, 2)).toBe(-1);
+    expect(cell(itemAt(rows, 2), 3)).toBeNull();
+    expect(cell(itemAt(rows, 3), 2)).toBe(-1);
   });
 
   it("refuses a row with the wrong number of figures, and a missing header or total", () => {

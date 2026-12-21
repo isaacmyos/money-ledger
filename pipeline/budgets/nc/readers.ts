@@ -242,22 +242,6 @@ export function recFunctionTable(page: PageText): { lines: Row[]; total: Row } {
   throw new Error(`p${page.page}: no Total General Fund Budget line`);
 }
 
-/** The "Total General Fund Budget" line of Table 2 or Table 4: its first figure (the second is a percentage). */
-export function recFunctionTotal(page: PageText): Row {
-  const lines = page.text
-    .split("\n")
-    .map((l) => splitRow(l))
-    .filter((r) => r.label === "Total General Fund Budget");
-  const row = lines[0];
-  if (lines.length !== 1 || !row)
-    throw new Error(`p${page.page}: ${lines.length} Total General Fund Budget lines`);
-  if (row.figures.length !== 2 || !row.figures[1]?.endsWith("%"))
-    throw new Error(
-      `p${page.page}: the Total General Fund Budget line prints ${row.figures.join(" ")}`,
-    );
-  return { label: row.label, figures: [row.figures[0] as string], page: page.page };
-}
-
 /**
  * Table 1's revenue forecast: the lines under the "Consensus Revenue Forecast" (or "Revenue
  * Forecast") heading, from "Tax Revenue" to the "Subtotal" line that closes them, two columns (one

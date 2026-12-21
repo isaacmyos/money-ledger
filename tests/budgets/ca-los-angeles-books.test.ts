@@ -4,6 +4,7 @@
 import { describe, expect, it } from "vitest";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { pageLabelOf, readRows, rowFigure } from "../../pipeline/budgets/ca-los-angeles/books.ts";
+import { itemAt } from "../../shared/must.ts";
 
 function context(pages: Record<number, string>): PlaceContext {
   return {
@@ -86,9 +87,9 @@ describe("Los Angeles book reader", () => {
       "Total-Non Departmental",
       "Total",
     ]);
-    expect(rowFigure(rows[1]!, "trail", 4)).toBe(827215303);
-    expect(rowFigure(rows[1]!, "trail", 0)).toBeNull();
-    expect(rowFigure(rows[3]!, "trail", 4)).toBe(14848242440);
+    expect(rowFigure(itemAt(rows, 1), "trail", 4)).toBe(827215303);
+    expect(rowFigure(itemAt(rows, 1), "trail", 0)).toBeNull();
+    expect(rowFigure(itemAt(rows, 3), "trail", 4)).toBe(14848242440);
     expect(pageLabelOf(ctx, "book", 41)).toBe("printed page 28");
   });
 
@@ -127,8 +128,8 @@ describe("Los Angeles book reader", () => {
       "Total General Fund",
     ]);
     expect(rows.every((r) => r.lead.length === 3 && r.section === "GENERAL FUND")).toBe(true);
-    expect(rowFigure(rows[1]!, "trail", 0)).toBe(1521797629);
-    expect(rowFigure(rows[3]!, "trail", 0)).toBeNull();
+    expect(rowFigure(itemAt(rows, 1), "trail", 0)).toBe(1521797629);
+    expect(rowFigure(itemAt(rows, 3), "trail", 0)).toBeNull();
   });
 
   it("reads Exhibit C's second part, dropping the footnote star", () => {

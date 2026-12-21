@@ -18,7 +18,7 @@
 // stops the place.
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
-import { figureValue } from "../lib/layout.ts";
+import { figureValue, splitFigures } from "../lib/layout.ts";
 import { normalizeLabel, tidyName } from "../lib/normalize.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
@@ -31,21 +31,7 @@ export interface Row {
   page: number;
 }
 
-function split(text: string): { label: string; figures: string[] } {
-  const words = text.trim().split(/\s+/);
-  const figures: string[] = [];
-  for (let last = words.at(-1); last !== undefined; last = words.at(-1)) {
-    const word = last.replace(/\$/g, "");
-    if (word === "") {
-      words.pop();
-      continue;
-    }
-    if (!FIGURE.test(word)) break;
-    figures.unshift(word);
-    words.pop();
-  }
-  return { label: words.join(" "), figures };
-}
+const split = (text: string) => splitFigures(text, FIGURE);
 
 export interface Span {
   page: number;

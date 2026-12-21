@@ -12,6 +12,7 @@ import {
 } from "../../pipeline/budgets/ms-jackson/books.ts";
 import { BOOKS, DOCUMENTS, fyLabel } from "../../pipeline/budgets/ms-jackson/documents.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const OVERVIEW = [
   "BUDGET OVERVIEW                                               FY 2024-25",
@@ -90,8 +91,8 @@ describe("reportTotals", () => {
     ].join("\n");
     const rows = reportTotals(page, 4, "nycy", 6);
     expect(rows.map((r) => r.label)).toEqual(["TOTAL GENERAL PROPERTY TAX", "GRAND TOTAL"]);
-    expect(reportValue(rows[0]!, 5)).toBe(-68521457);
-    expect(reportValue(rows[1]!, 5)).toBe(-337921621);
+    expect(reportValue(firstOf(rows), 5)).toBe(-68521457);
+    expect(reportValue(itemAt(rows, 1), 5)).toBe(-337921621);
   });
 
   it("drops the FY 2021-22 percent-change column and keeps digits in a label", () => {
@@ -99,7 +100,7 @@ describe("reportTotals", () => {
       "     TOTAL OTHER REVENUES(5400-        -9,616,284.35 -12,386,133.00 -12,469,906.00 -10,127,069.11 -12,386,133.00 -12,288,054.00         -.8%";
     const rows = reportTotals(page, 13, "nycy", 6);
     expect(rows[0]?.label).toBe("TOTAL OTHER REVENUES(5400-");
-    expect(reportValue(rows[0]!, 5)).toBe(-12288054);
+    expect(reportValue(firstOf(rows), 5)).toBe(-12288054);
   });
 
   it("stops on a TOTAL row with the wrong number of figures", () => {
@@ -125,7 +126,7 @@ describe("reportTotals", () => {
 
   it("refuses a figure with cents", () => {
     const rows = reportTotals("    TOTAL X   1.10 2.00 3.00 4.00 5.00 6.25 ________", 1, "nycy", 6);
-    expect(() => reportValue(rows[0]!, 5)).toThrow(/prints cents/);
+    expect(() => reportValue(firstOf(rows), 5)).toThrow(/prints cents/);
   });
 });
 

@@ -13,6 +13,7 @@
 // label does not read as expected: anything unexpected stops the place.
 import { figureValue } from "../lib/layout.ts";
 import { collapse } from "../lib/normalize.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 export interface PageText {
   page: number;
@@ -424,7 +425,7 @@ export function readBriefTable(
                 .map((p) => p.label)
                 .filter(Boolean)
                 .join(" "),
-              figures: withFigures[0]!.figures,
+              figures: firstOf(withFigures).figures,
             },
           ]
         : parts.every((p) => p.figures.length > 0)

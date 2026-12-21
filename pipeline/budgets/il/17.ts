@@ -52,6 +52,7 @@ import {
   type Entity,
   type TableIAMeta,
 } from "./gomb.ts";
+import { firstOf, must } from "../../../shared/must.ts";
 
 const GOMB = "Illinois Governor's Office of Management and Budget";
 const ILGA = "Illinois General Assembly";
@@ -441,7 +442,7 @@ function proposedTables(
     pages.push({ page: p, pageLabel: `printed page ${p}`, text: ctx.pageText(doc, p) });
   const entities = readTableIAPages(pages, 5);
   const columnLabel = `FY ${b.fiscalYear} Recommended Appropriation`;
-  const header = pages[0]!.text;
+  const header = firstOf(pages).text;
   if (!new RegExp(`FY ${b.fiscalYear}\\s*\\n`).test(header) || !/Recommended\s*\n/.test(header))
     throw new Error(`${doc}: Table I-A's last column is not headed FY ${b.fiscalYear} Recommended`);
   return { tables: tableIA(entities, doc, TITLE_IA, 4, columnLabel, 1000), columnLabel };
@@ -535,13 +536,13 @@ function snapshotTotals(tables: BudgetTable[]): BudgetSnapshot["totals"] {
     const key = `${t.measure}|${t.scope}|${t.basisKey}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    totals.push(totalOf(t, basis[t.basisKey]!));
+    totals.push(totalOf(t, must(basis[t.basisKey], `basis[${t.basisKey}]`)));
   }
   return totals;
 }
 
 function proposedSnapshot(ctx: PlaceContext, y: number): BudgetSnapshot {
-  const b = BOOK[y]!;
+  const b = must(BOOK[y], `BOOK[${y}]`);
   const { tables, columnLabel } = proposedTables(ctx, b);
   const headcount = headcountTable(ctx, b);
   const all = [...tables, ...(headcount ? [headcount] : [])];
@@ -565,7 +566,7 @@ function proposedSnapshot(ctx: PlaceContext, y: number): BudgetSnapshot {
 }
 
 function adoptedSnapshot(ctx: PlaceContext, y: number): BudgetSnapshot {
-  const e = ENACTED[y]!;
+  const e = must(ENACTED[y], `ENACTED[${y}]`);
   const tables = [...enactedTables(ctx, e), walkdownRevenue(ctx, e)];
   const notes = [
     `Enacted operating appropriations for fiscal year ${y}, from GOMB's enacted Table I-A workbook (column "${e.column}"${e.asOf ? `, ${e.asOf}` : ""}), whose values are stored in thousands of dollars to three decimals and are recorded in whole dollars. The workbook's "Final" columns, which add later supplemental appropriations, are not used. Capital appropriations are in separate columns and are not included.`,
@@ -631,14 +632,14 @@ const SIGNED: Record<number, Signing> = {
   },
   2026: {
     date: "2025-06-16",
-    doc: BILLS[2026]!.id,
+    doc: must(BILLS[2026], "BILLS[2026]").id,
     page: null,
     quote: "6/16/2025 Senate Governor Item/Reduction Veto PA 104-0003",
     table: "Actions",
   },
   2027: {
     date: "2026-06-16",
-    doc: BILLS[2027]!.id,
+    doc: must(BILLS[2027], "BILLS[2027]").id,
     page: null,
     quote: "6/16/2026 House Governor Item/Reduction Veto PA 104-0464",
     table: "Actions",
@@ -683,13 +684,13 @@ const STARTED: Record<number, { doc: string; page: number | null; quote: string;
       table: "Reader's Guide",
     },
     2026: {
-      doc: BILLS[2026]!.id,
+      doc: must(BILLS[2026], "BILLS[2026]").id,
       page: null,
       quote: "6/16/2025 Senate Effective Date July 1, 2025",
       table: "Actions",
     },
     2027: {
-      doc: BILLS[2027]!.id,
+      doc: must(BILLS[2027], "BILLS[2027]").id,
       page: null,
       quote: "6/16/2026 House Effective Date July 1, 2026",
       table: "Actions",
@@ -697,7 +698,7 @@ const STARTED: Record<number, { doc: string; page: number | null; quote: string;
   };
 
 function events(ctx: PlaceContext, y: number): BudgetEvent[] {
-  const b = BOOK[y]!;
+  const b = must(BOOK[y], `BOOK[${y}]`);
   const out: BudgetEvent[] = [
     quotedEvent(ctx, {
       kind: "proposed_released",
@@ -721,10 +722,10 @@ function events(ctx: PlaceContext, y: number): BudgetEvent[] {
       quotedEvent(ctx, {
         kind: "adopted",
         date: passed.date,
-        label: `The General Assembly passes the appropriations bill (${BILLS[y]!.bill})`,
+        label: `The General Assembly passes the appropriations bill (${must(BILLS[y], `BILLS[${y}]`).bill})`,
         status: "held",
         receipt: {
-          doc: BILLS[y]!.id,
+          doc: must(BILLS[y], `BILLS[${y}]`).id,
           page: null,
           pageLabel: "bill status, Actions",
           table: "Actions",
@@ -734,7 +735,7 @@ function events(ctx: PlaceContext, y: number): BudgetEvent[] {
         },
       }),
     );
-  const s = SIGNED[y]!;
+  const s = must(SIGNED[y], `SIGNED[${y}]`);
   out.push(
     quotedEvent(ctx, {
       kind: "adopted",
@@ -755,7 +756,7 @@ function events(ctx: PlaceContext, y: number): BudgetEvent[] {
       },
     }),
   );
-  const f = STARTED[y]!;
+  const f = must(STARTED[y], `STARTED[${y}]`);
   out.push(
     quotedEvent(ctx, {
       kind: "fiscal_year_start",

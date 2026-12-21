@@ -15,6 +15,7 @@ import {
   splitPdfLine,
   type TableIAMeta,
 } from "../../pipeline/budgets/il/gomb.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const HEADER = [
   "  Table I-A - Operating Appropriations by Agency",
@@ -183,9 +184,9 @@ describe("Illinois Table I-A from the Governor's book", () => {
       row("    General Funds", "90", "80", "100", "95", "110"),
       row("    General Funds", "90", "80", "100", "95", "999"),
     );
-    expect(() => readTableIAPages([{ ...PAGES[0]!, text: broken }, PAGES[1]!], 5)).toThrow(
-      /fund rows add to/,
-    );
+    expect(() =>
+      readTableIAPages([{ ...firstOf(PAGES), text: broken }, itemAt(PAGES, 1)], 5),
+    ).toThrow(/fund rows add to/);
   });
 
   it("refuses a group whose agencies do not add up to its subtotal", () => {
@@ -196,9 +197,9 @@ describe("Illinois Table I-A from the Governor's book", () => {
       row("    Other State Funds", "25", "22", "28", "27", "31"),
       row("    Other State Funds", "25", "22", "28", "27", "36"),
     );
-    expect(() => readTableIAPages([{ ...PAGES[0]!, text: broken }, PAGES[1]!], 5)).toThrow(
-      /add to 190, not 195/,
-    );
+    expect(() =>
+      readTableIAPages([{ ...firstOf(PAGES), text: broken }, itemAt(PAGES, 1)], 5),
+    ).toThrow(/add to 190, not 195/);
   });
 
   it("refuses a row with the wrong number of figures", () => {
@@ -206,9 +207,9 @@ describe("Illinois Table I-A from the Governor's book", () => {
       row("General Assembly", "100", "90", "110", "105", "120"),
       row("General Assembly", "100", "90", "110", "105"),
     );
-    expect(() => readTableIAPages([{ ...PAGES[0]!, text: broken }, PAGES[1]!], 5)).toThrow(
-      /has 4 figures, expected 5/,
-    );
+    expect(() =>
+      readTableIAPages([{ ...firstOf(PAGES), text: broken }, itemAt(PAGES, 1)], 5),
+    ).toThrow(/has 4 figures, expected 5/);
   });
 });
 

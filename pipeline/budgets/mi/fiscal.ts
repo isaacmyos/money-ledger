@@ -7,6 +7,7 @@
 // "(0.0%)" and an undefined percent as "--"; this reader handles those and nothing else, and throws
 // on any row it cannot place.
 import type { BudgetStage } from "../../../schema/budgets.ts";
+import { splitFigures } from "../lib/layout.ts";
 
 /** A printed figure: "$1,234", "(1,234)", "(0.0%)", "1.1%", "$9,209.2", or a dash ("-", "--"). */
 const FIGURE = /^\(?-?(\d[\d,]*(\.\d+)?|\.\d+)%?\)?%?$|^[-–—]{1,2}$/;
@@ -45,22 +46,6 @@ export function figureValue(figure: string): number | null {
   return negative ? -value : value;
 }
 
-function splitFigures(text: string): { label: string; figures: string[] } {
-  const words = text.trim().split(/\s+/);
-  const figures: string[] = [];
-  for (let last = words.at(-1); last !== undefined; last = words.at(-1)) {
-    const word = last.replace(/\$/g, "");
-    if (word === "") {
-      words.pop(); // a "$" printed apart from its number
-      continue;
-    }
-    if (!FIGURE.test(word)) break;
-    figures.unshift(word);
-    words.pop();
-  }
-  return { label: words.join(" "), figures };
-}
-
 /**
  * The rows of a table on one page, the total row last. A line of figures without a label takes
  * the next label-only line as its label (pdftotext sets some labels below their figures); any
@@ -77,7 +62,7 @@ export function readRows(pageText: string, spec: RowSpec): SheetRow[] {
     if (i <= startAt) continue;
     const text = raw.replace(/\s*\.{3,}\s*/g, "  ").trim();
     if (text === "" || spec.skip?.test(text) || FOOTER.test(text)) continue;
-    const { label, figures } = splitFigures(text);
+    const { label, figures } = splitFigures(text, FIGURE);
     if (figures.length === 0) {
       if (orphan) {
         rows.push({ label, figures: orphan.figures, line: orphan.line });

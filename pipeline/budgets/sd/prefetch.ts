@@ -10,11 +10,11 @@
 // (zlib, decompression only; nothing is run), the result must be a PDF, and the PDF is what is
 // cached and hashed in the manifest (data/raw-manifests/budgets/46.json). Pass document ids to
 // fetch only those.
-import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { curl } from "../../lib/fetch/index.ts";
 import { prefetchDocuments } from "../lib/prefetch.ts";
 import { DOCUMENTS } from "./documents.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const HOST = "mylrc.sdlegislature.gov";
 const DELAY_MS = 2_000;
@@ -35,7 +35,7 @@ async function* decodedPdf(body: AsyncIterable<Uint8Array>): AsyncGenerator<Uint
   yield pdfFromBody(Buffer.concat(chunks), HOST);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1])
+if (isMain(import.meta))
   await prefetchDocuments({
     placeId: "46",
     documents: DOCUMENTS,

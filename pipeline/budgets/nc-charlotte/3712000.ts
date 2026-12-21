@@ -70,6 +70,7 @@ import {
   type BookTableMeta,
   type RowTableSpec,
 } from "./books.ts";
+import { firstOf, itemAt } from "../../../shared/must.ts";
 
 const PUBLISHER = "City of Charlotte, Strategy and Budget Department";
 const TERMS =
@@ -753,7 +754,7 @@ function cycle2026(ctx: PlaceContext): CycleDraft {
       ),
       fiscalYearStart(ctx, A2026, 520, "during the fiscal year beginning July 1, 2025"),
     ],
-    [reprintedProposal(ctx, REPRINTED_PROPOSALS[0]!), bookSnapshot(ctx, pagesOf(A2026))],
+    [reprintedProposal(ctx, firstOf(REPRINTED_PROPOSALS)), bookSnapshot(ctx, pagesOf(A2026))],
   );
 }
 
@@ -778,7 +779,7 @@ function cycle2025(ctx: PlaceContext): CycleDraft {
         "during the fiscal year beginning July 1, 2024, and ending on June 30, 2025",
       ),
     ],
-    [reprintedProposal(ctx, REPRINTED_PROPOSALS[1]!), bookSnapshot(ctx, pagesOf(A2025))],
+    [reprintedProposal(ctx, itemAt(REPRINTED_PROPOSALS, 1)), bookSnapshot(ctx, pagesOf(A2025))],
   );
 }
 
@@ -810,7 +811,7 @@ function cycle2024(ctx: PlaceContext): CycleDraft {
         "during the fiscal year beginning July 1, 2023, and ending on June 30, 2024",
       ),
     ],
-    [reprintedProposal(ctx, REPRINTED_PROPOSALS[2]!), bookSnapshot(ctx, pagesOf(A2024))],
+    [reprintedProposal(ctx, itemAt(REPRINTED_PROPOSALS, 2)), bookSnapshot(ctx, pagesOf(A2024))],
   );
 }
 

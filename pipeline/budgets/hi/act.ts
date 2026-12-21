@@ -234,7 +234,7 @@ export function readActSection3(pages: ActPage[], vetoLayout: VetoLayout): ActIt
         const found = [...lineText.matchAll(/(\d[\d,]*)\s+([A-Z])\s?1(?=\s|$)/g)];
         for (const m of found) {
           const at = (m.index ?? 0) + m[0].indexOf(m[2] ?? "", (m[1] ?? "").length);
-          const dist = (letterAt.get(last) ?? [-1, -1]).map((c) => Math.abs(c - at));
+          const dist: number[] = (letterAt.get(last) ?? [-1, -1]).map((c) => Math.abs(c - at));
           const y: 0 | 1 = (dist[0] ?? Infinity) <= (dist[1] ?? Infinity) ? 0 : 1;
           if (Math.min(...dist) > 6)
             throw new Error(`p${page}: replacement not under either column: "${line}"`);

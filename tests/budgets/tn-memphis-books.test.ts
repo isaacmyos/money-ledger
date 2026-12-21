@@ -7,6 +7,7 @@
 import { describe, expect, it } from "vitest";
 import { cell, readTable } from "../../pipeline/budgets/tn-memphis/books.ts";
 import { BOOKS, DOCUMENTS, bookFor } from "../../pipeline/budgets/tn-memphis/documents.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const HEADER =
   "Category                              FY 2025 Actual    FY 2026 Adopted     FY 2026 Estimated         FY 2027 Adopted";
@@ -58,7 +59,7 @@ describe("readTable", () => {
       "Sewer Treatment & Collection - Operating Fund",
     ]);
     expect(r.rows.map((x) => x.page)).toEqual([109, 109, 109, 110]);
-    expect(cell(r.rows[2]!, 3)).toBeNull();
+    expect(cell(itemAt(r.rows, 2), 3)).toBeNull();
     expect(cell(r.total, 3)).toBe(1082420094);
     const sum = r.rows.reduce((a, x) => a + (cell(x, 3) ?? 0), 0);
     expect(sum).toBe(cell(r.total, 3));
@@ -127,7 +128,7 @@ describe("readTable", () => {
       4,
     );
     expect(r.rows[1]?.label).toBe("Division - Housing & Community Development");
-    expect(cell(r.rows[2]!, 3)).toBe(0);
+    expect(cell(itemAt(r.rows, 2), 3)).toBe(0);
     expect(cell(r.total, 3)).toBe(38483522);
   });
 });

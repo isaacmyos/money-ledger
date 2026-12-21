@@ -7,7 +7,7 @@ import type { ExecutionTable } from "../../../schema/budgets.ts";
 import { checkJson } from "../../../shared/read-json.ts";
 import type { ExecutionContext, ExecutionDocSpec } from "./execution.ts";
 import { docId, tableFromSums, type SodaTableSpec } from "./execution-soda.ts";
-import { scalarText } from "../../../shared/must.ts";
+import { firstOf, scalarText } from "../../../shared/must.ts";
 
 export interface CkanResource {
   /** "https://data.boston.gov/api/3/action" */
@@ -120,5 +120,5 @@ export function ckanTable(
       throw new Error(`${t.id}: the dataset's description doesn't say "${c.definition}"`);
   const total = sumsOf(ctx, docId(t, "total"));
   if (total.length !== 1) throw new Error(`${t.id}: the total query answered ${total.length} rows`);
-  return tableFromSums(t, sumsOf(ctx, docId(t, "lines")), total[0]!, asOf);
+  return tableFromSums(t, sumsOf(ctx, docId(t, "lines")), firstOf(total), asOf);
 }

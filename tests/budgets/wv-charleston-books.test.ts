@@ -13,6 +13,7 @@ import {
 import { inWords } from "../../pipeline/budgets/wv-charleston/documents.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
+import { lastOf } from "../../shared/must.ts";
 
 // Shaped like the FY 2027 book's General Fund Revenue Summary (printed pages 3 and 4).
 const REVENUE_1 = `                                                City of Charleston
@@ -141,7 +142,7 @@ describe("summary pages", () => {
   it("reads the original budget of the year before from a row that prints every column", () => {
     const ctx = ctxOf({ 4: REVENUE_1, 5: REVENUE_2 });
     const t = readPages(ctx, "fy2027-proposed", [4, 5], 2027, /^Total Revenue$/);
-    const total = t.rows.at(-1)!;
+    const total = lastOf(t.rows);
     expect(originalOf(t, total)).toBe(73_135_000);
     const partial = t.rows.find((r) => r.label === "Property Taxes")!;
     expect(() => originalOf(t, partial)).toThrow(/prints 5 of 6 columns/);

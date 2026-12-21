@@ -18,7 +18,7 @@
 // figures is not one the table prints (`counts`) stops the place.
 import type { BudgetLine, BudgetTable } from "../../../schema/budgets.ts";
 import { lineOf, type TableMeta } from "../lib/build.ts";
-import { figureValue } from "../lib/layout.ts";
+import { figureValue, splitFigures } from "../lib/layout.ts";
 import type { PlaceContext } from "../lib/place.ts";
 
 /**
@@ -34,21 +34,7 @@ export interface Row {
   page: number;
 }
 
-export function splitLine(text: string): { label: string; figures: string[] } {
-  const words = text.trim().split(/\s+/);
-  const figures: string[] = [];
-  for (let last = words.at(-1); last !== undefined; last = words.at(-1)) {
-    const word = last.replace(/\$/g, "");
-    if (word === "") {
-      words.pop(); // a lone "$" before its number
-      continue;
-    }
-    if (!FIGURE.test(word)) break;
-    figures.unshift(word);
-    words.pop();
-  }
-  return { label: words.join(" "), figures };
-}
+export const splitLine = (text: string) => splitFigures(text, FIGURE);
 
 /** The ClearGov books' running foot: "2027 City of Sioux Falls Budget | Sioux Falls   Page 199". */
 const FOOT = /Sioux Falls Budget \| Sioux Falls\s+Page \d+\s*$|^\s*PAGE \d+\b|^\s*\d+\s+[A-Z &]+$/;
