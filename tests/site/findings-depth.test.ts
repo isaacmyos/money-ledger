@@ -16,6 +16,7 @@ import { placeAgencies } from "../../site/pages/agency-join.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { looksLikePerson } from "../../pipeline/findings/subrecipients/aggregate.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -48,7 +49,7 @@ describe("subrecipients on the Audits page", () => {
   });
 
   it("show Minnesota's counts by year and its largest subrecipients with findings, linked to FAC", () => {
-    const html = audits.get("mn/audit-findings")!;
+    const html = entryOf(audits, "mn/audit-findings");
     const block = html.slice(html.indexOf('id="subrecipients"'));
     expect(block).toMatch(/<th scope="row">2025<\/th><td class="st-num">\d{3}<\/td>/);
     expect(block).toContain("https://app.fac.gov/dissemination/summary/");
@@ -68,7 +69,7 @@ describe("subrecipients on the Audits page", () => {
 
 describe("the state auditor's reports", () => {
   it("list the latest reports where indexed, side by side with the subrecipients", () => {
-    const html = audits.get("mn/audit-findings")!;
+    const html = entryOf(audits, "mn/audit-findings");
     expect(html).toContain('id="auditor-reports"');
     expect(html).toMatch(/<div class="af-depth"><div class="g2">/);
     const start = html.indexOf('id="auditor-reports"');
@@ -81,15 +82,15 @@ describe("the state auditor's reports", () => {
   });
 
   it("say why where the office's site refuses us, and link the office otherwise", () => {
-    const ak = text(audits.get("ak/audit-findings")!);
+    const ak = text(entryOf(audits, "ak/audit-findings"));
     expect(ak).toContain("Why the state auditor's reports aren't listed here");
     expect(ak).toContain("rules for automated tools");
-    const oh = audits.get("oh/audit-findings")!;
+    const oh = entryOf(audits, "oh/audit-findings");
     expect(oh).toContain('href="https://ohioauditor.gov/"');
   });
 
   it("don't appear for a city", () => {
-    expect(audits.get("tx/houston/audit-findings")!).not.toContain('id="auditor-reports"');
+    expect(entryOf(audits, "tx/houston/audit-findings")).not.toContain('id="auditor-reports"');
   });
 });
 

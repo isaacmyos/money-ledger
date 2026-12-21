@@ -25,6 +25,7 @@ import { deflator } from "../pages/inflation.ts";
 import { FEDERAL_FUNCTION_LABELS, revenueLabel, spendingLabel } from "../pages/labels.ts";
 import { placeScopes, scopeBase, tabsFor } from "../pages/tabs.ts";
 import { date, MONTHS } from "../ui/format.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 /** Where the build writes Ask AI's files, under dist/. */
 export const ASK_DIR = "_ask";
@@ -349,15 +350,15 @@ export function askPayees(data: SiteData, file: PlaceFile): AskPayees | null {
   return {
     id: file.place.id,
     href: table,
-    year: l.years[lead]!.fiscalYear,
-    first: l.years[0]!.fiscalYear,
-    last: l.years.at(-1)!.fiscalYear,
+    year: itemAt(l.years, lead).fiscalYear,
+    first: firstOf(l.years).fiscalYear,
+    last: lastOf(l.years).fiscalYear,
     threshold: l.threshold.reason,
     names: l.payees.map((r) => r[0].replace(/\s+/g, " ")).join("\n"),
     paid: l.payees.map((r) => r[2][lead] ?? 0),
     total: l.payees.map((r) => r[2].reduce((a, b) => a + b, 0)),
     pages: [...plan.payees].map(([i, s]) => [i, `${base}/payee/${s}/`]),
-    individuals: l.years[lead]!.individuals,
+    individuals: itemAt(l.years, lead).individuals,
     agencyYear: ay,
     agencies: l.agencies.flatMap((a) => {
       const y = a.years.find((x) => x.fiscalYear === ay);
@@ -648,7 +649,7 @@ function federalTrendOf(data: SiteData, file: PlaceFile): AskFederalTrend | null
   return {
     basis: p.basis,
     years: trend.years.map((y, i) => {
-      const total = p.amounts.total[i]!;
+      const total = itemAt(p.amounts.total, i);
       const real = d === null ? null : d.adjust({ kind: "value", amount: total }, y.fiscalYear);
       return {
         fiscalYear: y.fiscalYear,
@@ -656,10 +657,10 @@ function federalTrendOf(data: SiteData, file: PlaceFile): AskFederalTrend | null
         asOf: plain(date(y.asOf)),
         total,
         byType: {
-          grants: p.amounts.grants[i]!,
-          loans: p.amounts.loans[i]!,
-          contracts: p.amounts.contracts[i]!,
-          "other financial assistance": p.amounts.other_financial_assistance[i]!,
+          grants: itemAt(p.amounts.grants, i),
+          loans: itemAt(p.amounts.loans, i),
+          contracts: itemAt(p.amounts.contracts, i),
+          "other financial assistance": itemAt(p.amounts.other_financial_assistance, i),
         },
         afterInflation:
           y.status === "complete" && real !== null && real.kind === "value"
@@ -707,7 +708,7 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
       jobs: p.fields.jobs !== false,
       ...(p.labels.headcount === undefined ? {} : { unit: p.labels.headcount.many }),
       ...(p.fields.payToDate === true
-        ? { payThrough: plain(date(p.years.at(-1)!.headcountDate)) }
+        ? { payThrough: plain(date(lastOf(p.years).headcountDate)) }
         : {}),
       day:
         p.fields.headcount.kind === "average"

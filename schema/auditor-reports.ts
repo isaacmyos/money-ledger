@@ -4,6 +4,7 @@
 // JSON feed, a sitemap or a plain HTML list that robots.txt allows, on a site whose terms allow it.
 // Method: docs/findings-method.md, "State auditor reports".
 import { z } from "zod";
+import { itemAt } from "../shared/must.ts";
 
 /** A day ("2026-12-10"), or a month ("2026-11") or year ("2026") where the list gives only that. */
 export const reportDate = z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/);
@@ -44,8 +45,8 @@ export function validateAuditorReportsFile(
   if (!result.success) throw new Error(`${label}: ${z.prettifyError(result.error)}`);
   const f = result.data;
   for (let i = 1; i < f.reports.length; i++)
-    if (f.reports[i]!.date.slice(0, 7) > f.reports[i - 1]!.date.slice(0, 7))
-      throw new Error(`${label}: reports are not newest first at ${f.reports[i]!.title}`);
+    if (itemAt(f.reports, i).date.slice(0, 7) > itemAt(f.reports, i - 1).date.slice(0, 7))
+      throw new Error(`${label}: reports are not newest first at ${itemAt(f.reports, i).title}`);
   const urls = new Set<string>();
   for (const r of f.reports) {
     if (urls.has(r.url)) throw new Error(`${label}: ${r.url} is listed twice`);

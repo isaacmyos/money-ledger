@@ -22,10 +22,9 @@ import { card, changeInline, grid, stack } from "../ui/components/kit.ts";
 import { figure } from "../ui/figure.ts";
 import { drawer, drawerLink } from "../ui/components/drawer.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
-import { columns, linkList, scopeSwitch, section } from "../ui/components/layout.ts";
+import { scopeSwitch, section } from "../ui/components/layout.ts";
 import { included, notApplicable } from "../ui/components/notices.ts";
 import { statCard } from "../ui/components/stat-card.ts";
-import { perHundredBar } from "../ui/components/per-hundred.ts";
 import {
   fiscalYear,
   money,
@@ -39,13 +38,11 @@ import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import { noteHtml } from "../ui/words.ts";
 import {
-  cities,
   hasFigures,
   placeLabel,
   population,
   perResident,
   series,
-  states,
   value,
   readerNotes,
   type SiteData,
@@ -56,9 +53,8 @@ import { deflator, realChange, trendPair } from "./inflation.ts";
 import { heroViews } from "./hero-views.ts";
 import { flowsTrendCards } from "./flows-trend.ts";
 import type { ChartNote } from "../ui/components/trend-chart.ts";
-import { comparePath, neighbors } from "./neighbors.ts";
 import { chip, chips, receiptRows, sourceChip, sourceRows } from "./receipts.ts";
-import { transparencyBlock } from "./transparency-card.ts";
+import { must } from "../../shared/must.ts";
 
 const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
 
@@ -164,10 +160,6 @@ export function spendingEntries(
   }));
 }
 
-export function spendingParts(c: Context, record: FinanceRecord): Part[] {
-  return spendingEntries(c, record).map((e) => e.part);
-}
-
 /**
  * Aid between levels that can't exist in a scope (aid from the state, for the state itself; any
  * transfer inside state and local, which Census nets out) is left out of lists rather than shown
@@ -208,10 +200,6 @@ export function revenueEntries(
       },
     }),
   );
-}
-
-export function revenueParts(c: Context, record: FinanceRecord): Part[] {
-  return revenueEntries(c, record).map((e) => e.part);
 }
 
 /** A share of $100 can't be negative; a rare negative line stays in the full lists below. */
@@ -503,37 +491,6 @@ export function switcher(c: Context): string {
   });
 }
 
-/** "Of every $100" for where the money comes from and where it goes, beside the answer. */
-export function hundreds(c: Context): string {
-  const has = (parts: Part[]) =>
-    parts.some((p) => p.amount.kind === "value" && p.amount.amount > 0);
-  const inn = positive(revenueParts(c, c.latest));
-  const out = positive(spendingParts(c, c.latest));
-  const subject = c.their === "its" ? "it" : "they";
-  const as = (kind: "spending" | "revenue") =>
-    estimated(c.latest)
-      ? ", as Census estimated it"
-      : understated(c.latest, kind)
-        ? ", as Census counts it"
-        : "";
-  return [
-    has(inn)
-      ? perHundredBar({
-          title: `Of every $100 ${subject} took in${as("revenue")}`,
-          parts: inn,
-          level: 2,
-        })
-      : "",
-    has(out)
-      ? perHundredBar({
-          title: `Of every $100 ${subject} spent${as("spending")}`,
-          parts: out,
-          level: 2,
-        })
-      : "",
-  ].join("");
-}
-
 /** The eyebrow over the hero: "State government spending · Fiscal 2024, July 2023 to June 2024". */
 export function eyebrowWords(c: Context): string {
   const who = soleGovernment(c.file)
@@ -645,7 +602,8 @@ export function firstScreen(c: Context): string {
 }
 
 export const FEDERAL_AID_DEFINITION = {
-  text: GLOSSARY["federal-aid-paid-directly"]!.definition,
+  text: must(GLOSSARY["federal-aid-paid-directly"], 'GLOSSARY["federal-aid-paid-directly"]')
+    .definition,
   href: "/glossary/#federal-aid-paid-directly",
 };
 
@@ -663,33 +621,6 @@ export function federalAidPointer(c: Context): string {
 
 export function capital(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-export function totalsCard(c: Context, kind: "spending" | "revenue"): string {
-  const pick = (r: FinanceRecord) => (kind === "spending" ? r.spending.total : r.revenue.total);
-  const now = pick(c.latest);
-  const before = c.previous === undefined ? null : value(pick(c.previous));
-  const prevLabel = c.previous === undefined ? "" : fyOf(c, c.previous.fiscalYear);
-  const title = kind === "spending" ? "Spending" : "Revenue";
-  return statCard({
-    title,
-    level: 3,
-    figures: [
-      {
-        label: `Total, ${c.fy}`,
-        display: show(now),
-        comparison: changeFrom(c, value(now), before, prevLabel, kind),
-        exactLabel: `${title}, ${c.fy}`,
-      },
-      {
-        label: "Per resident",
-        display: perResidentDisplay(c, c.latest, now),
-        exactLabel: `${title} per resident, ${c.fy}`,
-      },
-    ],
-    receipt: chip(c.data, c.latest, `${kind}.total`, `${title}, ${c.fy}`),
-    whyHref: "/methods/#missing",
-  });
 }
 
 export type Series = "spending" | "revenue" | "debt";
@@ -860,34 +791,6 @@ function mergeRevisions(notes: [string, number[]][], series: Series): [string, n
     ];
   });
   return [...rest, ...merged];
-}
-
-export function trend(c: Context): string {
-  const first = c.records[0]?.fiscalYear;
-  if (first === undefined || c.records.length < 2) return "";
-  const chart = (kind: "spending" | "revenue") =>
-    trendPair(c.data, {
-      id: `trend-${kind}`,
-      title: kind === "spending" ? "Spending" : "Revenue",
-      description: "Total each fiscal year.",
-      points: c.records.map((r) => ({
-        year: r.fiscalYear,
-        amount: kind === "spending" ? r.spending.total : r.revenue.total,
-      })),
-      valueLabel: kind === "spending" ? "Spending" : "Revenue",
-      fy: c.file.place.fiscalYear,
-      notes: yearNotes(c, kind),
-    });
-  return section({
-    id: "trend",
-    title: "How it has changed",
-    intro: `Fiscal ${first} to ${c.latest.fiscalYear}. Charts and changes are adjusted for inflation; the cards' totals are each year's actual dollars, and the change in actual dollars is a tap away.`,
-    // Each total sits over its own chart, so the two columns line up and read as two stories.
-    body: `${sampleNote(c)}${columns(
-      `${totalsCard(c, "spending")}${chart("spending")}`,
-      `${totalsCard(c, "revenue")}${chart("revenue")}`,
-    )}`,
-  });
 }
 
 /**
@@ -1429,74 +1332,8 @@ export function responsibilities(c: Context): string {
   });
 }
 
-/** Notes that describe combining governments, which the District, one government, never does. */
-const COMBINED = /^State and local governments combined\b/;
-
-export function about(c: Context): string {
-  const notes = readerNotes(c.latest.notes)
-    .filter((n) => !(soleGovernment(c.file) && COMBINED.test(n)))
-    .map((n) => `<li>${noteHtml(n)}</li>`)
-    .join("");
-  const near = neighbors(c.file.place.slug);
-  const names = new Map(states(c.data).map((s) => [s.place.slug, s.place.name]));
-  const compareLinks =
-    c.file.place.kind === "state" && near.length > 0
-      ? `<div class="block"><h3 class="block-title">Compare ${esc(c.inName)} with</h3>${linkList({
-          items: near
-            .filter((n) => names.has(n))
-            .sort((a, b) => (names.get(a) ?? a).localeCompare(names.get(b) ?? b))
-            .map((n) => ({
-              label: names.get(n) ?? n,
-              href: comparePath(
-                [c.file.place.slug, n],
-                c.scope === "state_government" ? "state_government" : undefined,
-              ),
-            })),
-          label: `Compare ${c.inName} with a neighboring state`,
-        })}</div>`
-      : "";
-  const notesBlock = `<div class="block"><h3 class="block-title">About these numbers</h3><ul class="notes">${notes}</ul><p class="block-note">${icon("info", "icon")}<span><a href="/methods/">How we count</a> · <a href="/corrections/">Corrections</a></span></p></div>`;
-  return section({
-    id: "about",
-    title: "More",
-    body: columns(
-      notesBlock,
-      `${compareLinks}${cityLinks(c)}${stateLink(c)}${transparencyBlock(c.data, c.file, c.scope === scopesOf(c.file)[0])}`,
-    ),
-  });
-}
-
 export function cityContext(c: Context): string {
   return placeLabel(c.data, c.file);
-}
-
-export function cityLinks(c: Context): string {
-  if (c.file.place.kind !== "state") return "";
-  const list = cities(c.data).filter((p) => p.place.stateId === c.file.place.id);
-  if (list.length === 0) return "";
-  return `<div class="block"><h3 class="block-title">Cities in ${esc(c.name)}</h3>${linkList({
-    items: list.map((p) => ({ label: p.place.name, href: `/${p.place.slug}/` })),
-    label: `Cities in ${c.name}`,
-  })}<p class="block-note">${icon("info", "icon")}<span>City governments only. Their budgets are part of the state-and-local figures, not the state government's.</span></p></div>`;
-}
-
-export function stateLink(c: Context): string {
-  if (c.file.place.kind !== "city") return "";
-  const state = c.data.places.find((p) => p.place.id === c.file.place.stateId);
-  if (state === undefined) return "";
-  return `<div class="block"><h3 class="block-title">${esc(state.place.name)}</h3>${linkList({
-    items: [
-      { label: `${state.place.name} state government`, href: `/${state.place.slug}/` },
-      ...(hasFigures(state, "state_and_local")
-        ? [
-            {
-              label: `${state.place.name} state and local governments`,
-              href: `/${scopePath(state, "state_and_local")}/`,
-            },
-          ]
-        : []),
-    ],
-  })}</div>`;
 }
 
 /** DC has no state government: Census counts all of it as local, in the state-and-local scope. */

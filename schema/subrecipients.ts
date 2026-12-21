@@ -5,6 +5,7 @@
 // federal money to need a single audit are here, and only federal pass-through money.
 // Method: docs/findings-method.md, "Subrecipients".
 import { z } from "zod";
+import { itemAt } from "../shared/must.ts";
 
 const REPORT_ID = /^\d{4}-\d{2}-[A-Z]+-\d{10}$/;
 const FAC_SUMMARY = /^https:\/\/app\.fac\.gov\/dissemination\/summary\/\d{4}-\d{2}-[A-Z]+-\d{10}$/;
@@ -104,11 +105,11 @@ export function validateSubrecipientsFile(
       if (!s.reportUrl.endsWith(s.reportId)) bad(`${s.name}: link and report differ`);
     }
     for (let i = 1; i < y.largest.length; i++)
-      if (y.largest[i]!.totalFederalExpended > y.largest[i - 1]!.totalFederalExpended)
+      if (itemAt(y.largest, i).totalFederalExpended > itemAt(y.largest, i - 1).totalFederalExpended)
         bad("largest is not in order");
   }
   for (let i = 1; i < f.years.length; i++)
-    if (f.years[i]!.auditYear >= f.years[i - 1]!.auditYear)
+    if (itemAt(f.years, i).auditYear >= itemAt(f.years, i - 1).auditYear)
       bad2(label, "years are not newest first");
   return f;
 }

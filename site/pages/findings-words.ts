@@ -42,8 +42,6 @@ export const FILTERS = [
   },
 ] as const;
 
-export type Filter = (typeof FILTERS)[number];
-
 /** "1 finding", "12 findings". */
 export function plural(n: number, one: string, many: string): string {
   return `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;

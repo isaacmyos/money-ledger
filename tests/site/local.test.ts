@@ -33,6 +33,7 @@ import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { unpackNames } from "../../site/pages/local-names.ts";
 import { placeScopes, tabsFor } from "../../site/pages/tabs.ts";
 import { layerFiles } from "../../site/pages/extras-data.ts";
+import { capture, entryOf, firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -58,11 +59,11 @@ describe("the Local tab", () => {
     const keys = tabsFor(data, mn, "state_government").map((t) => t.key);
     expect(keys.slice(-2)).toEqual(["local", "sources"]);
     expect(keys).not.toContain("cities");
-    const cities = pages.get("mn/cities")!;
+    const cities = entryOf(pages, "mn/cities");
     expect(cities).toContain('<a href="/mn/local/" aria-current="page">');
     // A state with neither the layer nor a recorded reason keeps its Cities tab.
     for (const f of data.places.filter((p) => p.place.kind === "state")) {
-      const keys = tabsFor(data, f, placeScopes(f)[0]!).map((t) => t.key);
+      const keys = tabsFor(data, f, firstOf(placeScopes(f))).map((t) => t.key);
       const has = localFile(data, f.place.id) !== null || data.gaps?.has(`${f.place.id} local`);
       expect(keys.includes("local"), f.place.slug).toBe(has === true);
     }
@@ -71,14 +72,14 @@ describe("the Local tab", () => {
   it("says why on the tab of a state held back, with the official page", () => {
     const il = data.places.find((f) => f.place.id === "17")!;
     expect(localFile(data, "17")).toBeNull();
-    const html = new Map(renderPlace(data, il).map((p) => [p.path, p.html])).get("il/local")!;
+    const html = entryOf(new Map(renderPlace(data, il).map((p) => [p.path, p.html])), "il/local");
     expect(html).toContain("doesn&#39;t yet match its own published totals");
     expect(html).toContain("https://www.census.gov/programs-surveys/gov-finances.html");
     expect(html).toContain('href="/il/state-and-local/"');
   });
 
   it("leads with the totals and the table of every local government", () => {
-    const html = pages.get("mn/local")!;
+    const html = entryOf(pages, "mn/local");
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain("Local governments in Minnesota");
     expect(html).toContain('<section class="kpis"');
@@ -95,19 +96,19 @@ describe("the Local tab", () => {
     const f = localFile(data, "27")!;
     const plan = localPlan(data, f);
     expect(plan.pages.size).toBeLessThanOrEqual(LOCAL_PAGES);
-    const kinds = new Set([...plan.pages.keys()].map((i) => f.units[i]!.type));
+    const kinds = new Set([...plan.pages.keys()].map((i) => itemAt(f.units, i).type));
     expect([...kinds].sort()).toEqual([...LOCAL_TYPES].sort());
     for (const [i, href] of plan.links) {
       const path = href.slice(1, -1);
       expect(
         pages.has(path) || data.places.some((p) => p.place.slug === path),
-        `${f.units[i]!.name}: ${href}`,
+        `${itemAt(f.units, i).name}: ${href}`,
       ).toBe(true);
     }
     for (const [path, html] of pages)
       if (path.startsWith("mn/local/"))
         for (const m of html.matchAll(/href="(\/mn\/local\/[^"?#]*)"/g))
-          expect(pages.has(m[1]!.slice(1, -1)), `${path} -> ${m[1]}`).toBe(true);
+          expect(pages.has(capture(m, 1).slice(1, -1)), `${path} -> ${m[1]}`).toBe(true);
   });
 
   it(`stays within ${LOCAL_BUDGET.files} files and ${LOCAL_BUDGET.bytes / 1e6} MB per state`, () => {
@@ -136,11 +137,11 @@ describe("the Local tab", () => {
   }, 120_000);
 
   it("shows a county's, a city's and a school district's own figures on their pages", () => {
-    const hennepin = pages.get("mn/local/hennepin-county")!;
+    const hennepin = entryOf(pages, "mn/local/hennepin-county");
     expect(hennepin).toContain("Where it goes");
     expect(hennepin).toContain("Compared with similar governments");
     expect(hennepin).toContain("Employees, March 2025");
-    const school = pages.get("mn/local/anoka-hennepin-school-district-11")!;
+    const school = entryOf(pages, "mn/local/anoka-hennepin-school-district-11");
     expect(school).toContain("Day-to-day spending per student");
     expect(text(school)).toContain("$16,135");
     expect(school).toContain("From the state");
@@ -165,7 +166,7 @@ describe("the Local tab", () => {
       if (f === null) continue;
       const i = f.units.findIndex((u) => u.id === city.financeUnit.censusId);
       expect(i, city.slug).toBeGreaterThanOrEqual(0);
-      expect(f.units[i]!.placeId, city.slug).toBe(city.id);
+      expect(itemAt(f.units, i).placeId, city.slug).toBe(city.id);
       expect(localPlan(data, f).links.get(i), city.slug).toBe(`/${city.slug}/`);
       checked++;
     }
@@ -175,7 +176,7 @@ describe("the Local tab", () => {
   it("serves the table one file per year, with a row for every government listed", () => {
     const f = localFile(data, "27")!;
     const files = new Map(localDataFiles(data).map((x) => [x.path, x.body]));
-    const index = JSON.parse(files.get("mn/local/data/index.json")!) as {
+    const index = JSON.parse(entryOf(files, "mn/local/data/index.json")) as {
       names: string;
       words: string[];
       types: string;
@@ -183,7 +184,7 @@ describe("the Local tab", () => {
     expect(unpackNames(index.names, index.words)).toEqual(f.units.map((u) => u.name));
     expect(index.types).toHaveLength(f.units.length);
     for (const y of f.financeYears) {
-      const file = JSON.parse(files.get(`mn/local/data/y${y}.json`)!) as { i: number[] };
+      const file = JSON.parse(entryOf(files, `mn/local/data/y${y}.json`)) as { i: number[] };
       expect(file.i.length).toBe(f.units.filter((u) => u.f.some((r) => r[0] === y)).length);
     }
   });
@@ -220,9 +221,11 @@ describe("Ask AI's get_local", () => {
 
   it("finds a government by name, with its years computed in code", () => {
     const out = run({ place: "Minnesota", query: "Hennepin", kind: "county" });
-    const m = (out.matches as { name: string; years: { year: number; spending: number }[] }[])[0]!;
+    const m = firstOf(
+      out.matches as { name: string; years: { year: number; spending: number }[] }[],
+    );
     expect(m.name).toBe("Hennepin County");
-    expect(m.years.at(-1)!.year).toBe(2024);
+    expect(lastOf(m.years).year).toBe(2024);
     expect(out.summary[0]).toMatch(/^Hennepin County \(county\) spent \$3\.5 billion/);
     expect(out.sources.some((s) => s.href === "/mn/local/hennepin-county/")).toBe(true);
     passes(out);

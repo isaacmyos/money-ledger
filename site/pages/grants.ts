@@ -24,6 +24,7 @@ import { layerFile } from "./extras-data.ts";
 import type { Context, SubPage } from "./place.ts";
 import { payeeHrefs } from "./payees.ts";
 import { chips, sourceChip } from "./receipts.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 export function grantsFile(data: SiteData, id: string): GrantsFile | null {
   return layerFile(data, "grants", id);
@@ -246,7 +247,7 @@ function subawardSection(
 
 function portalSection(c: Context, p: GrantPortal, hrefOf: (n: string) => string | null): string {
   const years = [...p.years].reverse().slice(0, YEAR_ROWS);
-  const lead = p.years.at(-1)!;
+  const lead = lastOf(p.years);
   const chip = chips(
     ...p.sourceIds.map((id) => sourceChip(c.data, id, p.name, [], undefined, "grants")),
   );
@@ -311,13 +312,13 @@ function summary(c: Context, g: GrantsFile): string {
     );
   }
   for (const p of g.portals) {
-    const y = p.years.at(-1)!;
+    const y = lastOf(p.years);
     lines.push(
       dataRow(
         `<a href="#gr-${escText(p.id)}">${escText(p.name)}</a>`,
         escText(y.label),
         esc(money(y.total)),
-        escText(p.coverage.split(/\. (?=[A-Z])/)[0]!.replace(/\.$/, "")),
+        escText(firstOf(p.coverage.split(/\. (?=[A-Z])/)).replace(/\.$/, "")),
       ),
     );
   }
@@ -362,10 +363,4 @@ export function grantsPage(c: Context): SubPage | null {
     description: `Grants ${c.name}'s government made to organizations: from its checkbook's own grant codes, the federal money it passed on, and its own grant data, each by year with the largest recipients. People are never named.`,
     body,
   };
-}
-
-/** The Payees tab's link to the page. */
-export function grantsLink(c: Context): string {
-  if (grantsFile(c.data, c.file.place.id) === null) return "";
-  return `<p class="cap gr-link"><a href="${escText(grantsHref(c))}">Grants to organizations</a>: by year, with the largest recipients, from the checkbook's own grant codes and the federal money ${esc(c.file.place.kind === "city" ? "the city" : "the state")} passed on.</p>`;
 }

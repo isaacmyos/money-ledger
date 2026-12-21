@@ -9,6 +9,7 @@
 // evidence. Every other payee, people among them, is one line per row: payee index -1.
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
+import { itemAt } from "../shared/must.ts";
 
 export const CHECKBOOK_GRANTS_SCHEMA_VERSION = 1;
 
@@ -43,7 +44,7 @@ export const checkbookGrantsSchema = z
   })
   .superRefine((f, ctx) => {
     const issue = (message: string) => ctx.addIssue({ code: "custom", message });
-    if (f.years.some((y, i) => i > 0 && y.fiscalYear <= f.years[i - 1]!.fiscalYear))
+    if (f.years.some((y, i) => i > 0 && y.fiscalYear <= itemAt(f.years, i - 1).fiscalYear))
       issue("years must be ascending and unique");
     for (const y of f.years) {
       let sum = 0;
@@ -58,7 +59,6 @@ export const checkbookGrantsSchema = z
   });
 
 export type CheckbookGrantsFile = z.infer<typeof checkbookGrantsSchema>;
-export type CheckbookGrantsYear = z.infer<typeof grantYear>;
 
 export function validateCheckbookGrants(
   input: unknown,

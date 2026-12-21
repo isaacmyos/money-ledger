@@ -86,9 +86,6 @@ const ytdFile = z.strictObject({
   sourceIds: z.array(z.string().min(1)).min(1).optional(),
   notes,
 });
-
-export type FunctionLine = z.infer<typeof functionLine>;
-export type ReceiptLine = FunctionLine;
 export type FunctionsFile = z.infer<typeof functionsFile>;
 export type SummaryYear = z.infer<typeof summaryYear>;
 export type SummaryFile = z.infer<typeof summaryFile>;

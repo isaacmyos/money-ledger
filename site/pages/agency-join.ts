@@ -26,6 +26,7 @@ import type { PayrollAgency, PayrollFile, PayrollYear } from "../../schema/payro
 import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "./data.ts";
 import { extras, layerFile, payrollScope } from "./extras-data.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 export interface AgencyPaidYear {
   fiscalYear: number;
@@ -160,7 +161,7 @@ function checkbookFacts(
         for (const [i, amount] of y.payees) byPayee.set(i, (byPayee.get(i) ?? 0) + amount);
       const top = [...byPayee]
         .sort((a, b) => b[1] - a[1] || a[0] - b[0])
-        .map(([index, amount]) => ({ index, name: ledger.payees[index]![0], amount }));
+        .map(([index, amount]) => ({ index, name: itemAt(ledger.payees, index)[0], amount }));
       payees = {
         ledger,
         fiscalYear: ay,
@@ -253,7 +254,7 @@ function executionFacts(file: BudgetExecutionFile, e: AgencyEntry): AgencyExecut
   const absent: ExecutionTable[] = [];
   for (const table of file.tables.filter((t) => t.dimension === "department")) {
     const hits = table.lines.filter((l) => keys.has(l.key));
-    if (hits.length === 1) rows.push({ table, line: hits[0]! });
+    if (hits.length === 1) rows.push({ table, line: firstOf(hits) });
     else absent.push(table);
   }
   return rows.length === 0 ? null : { file, rows, absent };
@@ -266,7 +267,7 @@ function payrollFacts(file: PayrollFile, e: AgencyEntry): AgencyPayroll | null {
     .filter((a) => a !== undefined)
     .sort((a, b) => b.n - a.n);
   if (agencies.length === 0) return null;
-  return { file, agencies, year: file.years.at(-1)! };
+  return { file, agencies, year: lastOf(file.years) };
 }
 
 function findingFacts(data: SiteData, placeId: string, e: AgencyEntry): AgencyFinding[] {

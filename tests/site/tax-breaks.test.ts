@@ -15,6 +15,7 @@ import type { SiteData } from "../../site/pages/data.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { taxBreaksFile } from "../../site/pages/tax-breaks-data.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const BUILT = readdirSync(join(ROOT, "data", "tax-breaks")).map((f) => f.replace(".json", ""));
@@ -59,24 +60,24 @@ describe("the Tax breaks page", () => {
   it("quotes the report's definitions and its words on adding, and adds nothing", () => {
     for (const id of BUILT) {
       const f = taxBreaksFile(data, id)!;
-      const t = text(pages(id).get(`${placeOf(id).place.slug}/revenue/tax-breaks`)!);
+      const t = text(entryOf(pages(id), `${placeOf(id).place.slug}/revenue/tax-breaks`));
       expect(t).toContain(f.report.title);
       for (const d of f.report.definitions) expect(t).toContain(d.quote.slice(0, 60));
       expect(t).toContain(f.report.totals.quote.slice(0, 60));
       expect(t).toContain("aren't added up here");
       expect(t).not.toMatch(/\bTotal\b.*\$[\d.]+[MB]\b.*all tax breaks/i);
       // Every line of the report is a row of the page.
-      const html = pages(id).get(`${placeOf(id).place.slug}/revenue/tax-breaks`)!;
+      const html = entryOf(pages(id), `${placeOf(id).place.slug}/revenue/tax-breaks`);
       const rows = f.tables.reduce((s, x) => s + x.rows.length, 0);
       expect(html.match(/<tr id="tb-/g)?.length, id).toBe(rows);
     }
   });
 
   it("shows the report's marks in words, never as $0", () => {
-    const mn = text(pages("27").get("mn/revenue/tax-breaks")!);
+    const mn = text(entryOf(pages("27"), "mn/revenue/tax-breaks"));
     expect(mn).toContain("under $50,000");
     expect(mn).toContain("in another line");
-    const ny = text(pages("36").get("ny/revenue/tax-breaks")!);
+    const ny = text(entryOf(pages("36"), "ny/revenue/tax-breaks"));
     expect(ny).toContain("no estimate");
     expect(ny).toContain("not in effect");
     // The one printed total that differs from its lines is said.
@@ -84,7 +85,7 @@ describe("the Tax breaks page", () => {
   });
 
   it("states North Carolina's sum only with its caveat", () => {
-    const nc = text(pages("37").get("nc/revenue/tax-breaks")!);
+    const nc = text(entryOf(pages("37"), "nc/revenue/tax-breaks"));
     expect(nc).toContain("The report states one total");
     expect(nc).toContain("$10.5 billion");
     expect(nc).toContain("provided for comparative purposes only");
@@ -94,10 +95,12 @@ describe("the Tax breaks page", () => {
 describe("the Revenue tab", () => {
   it("leads to the page, or says why the state's report isn't here, or that it isn't added yet", () => {
     expect(pages("27").get("mn/revenue")).toContain('href="/mn/revenue/tax-breaks/"');
-    expect(text(pages("53").get("wa/revenue")!)).toContain(
+    expect(text(entryOf(pages("53"), "wa/revenue"))).toContain(
       "Tax breaks aren't on this site: Washington's Department of Revenue",
     );
-    expect(text(pages("41").get("or/revenue")!)).toContain("hasn't been added to this site yet");
+    expect(text(entryOf(pages("41"), "or/revenue"))).toContain(
+      "hasn't been added to this site yet",
+    );
     expect(pages("48").get("tx/revenue")).toContain('href="/tx/revenue/tax-breaks/"');
     // Only the state government's own revenue page carries it.
     expect(pages("27").get("mn/state-and-local/revenue")).not.toContain("tax-breaks");

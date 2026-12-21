@@ -5,6 +5,7 @@
 // source says can't be added; and the Revenue and Budget tabs lead to them.
 import { expect, test, type Page } from "@playwright/test";
 import { axeProblems } from "./axe.ts";
+import { firstOf, itemAt } from "../shared/must.ts";
 
 const PAGES = {
   "a state's tax breaks from a spreadsheet": ["/mn/revenue/tax-breaks/", "Tax breaks"],
@@ -55,7 +56,7 @@ test.describe("the tax breaks and capital pages", () => {
       els.map((e) => (e as HTMLElement).getBoundingClientRect().top),
     );
     expect(tops.length).toBe(2);
-    expect(Math.abs(tops[0]! - tops[1]!)).toBeLessThan(4);
+    expect(Math.abs(firstOf(tops) - itemAt(tops, 1))).toBeLessThan(4);
     await expect(page.locator(".page-head")).toContainText("aren't added up here");
     await expect(page.locator(".gr")).toContainText("provided for comparative purposes only");
   });

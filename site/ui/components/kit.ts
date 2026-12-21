@@ -8,7 +8,6 @@ import { figure, type FigureSize } from "../figure.ts";
 import { cx, esc, heading, num, pct, stableId, type HeadingLevel } from "../html.ts";
 import { icon } from "../icons.ts";
 import { popover } from "../popover.ts";
-import { comparison } from "./comparison.ts";
 
 const DOT = `<span class="dot" aria-hidden="true"></span>`;
 
@@ -463,6 +462,3 @@ export function changeInline(c: Comparison, text = c.text): string {
   const body = `<span class="pop-label">${esc(c.detail.label)}</span><span class="pop-text">${esc(c.detail.text)}</span>`;
   return `<button type="button" class="compare-tap" popovertarget="${esc(id)}">${esc(text)}<span class="sr">, show the change in actual dollars</span></button>${popover({ id, label: c.detail.label, body, kind: "figure" })}`;
 }
-
-/** The comparison line in MN's quiet style, for cards (not KPI tiles). */
-export { comparison };

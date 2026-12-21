@@ -93,9 +93,6 @@ export function revenueLabel(source: RevenueSource, kind: "state" | "city" | "fe
   return (kind === "city" ? CITY_REVENUE_LABELS[source] : undefined) ?? REVENUE_LABELS[source];
 }
 
-/** Categories that are a source's own catch-all: they always fold into "Everything else". */
-export const CATCH_ALL = new Set<string>(["other", "other_revenue"]);
-
 export const FEDERAL_FUNCTION_LABELS: Record<FederalFunction, string> = {
   national_defense: "National defense",
   international_affairs: "International affairs",

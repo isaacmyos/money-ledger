@@ -13,6 +13,7 @@ import type { SiteData } from "../../site/pages/data.ts";
 import { layerFile } from "../../site/pages/extras-data.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const BUILT = readdirSync(join(ROOT, "data", "capital")).map((f) => f.replace(".json", ""));
@@ -54,7 +55,7 @@ describe("the Capital page", () => {
   it("states each amount in its publisher's words, and that it isn't money paid", () => {
     for (const id of BUILT) {
       const f = capitalFile(data, id)!;
-      const t = text(pages(id).get(`${placeOf(id).place.slug}/budget/capital`)!);
+      const t = text(entryOf(pages(id), `${placeOf(id).place.slug}/budget/capital`));
       expect(t).toContain("not money paid");
       for (const d of f.datasets) {
         expect(t).toContain(d.amountDefinition.slice(0, 50));
@@ -69,7 +70,7 @@ describe("the Budget tab", () => {
     const boston = placeOf("2507000").place.slug;
     expect(pages("2507000").get(`${boston}/budget`)).toContain(`href="/${boston}/budget/capital/"`);
     const seattle = placeOf("5363000").place.slug;
-    expect(text(pages("5363000").get(`${seattle}/budget`)!)).toContain(
+    expect(text(entryOf(pages("5363000"), `${seattle}/budget`))).toContain(
       "Capital budget data isn't on this site: Seattle publishes",
     );
   });

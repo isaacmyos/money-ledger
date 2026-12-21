@@ -7,13 +7,14 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { capture, entryOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
 const pages = new Map<string, string>();
 
 const stamps = (html: string): string[] =>
-  [...html.matchAll(/class="stamp-part">Data through ([^<]+)</g)].map((m) => m[1]!.trim());
+  [...html.matchAll(/class="stamp-part">Data through ([^<]+)</g)].map((m) => capture(m, 1).trim());
 const footer = (html: string): string => html.slice(html.indexOf('<footer class="site-foot"'));
 
 beforeAll(async () => {
@@ -26,13 +27,13 @@ beforeAll(async () => {
 
 describe("data-through stamps", () => {
   it("name the federal fiscal year on the Federal money tab", () => {
-    const html = pages.get("mn/federal-money")!;
-    const year = data.flows.byPlace.get("27")!.fiscalYear;
+    const html = entryOf(pages, "mn/federal-money");
+    const year = entryOf(data.flows.byPlace, "27").fiscalYear;
     expect(stamps(html)).toEqual([`federal fiscal ${year}`]);
   });
 
   it("keep the Census year in the footer of Census tabs only", () => {
-    expect(stamps(footer(pages.get("mn/spending")!))).toHaveLength(1);
+    expect(stamps(footer(entryOf(pages, "mn/spending")))).toHaveLength(1);
     for (const tab of ["budget", "workforce", "agencies", "federal-money", "audit-findings"]) {
       const html = pages.get(`ma/${tab}`) ?? pages.get(`mn/${tab}`);
       if (html === undefined) continue;

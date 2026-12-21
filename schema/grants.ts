@@ -17,6 +17,7 @@
 // everything else is one line, "not named".
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
+import { itemAt } from "../shared/must.ts";
 
 export const GRANTS_SCHEMA_VERSION = 1;
 
@@ -160,7 +161,7 @@ export const grantsFileSchema = z
     const issue = (message: string) => ctx.addIssue({ code: "custom", message });
     const sum = (xs: readonly { amount: number }[]) => xs.reduce((s, x) => s + x.amount, 0);
     const ascending = (ys: readonly number[], what: string) => {
-      if (ys.some((y, i) => i > 0 && y <= ys[i - 1]!)) issue(`${what}: years must ascend`);
+      if (ys.some((y, i) => i > 0 && y <= itemAt(ys, i - 1))) issue(`${what}: years must ascend`);
     };
     if (f.checkbook?.status === "built") {
       const c = f.checkbook;
@@ -213,7 +214,6 @@ export const grantsFileSchema = z
 
 export type GrantsFile = z.infer<typeof grantsFileSchema>;
 export type GrantRecipients = z.infer<typeof recipients>;
-export type CheckbookGrants = z.infer<typeof checkbookBuilt>;
 export type CheckbookGrantYear = z.infer<typeof checkbookYear>;
 export type SubawardFeeder = z.infer<typeof subawards>;
 export type SubawardYear = z.infer<typeof subawardYear>;

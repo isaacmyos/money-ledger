@@ -5,43 +5,13 @@ import { latestCityAudit } from "../../schema/transparency-fac.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import { glossaryTerm } from "../ui/components/glossary.ts";
 import { linkCard } from "../ui/components/kit.ts";
-import { linkList } from "../ui/components/layout.ts";
 import { esc } from "../ui/html.ts";
 import { icon } from "../ui/icons.ts";
 import type { SiteData } from "./data.ts";
 import { GLOSSARY } from "./labels.ts";
 import { transparencyOf } from "./transparency-data.ts";
 import { statePath } from "./transparency-parts.ts";
-import { possessive } from "./names.ts";
-import {
-  answeredWords,
-  bandLabel,
-  EVIDENCE_FIRST,
-  rankWords,
-  scoreText,
-  subject,
-} from "./transparency-words.ts";
-
-function stateBlock(data: SiteData, file: PlaceFile): string {
-  const t = transparencyOf(data);
-  const p = t?.scores.places.find((x) => x.fips === file.place.id);
-  if (t === null || p === undefined || p.score === null) return "";
-  const who = subject(file.place.name);
-  const capital = who.charAt(0).toUpperCase() + who.slice(1);
-  const evidence = t.evidence.get(file.place.id) ?? [];
-  const line = !t.publishScores
-    ? `We checked what ${possessive(who)} government publishes about its money against 16 criteria. ${answeredWords(evidence)} ${EVIDENCE_FIRST}`
-    : p.rank === null
-      ? `${capital} scores ${scoreText(p.score)} of 100 on what we could check so far. ${bandLabel(p)}; unknowns are left out, not counted against it.`
-      : `${capital} scores ${scoreText(p.score)} of 100 (${bandLabel(p).toLowerCase()}) for what its government publishes about its money, ranked ${rankWords(p.rank, t.scores.places)} of ${t.scores.rankedCount}.`;
-  return `<div class="block"><h3 class="block-title">Transparency</h3><p>${esc(line)}</p>${linkList(
-    {
-      items: [
-        { label: `What ${who} publishes, criterion by criterion`, href: `/${statePath(file)}/` },
-      ],
-    },
-  )}</div>`;
-}
+import { EVIDENCE_FIRST, scoreText, subject } from "./transparency-words.ts";
 
 function cityLine(data: SiteData, file: PlaceFile): string {
   const t = transparencyOf(data);
@@ -63,13 +33,6 @@ function cityLine(data: SiteData, file: PlaceFile): string {
       ? "Federal single audit"
       : `Federal ${glossaryTerm({ term: single.term, definition: single.definition, href: "/glossary/#single-audit" })}`;
   return `<div class="block"><h3 class="block-title">Transparency</h3><p class="block-note">${icon("info", "icon")}<span>${what}: ${esc(text)} <a href="${esc(audit.url)}">Federal Audit Clearinghouse record</a> · <a href="/transparency/#cities">All cities</a></span></p></div>`;
-}
-
-/** The block for a place page's side column; empty when there is nothing to show. */
-export function transparencyBlock(data: SiteData, file: PlaceFile, mainScope: boolean): string {
-  if (file.place.kind === "city") return cityLine(data, file);
-  if (file.place.kind === "state" && mainScope) return stateBlock(data, file);
-  return "";
 }
 
 /**

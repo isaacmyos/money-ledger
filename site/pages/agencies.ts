@@ -27,6 +27,7 @@ import { agencyGlance, agencyHref, payrollChips } from "./payroll.ts";
 import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import { REPO_URL } from "../repo.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const v = (amount: number): Amount => ({ kind: "value", amount });
 const fy = (y: number) => `fiscal ${y}`;
@@ -53,7 +54,7 @@ const govWho = (c: Context) =>
 // ---------- Blocks ----------
 
 function paidCard(c: Context, a: AgencyFacts): string {
-  const cb = a.checkbook!;
+  const cb = must(a.checkbook, "a.checkbook");
   const words = agencyWords(cb.file, c.file.place.kind === "city");
   const years = [...cb.years].reverse();
   const rows = years.map((y, i) => {
@@ -90,7 +91,7 @@ function paidCard(c: Context, a: AgencyFacts): string {
 }
 
 function payeesCard(c: Context, a: AgencyFacts): string {
-  const cb = a.checkbook!;
+  const cb = must(a.checkbook, "a.checkbook");
   const words = agencyWords(cb.file, c.file.place.kind === "city");
   const p = cb.payees;
   if (p === null)
@@ -114,7 +115,7 @@ function payeesCard(c: Context, a: AgencyFacts): string {
       (l) =>
         `<tr><th scope="row">${escText(l.label)}</th><td class="st-num">${esc(money(l.amount))}</td></tr>`,
     );
-  const filter = p.ledgerIds.length === 1 ? agencyFilterHref(c, p.ledgerIds[0]!) : null;
+  const filter = p.ledgerIds.length === 1 ? agencyFilterHref(c, firstOf(p.ledgerIds)) : null;
   const table = dataTable({
     caption: `Whom ${a.entry.name} paid, ${fy(p.fiscalYear)}`,
     heads: ["Payee", "Paid"],
@@ -143,7 +144,7 @@ const SCOPE = {
 } as const;
 
 function budgetCard(c: Context, a: AgencyFacts): string {
-  const b = a.budget!;
+  const b = must(a.budget, "a.budget");
   const { proposed: pl, adopted: al } = b.stageLabels;
   const cell = (x: { amount: number; line: BudgetLine } | null, stage: string) =>
     x === null
@@ -176,7 +177,7 @@ function budgetCard(c: Context, a: AgencyFacts): string {
 
 /** Its budget against spending, year by year, from the place's own dataset (budget-execution.ts). */
 function executionCard(c: Context, a: AgencyFacts): string {
-  const e = a.execution!;
+  const e = must(a.execution, "a.execution");
   // One scope, so a half-width card stays one row a year: all funds where the source has them
   // for this agency (the agency as a whole), else the General Fund. The Budget tab has both.
   const scope = e.rows.some((r) => r.table.scope === "all_funds") ? "all_funds" : "general_fund";
@@ -196,7 +197,7 @@ function executionCard(c: Context, a: AgencyFacts): string {
       return `<tr>${head}<td class="st-num">${amount(l.budget)}</td><td class="st-num">${amount(l.spent)}</td>${enc ? `<td class="st-num">${t.columns.encumbered === null ? `<span class="muted">—</span>` : amount(l.encumbered)}</td>` : ""}<td class="st-num">${l.share === null ? `<span class="muted">Not computed</span>` : esc(percent(l.share))}</td></tr>`;
     })
     .join("");
-  const lead = [...mine].sort((x, y) => y.table.fiscalYear - x.table.fiscalYear)[0]!;
+  const lead = firstOf([...mine].sort((x, y) => y.table.fiscalYear - x.table.fiscalYear));
   const funds = scope === "all_funds" ? "all funds" : "the General Fund";
   return card({
     id: "ag-spending",
@@ -217,11 +218,11 @@ function executionCard(c: Context, a: AgencyFacts): string {
 }
 
 function staffCard(c: Context, a: AgencyFacts): string {
-  const p = a.payroll!;
+  const p = must(a.payroll, "a.payroll");
   const scope = payrollScope(c.file);
   const at = { file: c.file, scope };
   const title = p.file.fields.wages || p.file.fields.payRates ? "Staff and pay" : "Staff";
-  const first = p.agencies[0]!;
+  const first = firstOf(p.agencies);
   if (p.agencies.length === 1) {
     const g = agencyGlance(p.file, first);
     const stats = nstats(
@@ -310,7 +311,7 @@ function missingLines(c: Context, a: AgencyFacts): string[] {
     lines.push(
       x.budgets.length === 0
         ? `<strong>Budget:</strong> there's no budget for ${esc(c.inName)} on this site. <a href="/${esc(c.file.place.slug)}/budget/">Why</a>.`
-        : `<strong>Budget:</strong> the latest budget on this site (${escText(x.budgets.at(-1)!.cycleLabel)}) has no line this site matches to this ${escText(unit)}.`,
+        : `<strong>Budget:</strong> the latest budget on this site (${escText(lastOf(x.budgets).cycleLabel)}) has no line this site matches to this ${escText(unit)}.`,
     );
   // Said only where the place publishes budget against actual; elsewhere the Budget tab says so.
   if (a.execution === null && x.execution !== null && a.budget !== null)
@@ -363,7 +364,7 @@ function tiles(c: Context, a: AgencyFacts): string {
   }
   const p = a.payroll;
   if (p !== null) {
-    const g = agencyGlance(p.file, p.agencies[0]!);
+    const g = agencyGlance(p.file, firstOf(p.agencies));
     const first = g.stats[0];
     const n = p.agencies.reduce((s, x) => s + x.n, 0);
     if (first !== undefined)
@@ -409,7 +410,11 @@ function agencyPage(c: Context, x: AgencyCrosswalk, a: AgencyFacts): SubPage {
   // Two to a row on a wide screen, in the order payments, payees, budget, staff.
   const rows: string[] = [];
   for (let i = 0; i < blocks.length; i += 2)
-    rows.push(blocks[i + 1] === undefined ? blocks[i]! : grid(2, blocks[i]!, blocks[i + 1]!));
+    rows.push(
+      blocks[i + 1] === undefined
+        ? itemAt(blocks, i)
+        : grid(2, itemAt(blocks, i), itemAt(blocks, i + 1)),
+    );
   const body = `<div class="pe">${crumbs(c, unit.many, a.entry.name)}${pageHead({
     title: a.entry.name.replace(/\s+/g, " "),
     sub: `${escText(capitalWord(`${/^[aeiou]/i.test(unit.one) ? "an" : "a"} ${unit.one}`))} of ${esc(govWho(c))}: ${escText(

@@ -8,6 +8,7 @@
 // agency with fewer than MIN_GROUP people is folded into an "Other" line (folded), never listed.
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
+import { itemAt, lastOf } from "../shared/must.ts";
 
 export const PAYROLL_SCHEMA_VERSION = 1;
 
@@ -49,7 +50,7 @@ export const TENURE_BIN_LABELS: readonly string[] = [
 /** The bin a value falls in (lower edges ascending; below the first counts in the first). */
 export function binIndex(edges: readonly number[], value: number): number {
   let i = 0;
-  while (i + 1 < edges.length && value >= edges[i + 1]!) i++;
+  while (i + 1 < edges.length && value >= itemAt(edges, i + 1)) i++;
   return i;
 }
 
@@ -72,7 +73,6 @@ export const PAYROLL_CHECKS = [
   "aspep_payroll", // annual wages against Census ASPEP's one-month March payroll
   "published_crosscheck", // a figure published elsewhere for the same year (e.g. the MN site)
 ] as const;
-export type PayrollCheck = (typeof PAYROLL_CHECKS)[number];
 
 const whole = z.number().int().nonnegative().refine(Number.isSafeInteger, "out of range");
 const dollars = z.number().int().refine(Number.isSafeInteger, "out of range");
@@ -100,7 +100,6 @@ const schedule = z.strictObject({
   /** Intermittent, seasonal or on-call: whatever the place calls the third kind. */
   other: whole,
 });
-export type PayrollSchedule = z.infer<typeof schedule>;
 
 /** Groups folded together because each had fewer than `under` people. */
 const folded = z.strictObject({
@@ -236,7 +235,6 @@ const yearAgency = z.strictObject({
   overtime: dollars,
   medianSalary: whole.nullable(),
 });
-export type PayrollYearAgency = z.infer<typeof yearAgency>;
 
 const payrollYear = z.strictObject({
   /** The year's number: the fiscal year it ends in, or the calendar year. */
@@ -405,7 +403,6 @@ export type PayrollFields = z.infer<typeof fields>;
 
 /** A level's name in words, singular and plural: "job title", "job titles". */
 const levelName = z.strictObject({ one: z.string().min(1), many: z.string().min(1) });
-export type PayrollLevelName = z.infer<typeof levelName>;
 export const DEFAULT_LABELS = {
   job: { one: "job title", many: "job titles" },
   division: { one: "division", many: "divisions" },
@@ -507,7 +504,8 @@ export const payrollFileSchema = z
     if (JSON.stringify(f.bins.tenure) !== JSON.stringify(TENURE_BINS))
       issue("bins.tenure must equal TENURE_BINS");
     const ys = f.years.map((y) => y.year);
-    if (ys.some((y, i) => i > 0 && y <= ys[i - 1]!)) issue("years must be ascending and unique");
+    if (ys.some((y, i) => i > 0 && y <= itemAt(ys, i - 1)))
+      issue("years must be ascending and unique");
     if (f.latest.year !== ys.at(-1)) issue("latest.year must be the last year");
     if (f.aspepBand.min >= f.aspepBand.max) issue("aspepBand: min must be below max");
     if (f.reconciliation.some((r) => r.status === "fail")) issue("a reconciliation check failed");
@@ -553,7 +551,7 @@ export const payrollFileSchema = z
       (groups.some((g) => g.temporary !== 0) || f.years.some((y) => y.temporary !== 0))
     )
       issue("fields.temporary is false, but temporary appointments are counted");
-    const last = f.years.at(-1)!;
+    const last = lastOf(f.years);
     const sumN = (gs: readonly { n: number }[], o: { n: number } | null) =>
       gs.reduce((s, g) => s + g.n, 0) + (o?.n ?? 0);
     if (f.latest.place.n !== last.headcount) issue("latest.place.n must equal the headcount");
@@ -592,7 +590,7 @@ export const payrollFileSchema = z
         issue(`breakdowns.${kind}: rows, other and unknown must add up to the headcount`);
       if (new Set(b.rows.map((r) => r.name)).size !== b.rows.length)
         issue(`breakdowns.${kind}: names must be unique`);
-      if (b.rows.some((r, i) => i > 0 && r.n > b.rows[i - 1]!.n))
+      if (b.rows.some((r, i) => i > 0 && r.n > itemAt(b.rows, i - 1).n))
         issue(`breakdowns.${kind}: rows must be largest first`);
       if (rests.some((r) => r.n < MIN_GROUP !== (r.wages === null)))
         issue(

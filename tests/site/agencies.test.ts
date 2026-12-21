@@ -17,6 +17,7 @@ import { findingsPath } from "../../site/pages/findings-words.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { layerFiles } from "../../site/pages/extras-data.ts";
+import { entryOf, firstOf } from "../../shared/must.ts";
 
 /** Bytes per agency page (with the 2 KB of link-preview tags the build adds) and in all. */
 export const AGENCY_BUDGET = { pageBytes: 60_000, totalBytes: 85_000_000 } as const;
@@ -38,7 +39,7 @@ const text = (html: string) =>
 const main = (html: string) => html.slice(html.indexOf("<main"), html.indexOf("</main>"));
 const fileOf = (id: string) => data.places.find((f) => f.place.id === id)!;
 const page = (id: string, slug: string) =>
-  pages.get(id)!.get(`${fileOf(id).place.slug}/agencies/${slug}`) ?? "";
+  entryOf(pages, id).get(`${fileOf(id).place.slug}/agencies/${slug}`) ?? "";
 
 beforeAll(async () => {
   data = await loadSiteData(join(ROOT, "data"));
@@ -137,13 +138,13 @@ describe("links", () => {
   });
 
   it("the Payees tab's table, the Budget tab and the Workforce agency pages link to them", () => {
-    const mn = pages.get(PLACES.mn)!;
+    const mn = entryOf(pages, PLACES.mn);
     expect(mn.get("mn/agencies")).toContain('href="/mn/agencies/department-of-human-services/"');
     expect(mn.get("mn/budget")).toContain('href="/mn/agencies/department-of-human-services/"');
     expect(mn.get("mn/workforce/agency/human-services-dept")).toContain(
       'href="/mn/agencies/department-of-human-services/"',
     );
-    expect(pages.get(PLACES.tx)!.get("tx/budget")).toContain(
+    expect(entryOf(pages, PLACES.tx).get("tx/budget")).toContain(
       'href="/tx/agencies/health-and-human-services-commission/"',
     );
   });
@@ -194,7 +195,7 @@ describe("Ask AI's get_agency", () => {
     const out = runTool(facts, "get_agency", { place: "Minnesota", agency: "human services" });
     if (isError(out)) throw new Error(out.error);
     expect(out.agency).toBe("Department of Human Services");
-    expect(out.sources[0]!.href).toBe("/mn/agencies/department-of-human-services/");
+    expect(firstOf(out.sources).href).toBe("/mn/agencies/department-of-human-services/");
     expect(out.checkbook).not.toBeNull();
     expect(out.budget).not.toBeNull();
     expect(out.payroll).not.toBeNull();

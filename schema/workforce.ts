@@ -430,7 +430,6 @@ export const workforceFunctionTable = z.strictObject({
   ),
   noWorkforceLine: z.array(z.enum(SPENDING_FUNCTIONS)),
 });
-export type WorkforceFunctionTable = z.infer<typeof workforceFunctionTable>;
 
 const publishedFigures = z.strictObject({
   fullTimeEmployees: z.number().int().nonnegative(),
@@ -441,7 +440,6 @@ const publishedFigures = z.strictObject({
   totalEmployees: z.number().int().nonnegative(),
   totalMarchPayroll: z.number().int().nonnegative(),
 });
-export type PublishedFigures = z.infer<typeof publishedFigures>;
 
 /**
  * data/workforce/published-totals.json: the totals of Census's own per-year state tables, so the

@@ -4,6 +4,7 @@
 // links to it.
 import { expect, test, type Page } from "@playwright/test";
 import { axeProblems } from "./axe.ts";
+import { firstOf, itemAt } from "../shared/must.ts";
 
 const PAGES = {
   "a state with a checkbook, subawards and its own grant data": "/vt/agencies/grants/",
@@ -55,7 +56,7 @@ test.describe("the grants page's records", () => {
       els.map((e) => (e as HTMLElement).getBoundingClientRect().top),
     );
     expect(boxes.length).toBeGreaterThanOrEqual(2);
-    expect(Math.abs(boxes[0]! - boxes[1]!)).toBeLessThan(4);
+    expect(Math.abs(firstOf(boxes) - itemAt(boxes, 1))).toBeLessThan(4);
     await expect(page.getByText("never added together")).toBeVisible();
   });
 

@@ -23,6 +23,7 @@ import {
   taxBreaksGap,
   taxBreaksHref,
 } from "./tax-breaks-data.ts";
+import { itemAt, lastOf } from "../../shared/must.ts";
 
 const NOT_ADDED =
   "Each estimate is the revenue one tax break is expected to forgo on its own, all else held equal. The estimates aren't added up here, and reports of different states are never added or compared: each state defines tax breaks its own way.";
@@ -62,7 +63,7 @@ function taxCard(f: TaxBreaksFile, t: TaxBreakTable): string {
   t.rows.forEach((r, i) => {
     const last = groups.at(-1);
     if (last === undefined || last.name !== r.group) groups.push({ name: r.group, rows: [] });
-    groups.at(-1)!.rows.push(line(f, t, r, i));
+    lastOf(groups).rows.push(line(f, t, r, i));
   });
   const body = groups
     .map(
@@ -76,7 +77,7 @@ function taxCard(f: TaxBreaksFile, t: TaxBreakTable): string {
       : `<p class="cap">Subtotals the report prints, not repeated in the table: ${t.printed
           .map(
             (p) =>
-              `${esc(p.label)}, ${esc(cellText(f, p.values[leadColumn(t)]!))} in ${esc(t.columns[leadColumn(t)]!.key)}`,
+              `${esc(p.label)}, ${esc(cellText(f, itemAt(p.values, leadColumn(t))))} in ${esc(itemAt(t.columns, leadColumn(t)).key)}`,
           )
           .join("; ")}.</p>`;
   return card({

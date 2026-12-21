@@ -18,6 +18,7 @@ import {
 } from "./define.ts";
 import { best } from "./match.ts";
 import { countText, dollars, exactDollars, pctText, round1 } from "./words.ts";
+import { itemAt, lastOf } from "../../../shared/must.ts";
 
 const WORKFORCE_BREAKDOWNS = ["county", "union", "tier"] as const;
 /** What each breakdown is, for a file that doesn't have it. */
@@ -86,8 +87,8 @@ function stripUnpublished(out: ToolResult, wages: boolean, summary: string[]): v
   // Sentences built from the dropped figures go too.
   for (let i = summary.length - 1; i >= 0; i--)
     if (
-      /overtime \(|in overtime|\$0\b/.test(summary[i]!) ||
-      (!wages && summary[i]!.includes(" in wages"))
+      /overtime \(|in overtime|\$0\b/.test(itemAt(summary, i)) ||
+      (!wages && itemAt(summary, i).includes(" in wages"))
     )
       summary.splice(i, 1);
 }
@@ -124,7 +125,7 @@ function run(facts: Facts, input: Input): ToolOutput {
   const want = within(input.fiscal_year, 1900, 2100, 0);
   const y = p.years.find((x) => x.year === want) ?? p.years.at(-1)!;
   const prev = p.years.find((x) => x.year === y.year - 1);
-  const latest = p.years.at(-1)!;
+  const latest = lastOf(p.years);
   const limit = within(input.limit, 1, 25, 10);
   const pub = p.published ?? { wages: true, payTypes: true, headcountDuringYear: false };
   const day = pub.day ?? { kind: "stated" };

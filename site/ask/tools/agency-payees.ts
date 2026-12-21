@@ -14,6 +14,7 @@ import {
 import { ledgerOf, PEOPLE_NOTE } from "./ledger.ts";
 import { tokens } from "./match.ts";
 import { dollars, fy, round1 } from "./words.ts";
+import { must } from "../../../shared/must.ts";
 
 const input = { place: placeName, agency: text(), limit: whole().optional() };
 type Input = z.output<z.ZodObject<typeof input>>;
@@ -23,7 +24,7 @@ function run(facts: Facts, input: Input): ToolOutput {
   const got = ledgerOf(facts, input.place);
   if (!got.ok) return got.out;
   const { place, l } = got;
-  const { one, many, why } = place.checkbook!.payers;
+  const { one, many, why } = must(place.checkbook, "place.checkbook").payers;
   if (l.agencies.length === 0 || l.agencyYear === null)
     return {
       error: `${place.name}'s checkbook doesn't say which ${one} paid each payee in a form this site reads.`,

@@ -11,6 +11,7 @@ import {
   type PlaceIndex,
   type Row,
 } from "../../site/ui/search-rank.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const row = (kind: Row["kind"], name: string, sub = ""): Row => ({
   kind,
@@ -57,14 +58,17 @@ describe("rank", () => {
   it("groups by kind, best match first within a group, then the index's order", () => {
     const groups = rank(rows, "minnesota", 5);
     expect(groups.map((g) => g.kind)).toEqual(["agency", "payee", "local"]);
-    expect(groups[1]!.rows.map((r) => r.name)).toEqual(["Minnesota Power", "Big Minnesota Co"]);
+    expect(itemAt(groups, 1).rows.map((r) => r.name)).toEqual([
+      "Minnesota Power",
+      "Big Minnesota Co",
+    ]);
     expect(groups.map((g) => g.label)).toEqual(["Agencies", "Payees", "Local governments"]);
   });
 
   it("puts a group with an exact match ahead of groups with only weaker ones", () => {
     const groups = rank([...rows, row("local", "Minnesota")], "minnesota", 5);
-    expect(groups[0]!.kind).toBe("local");
-    expect(groups[0]!.rows[0]!.name).toBe("Minnesota");
+    expect(firstOf(groups).kind).toBe("local");
+    expect(firstOf(firstOf(groups).rows).name).toBe("Minnesota");
   });
 
   it("keeps KINDS order among groups that match equally well", () => {

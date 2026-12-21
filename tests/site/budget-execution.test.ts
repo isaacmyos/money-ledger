@@ -14,6 +14,7 @@ import { placeAgencies } from "../../site/pages/agency-join.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { extras } from "../../site/pages/extras-data.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { entryOf, firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PLACES = { ma: "25", la: "0644000", austin: "4805000", sf: "0667000", mesa: "0446000" };
@@ -32,7 +33,7 @@ const text = (html: string) =>
     .replace(/\s+/g, " ");
 const fileOf = (id: string) => data.places.find((f) => f.place.id === id)!;
 const pageOf = (id: string, tab: string) =>
-  pages.get(id)!.get(`${fileOf(id).place.slug}/${tab}`) ?? "";
+  entryOf(pages, id).get(`${fileOf(id).place.slug}/${tab}`) ?? "";
 /** The section's HTML: from its card to the start of the next card after the notes. */
 const section = (html: string) => {
   const from = html.indexOf('id="spending-so-far"');
@@ -52,7 +53,7 @@ describe("the Budget tab's budget and spending so far", () => {
     const html = pageOf(PLACES.ma, "budget");
     const t = text(section(html));
     const x = extras(data, fileOf(PLACES.ma)).execution!;
-    const latest = [...x.tables].sort((a, b) => b.fiscalYear - a.fiscalYear)[0]!;
+    const latest = firstOf([...x.tables].sort((a, b) => b.fiscalYear - a.fiscalYear));
     expect(latest.status).toBe("in_progress");
     expect(t).toContain(`Fiscal ${latest.fiscalYear}, in progress`);
     expect(t).toMatch(
@@ -136,7 +137,7 @@ describe("the agency pages' spending card", () => {
     );
     expect(a?.execution).not.toBeNull();
     for (const r of a!.execution!.rows) expect(a!.entry.budget!.keys).toContain(r.line.key);
-    const html = pages.get(PLACES.ma)!.get(`ma/agencies/${a!.entry.slug}`) ?? "";
+    const html = entryOf(pages, PLACES.ma).get(`ma/agencies/${a!.entry.slug}`) ?? "";
     const t = text(html);
     expect(t).toContain("Budget and spending so far");
     expect(t).toMatch(/Fiscal 2027 In progress, as of Dec \d{1,2}, 2026/);

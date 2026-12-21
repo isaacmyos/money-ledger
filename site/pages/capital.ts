@@ -9,7 +9,7 @@
 // agency links to its agency page when the crosswalk's exact keys join it (capital-data.ts).
 import type { AgencyEntry } from "../../schema/agencies.ts";
 import type { CapitalDataset, CapitalPeriod, CapitalProject } from "../../schema/capital.ts";
-import { card, grid, note, pageHead, stack } from "../ui/components/kit.ts";
+import { card, grid, pageHead, stack } from "../ui/components/kit.ts";
 import { count, dateWords, money } from "../ui/format.ts";
 import { dataRow, dataTable, linkOr, muted } from "../ui/components/data-table.ts";
 import { esc, escText } from "../ui/html.ts";
@@ -17,7 +17,6 @@ import { agencyPageHref } from "./agencies-paths.ts";
 import { pagedAgencies } from "./agencies.ts";
 import {
   agencyCapital,
-  capitalAgencyLinks,
   capitalFile,
   capitalGap,
   capitalHref,
@@ -28,6 +27,9 @@ import { layerFile } from "./extras-data.ts";
 import { seeIt } from "./gap-tabs.ts";
 import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
+import { govWords, datasetNotes } from "./dataset-parts.ts";
+import { agencyNameLinks } from "./findings-depth-data.ts";
 
 /** Agencies shown by name in the lead period; the rest are one line. */
 const AGENCY_ROWS = 15;
@@ -157,24 +159,15 @@ function datasetSection(c: Context, d: CapitalDataset, agencyHref: (n: string) =
 <p class="cap"><strong>${escText(d.amountLabel)}:</strong> ${escText(d.amountDefinition)}${d.secondDefinition === null ? "" : ` <strong>${escText(d.secondLabel ?? "")}:</strong> ${escText(d.secondDefinition)}`}</p></div></details>`,
     grid(2, periodsCard(c, d), agenciesCard(d, p, agencyHref)),
     projectsCard(d, p),
-    d.notes.length === 0
-      ? ""
-      : note(
-          `<ul>${d.notes.map((n) => `<li>${escText(n)}</li>`).join("")}</ul>`,
-          "Notes on this dataset",
-        ),
+    datasetNotes(d.notes),
   );
 }
-
-const govWords = (c: Context): string =>
-  c.file.place.kind === "city" ? `${c.name}'s ${c.govNoun}` : `${c.name}'s state government`;
 
 export function capitalPage(c: Context): SubPage | null {
   const f = capitalFile(c.data, c.file.place.id);
   if (f === null) return null;
   const crosswalk = layerFile(c.data, "agencies", c.file.place.id);
-  const agencyHref = capitalAgencyLinks(
-    c.data,
+  const agencyHref = agencyNameLinks(
     c.file,
     pagedAgencies(c).map((a) => ({ entry: a.entry, href: agencyPageHref(c, a.entry.slug) })),
     crosswalk?.agencies ?? [],
@@ -197,7 +190,7 @@ export function capitalPage(c: Context): SubPage | null {
 export function capitalLine(c: Pick<Context, "data" | "file">): string {
   const f = capitalFile(c.data, c.file.place.id);
   if (f !== null) {
-    const d = f.datasets[0]!;
+    const d = firstOf(f.datasets);
     const p = leadCapitalPeriod(d);
     return `<p class="cap gr-link"><a href="${escText(capitalHref(c))}">${escText(capitalTitle(f))}</a>: projects by year and ${escText(d.agencyField.toLowerCase())}, from the ${escText(d.publisher)} (${escText(d.name)}). ${escText(p.label)}: ${esc(money(p.total))}, ${escText(d.amountLabel.toLowerCase())}; plans and authority to spend, not money paid.</p>`;
   }
@@ -227,7 +220,7 @@ export function agencyCapitalCard(
           }),
         ),
       );
-      const lead = a.periods.at(-1)!;
+      const lead = lastOf(a.periods);
       const projects = lead.rows.flatMap((r) => r.projects).slice(0, 5);
       const list =
         projects.length === 0

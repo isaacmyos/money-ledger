@@ -22,4 +22,3 @@ export const geoFileSchema = z.strictObject({
   sourceId: z.string().min(1),
   states: z.array(geoStateSchema).length(51),
 });
-export type GeoFile = z.infer<typeof geoFileSchema>;

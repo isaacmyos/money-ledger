@@ -13,7 +13,6 @@ import {
   E,
   F,
   functionsAt,
-  LOCAL_BUDGET,
   LOCAL_TYPES,
   S,
   T,
@@ -46,8 +45,7 @@ import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import { packNames } from "./local-names.ts";
 import { gapFor, whyPanel } from "./gap-tabs.ts";
-
-export { LOCAL_BUDGET };
+import { entryOf, firstOf, itemAt } from "../../shared/must.ts";
 /** Governments with a page of their own, at most. */
 export const LOCAL_PAGES = 40;
 /** At least this many of each type get a page, when the type has them, before the rest by size. */
@@ -111,7 +109,7 @@ export function localPlan(data: SiteData, f: LocalFile): LocalPlan {
   const used = new Set<string>();
   const pages = new Map<number, string>();
   for (const i of [...chosen].sort((a, b) => a - b)) {
-    const b = slug(f.units[i]!.name).slice(0, 70).replace(/-+$/, "") || "government";
+    const b = slug(itemAt(f.units, i).name).slice(0, 70).replace(/-+$/, "") || "government";
     let s = b;
     for (let k = 2; used.has(s); k++) s = `${b}-${k}`;
     used.add(s);
@@ -152,16 +150,16 @@ const surveyNote = (lead: number) =>
 function people(u: LocalUnit, year: number): number | null {
   if (u.type === "school_district") {
     const s = u.s.find((r) => r[S.year] === year);
-    return s === undefined || s[S.enrollment]! <= 0 ? null : s[S.enrollment]!;
+    return s === undefined || itemAt(s, S.enrollment) <= 0 ? null : itemAt(s, S.enrollment);
   }
   if (u.type === "special_district") return null;
   const r = rowOf(u, year);
-  return r === undefined || r[F.population]! <= 0 ? null : r[F.population]!;
+  return r === undefined || itemAt(r, F.population) <= 0 ? null : itemAt(r, F.population);
 }
 
 const employeesIn = (u: LocalUnit, year: number): number | null => {
   const r = u.e.find((x) => x[E.year] === year);
-  return r === undefined ? null : r[E.fullTime]! + r[E.partTime]!;
+  return r === undefined ? null : itemAt(r, E.fullTime) + itemAt(r, E.partTime);
 };
 
 // ---------- Peers ----------
@@ -179,7 +177,7 @@ function bandOf(t: LocalType, n: number): { lo: number; hi: number | null } | nu
   const bands = BANDS[t];
   const i = bands.findIndex((lo) => n >= lo);
   if (i < 0) return null;
-  return { lo: bands[i]!, hi: i === 0 ? null : bands[i - 1]! - 1 };
+  return { lo: itemAt(bands, i), hi: i === 0 ? null : itemAt(bands, i - 1) - 1 };
 }
 
 function bandWords(t: LocalType, b: { lo: number; hi: number | null }): string {
@@ -193,14 +191,14 @@ const median = (xs: readonly number[]): number | null => {
   if (xs.length === 0) return null;
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);
-  return s.length % 2 === 1 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+  return s.length % 2 === 1 ? itemAt(s, m) : (itemAt(s, m - 1) + itemAt(s, m)) / 2;
 };
 
 /** Spending per resident (or student) of a unit, in dollars. */
 function perHead(u: LocalUnit, year: number): number | null {
   const n = people(u, year);
   const r = rowOf(u, year);
-  return n === null || r === undefined ? null : (r[F.spending]! * 1000) / n;
+  return n === null || r === undefined ? null : (itemAt(r, F.spending) * 1000) / n;
 }
 
 export interface Peers {
@@ -337,7 +335,7 @@ export function localTab(c: Context): string {
     },
   ]);
   const types = LOCAL_TYPES.filter((type) => (t.byType[type]?.[T.units] ?? 0) > 0);
-  const maxType = Math.max(...types.map((type) => t.byType[type][T.spending]!));
+  const maxType = Math.max(...types.map((type) => itemAt(t.byType[type], T.spending)));
   const byType = card({
     id: "lg-types",
     title: "By kind of government",
@@ -348,11 +346,11 @@ export function localTab(c: Context): string {
         return {
           name: esc(typeMany(type)),
           small: esc(
-            `${count(x[T.units]!)} ${x[T.units] === 1 ? TYPE_WORDS[type].one : TYPE_WORDS[type].many}`,
+            `${count(itemAt(x, T.units))} ${x[T.units] === 1 ? TYPE_WORDS[type].one : TYPE_WORDS[type].many}`,
           ),
-          display: show(k(x[T.spending]!)),
+          display: show(k(itemAt(x, T.spending))),
           exactLabel: `${typeMany(type)} in ${c.name}, spending, ${lead}`,
-          bar: maxType > 0 ? x[T.spending]! / maxType : null,
+          bar: maxType > 0 ? itemAt(x, T.spending) / maxType : null,
         } satisfies BarRow;
       }),
     ),
@@ -406,7 +404,7 @@ function tableCard(c: Context, f: LocalFile, plan: LocalPlan): string {
       const n = people(u, lead);
       const emp = employeesIn(u, lead);
       const sub = `${typeWord(u.type)}${u.county === "" || u.type === "county" ? "" : `, ${u.county} County`}`;
-      return `<tr><th scope="row">${name}<span class="st-sub">${esc(sub)}</span></th><td>${n === null ? "–" : esc(count(n))}</td><td>${esc(money(r[F.spending]! * 1000))}</td><td>${esc(money(r[F.revenue]! * 1000))}</td><td>${esc(money(r[F.debt]! * 1000))}</td><td>${emp === null ? "–" : esc(count(emp))}</td></tr>`;
+      return `<tr><th scope="row">${name}<span class="st-sub">${esc(sub)}</span></th><td>${n === null ? "–" : esc(count(n))}</td><td>${esc(money(itemAt(r, F.spending) * 1000))}</td><td>${esc(money(itemAt(r, F.revenue) * 1000))}</td><td>${esc(money(itemAt(r, F.debt) * 1000))}</td><td>${emp === null ? "–" : esc(count(emp))}</td></tr>`;
     })
     .join("");
   const yearOptions = [...f.financeYears]
@@ -504,9 +502,9 @@ function aboutNote(c: Context, f: LocalFile): string {
 // ---------- One government ----------
 
 function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: string): SubPage {
-  const u = f.units[i]!;
+  const u = itemAt(f.units, i);
   const last = latestRow(u)!;
-  const year = last[F.year]!;
+  const year = itemAt(last, F.year);
   const n = people(u, year);
   const school = u.type === "school_district";
   const per = perWord(u.type);
@@ -514,28 +512,30 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
   const sRow = u.s.at(-1);
   const peers = peersOf(f, u, plan.lead);
   const where = u.type === "county" || u.county === "" ? c.name : `${u.county} County, ${c.name}`;
-  const span = u.f.length > 1 ? `${u.f[0]![F.year]} to ${year}` : String(year);
+  const span = u.f.length > 1 ? `${firstOf(u.f)[F.year]} to ${year}` : String(year);
   // The government's own fiscal year, for labels: a county's 2024 survey row is fiscal 2023.
   const fy = u.fyEnd === null ? String(year) : `fiscal ${fiscalYearEnding(year, u.fyEnd)}`;
   const tiles = kpis(u.name, [
     {
-      display: show(k(last[F.spending]!)),
+      display: show(k(itemAt(last, F.spending))),
       label: `Spent, ${fy}`,
       exactLabel: `${u.name}, spending, ${fiscalWords(u, year)}`,
       accent: true,
     },
     school
       ? {
-          display: sRow === undefined ? { kind: "not_reported" } : show(v(sRow[S.perPupil]!)),
+          display:
+            sRow === undefined ? { kind: "not_reported" } : show(v(itemAt(sRow, S.perPupil))),
           label: `Day-to-day spending per student, ${sRow?.[S.year] ?? ""}`,
           exactLabel: `${u.name}, current spending per student (Census), fiscal ${sRow?.[S.year] ?? ""}`,
-          sub: sRow === undefined ? undefined : esc(`${count(sRow[S.enrollment]!)} students`),
+          sub:
+            sRow === undefined ? undefined : esc(`${count(itemAt(sRow, S.enrollment))} students`),
         }
       : {
           display:
             n === null
               ? { kind: "not_reported" }
-              : show(v(Math.round((last[F.spending]! * 1000) / n))),
+              : show(v(Math.round((itemAt(last, F.spending) * 1000) / n))),
           label: `Per ${per}`,
           exactLabel: `${u.name}, spending per ${per}, ${fiscalWords(u, year)}`,
           sub:
@@ -548,7 +548,7 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
                 ),
         },
     {
-      display: show(k(last[F.revenue]!)),
+      display: show(k(itemAt(last, F.revenue))),
       label: `Revenue, ${fy}`,
       exactLabel: `${u.name}, general revenue, ${fiscalWords(u, year)}`,
     },
@@ -556,18 +556,18 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
       display:
         emp === undefined
           ? { kind: "not_reported" }
-          : show(v(emp[E.fullTime]! + emp[E.partTime]!), "count"),
+          : show(v(itemAt(emp, E.fullTime) + itemAt(emp, E.partTime)), "count"),
       label: emp === undefined ? "Employees" : `Employees, March ${emp[E.year]}`,
       exactLabel: `${u.name}, full- and part-time employees, March ${emp?.[E.year] ?? ""}`,
-      sub: emp === undefined ? undefined : esc(`${count(emp[E.fullTime]!)} full-time`),
+      sub: emp === undefined ? undefined : esc(`${count(itemAt(emp, E.fullTime))} full-time`),
     },
   ]);
   const fn = f.spendingKeys
-    .map((key, j) => ({ key, amount: last[functionsAt + j]! }))
+    .map((key, j) => ({ key, amount: itemAt(last, functionsAt + j) }))
     .filter((x) => x.amount !== 0)
     .sort((a, b) => b.amount - a.amount);
   const src = f.revenueKeys
-    .map((key, j) => ({ key, amount: last[F.sources + j]! }))
+    .map((key, j) => ({ key, amount: itemAt(last, F.sources + j) }))
     .filter((x) => x.amount !== 0)
     .sort((a, b) => b.amount - a.amount);
   /** A plain table: pages stay light (no popover per figure), as the payroll pages do. */
@@ -591,7 +591,7 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
   const goes = card({
     id: "lg-goes",
     title: "Where it goes",
-    cap: `Spending in ${esc(fiscalWords(u, year))}, by what it paid for.${last[F.toLocal]! > 0 ? ` ${esc(money(last[F.toLocal]! * 1000, { words: true }))} of it was paid to other local governments.` : ""}`,
+    cap: `Spending in ${esc(fiscalWords(u, year))}, by what it paid for.${itemAt(last, F.toLocal) > 0 ? ` ${esc(money(itemAt(last, F.toLocal) * 1000, { words: true }))} of it was paid to other local governments.` : ""}`,
     body:
       fn.length === 0
         ? `<p class="cap">No spending recorded.</p>`
@@ -611,7 +611,7 @@ function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: strin
               : table("revenue by source", src, (key) => revenueLabel(key, "city").list),
         });
   const yearsCard = byYear(u);
-  const estimated = last[F.estimated]! >= 50;
+  const estimated = itemAt(last, F.estimated) >= 50;
   const facts = [
     `${typeWord(u.type)}${u.function === undefined ? "" : ` (${u.function.toLowerCase()})`} in ${where}.`,
     n === null || school ? "" : `${count(n)} residents, as Census lists them for ${year}.`,
@@ -665,27 +665,27 @@ function amountTable(
 }
 
 function schoolCard(c: Context, u: LocalUnit, r: number[]): string {
-  const total = r[S.federal]! + r[S.state]! + r[S.local]!;
+  const total = itemAt(r, S.federal) + itemAt(r, S.state) + itemAt(r, S.local);
   const row = (label: string, amount: number, share = true) => ({
     label,
     amount,
     share: share && total > 0 ? amount / total : null,
-    per: r[S.enrollment]! > 0 ? (amount * 1000) / r[S.enrollment]! : null,
+    per: itemAt(r, S.enrollment) > 0 ? (amount * 1000) / itemAt(r, S.enrollment) : null,
   });
   return card({
     id: "lg-comes",
     title: "Where it comes from",
-    cap: `Revenue in fiscal ${r[S.year]} (the ${r[S.year]! - 1}–${String(r[S.year]).slice(2)} school year), its share of revenue, and what the district paid its staff.`,
+    cap: `Revenue in fiscal ${r[S.year]} (the ${itemAt(r, S.year) - 1}–${String(r[S.year]).slice(2)} school year), its share of revenue, and what the district paid its staff.`,
     body: amountTable(
       `${u.name}: revenue and staff costs, fiscal ${r[S.year]}`,
       [
-        row("From the state", r[S.state]!),
-        row("Local, mostly property taxes", r[S.local]!),
-        row("Federal", r[S.federal]!),
-        row("Salaries and wages", r[S.salaries]!, false),
-        row("Employee benefits", r[S.benefits]!, false),
-        row("Construction and equipment", r[S.capital]!, false),
-        row("Debt outstanding", r[S.debt]!, false),
+        row("From the state", itemAt(r, S.state)),
+        row("Local, mostly property taxes", itemAt(r, S.local)),
+        row("Federal", itemAt(r, S.federal)),
+        row("Salaries and wages", itemAt(r, S.salaries), false),
+        row("Employee benefits", itemAt(r, S.benefits), false),
+        row("Construction and equipment", itemAt(r, S.capital), false),
+        row("Debt outstanding", itemAt(r, S.debt), false),
       ],
       "student",
     ),
@@ -705,9 +705,9 @@ function schoolCard(c: Context, u: LocalUnit, r: number[]): string {
 function byYear(u: LocalUnit): string {
   const years = [
     ...new Set([
-      ...u.f.map((r) => r[F.year]!),
-      ...u.e.map((r) => r[E.year]!),
-      ...u.s.map((r) => r[S.year]!),
+      ...u.f.map((r) => itemAt(r, F.year)),
+      ...u.e.map((r) => itemAt(r, E.year)),
+      ...u.s.map((r) => itemAt(r, S.year)),
     ]),
   ].sort((a, b) => b - a);
   const school = u.type === "school_district";
@@ -720,18 +720,18 @@ function byYear(u: LocalUnit): string {
       const n = people(u, y);
       const prev = rowOf(u, y - 1);
       const change =
-        r === undefined || prev === undefined || prev[F.spending]! <= 0
+        r === undefined || prev === undefined || itemAt(prev, F.spending) <= 0
           ? "–"
-          : wholeChange(r[F.spending]! / prev[F.spending]! - 1);
-      return `<tr><th scope="row">${y}${r !== undefined && r[F.estimated]! >= 50 ? " (Census estimate)" : ""}</th>${cell(r === undefined ? "–" : money(r[F.spending]! * 1000))}${cell(change)}${cell(r === undefined ? "–" : money(r[F.revenue]! * 1000))}${cell(r === undefined ? "–" : money(r[F.debt]! * 1000))}${cell(
+          : wholeChange(itemAt(r, F.spending) / itemAt(prev, F.spending) - 1);
+      return `<tr><th scope="row">${y}${r !== undefined && itemAt(r, F.estimated) >= 50 ? " (Census estimate)" : ""}</th>${cell(r === undefined ? "–" : money(itemAt(r, F.spending) * 1000))}${cell(change)}${cell(r === undefined ? "–" : money(itemAt(r, F.revenue) * 1000))}${cell(r === undefined ? "–" : money(itemAt(r, F.debt) * 1000))}${cell(
         school
           ? s === undefined
             ? "–"
-            : money(s[S.perPupil]!, { style: "exact" })
+            : money(itemAt(s, S.perPupil), { style: "exact" })
           : r === undefined || n === null
             ? "–"
-            : money(Math.round((r[F.spending]! * 1000) / n), { style: "exact" }),
-      )}${cell(school ? (s === undefined ? "–" : count(s[S.enrollment]!)) : n === null ? "–" : count(n))}${cell(e === undefined ? "–" : count(e[E.fullTime]! + e[E.partTime]!))}</tr>`;
+            : money(Math.round((itemAt(r, F.spending) * 1000) / n), { style: "exact" }),
+      )}${cell(school ? (s === undefined ? "–" : count(itemAt(s, S.enrollment))) : n === null ? "–" : count(n))}${cell(e === undefined ? "–" : count(itemAt(e, E.fullTime) + itemAt(e, E.partTime)))}</tr>`;
     })
     .join("");
   const per = school ? "Per student" : "Per resident";
@@ -827,7 +827,7 @@ export function localDataFiles(data: SiteData): { path: string; body: string }[]
       ...packNames(f.units.map((u) => u.name)),
       types: f.units.map((u) => TYPE_LETTER[u.type]).join(""),
       counties: counties.join("\n"),
-      county: f.units.map((u) => at.get(u.county)!),
+      county: f.units.map((u) => entryOf(at, u.county)),
       links: [...plan.links].sort((a, b) => a[0] - b[0]),
     };
     out.push({ path: `${base}/index.json`, body: JSON.stringify(index) });
@@ -840,9 +840,9 @@ export function localDataFiles(data: SiteData): { path: string; body: string }[]
         file.i.push(i - before);
         before = i;
         file.p.push(people(u, y) ?? 0);
-        file.x.push(r[F.spending]!);
-        file.r.push(r[F.revenue]!);
-        file.d.push(r[F.debt]!);
+        file.x.push(itemAt(r, F.spending));
+        file.r.push(itemAt(r, F.revenue));
+        file.d.push(itemAt(r, F.debt));
         file.e.push(employeesIn(u, y) ?? -1);
       });
       out.push({ path: `${base}/y${y}.json`, body: JSON.stringify(file) });

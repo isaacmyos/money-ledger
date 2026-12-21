@@ -9,7 +9,7 @@
 // payee page when the payee ledger has a page for a payee of the same name (nameKey), and an
 // agency to its agency page when the crosswalk's exact keys join it (contracts-data.ts).
 import type { ContractDataset, ContractPeriod } from "../../schema/contracts.ts";
-import { card, grid, note, pageHead, stack } from "../ui/components/kit.ts";
+import { card, grid, pageHead, stack } from "../ui/components/kit.ts";
 import { count, dateWords, money } from "../ui/format.ts";
 import { dataRow, dataTable, linkOr, muted } from "../ui/components/data-table.ts";
 import { esc, escText } from "../ui/html.ts";
@@ -17,7 +17,6 @@ import { agencyPageHref } from "./agencies-paths.ts";
 import { pagedAgencies } from "./agencies.ts";
 import type { AgencyContracts } from "./contracts-data.ts";
 import {
-  contractAgencyLinks,
   contractsFile,
   contractsGap,
   contractsHref,
@@ -31,6 +30,9 @@ import { layerFile } from "./extras-data.ts";
 import { payeeHrefs } from "./payees.ts";
 import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
+import { firstOf } from "../../shared/must.ts";
+import { govWords, datasetNotes } from "./dataset-parts.ts";
+import { agencyNameLinks } from "./findings-depth-data.ts";
 
 /** Agencies shown by name in the lead year; the rest are one line. */
 const AGENCY_ROWS = 15;
@@ -187,25 +189,16 @@ function datasetSection(
     // Shorter lists beside each other first, then the long vendor list beside the methods.
     grid(2, yearsCard(c, d), agenciesCard(d, p, agencyHref)),
     grid(2, vendorsCard(d, p, hrefOf), methodsCard(d, p)),
-    d.notes.length === 0
-      ? ""
-      : note(
-          `<ul>${d.notes.map((n) => `<li>${escText(n)}</li>`).join("")}</ul>`,
-          "Notes on this dataset",
-        ),
+    datasetNotes(d.notes),
   );
 }
-
-const govWords = (c: Context): string =>
-  c.file.place.kind === "city" ? `${c.name}'s ${c.govNoun}` : `${c.name}'s state government`;
 
 export function contractsPage(c: Context): SubPage | null {
   const f = contractsFile(c.data, c.file.place.id);
   if (f === null) return null;
   const hrefOf = payeeHrefs(c);
   const crosswalk = layerFile(c.data, "agencies", c.file.place.id);
-  const agencyHref = contractAgencyLinks(
-    c.data,
+  const agencyHref = agencyNameLinks(
     c.file,
     pagedAgencies(c).map((a) => ({ entry: a.entry, href: agencyPageHref(c, a.entry.slug) })),
     crosswalk?.agencies ?? [],
@@ -241,7 +234,7 @@ const valuePhrase = (d: ContractDataset): string =>
 export function contractsLine(c: Pick<Context, "data" | "file">): string {
   const f = contractsFile(c.data, c.file.place.id);
   if (f !== null) {
-    const d = f.datasets[0]!;
+    const d = firstOf(f.datasets);
     const p = leadPeriod(d);
     const by =
       d.basis === "active"

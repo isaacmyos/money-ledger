@@ -32,7 +32,6 @@ export const GOVERNMENT_TYPES = [
   "special_district",
   "school_district",
 ] as const;
-export type GovernmentType = (typeof GOVERNMENT_TYPES)[number];
 
 const surveyYear = z.number().int().min(2012).max(2100);
 const share = z.number().min(0).max(1).nullable();

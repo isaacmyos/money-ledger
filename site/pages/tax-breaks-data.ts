@@ -6,6 +6,7 @@ import type { PlaceFile } from "../../schema/types.ts";
 import { money } from "../ui/format.ts";
 import type { SiteData } from "./data.ts";
 import { layerFile } from "./extras-data.ts";
+import { capture } from "../../shared/must.ts";
 
 export function taxBreaksFile(data: SiteData, placeId: string): TaxBreaksFile | null {
   return layerFile(data, "tax-breaks", placeId);
@@ -33,7 +34,7 @@ export function leadColumn(t: TaxBreakTable): number {
 export function smallWords(f: TaxBreaksFile): string {
   const m = /\$([\d,]+)/.exec(f.report.small ?? "");
   if (m === null) return f.report.small === null ? "small" : "under the floor";
-  return `under ${money(Number(m[1]!.replace(/,/g, "")))}`;
+  return `under ${money(Number(capture(m, 1).replace(/,/g, "")))}`;
 }
 
 /** A cell as the tables show it; marks in words, never as $0. */

@@ -10,6 +10,7 @@ import { icon } from "../ui/icons.ts";
 import type { SiteData } from "./data.ts";
 import { trendPair } from "./inflation.ts";
 import { chips, sourceChip } from "./receipts.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const FEDERAL_FY = { startMonth: 10, endMonth: 9 };
 
@@ -69,7 +70,7 @@ export function flowsTrendCards(p: TrendCardsInput): string {
         : "Grants, contracts, loans and other assistance obligated for work here in each federal fiscal year, to the city government, school districts, state agencies, universities, nonprofits and businesses alike.",
     points: settled.map((y) => ({
       year: y.fiscalYear,
-      amount: { kind: "value" as const, amount: place.amounts.total[index(y.fiscalYear)]! },
+      amount: { kind: "value" as const, amount: itemAt(place.amounts.total, index(y.fiscalYear)) },
     })),
     valueLabel: "Federal awards",
     fy: FEDERAL_FY,
@@ -81,7 +82,7 @@ export function flowsTrendCards(p: TrendCardsInput): string {
       year.status === "complete"
         ? esc(String(year.fiscalYear))
         : `${esc(String(year.fiscalYear))} <span class="note-flag">so far</span><span class="sr">, still being reported</span>`;
-    return `<tr><th scope="row">${head}</th>${COLUMNS.map((t) => cell(place.amounts[t][i]!)).join("")}${cell(place.amounts.total[i]!)}</tr>`;
+    return `<tr><th scope="row">${head}</th>${COLUMNS.map((t) => cell(itemAt(place.amounts[t], i))).join("")}${cell(itemAt(place.amounts.total, i))}</tr>`;
   };
   const reporting = trend.years.find((y) => y.status === "reporting");
   const reportingNote =

@@ -2,6 +2,7 @@
 // Amounts are whole US dollars of federal obligations; per-person values are dollars with cents.
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
+import { itemAt } from "../shared/must.ts";
 
 /**
  * Award types counted for a place: their place of performance is where the work or program is.
@@ -14,7 +15,6 @@ export type FlowType = (typeof FLOW_TYPES)[number];
 
 /** Award types kept only in the national total, never attributed to a place. */
 export const NATIONAL_ONLY_TYPES = ["direct_payments"] as const;
-export type NationalOnlyType = (typeof NATIONAL_ONLY_TYPES)[number];
 export const ALL_AWARD_TYPES = [...FLOW_TYPES, ...NATIONAL_ONLY_TYPES] as const;
 export type AwardType = (typeof ALL_AWARD_TYPES)[number];
 
@@ -189,7 +189,7 @@ export const flowsTrendFile = z
   .superRefine((f, ctx) => {
     const n = f.years.length;
     f.years.forEach((y, i) => {
-      if (i > 0 && y.fiscalYear !== f.years[i - 1]!.fiscalYear + 1)
+      if (i > 0 && y.fiscalYear !== itemAt(f.years, i - 1).fiscalYear + 1)
         ctx.addIssue({ code: "custom", message: `years must run one by one (${y.fiscalYear})` });
       if (y.status === "reporting" && i !== n - 1)
         ctx.addIssue({ code: "custom", message: "only the last year can still be reporting" });
@@ -212,7 +212,6 @@ export const flowsTrendFile = z
 export type FlowsTrendFile = z.infer<typeof flowsTrendFile>;
 export type FlowsPlaceFile = z.infer<typeof flowsPlaceFile>;
 export type FlowsNationalFile = z.infer<typeof flowsNationalFile>;
-export type FlowsRankedBreakdown = z.infer<typeof ranked>;
 
 function validator<T>(schema: z.ZodType<T>, defaultLabel: string) {
   return (input: unknown, label = defaultLabel): T => {

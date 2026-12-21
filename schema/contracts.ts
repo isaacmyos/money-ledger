@@ -15,6 +15,7 @@
 // detector); everyone else, sole proprietors included, is one line, "not named".
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
+import { firstOf, itemAt } from "../shared/must.ts";
 
 export const CONTRACTS_SCHEMA_VERSION = 1;
 
@@ -126,10 +127,10 @@ export const contractsFileSchema = z
       ids.add(d.id);
       if (
         (d.basis === "active") !==
-        (d.periods.length === 1 && d.periods[0]!.label.startsWith("Active on "))
+        (d.periods.length === 1 && firstOf(d.periods).label.startsWith("Active on "))
       )
         issue(`${d.id}: a list of active contracts is one period, "Active on <date>"`);
-      if (d.periods.some((p, i) => i > 0 && p.year <= d.periods[i - 1]!.year))
+      if (d.periods.some((p, i) => i > 0 && p.year <= itemAt(d.periods, i - 1).year))
         issue(`${d.id}: years must ascend`);
       for (const p of d.periods) {
         const at = `${d.id} ${p.label}`;
@@ -143,7 +144,7 @@ export const contractsFileSchema = z
         const vAll = sum(v.rows) + v.otherNamed + v.notNamed;
         if (vAll !== p.total) issue(`${at}: vendors sum to ${vAll}, not ${p.total}`);
         if (n(v.rows) + v.notNamedCount > p.count) issue(`${at}: vendor counts beyond the year's`);
-        if (v.rows.some((r, i) => i > 0 && r.amount > v.rows[i - 1]!.amount))
+        if (v.rows.some((r, i) => i > 0 && r.amount > itemAt(v.rows, i - 1).amount))
           issue(`${at}: vendors not largest first`);
         if (p.byMethod !== null) {
           const m = p.byMethod;
@@ -159,7 +160,6 @@ export const contractsFileSchema = z
 export type ContractsFile = z.infer<typeof contractsFileSchema>;
 export type ContractDataset = z.infer<typeof dataset>;
 export type ContractPeriod = z.infer<typeof period>;
-export type ContractVendors = z.infer<typeof vendors>;
 export type ContractGroup = z.infer<typeof group>;
 
 export function validateContractsFile(input: unknown, label = "contracts file"): ContractsFile {

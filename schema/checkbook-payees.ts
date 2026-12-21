@@ -8,6 +8,7 @@
 // each agency's; names not confirmed as organizations are only ever in `held`.
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
+import { itemAt } from "../shared/must.ts";
 
 export const PAYEE_LEDGER_SCHEMA_VERSION = 1;
 
@@ -101,14 +102,14 @@ export const payeeLedgerSchema = z
   .superRefine((f, ctx) => {
     const issue = (message: string) => ctx.addIssue({ code: "custom", message });
     const n = f.years.length;
-    if (f.years.some((y, i) => i > 0 && y.fiscalYear <= f.years[i - 1]!.fiscalYear))
+    if (f.years.some((y, i) => i > 0 && y.fiscalYear <= itemAt(f.years, i - 1).fiscalYear))
       issue("years must be ascending and unique");
     for (const p of f.payees) if (p[2].length !== n) issue(`${p[0]}: ${p[2].length} amounts`);
     f.years.forEach((y, i) => {
       let listed = 0;
       let rows = 0;
       for (const p of f.payees) {
-        const a = p[2][i]!;
+        const a = itemAt(p[2], i);
         rows += a;
         if (a !== 0) listed++;
       }
@@ -117,7 +118,7 @@ export const payeeLedgerSchema = z
       if (all !== y.total) issue(`FY${y.fiscalYear}: rows and lines sum to ${all}, not ${y.total}`);
     });
     const years = new Set(f.years.map((y) => y.fiscalYear));
-    if (f.agencyYears.some((y, i) => !years.has(y) || (i > 0 && y <= f.agencyYears[i - 1]!)))
+    if (f.agencyYears.some((y, i) => !years.has(y) || (i > 0 && y <= itemAt(f.agencyYears, i - 1))))
       issue("agencyYears must be ascending years of the file");
     if (f.agencyYears.length === 0 && f.agencies.length > 0) issue("agencies without agencyYears");
     const ids = new Set<string>();
@@ -135,9 +136,7 @@ export const payeeLedgerSchema = z
   });
 
 export type PayeeLedgerFile = z.infer<typeof payeeLedgerSchema>;
-export type PayeeLedgerYear = z.infer<typeof ledgerYear>;
 export type PayeeLedgerAgency = z.infer<typeof agency>;
-export type PayeeLedgerRow = z.infer<typeof payee>;
 
 export function validatePayeeLedger(input: unknown, label = "payee ledger"): PayeeLedgerFile {
   const result = payeeLedgerSchema.safeParse(input);

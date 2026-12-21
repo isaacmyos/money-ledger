@@ -20,6 +20,7 @@ import { contractsFile } from "../../site/pages/contracts-data.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { payeeLedger, payeePlan } from "../../site/pages/payees.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { capture, entryOf, firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const BUILT = readdirSync(join(ROOT, "data", "contracts")).map((f) => f.replace(".json", ""));
@@ -62,17 +63,17 @@ describe("the Contracts page", () => {
   it("states each dataset's years, as-of date and what its amounts are, and that they aren't payments", () => {
     for (const id of BUILT) {
       const f = placeOf(id);
-      const t = text(pages(id).get(`${f.place.slug}/agencies/contracts`)!);
+      const t = text(entryOf(pages(id), `${f.place.slug}/agencies/contracts`));
       expect(t, id).toContain("not money paid");
       expect(t, id).toContain("never added to the checkbook's payments");
       expect(t, id).toMatch(/the data as of [A-Z][a-z]+ \d{1,2}, \d{4}/);
       expect(t, id).toContain("What the amounts are:");
       for (const d of contractsFile(data, id)!.datasets) expect(t).toContain(d.yearDefinition);
     }
-    const chicago = text(pages("1714000").get("il/chicago/agencies/contracts")!);
+    const chicago = text(entryOf(pages("1714000"), "il/chicago/agencies/contracts"));
     expect(chicago).toContain("Calendar year 2025");
     expect(chicago).toContain("By procurement type");
-    const detroit = text(pages("2622000").get("mi/detroit/agencies/contracts")!);
+    const detroit = text(entryOf(pages("2622000"), "mi/detroit/agencies/contracts"));
     expect(detroit).toMatch(/Active on [A-Z][a-z]+ \d{1,2}, 2026/);
     expect(detroit).toContain("Not shown: the dataset has no department or agency field.");
   });
@@ -80,16 +81,16 @@ describe("the Contracts page", () => {
   it("names organizations only, and links a vendor to a payee page only on the same name", () => {
     for (const id of BUILT) {
       const f = placeOf(id);
-      const html = pages(id).get(`${f.place.slug}/agencies/contracts`)!;
+      const html = entryOf(pages(id), `${f.place.slug}/agencies/contracts`);
       const ledger = payeeLedger(data, id);
       const pageNames = new Map<string, string>();
       if (ledger !== null)
         for (const [i, s] of payeePlan(ledger).payees)
-          pageNames.set(`/${f.place.slug}/agencies/payee/${s}/`, ledger.payees[i]![0]);
+          pageNames.set(`/${f.place.slug}/agencies/payee/${s}/`, itemAt(ledger.payees, i)[0]);
       for (const m of html.matchAll(/<a href="([^"]+\/payee\/[^"]+)">([^<]+)<\/a>/g)) {
-        const name = m[2]!.replace(/&amp;/g, "&").replace(/&#39;/g, "'");
-        expect(pageNames.has(m[1]!), m[1]).toBe(true);
-        expect(nameKey(pageNames.get(m[1]!)!)).toBe(nameKey(name));
+        const name = capture(m, 2).replace(/&amp;/g, "&").replace(/&#39;/g, "'");
+        expect(pageNames.has(capture(m, 1)), m[1]).toBe(true);
+        expect(nameKey(entryOf(pageNames, capture(m, 1)))).toBe(nameKey(name));
       }
       for (const d of contractsFile(data, id)!.datasets)
         for (const p of d.periods)
@@ -103,9 +104,9 @@ describe("the Payees tab", () => {
     expect(pages("1714000").get("il/chicago/agencies")).toContain(
       'href="/il/chicago/agencies/contracts/"',
     );
-    const tx = text(pages("48").get("tx/agencies")!);
+    const tx = text(entryOf(pages("48"), "tx/agencies"));
     expect(tx).toContain("Contracts aren't on this site: Texas publishes its contracts only");
-    const wi = text(pages("55").get("wi/agencies")!);
+    const wi = text(entryOf(pages("55"), "wi/agencies"));
     expect(wi).toContain("rules for automated tools");
   });
 });
@@ -115,7 +116,7 @@ describe("agency pages", () => {
     const chicago = placeOf("1714000");
     const withContracts = placeAgencies(data, chicago).filter((a) => a.contracts.length > 0);
     expect(withContracts.length).toBeGreaterThan(10);
-    const a = withContracts[0]!;
+    const a = firstOf(withContracts);
     const html = pages("1714000").get(`il/chicago/agencies/${a.entry.slug}`);
     if (html !== undefined) {
       expect(html).toContain('id="contracts"');

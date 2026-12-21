@@ -5,6 +5,7 @@ import type { GrantRecipients, GrantsFile } from "../../schema/grants.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "../pages/data.ts";
 import { grantsFile, grantsHref } from "../pages/grants.ts";
+import { lastOf } from "../../shared/must.ts";
 
 /** Recipients kept per record: enough to answer from; the page has the rest. */
 const ASK_RECIPIENTS = 15;
@@ -81,7 +82,7 @@ export function askGrants(data: SiteData, file: PlaceFile): AskGrants | null {
     });
   }
   for (const p of g.portals) {
-    const lead = p.years.at(-1)!;
+    const lead = lastOf(p.years);
     records.push({
       id: p.id,
       name: `${p.name} (${p.publisher})`,

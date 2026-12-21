@@ -14,8 +14,6 @@ const mappingFile = z.record(
   z.string().regex(/^[a-zA-Z]+(\.[a-zA-Z0-9_]+)+$/, "keys are field paths"),
   mappingEntry,
 );
-
-export type MappingEntry = z.infer<typeof mappingEntry>;
 export type MappingFile = z.infer<typeof mappingFile>;
 
 export function validateMapping(input: unknown, label = "mapping"): MappingFile {

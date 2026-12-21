@@ -17,6 +17,7 @@ import {
 } from "../../site/pages/place-search.ts";
 import { fromPlace, type PlaceIndex, type Row } from "../../site/ui/search-rank.ts";
 import { siteDataWithTransparency, sitePages, type SitePages } from "./site-pages.ts";
+import { capture } from "../../shared/must.ts";
 
 let data: SiteData;
 let pages: SitePages;
@@ -61,7 +62,7 @@ describe("links", () => {
     for (const path of ["mn", "mn/agencies/payees", "mn/workforce/jobs", "mo/kansas-city/budget"]) {
       const m = /data-search-index="\/([^"]+)"/.exec(pages.html(path));
       expect(m?.[1], path).toBeDefined();
-      expect(files.has(m![1]!), path).toBe(true);
+      expect(files.has(capture(m!, 1)), path).toBe(true);
     }
     expect(pages.html("compare")).not.toContain("data-search-index");
   });

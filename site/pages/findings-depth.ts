@@ -18,6 +18,7 @@ import { seeIt, WHY_TITLE } from "./gap-tabs.ts";
 import { possessiveName } from "./names.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import { REPO_URL } from "../repo.ts";
+import { firstOf } from "../../shared/must.ts";
 
 /** Reports listed on the Audits page; the office's own list has the rest. */
 export const REPORTS_SHOWN = 8;
@@ -82,7 +83,7 @@ function largest(file: PlaceFile, y: SubrecipientYear): string {
 
 /** The organizations a place passed federal money to and what their single audits found. */
 export function subrecipientsCard(data: SiteData, file: PlaceFile, sub: SubrecipientsFile): string {
-  const latest = sub.years[0]!;
+  const latest = firstOf(sub.years);
   const who = passer(file);
   const head = dataTable({
     caption: `Subrecipients of ${who} by audit year`,
@@ -122,7 +123,7 @@ export function auditorReportsCard(data: SiteData, file: PlaceFile, r: AuditorRe
     const meta = [
       dateWords(x.date),
       x.kind,
-      x.agencies.length > 0 && !x.title.startsWith(x.agencies[0]!)
+      x.agencies.length > 0 && !x.title.startsWith(firstOf(x.agencies))
         ? x.agencies.slice(0, 2).join("; ")
         : null,
     ]
@@ -135,7 +136,7 @@ export function auditorReportsCard(data: SiteData, file: PlaceFile, r: AuditorRe
     title: `Reports from the ${r.office.replace(/^(The|the) /, "")}`,
     cap: `${esc(possessiveName(file.place.name))} own auditor's latest reports: audits and reviews of state programs beyond federal money. ${esc(r.covers)}`,
     body: `<ol class="af-reps">${items.join("")}</ol><p class="cap"><a href="${esc(r.listUrl)}">Every report, on the office's site</a>${icon("external")}</p>`,
-    foot: chips(sourceChip(data, r.sourceIds[0]!, `${r.office}: report list`)),
+    foot: chips(sourceChip(data, firstOf(r.sourceIds), `${r.office}: report list`)),
   });
 }
 
@@ -207,10 +208,10 @@ export function agencyDepthCard(
     foot: chips(
       ...(sub === null || depth.passThrough.length === 0
         ? []
-        : [sourceChip(data, sub.sourceIds[0]!, "Subrecipients' single audits")]),
+        : [sourceChip(data, firstOf(sub.sourceIds), "Subrecipients' single audits")]),
       ...(reportFile === null || depth.reports.length === 0
         ? []
-        : [sourceChip(data, reportFile.sourceIds[0]!, `${reportFile.office}: report list`)]),
+        : [sourceChip(data, firstOf(reportFile.sourceIds), `${reportFile.office}: report list`)]),
     ),
   });
 }

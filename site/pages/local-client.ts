@@ -2,10 +2,11 @@
 // bundles it to /local.js; only that page loads it. It reads the state's index.json (names, kinds,
 // counties, links), then one file per year (y2022.json, …) as the reader picks a year. Without it
 // the page shows the largest governments of the lead year.
-import { byId, fetchJson } from "../ui/dom.ts";
+import { byId, fetchJson, onSearch } from "../ui/dom.ts";
 import { count, money } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
 import { unpackNames } from "./local-names.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 interface Index {
   years: number[];
@@ -126,7 +127,7 @@ function init(): void {
             ...amounts.map((v) => (people > 0 ? v / people : null)),
             emp < 0 || people <= 0 ? null : (emp * 1000) / people,
           ] as Shown["vals"])
-        : [amounts[0]!, amounts[1]!, amounts[2]!, emp < 0 ? null : emp];
+        : [firstOf(amounts), itemAt(amounts, 1), itemAt(amounts, 2), emp < 0 ? null : emp];
       list.push({ i, name, people, vals });
     });
     const key = (x: Shown): number | null =>
@@ -223,16 +224,7 @@ function init(): void {
       heads();
       render();
     });
-  let timer = 0;
-  input.addEventListener("input", () => {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      limit = STEP;
-      render();
-    }, 120);
-  });
-  input.form?.addEventListener("submit", (e) => {
-    e.preventDefault();
+  onSearch(input, () => {
     limit = STEP;
     render();
   });

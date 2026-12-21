@@ -4,6 +4,7 @@
 // are not payments; and the Payees tab leads to it, or says why a place's contracts aren't here.
 import { expect, test, type Page } from "@playwright/test";
 import { axeProblems } from "./axe.ts";
+import { firstOf, itemAt } from "../shared/must.ts";
 
 const PAGES = {
   "a city's contracts by year": "/il/chicago/agencies/contracts/",
@@ -54,7 +55,7 @@ test.describe("the contracts page", () => {
       els.map((e) => (e as HTMLElement).getBoundingClientRect().top),
     );
     expect(tops.length).toBe(2);
-    expect(Math.abs(tops[0]! - tops[1]!)).toBeLessThan(4);
+    expect(Math.abs(firstOf(tops) - itemAt(tops, 1))).toBeLessThan(4);
     await expect(page.locator(".page-head")).toContainText("not money paid");
     await expect(page.locator(".gr")).toContainText("the data as of");
   });

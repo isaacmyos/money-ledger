@@ -23,6 +23,7 @@ import {
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { gunzipSync, gzipSync } from "node:zlib";
 import { layerFiles } from "../../site/pages/extras-data.ts";
+import { capture, entryOf, firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -86,9 +87,9 @@ beforeAll(async () => {
 
 describe("the Workforce tab with a payroll file", () => {
   it("leads with the payroll's key figures and keeps Census as the comparison", () => {
-    const html = pages.get("mn/workforce")!;
+    const html = entryOf(pages, "mn/workforce");
     const t = text(html);
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(t).toContain("60,373");
     expect(t).toContain("$85,796");
     expect(t).toContain("Median full-time salary");
@@ -125,7 +126,7 @@ describe("the Workforce tab with a payroll file", () => {
     expect(new Set(largest.map((j) => j.id))).toEqual(plan.jobs);
     expect(plan.jobs.size).toBeGreaterThan(50);
     expect(pages.has("mn/workforce/jobs")).toBe(true);
-    const list = pages.get("mn/workforce/jobs")!;
+    const list = entryOf(pages, "mn/workforce/jobs");
     // Every title is a row; past the first JOBS_FOLD they wait behind "Show all".
     expect(list.match(/<tr><th scope="row">/g)?.length).toBe(L.jobs.length);
     expect(list).toContain('<table class="st-table pr-table pr-folded" id="pr-jobs-table">');
@@ -142,7 +143,7 @@ describe("the Workforce tab with a payroll file", () => {
     for (const [path, html] of pages) {
       if (!path.startsWith("mn/workforce")) continue;
       for (const m of html.matchAll(/href="\/(mn\/workforce[^"#?]*)\/"/g))
-        if (!pages.has(m[1]!)) missing.add(`${path} -> ${m[1]}`);
+        if (!pages.has(capture(m, 1))) missing.add(`${path} -> ${m[1]}`);
     }
     expect([...missing].slice(0, 10)).toEqual([]);
   });
@@ -161,16 +162,16 @@ describe("the Workforce tab with a payroll file", () => {
 
   it("shows an agency's histograms, divisions, job titles and its years", () => {
     const a = file.latest.agencies.find((x) => x.divisions !== null && x.divisions.length > 3)!;
-    const t = text(pages.get(`mn/workforce/agency/${a.id}`)!);
+    const t = text(entryOf(pages, `mn/workforce/agency/${a.id}`));
     expect(t).toContain(a.name);
     expect(t).toContain("Years since hire");
     expect(t).toContain("Job titles");
     expect(t).toContain("divisions");
     expect(t).toContain("fiscal 2016");
-    const j = file.latest.jobs[0]!;
-    const jt = text(pages.get(`mn/workforce/job/${j.id}`)!);
+    const j = firstOf(file.latest.jobs);
+    const jt = text(entryOf(pages, `mn/workforce/job/${j.id}`));
     expect(jt).toContain("Where they work");
-    expect(jt).toContain(j.agencies[0]!.name);
+    expect(jt).toContain(firstOf(j.agencies).name);
   });
 });
 
@@ -241,7 +242,7 @@ describe("fields a file doesn't publish", () => {
           );
         // A count whose day isn't published never prints one.
         if (p.fields.headcount.kind === "date" && p.fields.headcount.stated === false) {
-          const [yy, mm, dd] = p.years.at(-1)!.headcountDate.split("-").map(Number);
+          const [yy, mm, dd] = lastOf(p.years).headcountDate.split("-").map(Number);
           const day = new Date(Date.UTC(yy!, mm! - 1, dd)).toLocaleDateString("en-US", {
             month: "long",
             day: "numeric",
@@ -354,7 +355,7 @@ describe("fields a file doesn't publish", () => {
       // never "counted once a year".
       const hc = p.fields.headcount;
       if (hc.kind === "roster") {
-        const [yy, mm, dd] = p.years.at(-1)!.headcountDate.split("-").map(Number);
+        const [yy, mm, dd] = lastOf(p.years).headcountDate.split("-").map(Number);
         const day = new Date(Date.UTC(yy!, mm! - 1, dd)).toLocaleDateString("en-US", {
           month: "long",
           day: "numeric",
@@ -384,7 +385,7 @@ describe("fields a file doesn't publish", () => {
       // Pay to date (a roster's year-to-date gross): "so far in 2026, through <date>", never a
       // year's wages, on every page of the place.
       if (p.fields.payToDate === true) {
-        const yy = p.years.at(-1)!.year;
+        const yy = lastOf(p.years).year;
         expect(tab, p.name).toMatch(new RegExp(`so far in (calendar |fiscal )?${yy}, through`));
         for (const [path, html] of own) {
           const t = text(html).replace(/\u00a0/g, " ");
@@ -453,7 +454,7 @@ describe("fields a file doesn't publish", () => {
       if (!p.fields.payTypes) expect(tab, p.name).not.toMatch(/wages and overtime equal/);
       // One year (or one roster): no trend, no change from or since an earlier year, no range.
       if (p.years.length === 1) {
-        const y = String(p.years[0]!.year);
+        const y = String(firstOf(p.years).year);
         expect(tab, p.name).not.toMatch(new RegExp(`(since|than|as) ${y}\\b`));
         expect(tab, p.name).not.toMatch(/(\d+%) to \1|each year since|About the same as/);
         expect(
@@ -491,7 +492,7 @@ describe("the payroll pages read once, link onward and don't repeat themselves",
   });
 
   it("names an agency once at the top of its page, and links to what it paid", () => {
-    const page = pages.get("mn/workforce/agency/human-services-dept")!;
+    const page = entryOf(pages, "mn/workforce/agency/human-services-dept");
     expect(page).toContain('<h2 class="card-h" id="pr-agency-title">At a glance</h2>');
     // The agency's joined page (pages/agencies.ts), which has who it paid, its budget and audits.
     expect(page).toContain(
@@ -507,7 +508,7 @@ describe("the payroll pages read once, link onward and don't repeat themselves",
 describe("a Workforce tab without a payroll file", () => {
   it("keeps Census's view and says why the city's payroll isn't here", () => {
     expect(layerFiles(data, "payroll").has("5553000")).toBe(false);
-    const t = text(mke.get("wi/milwaukee/workforce")!);
+    const t = text(entryOf(mke, "wi/milwaukee/workforce"));
     expect(t).toContain("March payroll, a one-month figure");
     expect(t).toContain("Why there's no payroll file here");
     // Said at the top too, linked to the reason.
@@ -522,7 +523,7 @@ describe("a Workforce tab without a payroll file", () => {
 
 describe("breakdowns by county, bargaining unit and tier", () => {
   it("puts Minnesota's three side by side on the Workforce tab, with what isn't listed said", () => {
-    const html = pages.get("mn/workforce")!;
+    const html = entryOf(pages, "mn/workforce");
     const t = text(html);
     // Two columns: branch above county, beside the bargaining units.
     expect(html).toMatch(
@@ -535,7 +536,7 @@ describe("breakdowns by county, bargaining unit and tier", () => {
     ])
       expect(t).toContain(title);
     const b = file.latest.breakdowns!;
-    const ramsey = b.county!.rows[0]!;
+    const ramsey = firstOf(b.county!.rows);
     expect(t).toMatch(new RegExp(`Ramsey\\s+${ramsey.n.toLocaleString("en-US")}`));
     expect(t).toContain("(the file's LOCATION_COUNTY_NAME column)");
     expect(t).toContain(`Show all ${b.county!.rows.length} work-location counties`);

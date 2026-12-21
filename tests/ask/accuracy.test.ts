@@ -12,6 +12,7 @@ import type { Facts } from "../../site/ask/tools/define.ts";
 import { runTool } from "../../site/ask/tools/index.ts";
 import { allowedFrom, checkNumbers } from "../../site/ask/verify.ts";
 import { loadSiteData } from "../../site/load.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const DATA = join(import.meta.dirname, "..", "..", "data");
 const raw = (path: string): unknown => JSON.parse(readFileSync(join(DATA, path), "utf8"));
@@ -234,15 +235,15 @@ const CASES: Case[] = [
       };
       const totals = t.places.find((p) => p.placeId === "27")?.amounts.total ?? [];
       const settled = t.years.filter((y) => y.status === "complete");
-      const first = t.years.indexOf(settled[0]!);
-      const last = t.years.indexOf(settled.at(-1)!);
+      const first = t.years.indexOf(firstOf(settled));
+      const last = t.years.indexOf(lastOf(settled));
       const rows = out.by_federal_fiscal_year as Out[];
       expect(rows.map((r) => r.total_awards)).toEqual(totals);
       const change = out.change as Out;
       expect(change.from).toBe(totals[first]);
       expect(change.to).toBe(totals[last]);
       expect(change.change_percent).toBe(
-        Math.round((totals[last]! / totals[first]! - 1) * 1000) / 10,
+        Math.round((itemAt(totals, last) / itemAt(totals, first) - 1) * 1000) / 10,
       );
       // The year still being reported is marked and never used in the change.
       const open = rows.find((r) => r.status !== "complete");

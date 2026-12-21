@@ -10,6 +10,7 @@ import type { PlaceFile } from "../../schema/types.ts";
 import { agencyKey } from "../../shared/agency-key.ts";
 import type { SiteData } from "./data.ts";
 import { layerFile } from "./extras-data.ts";
+import { firstOf } from "../../shared/must.ts";
 
 export function subrecipientsOf(data: SiteData, placeId: string): SubrecipientsFile | null {
   return layerFile(data, "subrecipients", placeId);
@@ -23,7 +24,7 @@ export function auditorReportsOf(data: SiteData, placeId: string): AuditorReport
 const placeWords = (file: PlaceFile): { names: string[] } => ({
   names:
     file.place.kind === "state"
-      ? [file.place.name, file.place.slug.split("/")[0]!]
+      ? [file.place.name, firstOf(file.place.slug.split("/"))]
       : [file.place.name],
 });
 
@@ -101,5 +102,33 @@ export function agencyDepth(
   };
 }
 
-/** The same keys, for the other records joined to agency pages by name (contracts-data.ts). */
-export { keysOf as agencyKeysOf, keyOwners as agencyKeyOwners, placeWords };
+/**
+ * Whether an agency name in a place's records is the agency `entry`, by the same keys: its key is
+ * one of the entry's, and no other agency of the place claims that key.
+ */
+export function agencyNameMatcher(
+  file: PlaceFile,
+  entry: AgencyEntry,
+  all: readonly AgencyEntry[],
+): (name: string) => boolean {
+  const owners = keyOwners(all, file);
+  const mine = keysOf(entry, file);
+  return (name) => {
+    const k = agencyKey(name, placeWords(file));
+    return k !== "" && mine.has(k) && (owners.get(k) ?? 0) === 1;
+  };
+}
+
+/** The agency page an agency name in a place's records joins, by the same rule, or null. */
+export function agencyNameLinks(
+  file: PlaceFile,
+  pages: readonly { entry: AgencyEntry; href: string }[],
+  all: readonly AgencyEntry[],
+): (name: string) => string | null {
+  if (pages.length === 0) return () => null;
+  const owners = keyOwners(all, file);
+  const byKey = new Map<string, string>();
+  for (const p of pages)
+    for (const k of keysOf(p.entry, file)) if ((owners.get(k) ?? 0) === 1) byKey.set(k, p.href);
+  return (name) => byKey.get(agencyKey(name, placeWords(file))) ?? null;
+}

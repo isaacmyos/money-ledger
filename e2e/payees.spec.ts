@@ -7,13 +7,14 @@ import { expect, test, type Page } from "@playwright/test";
 import type { PayeeLedgerFile } from "../schema/checkbook-payees.ts";
 import { payeePlan } from "../site/pages/payees.ts";
 import { axeProblems } from "./axe.ts";
+import { firstOf, itemAt, lastOf } from "../shared/must.ts";
 
 const ledger = JSON.parse(
   readFileSync("data/checkbooks/payees/27.json", "utf8"),
 ) as PayeeLedgerFile;
 const plan = payeePlan(ledger);
-const payee = [...plan.payees.values()][0]!;
-const agency = ledger.agencies[0]!;
+const payee = firstOf([...plan.payees.values()]);
+const agency = firstOf(ledger.agencies);
 
 const PAGES = {
   "every payee": "/mn/agencies/payees/",
@@ -56,7 +57,7 @@ test.describe("the table of every payee", () => {
     const status = page.locator("#pe-status");
     await expect(status).toContainText("Showing", { timeout: 20_000 });
     // A payee far down the list, beyond the rows drawn in the page.
-    const small = ledger.payees[ledger.payees.length - 1]![0];
+    const small = lastOf(ledger.payees)[0];
     await page.locator("#pe-q").fill(small);
     await expect(page.locator("#pe-table tbody tr").first()).toContainText(small);
     await page.locator("#pe-q").fill("zzzz no such payee");
@@ -66,10 +67,10 @@ test.describe("the table of every payee", () => {
   test("filters by agency and year, and reads the address", async ({ page }) => {
     await page.goto(`/mn/agencies/payees/?agency=${agency.id}`);
     await expect(page.locator("#pe-h1")).toContainText(agency.name, { timeout: 20_000 });
-    const top = ledger.payees[agency.years.at(-1)!.payees[0]![0]]![0];
+    const top = itemAt(ledger.payees, firstOf(lastOf(agency.years).payees)[0])[0];
     await expect(page.locator("#pe-table tbody tr").first()).toContainText(top);
     await page.locator("#pe-agency").selectOption("");
-    const first = ledger.years[0]!.fiscalYear;
+    const first = firstOf(ledger.years).fiscalYear;
     await page.locator("#pe-year").selectOption(String(first));
     await expect(page.locator("#pe-h1")).toContainText(String(first));
     expect(page.url()).toContain(`year=${first}`);

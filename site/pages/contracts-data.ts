@@ -6,10 +6,9 @@ import type { AgencyEntry } from "../../schema/agencies.ts";
 import type { ContractDataset, ContractPeriod, ContractsFile } from "../../schema/contracts.ts";
 import type { Gap } from "../../schema/gaps.ts";
 import type { PlaceFile } from "../../schema/types.ts";
-import { agencyKey } from "../../shared/agency-key.ts";
 import type { SiteData } from "./data.ts";
 import { layerFile } from "./extras-data.ts";
-import { agencyKeyOwners, agencyKeysOf, placeWords } from "./findings-depth-data.ts";
+import { agencyNameMatcher } from "./findings-depth-data.ts";
 
 export function contractsFile(data: SiteData, placeId: string): ContractsFile | null {
   return layerFile(data, "contracts", placeId);
@@ -77,12 +76,7 @@ export function agencyContracts(
 ): AgencyContracts[] {
   const f = contractsFile(data, file.place.id);
   if (f === null) return [];
-  const owners = agencyKeyOwners(all, file);
-  const mine = agencyKeysOf(entry, file);
-  const isMine = (name: string): boolean => {
-    const k = agencyKey(name, placeWords(file));
-    return k !== "" && mine.has(k) && (owners.get(k) ?? 0) === 1;
-  };
+  const isMine = agencyNameMatcher(file, entry, all);
   const out: AgencyContracts[] = [];
   for (const d of f.datasets) {
     const names = new Set<string>();
@@ -102,20 +96,4 @@ export function agencyContracts(
     if (years.length > 0) out.push({ dataset: d, names: [...names], years });
   }
   return out;
-}
-
-/** For the Contracts page: the agency page an agency name joins, by the same rule. */
-export function contractAgencyLinks(
-  data: SiteData,
-  file: PlaceFile,
-  pages: readonly { entry: AgencyEntry; href: string }[],
-  all: readonly AgencyEntry[],
-): (name: string) => string | null {
-  if (pages.length === 0) return () => null;
-  const owners = agencyKeyOwners(all, file);
-  const byKey = new Map<string, string>();
-  for (const p of pages)
-    for (const k of agencyKeysOf(p.entry, file))
-      if ((owners.get(k) ?? 0) === 1) byKey.set(k, p.href);
-  return (name) => byKey.get(agencyKey(name, placeWords(file))) ?? null;
 }

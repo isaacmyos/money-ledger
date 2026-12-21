@@ -16,6 +16,7 @@ import { grantsFile } from "../../site/pages/grants.ts";
 import { placeSearchIndex } from "../../site/pages/place-search.ts";
 import { payeeLedger, payeePlan } from "../../site/pages/payees.ts";
 import { renderPlace } from "../../site/pages/place-tabs.ts";
+import { capture, entryOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -55,7 +56,7 @@ describe("the Grants page", () => {
   });
 
   it("labels each record, states its years and never adds them together", () => {
-    const html = pages("50").get("vt/agencies/grants")!;
+    const html = entryOf(pages("50"), "vt/agencies/grants");
     const t = text(html);
     expect(t).toContain("Grants to organizations");
     expect(t).toContain("From Vermont's checkbook");
@@ -70,23 +71,23 @@ describe("the Grants page", () => {
   it("links a recipient to a payee page only when the names are the same", () => {
     const l = payeeLedger(data, "50")!;
     const plan = payeePlan(l);
-    const withPages = new Set([...plan.payees.keys()].map((i) => nameKey(l.payees[i]![0])));
-    const html = pages("50").get("vt/agencies/grants")!;
+    const withPages = new Set([...plan.payees.keys()].map((i) => nameKey(itemAt(l.payees, i)[0])));
+    const html = entryOf(pages("50"), "vt/agencies/grants");
     for (const m of html.matchAll(/<a href="\/vt\/agencies\/payee\/[^"]+\/">([^<]+)<\/a>/g))
-      expect(withPages.has(nameKey(m[1]!.replace(/&amp;/g, "&").replace(/&#39;/g, "'")))).toBe(
-        true,
-      );
+      expect(
+        withPages.has(nameKey(capture(m, 1).replace(/&amp;/g, "&").replace(/&#39;/g, "'"))),
+      ).toBe(true);
   });
 
   it("says why when the place has no checkbook", () => {
-    const t = text(pages("48").get("tx/agencies/grants")!);
+    const t = text(entryOf(pages("48"), "tx/agencies/grants"));
     expect(t).toContain("aren't on this site yet");
     expect(t).toContain("Federal grant money Texas's state agencies passed on");
   });
 
   it("is linked from the Payees tab and the place's search index", () => {
-    expect(pages("50").get("vt/agencies")!).toContain('href="/vt/agencies/grants/"');
-    expect(pages("48").get("tx/agencies")!).toContain('href="/tx/agencies/grants/"');
+    expect(entryOf(pages("50"), "vt/agencies")).toContain('href="/vt/agencies/grants/"');
+    expect(entryOf(pages("48"), "tx/agencies")).toContain('href="/tx/agencies/grants/"');
     const vt = data.places.find((x) => x.place.id === "50")!;
     const index = placeSearchIndex(data, vt)!;
     expect(
@@ -101,7 +102,7 @@ describe("the Grants page", () => {
         .find(([p]) => p.endsWith("/agencies/grants"))![1]
         .replace(/<table class="[^"]*gr-summary[\s\S]*?<\/table>/, "");
       for (const m of html.matchAll(/<th scope="row">(?:<a [^>]+>)?([^<]+)/g)) {
-        const name = m[1]!.trim();
+        const name = capture(m, 1).trim();
         if (/^(Every other|Not named|Fiscal|Federal|State fiscal|Award year)/.test(name)) continue;
         expect(classifyName(name).kind, name).not.toBe("person");
       }
@@ -122,7 +123,9 @@ describe("Ask AI's get_grants", () => {
       "State of Vermont Grants Issued (Vermont Department of Finance and Management)",
     ]);
     const g = grantsFile(data, "50")!;
-    expect(records[1]!.years.map((y) => y.amount)).toEqual(g.subawards!.years.map((y) => y.total));
+    expect(itemAt(records, 1).years.map((y) => y.amount)).toEqual(
+      g.subawards!.years.map((y) => y.total),
+    );
     expect((out as { summary: string[] }).summary.join(" ")).toContain("never add them together");
   });
 

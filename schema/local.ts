@@ -17,6 +17,7 @@
 import { z } from "zod";
 import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "./types.ts";
 import { ValidationError } from "./validate.ts";
+import { firstOf, itemAt } from "../shared/must.ts";
 
 export const LOCAL_SCHEMA_VERSION = 1;
 
@@ -201,7 +202,7 @@ export const localFileSchema = z
   })
   .superRefine((f, ctx) => {
     const issue = (message: string) => ctx.addIssue({ code: "custom", message });
-    const asc = (xs: readonly number[]) => xs.every((y, i) => i === 0 || y > xs[i - 1]!);
+    const asc = (xs: readonly number[]) => xs.every((y, i) => i === 0 || y > itemAt(xs, i - 1));
     for (const [k, xs] of [
       ["financeYears", f.financeYears],
       ["schoolYears", f.schoolYears],
@@ -225,8 +226,8 @@ export const localFileSchema = z
         ["school", u.s, sy],
       ];
       for (const [label, list, allowed] of rows) {
-        if (!asc(list.map((r) => r[0]!))) issue(`${u.id}: ${label} rows out of order`);
-        for (const r of list) if (!allowed.has(r[0]!)) issue(`${u.id}: ${label} year ${r[0]}`);
+        if (!asc(list.map((r) => firstOf(r)))) issue(`${u.id}: ${label} rows out of order`);
+        for (const r of list) if (!allowed.has(firstOf(r))) issue(`${u.id}: ${label} year ${r[0]}`);
       }
       if (u.s.length > 0 && u.type !== "school_district")
         issue(`${u.id}: school rows on a ${u.type}`);
@@ -238,8 +239,9 @@ export const localFileSchema = z
           issue(`${u.id} ${r[0]}: sources sum to ${src}, not ${r[F.revenue]}`);
         if (fn !== r[F.spending])
           issue(`${u.id} ${r[0]}: functions sum to ${fn}, not ${r[F.spending]}`);
-        if (r[F.estimated]! < 0 || r[F.estimated]! > 100) issue(`${u.id} ${r[0]}: estimated share`);
-        if (r[F.population]! < 0) issue(`${u.id} ${r[0]}: population`);
+        if (itemAt(r, F.estimated) < 0 || itemAt(r, F.estimated) > 100)
+          issue(`${u.id} ${r[0]}: estimated share`);
+        if (itemAt(r, F.population) < 0) issue(`${u.id} ${r[0]}: population`);
       }
     }
     // Totals are the units' own sums, year by year and type by type.
@@ -253,11 +255,11 @@ export const localFileSchema = z
           const r = u.f.find((x) => x[0] === t.year);
           if (r === undefined) continue;
           want[T.units]! += 1;
-          want[T.revenue]! += r[F.revenue]!;
-          want[T.spending]! += r[F.spending]!;
-          want[T.debt]! += r[F.debt]!;
-          want[T.fromLocal]! += r[F.fromLocal]!;
-          want[T.toLocal]! += r[F.toLocal]!;
+          want[T.revenue]! += itemAt(r, F.revenue);
+          want[T.spending]! += itemAt(r, F.spending);
+          want[T.debt]! += itemAt(r, F.debt);
+          want[T.fromLocal]! += itemAt(r, F.fromLocal);
+          want[T.toLocal]! += itemAt(r, F.toLocal);
         }
         const got = t.byType[type] ?? [0, 0, 0, 0, 0, 0];
         if (got.join() !== want.join()) issue(`${t.year} ${type}: totals aren't the units' sums`);

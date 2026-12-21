@@ -4,6 +4,7 @@ import { E, F, S } from "../../schema/local.ts";
 import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "../pages/data.ts";
 import { localFile, localPlan, TYPE_LETTER } from "../pages/local.ts";
+import { entryOf, itemAt } from "../../shared/must.ts";
 
 /** A state's local governments, for get_local. Amounts in thousands of dollars, as in the file. */
 export interface AskLocal {
@@ -61,7 +62,7 @@ export function askLocal(data: SiteData, file: PlaceFile): AskLocal | null {
     names: f.units.map((u) => u.name).join("\n"),
     types: f.units.map((u) => TYPE_LETTER[u.type]).join(""),
     counties: counties.join("\n"),
-    county: f.units.map((u) => at.get(u.county)!),
+    county: f.units.map((u) => entryOf(at, u.county)),
     links: [...plan.links].sort((a, b) => a[0] - b[0]),
     y: f.financeYears.map((year) => {
       const col = {
@@ -78,27 +79,31 @@ export function askLocal(data: SiteData, file: PlaceFile): AskLocal | null {
         if (r === undefined) return;
         col.i.push(i - before);
         before = i;
-        col.p.push(r[F.population]!);
-        col.r.push(r[F.revenue]!);
-        col.x.push(r[F.spending]!);
-        col.d.push(r[F.debt]!);
+        col.p.push(itemAt(r, F.population));
+        col.r.push(itemAt(r, F.revenue));
+        col.x.push(itemAt(r, F.spending));
+        col.d.push(itemAt(r, F.debt));
       });
       return col;
     }),
     keys: [...f.spendingKeys],
     e: f.units.map((u) => {
       const r = u.e.at(-1);
-      return r === undefined ? [] : [r[E.year]!, r[E.fullTime]!, r[E.partTime]!];
+      return r === undefined
+        ? []
+        : [itemAt(r, E.year), itemAt(r, E.fullTime), itemAt(r, E.partTime)];
     }),
     s: f.units.map((u) => {
       const r = u.s.at(-1);
-      return r === undefined ? [] : [r[S.year]!, r[S.enrollment]!, r[S.perPupil]!];
+      return r === undefined
+        ? []
+        : [itemAt(r, S.year), itemAt(r, S.enrollment), itemAt(r, S.perPupil)];
     }),
     top: f.units.map((u) => {
       const r = u.f.at(-1);
       if (r === undefined) return [];
       return f.spendingKeys
-        .map((_, j) => [j, r[F.sources + f.revenueKeys.length + j]!] as [number, number])
+        .map((_, j) => [j, itemAt(r, F.sources + f.revenueKeys.length + j)] as [number, number])
         .filter((x) => x[1] > 0)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 3);

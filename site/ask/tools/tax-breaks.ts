@@ -17,6 +17,7 @@ import {
   type ToolResult,
 } from "./define.ts";
 import { dollars } from "./words.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 /** Lines returned for a search, or per tax without one. */
 const MATCHES = 25;
@@ -62,7 +63,10 @@ function taxBreaksResult(name: string, t: AskTaxBreaks, search: string, tax: str
     name: r[1],
     heading: r[2],
     estimates: Object.fromEntries(
-      x.columns.map(([key, label], i) => [`${key} (${label})`, cellWords(r[3][i]!, t.small)]),
+      x.columns.map(([key, label], i) => [
+        `${key} (${label})`,
+        cellWords(itemAt(r[3], i), t.small),
+      ]),
     ),
     page: `${href}#${r[4]}`,
   });
@@ -82,7 +86,7 @@ function taxBreaksResult(name: string, t: AskTaxBreaks, search: string, tax: str
           return {
             tax: x.tax,
             lines: x.rows.length,
-            largest_in: `${x.columns[k]![0]} (${x.columns[k]![1]})`,
+            largest_in: `${itemAt(x.columns, k)[0]} (${itemAt(x.columns, k)[1]})`,
             largest: [...x.rows]
               .sort((a, b) => valueOf(b[3][k]) - valueOf(a[3][k]))
               .slice(0, PER_TAX)

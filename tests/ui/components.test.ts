@@ -8,25 +8,23 @@ import { linearScale } from "../../site/ui/scale.ts";
 import { transformSync } from "esbuild";
 import { UI_CSS_BUDGET, uiCss, uiJs } from "../../site/ui/assets.ts";
 import { renderStyleguide } from "../../site/ui/styleguide.ts";
+import { categoryList } from "../../site/ui/components/category-list.ts";
+import { comparisonBar } from "../../site/ui/components/comparison-bar.ts";
+import { drawer, drawerLink } from "../../site/ui/components/drawer.ts";
+import { NAV, page } from "../../site/ui/components/frame.ts";
+import { glossaryTerm } from "../../site/ui/components/glossary.ts";
+import { goDeeper } from "../../site/ui/components/go-deeper.ts";
 import {
-  categoryList,
-  comparisonBar,
-  dataStamp,
-  drawer,
-  drawerLink,
   emptyState,
   errorState,
-  glossaryTerm,
-  goDeeper,
   missingData,
-  NAV,
   notApplicable,
-  page,
-  perHundredBar,
-  receiptChip,
-  statCard,
-  trendChart,
-} from "../../site/ui/index.ts";
+} from "../../site/ui/components/notices.ts";
+import { perHundredBar } from "../../site/ui/components/per-hundred.ts";
+import { receiptChip } from "../../site/ui/components/receipt.ts";
+import { dataStamp } from "../../site/ui/components/stamp.ts";
+import { statCard } from "../../site/ui/components/stat-card.ts";
+import { trendChart } from "../../site/ui/components/trend-chart.ts";
 
 const v = (amount: number): Amount => ({ kind: "value", amount });
 const NR: Amount = { kind: "not_reported" };

@@ -5,9 +5,10 @@
 // find form still submits.
 //
 // Privacy: the files hold organizations only; people are the one line under the table.
-import { byId, fetchJson } from "../ui/dom.ts";
+import { byId, fetchJson, onSearch } from "../ui/dom.ts";
 import { money, wholeChange } from "../ui/format.ts";
 import { esc } from "../ui/html.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 interface Index {
   years: number[];
@@ -111,7 +112,7 @@ function init(): void {
       const ay = idx.agencyYears.indexOf(idx.years[y] ?? 0);
       const prevAy = ay > 0 && idx.agencyYears[ay - 1] === (idx.years[y] ?? 0) - 1 ? ay - 1 : -1;
       for (const r of af.r) {
-        const i = r[0]!;
+        const i = firstOf(r);
         const amount = r[1 + ay] ?? 0;
         const row = rows[i];
         if (row === undefined || (amount === 0 && words.length === 0)) continue;
@@ -159,7 +160,7 @@ function init(): void {
     body.innerHTML = list
       .slice(0, limit)
       .map((x) => {
-        const row = rows[x.i]!;
+        const row = itemAt(rows, x.i);
         const s = slugs.get(x.i);
         const nm =
           s === undefined
@@ -252,16 +253,7 @@ function init(): void {
       sortCol = Number(b.dataset.col ?? 1);
       render();
     });
-  let timer = 0;
-  input.addEventListener("input", () => {
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      limit = STEP;
-      render();
-    }, 120);
-  });
-  input.form?.addEventListener("submit", (e) => {
-    e.preventDefault();
+  onSearch(input, () => {
     limit = STEP;
     render();
   });

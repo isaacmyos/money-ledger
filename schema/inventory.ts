@@ -59,7 +59,6 @@ const payrollItem = item
     checked: isoDate,
   })
   .refine(checkBlocked, blockedMessage);
-export type InventoryPayrollItem = z.infer<typeof payrollItem>;
 
 export const inventoryFileSchema = z.strictObject({
   /** Two-digit state or seven-digit city FIPS code; some state files hold it as a number (1). */

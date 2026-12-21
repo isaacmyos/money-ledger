@@ -6,6 +6,7 @@ import { expect, test, type Page } from "@playwright/test";
 import type { PayrollFile } from "../schema/payroll.ts";
 import { pagePlan } from "../site/pages/payroll.ts";
 import { axeProblems } from "./axe.ts";
+import { firstOf } from "../shared/must.ts";
 
 const file = JSON.parse(readFileSync("data/payroll/27.json", "utf8")) as PayrollFile;
 const plan = pagePlan(file);
@@ -146,7 +147,7 @@ test.describe("the payroll layer", () => {
   test("drills down from the tab to an agency and to a job title", async ({ page }) => {
     await page.goto("/mn/workforce/");
     await page.locator("#pr-agencies tbody th a").first().click();
-    await expect(page.locator("h1")).toHaveText(file.latest.agencies[0]!.name);
+    await expect(page.locator("h1")).toHaveText(firstOf(file.latest.agencies).name);
     await page.locator("#pr-agency-jobs tbody th a").first().click();
     await expect(page.locator(".pr-crumbs")).toContainText("Job titles");
   });

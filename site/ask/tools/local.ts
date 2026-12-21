@@ -19,6 +19,7 @@ import {
   type Facts,
   type ToolOutput,
 } from "./define.ts";
+import { firstOf, itemAt } from "../../../shared/must.ts";
 
 type LocalType = "county" | "municipality" | "township" | "special_district" | "school_district";
 export const LOCAL_TYPES: readonly LocalType[] = [
@@ -157,7 +158,7 @@ function rowsOf(l: AskLocal): number[][][] {
       let at = 0;
       c.i.forEach((gap, j) => {
         at += gap;
-        rows[at]?.push([c.year, c.p[j]!, c.r[j]!, c.x[j]!, c.d[j]!]);
+        rows[at]?.push([c.year, itemAt(c.p, j), itemAt(c.r, j), itemAt(c.x, j), itemAt(c.d, j)]);
       });
     }
     out = rows;
@@ -171,23 +172,25 @@ const rowIn = (l: AskLocal, i: number, year: number) => rowsOf(l)[i]?.find((r) =
 function unitFacts(l: AskLocal, u: Unit) {
   const rows = rowsOf(l)[u.i] ?? [];
   const years = rows.map((r) => ({
-    year: r[0]!,
-    spending: r[3]! * 1000,
-    revenue: r[2]! * 1000,
-    debt: r[4]! * 1000,
+    year: firstOf(r),
+    spending: itemAt(r, 3) * 1000,
+    revenue: itemAt(r, 2) * 1000,
+    debt: itemAt(r, 4) * 1000,
     residents:
-      r[1]! > 0 && u.type !== "school_district" && u.type !== "special_district" ? r[1]! : null,
-    spending_per_resident:
-      r[1]! > 0 && u.type !== "school_district" && u.type !== "special_district"
-        ? Math.round((r[3]! * 1000) / r[1]!)
+      itemAt(r, 1) > 0 && u.type !== "school_district" && u.type !== "special_district"
+        ? itemAt(r, 1)
         : null,
-    every_government_listed: l.complete.includes(r[0]!),
+    spending_per_resident:
+      itemAt(r, 1) > 0 && u.type !== "school_district" && u.type !== "special_district"
+        ? Math.round((itemAt(r, 3) * 1000) / itemAt(r, 1))
+        : null,
+    every_government_listed: l.complete.includes(firstOf(r)),
   }));
   const first = rows[0];
   const last = rows.at(-1);
   const change =
-    first !== undefined && last !== undefined && first !== last && first[3]! > 0
-      ? Math.round((last[3]! / first[3]! - 1) * 1000) / 10
+    first !== undefined && last !== undefined && first !== last && itemAt(first, 3) > 0
+      ? Math.round((itemAt(last, 3) / itemAt(first, 3) - 1) * 1000) / 10
       : null;
   const e = l.e[u.i] ?? [];
   const s = l.s[u.i] ?? [];
@@ -202,7 +205,7 @@ function unitFacts(l: AskLocal, u: Unit) {
     employees:
       e.length === 0
         ? null
-        : { march: e[0], full_time: e[1], part_time: e[2], total: e[1]! + e[2]! },
+        : { march: e[0], full_time: e[1], part_time: e[2], total: itemAt(e, 1) + itemAt(e, 2) },
     school:
       s.length === 0
         ? null
@@ -217,31 +220,31 @@ function unitFacts(l: AskLocal, u: Unit) {
 function valueOf(l: AskLocal, u: Unit, m: Measure, year: number): number | null {
   const r = rowIn(l, u.i, year);
   const general = u.type !== "school_district" && u.type !== "special_district";
-  const pop = r !== undefined && general && r[1]! > 0 ? r[1]! : null;
+  const pop = r !== undefined && general && itemAt(r, 1) > 0 ? itemAt(r, 1) : null;
   switch (m) {
     case "spending":
-      return r === undefined ? null : r[3]! * 1000;
+      return r === undefined ? null : itemAt(r, 3) * 1000;
     case "revenue":
-      return r === undefined ? null : r[2]! * 1000;
+      return r === undefined ? null : itemAt(r, 2) * 1000;
     case "debt":
-      return r === undefined ? null : r[4]! * 1000;
+      return r === undefined ? null : itemAt(r, 4) * 1000;
     case "spending_per_resident":
-      return r === undefined || pop === null ? null : (r[3]! * 1000) / pop;
+      return r === undefined || pop === null ? null : (itemAt(r, 3) * 1000) / pop;
     case "debt_per_resident":
-      return r === undefined || pop === null ? null : (r[4]! * 1000) / pop;
+      return r === undefined || pop === null ? null : (itemAt(r, 4) * 1000) / pop;
     case "residents":
       return pop;
     case "employees": {
       const e = l.e[u.i] ?? [];
-      return e.length === 0 ? null : e[1]! + e[2]!;
+      return e.length === 0 ? null : itemAt(e, 1) + itemAt(e, 2);
     }
     case "students": {
       const s = l.s[u.i] ?? [];
-      return s.length === 0 ? null : s[1]!;
+      return s.length === 0 ? null : itemAt(s, 1);
     }
     case "spending_per_student": {
       const s = l.s[u.i] ?? [];
-      return s.length === 0 ? null : s[2]!;
+      return s.length === 0 ? null : itemAt(s, 2);
     }
   }
 }
@@ -346,8 +349,8 @@ function run(facts: Facts, input: Input): ToolOutput {
       vals.length === 0
         ? null
         : vals.length % 2
-          ? vals[(vals.length - 1) / 2]!
-          : (vals[vals.length / 2 - 1]! + vals[vals.length / 2]!) / 2;
+          ? itemAt(vals, (vals.length - 1) / 2)
+          : (itemAt(vals, vals.length / 2 - 1) + itemAt(vals, vals.length / 2)) / 2;
     const money = !["residents", "employees", "students"].includes(rank);
     const fmt = (v: number) =>
       money ? (rank.includes("per_") ? wholeDollars(v) : usd(v / 1000)) : num(Math.round(v));
@@ -394,7 +397,7 @@ function run(facts: Facts, input: Input): ToolOutput {
     return {
       kind: TYPE_WORDS[t].many,
       count: inYear.length,
-      spending: inYear.reduce((a, u) => a + rowIn(l, u.i, year)![3]!, 0) * 1000,
+      spending: inYear.reduce((a, u) => a + itemAt(rowIn(l, u.i, year)!, 3), 0) * 1000,
     };
   }).filter((x) => x.count > 0);
   const largest = units
@@ -405,7 +408,11 @@ function run(facts: Facts, input: Input): ToolOutput {
     state: state.name,
     year,
     every_government_listed: l.complete.includes(year),
-    census_total: { revenue: pub[1]! * 1000, spending: pub[2]! * 1000, debt: pub[3]! * 1000 },
+    census_total: {
+      revenue: itemAt(pub, 1) * 1000,
+      spending: itemAt(pub, 2) * 1000,
+      debt: itemAt(pub, 3) * 1000,
+    },
     by_kind: byKind,
     largest: largest.map((x) => ({ name: x.u.name, spending: x.v * 1000, page: x.u.page })),
     notes: [
@@ -413,7 +420,7 @@ function run(facts: Facts, input: Input): ToolOutput {
       "The kinds' own totals include money passed to other local governments; Census's total counts it once.",
     ],
     summary: [
-      `In Census's ${year} survey, ${state.name}'s local governments spent ${usd(pub[2]!)} (money passed between them counted once), and owed ${usd(pub[3]!)}.`,
+      `In Census's ${year} survey, ${state.name}'s local governments spent ${usd(itemAt(pub, 2))} (money passed between them counted once), and owed ${usd(itemAt(pub, 3))}.`,
       `By kind: ${byKind.map((k) => `${num(k.count)} ${k.kind} spent ${usd(k.spending / 1000)}`).join("; ")}.`,
       `Largest: ${largest.map((x) => `${x.u.name} ${usd(x.v)}`).join("; ")}.`,
     ],

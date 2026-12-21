@@ -30,6 +30,7 @@ import type { SiteData } from "./data.ts";
 import { layerFile } from "./extras-data.ts";
 import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 /**
  * Size budget for the payee layer in dist/ (every deploy stores a full copy of the site, under the
@@ -74,7 +75,7 @@ export function payeePlan(l: PayeeLedgerFile): PayeePlan {
   const used = new Set<string>();
   const payees = new Map<number, string>();
   for (const { i } of order.sort((a, b) => a.i - b.i)) {
-    const base = slug(l.payees[i]![0]).slice(0, 80).replace(/-+$/, "") || "payee";
+    const base = slug(itemAt(l.payees, i)[0]).slice(0, 80).replace(/-+$/, "") || "payee";
     let s = base;
     for (let k = 2; used.has(s); k++) s = `${base}-${k}`;
     used.add(s);
@@ -137,7 +138,7 @@ export function payeeHrefs(c: Context): (name: string) => string | null {
   const plan = payeePlan(l);
   const byKey = new Map<string, string>();
   for (const [i, s] of plan.payees) {
-    const k = nameKey(l.payees[i]![0]);
+    const k = nameKey(itemAt(l.payees, i)[0]);
     if (k !== "" && !byKey.has(k)) byKey.set(k, payeePageHref(c, s));
   }
   return (name) => byKey.get(nameKey(name)) ?? null;
@@ -168,7 +169,7 @@ export function agencyPaymentsHref(c: Context, name: string): string | null {
   if (l === null || key.length < 4 || layerFile(c.data, "checkbooks", c.file.place.id) === null)
     return null;
   const hits = l.agencies.filter((a) => agencyKey(a.name) === key);
-  return hits.length === 1 ? agencyFilterHref(c, hits[0]!.id) : null;
+  return hits.length === 1 ? agencyFilterHref(c, firstOf(hits).id) : null;
 }
 
 // ---------- Shared parts ----------
@@ -259,14 +260,14 @@ function linesRows(
 function tablePage(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): SubPage {
   const plan = payeePlan(l);
   const lead = leadIndex(l);
-  const y = l.years[lead]!;
-  const prev = lead > 0 && l.years[lead - 1]!.complete ? lead - 1 : null;
+  const y = itemAt(l.years, lead);
+  const prev = lead > 0 && itemAt(l.years, lead - 1).complete ? lead - 1 : null;
   const isCity = c.file.place.kind === "city";
   const agencyWord = agencyWords(cb, isCity).one;
   const sorted = l.payees
     .map((r, i) => ({ r, i }))
     .filter((x) => x.r[2][lead] !== 0)
-    .sort((a, b) => b.r[2][lead]! - a.r[2][lead]! || a.i - b.i);
+    .sort((a, b) => itemAt(b.r[2], lead) - itemAt(a.r[2], lead) || a.i - b.i);
   const top = sorted.slice(0, STATIC_ROWS);
   const total = (r: PayeeLedgerFile["payees"][number]) => r[2].reduce((s, x) => s + x, 0);
   const nameCell = (i: number, name: string) => {
@@ -277,9 +278,9 @@ function tablePage(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): SubPage {
   };
   const rows = top
     .map(({ r, i }) => {
-      const before = prev === null ? 0 : r[2][prev]!;
-      const ch = prev === null || before <= 0 ? "–" : wholeChange(r[2][lead]! / before - 1);
-      return `<tr><th scope="row">${nameCell(i, r[0])}<span class="st-sub">${escText(kindWord(r[1]))}</span></th><td>${esc(money(r[2][lead]!))}</td><td>${escText(ch)}</td><td>${esc(money(total(r)))}</td></tr>`;
+      const before = prev === null ? 0 : itemAt(r[2], prev);
+      const ch = prev === null || before <= 0 ? "–" : wholeChange(itemAt(r[2], lead) / before - 1);
+      return `<tr><th scope="row">${nameCell(i, r[0])}<span class="st-sub">${escText(kindWord(r[1]))}</span></th><td>${esc(money(itemAt(r[2], lead)))}</td><td>${escText(ch)}</td><td>${esc(money(total(r)))}</td></tr>`;
     })
     .join("");
   const yearOptions = [...l.years]
@@ -297,9 +298,9 @@ function tablePage(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): SubPage {
     l.agencyYears.length === 0
       ? ""
       : l.agencyYears.length === 1
-        ? fy(l.agencyYears[0]!)
-        : `${fy(l.agencyYears[0]!)} to ${fy(l.agencyYears.at(-1)!)}`;
-  const span = `${fy(l.years[0]!.fiscalYear)} to ${fy(l.years.at(-1)!.fiscalYear)}`;
+        ? fy(firstOf(l.agencyYears))
+        : `${fy(firstOf(l.agencyYears))} to ${fy(lastOf(l.agencyYears))}`;
+  const span = `${fy(firstOf(l.years).fiscalYear)} to ${fy(lastOf(l.years).fiscalYear)}`;
   const filters = `<div class="pe-filters js-only">
 <label class="pe-filter"><span>Year</span><select id="pe-year" name="year">${yearOptions}</select></label>
 ${
@@ -339,10 +340,10 @@ ${
 <div id="pe-lines">${linesRows(y, yearWords(y), "Smaller payees, those the source doesn't list by payee, and rounding")}</div>`;
   const app = `<div id="pe-app" data-base="${escText(dataBase(c))}" data-pages="${escText(`${tabBase(c)}/payee/`)}">${form}${sort}${table}</div>`;
   const shares = (n: number) => {
-    const s = sorted.slice(0, n).reduce((a, x) => a + x.r[2][lead]!, 0);
+    const s = sorted.slice(0, n).reduce((a, x) => a + itemAt(x.r[2], lead), 0);
     return y.total > 0 ? s / y.total : 0;
   };
-  const big = sorted.filter((x) => x.r[2][lead]! >= 100_000_000).length;
+  const big = sorted.filter((x) => itemAt(x.r[2], lead) >= 100_000_000).length;
   const tiles = kpis(`Payees, ${fy(y.fiscalYear)}`, [
     {
       display: show(v(l.payees.length), "count"),
@@ -417,7 +418,7 @@ function agencySection(c: Context, cb: CheckbookFile, l: PayeeLedgerFile): strin
     .slice(0, AGENCY_ROWS)
     .map(({ a, y }) => {
       const top = y.payees[0];
-      const lead = top === undefined ? "–" : escText(l.payees[top[0]]![0]);
+      const lead = top === undefined ? "–" : escText(itemAt(l.payees, top[0])[0]);
       return `<tr><th scope="row"><a href="${escText(agencyFilterHref(c, a.id))}">${escText(a.name)}</a></th><td class="st-num">${esc(money(y.total))}</td><td class="st-num">${esc(count(y.payees.length))}</td><td>${lead}</td></tr>`;
     })
     .join("");
@@ -449,20 +450,22 @@ function payeePage(
   s: string,
   paidBy: readonly Paid[],
 ): SubPage {
-  const r = l.payees[i]!;
+  const r = itemAt(l.payees, i);
   const [name, kind, amounts] = r;
   const lead = leadIndex(l);
-  const y = l.years[lead]!;
+  const y = itemAt(l.years, lead);
   const isCity = c.file.place.kind === "city";
   const words = agencyWords(cb, isCity);
   const all = amounts.reduce((a, x) => a + x, 0);
   const paidYears = amounts.filter((x) => x !== 0).length;
   const rank =
-    amounts[lead]! > 0 ? l.payees.filter((p) => p[2][lead]! > amounts[lead]!).length + 1 : null;
-  const span = `${fy(l.years[0]!.fiscalYear)} to ${fy(l.years.at(-1)!.fiscalYear)}`;
+    itemAt(amounts, lead) > 0
+      ? l.payees.filter((p) => itemAt(p[2], lead) > itemAt(amounts, lead)).length + 1
+      : null;
+  const span = `${fy(firstOf(l.years).fiscalYear)} to ${fy(lastOf(l.years).fiscalYear)}`;
   const tiles = kpis(name, [
     {
-      display: show(v(amounts[lead]!)),
+      display: show(v(itemAt(amounts, lead))),
       label: `Paid in ${fy(y.fiscalYear)}`,
       exactLabel: `${name}, ${y.label}`,
       accent: true,
@@ -474,7 +477,9 @@ function payeePage(
     },
     {
       display:
-        y.total > 0 ? show(v(amounts[lead]! / y.total), "percent") : { kind: "not_reported" },
+        y.total > 0
+          ? show(v(itemAt(amounts, lead) / y.total), "percent")
+          : { kind: "not_reported" },
       label: `Of all payments in ${fy(y.fiscalYear)}`,
       exactLabel: `${name}'s share of payments, ${y.label}`,
     },
@@ -488,8 +493,9 @@ function payeePage(
     .map((x, k) => ({ x, k }))
     .reverse()
     .map(({ x, k }) => {
-      const share = x.total > 0 && amounts[k]! > 0 ? percent(amounts[k]! / x.total) : "–";
-      return `<tr><th scope="row">${escText(yearWords(x).replace(/^f/, "F"))}</th><td class="st-num">${esc(money(amounts[k]!))}</td><td class="st-num">${escText(share)}</td></tr>`;
+      const share =
+        x.total > 0 && itemAt(amounts, k) > 0 ? percent(itemAt(amounts, k) / x.total) : "–";
+      return `<tr><th scope="row">${escText(yearWords(x).replace(/^f/, "F"))}</th><td class="st-num">${esc(money(itemAt(amounts, k)))}</td><td class="st-num">${escText(share)}</td></tr>`;
     })
     .join("");
   const years = card({
@@ -609,7 +615,7 @@ function chunkOf(rows: PayeeLedgerFile["payees"]): PayeeChunk {
   return {
     n: rows.map((r) => r[0].replace(/\s+/g, " ")).join("\n"),
     k: rows.map((r) => r[1]).join(""),
-    a: (rows[0]?.[2] ?? []).map((_, y) => rows.map((r) => r[2][y]!)),
+    a: (rows[0]?.[2] ?? []).map((_, y) => rows.map((r) => itemAt(r[2], y))),
   };
 }
 

@@ -95,7 +95,6 @@ export const gapLinkSchema = z.strictObject({
   label: publicText(3, 120),
   url: z.url().startsWith("https://"),
 });
-export type GapLink = z.infer<typeof gapLinkSchema>;
 
 export const gapSchema = z.strictObject({
   placeId: z.string().regex(/^(\d{2}|\d{7})$/),

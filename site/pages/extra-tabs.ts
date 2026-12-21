@@ -36,7 +36,6 @@ import {
   barRows,
   card,
   foldedNote,
-  gapList,
   grid,
   histogram,
   kpis,
@@ -48,7 +47,6 @@ import {
   sparkline,
   stack,
   type BarRow,
-  type GapItem,
   type Kpi,
 } from "../ui/components/kit.ts";
 import { sortTable } from "../ui/components/sort-table.ts";
@@ -1601,4 +1599,4 @@ export function extraLinkCards(
   return cards;
 }
 
-export { grid, gapList, type GapItem };
+export { grid };

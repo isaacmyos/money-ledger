@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { validatePlaceFile } from "../schema/validate.ts";
 import { REVENUE_SOURCES, SERVICES, SPENDING_FUNCTIONS, type PlaceFile } from "../schema/types.ts";
+import { firstOf } from "../shared/must.ts";
 
 type Json = Record<string, unknown>;
 
@@ -65,24 +66,24 @@ describe("validatePlaceFile", () => {
 
   it("accepts 0 as a real value, but rejects a missing key", () => {
     const zero = clone();
-    const record = zero.records[0]!;
+    const record = firstOf(zero.records);
     record.spending.byFunction.police = { kind: "value", amount: 0 };
     expect(() => validatePlaceFile(zero)).not.toThrow();
 
     const missing = clone();
-    delete (missing.records[0]!.spending.byFunction as Partial<Json>).police;
+    delete (firstOf(missing.records).spending.byFunction as Partial<Json>).police;
     expect(() => validatePlaceFile(missing)).toThrow(/police/);
   });
 
   it("rejects an unknown spending function", () => {
     const bad = clone();
-    (bad.records[0]!.spending.byFunction as Json).space_program = { kind: "not_reported" };
+    (firstOf(bad.records).spending.byFunction as Json).space_program = { kind: "not_reported" };
     expect(() => validatePlaceFile(bad)).toThrow(/space_program/);
   });
 
   it("rejects a bare number where an Amount is required", () => {
     const bad = clone();
-    (bad.records[0]!.spending.byFunction as Json).police = 0;
+    (firstOf(bad.records).spending.byFunction as Json).police = 0;
     expect(() => validatePlaceFile(bad)).toThrow();
   });
 });

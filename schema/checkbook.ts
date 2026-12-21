@@ -7,6 +7,7 @@
 // counted in `payees.individuals`, and every file carries the redaction log of what was withheld.
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
+import { itemAt } from "../shared/must.ts";
 
 export const CHECKBOOK_SCHEMA_VERSION = 1;
 
@@ -343,7 +344,7 @@ export const checkbookFileSchema = z
   })
   .superRefine((f, ctx) => {
     const years = f.years.map((y) => y.fiscalYear);
-    if (years.some((y, i) => i > 0 && y <= years[i - 1]!))
+    if (years.some((y, i) => i > 0 && y <= itemAt(years, i - 1)))
       ctx.addIssue({ code: "custom", message: "years must be ascending and unique" });
     const logged = new Set(f.redactionLog.years.map((y) => y.fiscalYear));
     for (const y of years)
@@ -362,7 +363,6 @@ export const checkbookFileSchema = z
 
 export type CheckbookFile = z.infer<typeof checkbookFileSchema>;
 export type CheckbookYear = z.infer<typeof checkbookYear>;
-export type CheckbookPayees = z.infer<typeof payees>;
 export type CheckbookReconciliation = z.infer<typeof reconciliation>;
 export type CheckbookRedactionYear = z.infer<typeof redactionYear>;
 

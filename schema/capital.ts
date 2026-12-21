@@ -8,6 +8,7 @@
 // payments or to the operating budget, and datasets of one place are never added to each other.
 import { z } from "zod";
 import { ValidationError } from "./validate.ts";
+import { itemAt } from "../shared/must.ts";
 
 export const CAPITAL_SCHEMA_VERSION = 1;
 
@@ -119,7 +120,7 @@ export const capitalFileSchema = z
       ids.add(d.id);
       if ((d.secondLabel === null) !== (d.secondDefinition === null))
         issue(`${d.id}: a second column needs its label and definition`);
-      if (d.periods.some((p, i) => i > 0 && p.year <= d.periods[i - 1]!.year))
+      if (d.periods.some((p, i) => i > 0 && p.year <= itemAt(d.periods, i - 1).year))
         issue(`${d.id}: periods must ascend`);
       for (const c of d.checks)
         if (Math.abs(c.printed - c.extracted) > c.tolerance !== (c.differs !== null))
@@ -140,9 +141,9 @@ export const capitalFileSchema = z
           if (sum2(p.projects) + (p.otherProjects.second ?? 0) !== p.second)
             issue(`${at}: projects' second figures don't sum`);
         }
-        if (p.projects.some((r, i) => i > 0 && r.amount > p.projects[i - 1]!.amount))
+        if (p.projects.some((r, i) => i > 0 && r.amount > itemAt(p.projects, i - 1).amount))
           issue(`${at}: projects not largest first`);
-        if (p.byAgency.some((r, i) => i > 0 && r.amount > p.byAgency[i - 1]!.amount))
+        if (p.byAgency.some((r, i) => i > 0 && r.amount > itemAt(p.byAgency, i - 1).amount))
           issue(`${at}: agencies not largest first`);
       }
     }

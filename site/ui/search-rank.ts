@@ -1,3 +1,4 @@
+import { firstOf } from "../../shared/must.ts";
 // The header search's matching and ranking, with no DOM, so interactions.ts can bundle it and the
 // unit tests can run it (tests/ui/search-rank.test.ts). Two indexes feed it: the site's own
 // (/data/search.json: places and the national pages, site/pages/search-data.ts) and, on a place's
@@ -135,12 +136,12 @@ export function rank(
     const list = scored.get(kind);
     if (list === undefined) return [];
     list.sort((a, b) => a.s - b.s || a.i - b.i);
-    const best = Math.min(list[0]!.s, 2);
+    const best = Math.min(firstOf(list).s, 2);
     return [{ order, best, list }];
   });
   groups.sort((a, b) => a.best - b.best || a.order - b.order);
   return groups.map(({ list }) => {
-    const kind = list[0]!.row.kind;
+    const kind = firstOf(list).row.kind;
     return {
       kind,
       label: labels[kind] ?? KIND_LABELS[kind],

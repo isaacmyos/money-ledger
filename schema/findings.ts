@@ -113,8 +113,6 @@ export const findingsSummary = z.strictObject({
     }),
   ),
 });
-
-export type FindingTypes = z.infer<typeof findingTypes>;
 export type Finding = z.infer<typeof finding>;
 export type AuditCounts = z.infer<typeof auditCounts>;
 export type Audit = z.infer<typeof audit>;

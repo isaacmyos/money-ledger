@@ -3,6 +3,7 @@
 // The first order is the default, and figures sort largest first with ties by name, so no order
 // is a ranking we chose. Wide tables scroll inside their own frame on a phone.
 import { cx, esc } from "../html.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 /** At most four orders: the stylesheet has a rule for each. */
 export const MAX_SORTS = 4;
@@ -90,7 +91,7 @@ export function sortTable(p: SortTableProps): string {
         `<label${lazy && i > 0 ? ' class="js-only"' : ""}><input class="st-opt-${i}" type="radio" name="${esc(name)}" value="${esc(s.id)}"${i === 0 ? " checked" : ""}><span>${esc(s.label)}</span></label>`,
     )
     .join("");
-  const first = ordered(p.rows, p.sorts[0]!.id);
+  const first = ordered(p.rows, firstOf(p.sorts).id);
   const at = new Map(first.map((r, i) => [r, i]));
   const bodies = p.sorts
     .map((s, i) =>

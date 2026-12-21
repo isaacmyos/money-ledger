@@ -24,6 +24,7 @@ import { renderPlace } from "../../site/pages/place.ts";
 import { NBSP } from "../../site/ui/format.ts";
 import { esc } from "../../site/ui/html.ts";
 import { withPopovers } from "./popovers.ts";
+import { capture, entryOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -196,7 +197,7 @@ describe("each place's findings page", () => {
           continue;
         }
         summaries += 1;
-        const shortened = summary[1]!.endsWith("…");
+        const shortened = capture(summary, 1).endsWith("…");
         expect(item).toContain(
           `<span class="af-origin">${SUMMARY_LABEL}${shortened ? ` ${SHORTENED}` : ""}</span>`,
         );
@@ -240,7 +241,7 @@ describe("each place's findings page", () => {
   });
 
   it("shows a file's note on its findings page and place page, not only without audits", () => {
-    const note = (id: string) => data.findings.byPlace.get(id)!.note!;
+    const note = (id: string) => entryOf(data.findings.byPlace, id).note!;
     const mt = detail.get("mt/audit-findings") ?? "";
     expect(note("30")).toMatch(/two fiscal years/);
     expect(mt).toContain(esc(note("30")));

@@ -26,6 +26,7 @@ import {
 import { renderPlace } from "../../site/pages/place-tabs.ts";
 import { agencyWords } from "../../site/pages/agency-words.ts";
 import { layerFiles } from "../../site/pages/extras-data.ts";
+import { capture, entryOf, firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 let data: SiteData;
@@ -86,7 +87,7 @@ describe("size budget", () => {
 
 describe("Minnesota's payee pages", () => {
   it("has the table of every payee, with the largest drawn in the page and the rest in chunks", () => {
-    const html = mn.get("mn/agencies/payees")!;
+    const html = entryOf(mn, "mn/agencies/payees");
     expect(html).toContain('<script src="/payees.js" defer></script>');
     expect(html).toContain('class="pe"');
     expect(
@@ -101,13 +102,14 @@ describe("Minnesota's payee pages", () => {
     expect(t).toContain("BLUE PLUS");
     expect(t).toContain(INDIVIDUALS_LABEL);
     expect(t).toContain("Who each agency paid");
-    const index = JSON.parse(files.get("mn/agencies/payees/data/index.json")!) as PayeeIndex;
+    const index = JSON.parse(entryOf(files, "mn/agencies/payees/data/index.json")) as PayeeIndex;
     const l = payeeLedger(data, "27")!;
     expect(index.count).toBe(l.payees.length);
     expect(index.chunks).toBe(Math.ceil(l.payees.length / CHUNK_ROWS));
     let rows = 0;
     for (let k = 0; k < index.chunks; k++)
-      rows += (JSON.parse(files.get(`mn/agencies/payees/data/p${k}.json`)!) as PayeeChunk).k.length;
+      rows += (JSON.parse(entryOf(files, `mn/agencies/payees/data/p${k}.json`)) as PayeeChunk).k
+        .length;
     expect(rows).toBe(l.payees.length);
     for (const [id] of index.agencies)
       expect(files.has(`mn/agencies/payees/data/a/${id}.json`)).toBe(true);
@@ -117,18 +119,18 @@ describe("Minnesota's payee pages", () => {
     const l = payeeLedger(data, "27")!;
     const plan = payeePlan(l);
     expect(plan.payees.size).toBe(PAYEE_PAGES);
-    const blue = text(mn.get(`mn/agencies/payee/${plan.payees.get(0)!}`)!);
+    const blue = text(entryOf(mn, `mn/agencies/payee/${entryOf(plan.payees, 0)}`));
     expect(blue).toContain("By year");
     expect(blue).toContain("Department of Human Services");
     for (const [path, html] of mn) {
       if (!path.startsWith("mn/agencies")) continue;
       for (const m of html.matchAll(/href="\/(mn\/agencies\/[^"?#]*)\/(?:[?#][^"]*)?"/g))
-        expect(mn.has(m[1]!), `${path} links to /${m[1]}/`).toBe(true);
+        expect(mn.has(capture(m, 1)), `${path} links to /${m[1]}/`).toBe(true);
     }
   });
 
   it("links the tab's tables to the new pages", () => {
-    const tab = mn.get("mn/agencies")!;
+    const tab = entryOf(mn, "mn/agencies");
     expect(tab).toContain('href="/mn/agencies/payees/"');
     // An agency the crosswalk joins opens its own page (pages/agencies.ts), which links on to who
     // it paid; one it doesn't, the table filtered to it.
@@ -161,11 +163,11 @@ describe("Ask AI's payee tools", () => {
     expect(isError(r)).toBe(false);
     const m = (r as unknown as { matches: { payee: string; page: string }[] }).matches;
     expect(m.length).toBeGreaterThan(0);
-    expect(m[0]!.payee).toContain("MEDICA");
-    expect(m[0]!.page).toMatch(/^\/mn\/agencies\//);
+    expect(firstOf(m).payee).toContain("MEDICA");
+    expect(firstOf(m).page).toMatch(/^\/mn\/agencies\//);
     // A small payee, far below the checkbook file's top 100, is found too.
     const l = payeeLedger(data, "27")!;
-    const small = l.payees[l.payees.length - 1]![0];
+    const small = lastOf(l.payees)[0];
     const r2 = runTool(facts, "search_payees", { place: "Minnesota", query: small });
     expect((r2 as unknown as { match_count: number }).match_count).toBeGreaterThan(0);
   });
@@ -175,7 +177,7 @@ describe("Ask AI's payee tools", () => {
     expect(isError(r)).toBe(false);
     const x = r as unknown as { agency: string; largest_payees: { payee: string }[] };
     expect(x.agency).toBe("Department of Human Services");
-    expect(x.largest_payees[0]!.payee).toBe("BLUE PLUS");
+    expect(firstOf(x.largest_payees).payee).toBe("BLUE PLUS");
   });
 
   it("never surfaces a person", () => {
@@ -197,15 +199,17 @@ describe("Kansas City's cost centers", () => {
     const f = data.places.find((x) => x.place.id === "2938000")!;
     const pages = new Map(renderPlace(data, f).map((p) => [p.path, p.html]));
     const base = `${f.place.slug}/agencies`;
-    const tab = text(pages.get(base)!);
+    const tab = text(entryOf(pages, base));
     expect(tab).toContain("Cost centers and payees");
     expect(tab).toContain("Every cost center");
     expect(tab).toContain("It doesn't say which department each cost center belongs to");
     expect(tab).not.toMatch(/Every department|Departments and payees/);
-    const table = text(pages.get(`${base}/payees`)!);
+    const table = text(entryOf(pages, `${base}/payees`));
     expect(table).toContain("Every cost center");
     expect(table).toContain("Who each cost center paid");
-    expect(text(pages.get(f.place.slug)!)).toMatch(/by [\d,]+ cost centers, from the checkbook/);
+    expect(text(entryOf(pages, f.place.slug))).toMatch(
+      /by [\d,]+ cost centers, from the checkbook/,
+    );
   });
 
   it("Ask AI's tools call them cost centers too, and say why", () => {

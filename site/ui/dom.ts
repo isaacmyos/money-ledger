@@ -12,3 +12,16 @@ export async function fetchJson<T>(url: string): Promise<T> {
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   return (await r.json()) as T;
 }
+
+/** Runs `search` 120 ms after typing stops in `input`, and at once when its form is submitted. */
+export function onSearch(input: HTMLInputElement, search: () => void): void {
+  let timer = 0;
+  input.addEventListener("input", () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(search, 120);
+  });
+  input.form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    search();
+  });
+}

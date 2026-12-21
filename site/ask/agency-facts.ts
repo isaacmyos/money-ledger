@@ -10,6 +10,7 @@ import { layersWithData, placeAgencies } from "../pages/agency-join.ts";
 import type { SiteData } from "../pages/data.ts";
 import { extras, payrollScope } from "../pages/extras-data.ts";
 import { agencyGlance, agencyHref } from "../pages/payroll.ts";
+import { firstOf } from "../../shared/must.ts";
 
 export interface AskAgency {
   name: string;
@@ -58,7 +59,7 @@ const FUNDS = {
 export function askAgencies(data: SiteData, file: PlaceFile): AskAgencies | null {
   const all = placeAgencies(data, file).filter((a) => layersWithData(a) >= MIN_LAYERS);
   if (all.length === 0) return null;
-  const crosswalk = all[0]!.crosswalk;
+  const crosswalk = firstOf(all).crosswalk;
   const x = extras(data, file);
   const scope = payrollScope(file);
   const isCity = file.place.kind === "city";
@@ -92,7 +93,7 @@ export function askAgencies(data: SiteData, file: PlaceFile): AskAgencies | null
       const cb = a.checkbook;
       const b = a.budget;
       const p = a.payroll;
-      const glance = p === null ? null : agencyGlance(p.file, p.agencies[0]!);
+      const glance = p === null ? null : agencyGlance(p.file, firstOf(p.agencies));
       return {
         name: a.entry.name,
         page: agencyPageHref({ file }, a.entry.slug),
