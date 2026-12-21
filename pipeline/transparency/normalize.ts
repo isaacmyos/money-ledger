@@ -175,7 +175,7 @@ function applyPending(book: Book, pending: PendingFile): void {
   for (const [fips, entries] of Object.entries(pending)) {
     for (const p of entries) {
       const e = book.entry(fips, p.criterion);
-      if (e === undefined || e.value !== "unknown") continue;
+      if (e?.value !== "unknown") continue;
       // What our own look found stays beside the Volcker value, not inside its sentence, so the
       // page can say whose answer it is (QA states-c 4).
       const own = UNCHECKED.test(e.note) ? {} : { ownCheck: e.note };

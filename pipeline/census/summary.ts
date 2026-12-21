@@ -111,21 +111,25 @@ export function parseGs00(text: string, year: number): PublishedTable {
     if (i < 0) throw new Error(`GS00LOCALFIN has no ${name} column`);
     return i;
   };
-  const [cYear, cState, cAgg, cType, cAmount] = ["YEAR", "ST", "AGG_DESC", "GOVTYPE", "AMOUNT"].map(
-    col,
-  );
+  const [cYear, cState, cAgg, cType, cAmount] = [
+    col("YEAR"),
+    col("ST"),
+    col("AGG_DESC"),
+    col("GOVTYPE"),
+    col("AMOUNT"),
+  ];
   for (const line of lines.slice(1)) {
     if (line.trim() === "") continue;
     const f = line.split("|");
-    if (f[cYear!] !== String(year)) continue;
-    const scope = GS00_SCOPE[f[cType!] ?? ""];
+    if (f[cYear] !== String(year)) continue;
+    const scope = GS00_SCOPE[f[cType] ?? ""];
     if (!scope) continue;
-    const fips = itemAt(f, cState!);
+    const fips = itemAt(f, cState);
     const key = publishedKey(fips, scope);
     const map = table.lines.get(key) ?? new Map<string, LineValue>();
-    const agg = itemAt(f, cAgg!);
+    const agg = itemAt(f, cAgg);
     if (map.has(agg)) throw new Error(`Duplicate GS00 row ${year} ${key} ${agg}`);
-    map.set(agg, parseThousands(f[cAmount!]) ?? "missing");
+    map.set(agg, parseThousands(f[cAmount]) ?? "missing");
     table.lines.set(key, map);
     table.sourcePart.set(fips, "US-WY");
   }

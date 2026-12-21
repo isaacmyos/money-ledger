@@ -19,7 +19,7 @@ import {
   type Facts,
   type ToolOutput,
 } from "./define.ts";
-import { firstOf, itemAt } from "../../../shared/must.ts";
+import { firstOf, itemAt, must } from "../../../shared/must.ts";
 
 type LocalType = "county" | "municipality" | "township" | "special_district" | "school_district";
 export const LOCAL_TYPES: readonly LocalType[] = [
@@ -190,7 +190,11 @@ function unitFacts(l: AskLocal, u: Unit) {
   const last = rows.at(-1);
   const change =
     first !== undefined && last !== undefined && first !== last && itemAt(first, 3) > 0
-      ? Math.round((itemAt(last, 3) / itemAt(first, 3) - 1) * 1000) / 10
+      ? {
+          from: firstOf(first),
+          to: firstOf(last),
+          percent: Math.round((itemAt(last, 3) / itemAt(first, 3) - 1) * 1000) / 10,
+        }
       : null;
   const e = l.e[u.i] ?? [];
   const s = l.s[u.i] ?? [];
@@ -200,8 +204,7 @@ function unitFacts(l: AskLocal, u: Unit) {
     county: u.county === "" ? null : u.county,
     page: u.page,
     years,
-    spending_change_pct:
-      change === null ? null : { from: first![0], to: last![0], percent: change },
+    spending_change_pct: change,
     employees:
       e.length === 0
         ? null
@@ -391,13 +394,19 @@ function run(facts: Facts, input: Input): ToolOutput {
   }
 
   // The state's overview.
-  const pub = l.published.find((p) => p[0] === year)!;
+  const pub = must(
+    l.published.find((p) => p[0] === year),
+    `the published totals for ${year}`,
+  );
   const byKind = LOCAL_TYPES.map((t) => {
-    const inYear = units.filter((u) => u.type === t && rowIn(l, u.i, year) !== undefined);
+    const inYear = units.flatMap((u) => {
+      const r = u.type === t ? rowIn(l, u.i, year) : undefined;
+      return r === undefined ? [] : [r];
+    });
     return {
       kind: TYPE_WORDS[t].many,
       count: inYear.length,
-      spending: inYear.reduce((a, u) => a + itemAt(rowIn(l, u.i, year)!, 3), 0) * 1000,
+      spending: inYear.reduce((a, r) => a + itemAt(r, 3), 0) * 1000,
     };
   }).filter((x) => x.count > 0);
   const largest = units

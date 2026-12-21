@@ -1,5 +1,6 @@
 // Where the site lives and whether search engines may index it. Both are decided here, once.
 // Where the code lives is in site/repo.ts.
+import { setting } from "../../shared/setting.ts";
 
 /**
  * The canonical base for every URL we write into a page, the sitemap and link previews.
@@ -15,7 +16,7 @@ export const SITE_URL = (process.env.SITE_URL ?? "https://everytaxdollar.vercel.
  * False until launch: robots.txt disallows everything and pages carry noindex, matching the
  * X-Robots-Tag header in vercel.json. docs/operations.md says how to launch.
  */
-export const LAUNCHED = false;
+export const LAUNCHED = setting(false);
 
 /**
  * Pages that are built but never listed or indexed, even after launch: the style guide is the

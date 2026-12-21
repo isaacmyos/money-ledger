@@ -212,7 +212,7 @@ export const hasPersonName = (s: string, names: string[]): boolean =>
       .split(/\s+/)
       .filter(Boolean);
     if (parts.length < 2) return false;
-    const [first, last] = [parts[0]!, parts[parts.length - 1]!];
+    const [first, last] = [firstOf(parts), lastOf(parts)];
     return (
       new RegExp(`\\b${esc(first)}\\s+(?:[A-Z]\\.\\s*)?${esc(last)}\\b`, "i").test(s) ||
       new RegExp(`\\b${esc(first.charAt(0))}\\.\\s*${esc(last)}\\b`).test(s)

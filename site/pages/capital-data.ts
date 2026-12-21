@@ -15,6 +15,7 @@ import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "./data.ts";
 import { layerFile } from "./extras-data.ts";
 import { agencyNameMatcher } from "./findings-depth-data.ts";
+import { lastOf } from "../../shared/must.ts";
 
 export function capitalFile(data: SiteData, placeId: string): CapitalFile | null {
   return layerFile(data, "capital", placeId);
@@ -30,7 +31,7 @@ export const capitalHref = (c: { file: PlaceFile }): string =>
 
 /** The period a dataset's lists lead with: its latest that isn't planned, else its latest. */
 export function leadCapitalPeriod(d: CapitalDataset): CapitalPeriod {
-  return [...d.periods].reverse().find((p) => !p.planned) ?? d.periods.at(-1)!;
+  return [...d.periods].reverse().find((p) => !p.planned) ?? lastOf(d.periods);
 }
 
 /** What the page is, by its datasets: "Capital budget", "Capital plan", "Capital projects". */

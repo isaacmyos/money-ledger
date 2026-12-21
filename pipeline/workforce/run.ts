@@ -68,7 +68,7 @@ import { LABELS, NOTES } from "./notes.ts";
 import { cityPopulation, placeRow, statePopulation } from "./population.ts";
 import { buildRecord } from "./record.ts";
 import { stateUnitId, type Unit } from "./units.ts";
-import { entryOf } from "../../shared/must.ts";
+import { entryOf, must } from "../../shared/must.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE_SCOPES: readonly PublishedScope[] = ["state_government", "state_and_local"];
@@ -184,9 +184,12 @@ async function main() {
   for (const [year, data] of units) {
     for (const s of STATES.filter((x) => x.fips !== DC_FIPS)) {
       const own = data.lines.get(stateUnitId(alphaCode(s.fips)))?.get(TOTAL_LINE.item);
-      const record = entryOf(files, s.fips).records.find(
-        (r) => r.year === year && r.scope === "state_government",
-      )!;
+      const record = must(
+        entryOf(files, s.fips).records.find(
+          (r) => r.year === year && r.scope === "state_government",
+        ),
+        `${s.postal} ${year}: a state government record`,
+      );
       if (!own) {
         problems.push(`${s.postal} ${year}: no state government row in the unit files`);
         continue;

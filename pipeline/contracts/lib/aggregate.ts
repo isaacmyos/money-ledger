@@ -11,7 +11,7 @@ import {
 } from "../../../schema/contracts.ts";
 import { nameKey } from "../../../shared/names.ts";
 import { classifyName, looksGovernmental } from "../../checkbooks/lib/person.ts";
-import { getOrInsert, itemAt, must } from "../../../shared/must.ts";
+import { getOrInsert, itemAt, must, addAt, firstOf } from "../../../shared/must.ts";
 
 /** One row of a source, or one group of rows the publisher's server summed. */
 export interface ContractRow {
@@ -90,10 +90,11 @@ function groupBy(
     g.spellings.set(name, (g.spellings.get(name) ?? 0) + r.cents);
   }
   for (const g of out.values()) {
-    const [best] = [...g.spellings.entries()].sort(
-      (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]),
+    // The spelling with the most money; every group has the spelling it was made from.
+    const [best] = firstOf(
+      [...g.spellings.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])),
     );
-    g.name = best![0];
+    g.name = best;
   }
   return out;
 }
@@ -108,7 +109,7 @@ function apportion(cents: readonly number[]): number[] {
     let at = 0;
     for (let i = 1; i < cents.length; i++)
       if (Math.abs(itemAt(cents, i)) > Math.abs(itemAt(cents, at))) at = i;
-    out[at]! += diff;
+    addAt(out, at, diff);
   }
   return out;
 }
@@ -151,7 +152,7 @@ function vendors(rows: readonly ContractRow[]): ContractPeriod["vendors"] {
       name: g.name,
       amount: itemAt(amounts, i),
       count: g.count,
-      kind: vendorKind(g.name)!,
+      kind: must(vendorKind(g.name), `a vendor kind for "${g.name}", which is named`),
     })),
     otherNamed: itemAt(amounts, shown.length),
     notNamed: itemAt(amounts, shown.length + 1),

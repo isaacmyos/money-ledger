@@ -6,7 +6,7 @@
 // statement by resummarize.ts), and the build fails if any finding lacks one. The "could not be
 // summarized" notices become summaryBy "none" with a null summary.
 import { mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, basename } from "node:path";
 import type { Source } from "../../schema/types.ts";
 import {
   type Audit,
@@ -40,10 +40,7 @@ function sourcesFromManifest(): Source[] {
   // The spot-check reads verify the dataset; they are not inputs to it.
   const inputs = readFindingsManifest().entries.filter((e) => !e.path.includes("spotcheck"));
   return inputs.map((e) => ({
-    id: `findings-fac-${e.path
-      .split("/")
-      .pop()!
-      .replace(/\.json$/, "")}`,
+    id: `findings-fac-${basename(e.path, ".json")}`,
     name: "Federal Audit Clearinghouse, single audit data (api.fac.gov)",
     // A keyed API call is no receipt a reader can open, so the source links FAC's public search;
     // the exact request URL and its sha256 are in data/raw-manifests/findings.json.

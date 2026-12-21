@@ -24,7 +24,7 @@ import {
 } from "../../schema/grants.ts";
 import { parseJsonText } from "../../shared/read-json.ts";
 import { ROOT } from "./config.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, must } from "../../shared/must.ts";
 
 /** A source code's own name that says the payment is a grant or aid to someone outside. */
 export const GRANT_WORDS =
@@ -129,7 +129,20 @@ export function checkbookFeeder(
   const ids = sourceIds.length > 0 ? [...sourceIds] : [`checkbook-${file.placeId}`];
   const noField = NO_CODE_FIELD[file.placeId];
   if (noField !== undefined) return { status: "no_field", reason: noField, sourceIds: ids };
-  const withCategories = file.years.filter((y) => Array.isArray(y.byCategory));
+  // Each year that breaks its spending down by category, with the category whose codes are read.
+  const withCategories = file.years.flatMap((y) =>
+    Array.isArray(y.byCategory)
+      ? [
+          {
+            y,
+            grants: must(
+              y.byCategory.find((c) => c.category === "grants_to_organizations"),
+              `${file.name} FY${y.fiscalYear}: grants to organizations`,
+            ),
+          },
+        ]
+      : [],
+  );
   if (withCategories.length === 0) {
     const note = file.years
       .map((y) => (Array.isArray(y.byCategory) ? null : y.byCategory.note))
@@ -146,9 +159,7 @@ export function checkbookFeeder(
     string,
     { code: string; name: string; included: boolean; reason?: string; amount: number }
   >();
-  for (const y of withCategories) {
-    const cats = y.byCategory as Exclude<typeof y.byCategory, { kind: "not_reported" }>;
-    const g = cats.find((c) => c.category === "grants_to_organizations")!;
+  for (const { grants: g } of withCategories) {
     for (const s of g.stateCategories) {
       const k = codeKey(s.code, s.name);
       const c = codes.get(k) ?? {
@@ -175,9 +186,7 @@ export function checkbookFeeder(
 
   const rowYears = new Map((rows?.years ?? []).map((y) => [y.fiscalYear, y]));
   const years: CheckbookGrantYear[] = [];
-  for (const y of withCategories) {
-    const cats = y.byCategory as Exclude<typeof y.byCategory, { kind: "not_reported" }>;
-    const g = cats.find((c) => c.category === "grants_to_organizations")!;
+  for (const { y, grants: g } of withCategories) {
     const fromCodes = g.stateCategories
       .filter((s) => included.has(codeKey(s.code, s.name)))
       .reduce((sum, s) => sum + s.amount, 0);
@@ -197,7 +206,7 @@ export function checkbookFeeder(
           `${file.name} FY${y.fiscalYear}: grant rows sum to ${rowsTotal}, the file's codes to ${fromCodes}`,
         );
       total = rowsTotal;
-      recipients = recipientsOf(kept, rows!.payees, total);
+      recipients = recipientsOf(kept, must(rows, "the grant rows file").payees, total);
       byAgency = agenciesOf(kept, r.agencies, total);
     }
     years.push({

@@ -31,7 +31,7 @@ export function parseEstimatesFile(text: string, year: number): PublishedTableLi
     if (line.trim() === "") return;
     const where = `${year} estimates line ${index + 1}`;
     if (line.length !== 106) throw new Error(`${where}: ${line.length} characters, not 106`);
-    const scope = LEVELS[line[2]!];
+    const scope = LEVELS[line.charAt(2)];
     const alpha = line.slice(0, 2);
     if (!scope || alpha === "00") return;
     const fips = fipsFromCensusAlphaCode(alpha);

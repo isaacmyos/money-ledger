@@ -74,7 +74,7 @@ const fyShort = (y: number) => `Fiscal ${y}`;
 
 function leadYear<T extends { complete?: boolean; settled?: boolean }>(years: readonly T[]): T {
   const done = years.filter((y) => y.complete ?? y.settled ?? true);
-  return done.at(-1) ?? years.at(-1)!;
+  return done.at(-1) ?? lastOf(years);
 }
 
 function checkbookSection(c: Context, g: GrantsFile, hrefOf: (n: string) => string | null): string {

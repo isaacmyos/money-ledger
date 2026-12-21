@@ -31,6 +31,14 @@ export function capture(match: RegExpMatchArray, n: number | string): string {
   return value;
 }
 
+/** Adds `n` to item `index` of a list of numbers (a row of sums); an error when there is none. */
+export function addAt(values: number[], index: number, n: number): void {
+  const value = values[index];
+  if (value === undefined)
+    throw new RangeError(`No item ${index} in a list of ${values.length} numbers`);
+  values[index] = value + n;
+}
+
 /** The entry for `key` in a map that never stores undefined, or an error naming the key. */
 export function entryOf<K, V>(map: ReadonlyMap<K, V>, key: K): V {
   const value = map.get(key);

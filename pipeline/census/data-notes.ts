@@ -259,7 +259,9 @@ export function annotateSeries(kind: "state" | "city", series: readonly SeriesEn
           ),
         )
       ) {
-        jump.push(financialAdministrationNote(before, before + rise, years!));
+        jump.push(
+          financialAdministrationNote(before, before + rise, must(years, "the year before")),
+        );
       }
     }
     if (entry.surveyYear >= CODES_2022 && lastBefore2022 !== undefined) {

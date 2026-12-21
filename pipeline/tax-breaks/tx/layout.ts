@@ -201,7 +201,7 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
     if (cur.cells === null && !cur.included) {
       // A section printed without figures: a parent whose parts follow, or a line the report
       // leaves blank (Table 2's 151.325, Table 7's 171.1011(k)).
-      if (parent === null || parent.ref !== ref) {
+      if (parent?.ref !== ref) {
         rows.push({
           ref: refOf(ref),
           name: clean(cur.name),
@@ -271,10 +271,11 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
       if (l.ref === "" && l.name.startsWith("Total for ")) {
         flush();
         if (parent === null) throw new Error(where(`${l.name} outside a section with parts`));
+        const { first } = parent;
         total(
           l.name,
           l.cells,
-          rows.map((_, k) => k).filter((k) => k >= parent!.first),
+          rows.map((_, k) => k).filter((k) => k >= first),
         );
         parent = null;
         continue;
@@ -343,8 +344,7 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
         continue;
       }
       if (l.name === "" && l.cells !== null) {
-        if (cur === null || cur.cells !== null)
-          throw new Error(where(`figures without a line: ${raw}`));
+        if (cur?.cells !== null) throw new Error(where(`figures without a line: ${raw}`));
         cur.cells = l.cells;
         if (parent !== null && parent.ref === cur.ref) parent = null;
         continue;

@@ -16,6 +16,7 @@ import {
   type ToolResult,
 } from "./define.ts";
 import { dollars } from "./words.ts";
+import { lastOf } from "../../../shared/must.ts";
 
 const BASIS: Record<string, string> = {
   awarded: "counted in the year awarded or approved",
@@ -37,7 +38,7 @@ function contractsResult(name: string, contracts: AskContracts, year: number | n
     };
   const summary: string[] = [];
   const datasets = contracts.datasets.map((d) => {
-    const lead = [...d.years].reverse().find((y) => y.complete) ?? d.years.at(-1)!;
+    const lead = [...d.years].reverse().find((y) => y.complete) ?? lastOf(d.years);
     const asked = year === null ? undefined : d.years.find((y) => y.year === year);
     const shown = asked ?? lead;
     summary.push(

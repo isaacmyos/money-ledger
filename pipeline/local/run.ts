@@ -30,11 +30,10 @@ import {
   type LocalYearTotals,
 } from "../../schema/local.ts";
 import type { Source } from "../../schema/types.ts";
-import { validateWorkforceFile } from "../../schema/workforce.ts";
-import { TOTAL_LINE } from "../../schema/workforce.ts";
+import { validateWorkforceFile, TOTAL_LINE } from "../../schema/workforce.ts";
 import { STATES, type StateInfo } from "../census/states.ts";
 import { parseStateType } from "../census/statetype.ts";
-import { CENSUS_YEARS } from "../census/years.ts";
+import { censusYear } from "../census/years.ts";
 import { readSheetRecords } from "../cities/sheet.ts";
 import {
   directoryFileFor,
@@ -70,7 +69,7 @@ import { Crosswalk, displayName } from "./identity.ts";
 import { employeeCheck, netMeasures, yearChecks } from "./reconcile.ts";
 import { financeRow } from "./rows.ts";
 import { placeArgs } from "../lib/cli.ts";
-import { entryOf, firstOf, itemAt, must } from "../../shared/must.ts";
+import { entryOf, firstOf, itemAt, must, addAt } from "../../shared/must.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
 
@@ -149,7 +148,7 @@ async function main(): Promise<void> {
   // Zips are read twice (directories, then items) rather than held: memory is shared.
   const dirs = new Map<number, Government[]>();
   const loadFinance = async (year: number) => {
-    const y = CENSUS_YEARS.find((c) => c.year === year)!;
+    const y = censusYear(year);
     const file = await fetchCached(
       financeOpts,
       y.unitZipUrl,
@@ -171,7 +170,7 @@ async function main(): Promise<void> {
     if (year < 2017) continue;
     for (const g of entryOf(dirs, year)) {
       if (drafts.has(g.id)) continue;
-      const type = TYPE_OF_DIGIT.get(g.id[2]!);
+      const type = TYPE_OF_DIGIT.get(g.id.charAt(2));
       if (type === undefined) throw new Error(`${g.id}: unknown type`);
       drafts.set(g.id, {
         id: g.id,
@@ -245,7 +244,7 @@ async function main(): Promise<void> {
             id,
             state: g.fipsState,
             name: displayName(g.name),
-            type: entryOf(TYPE_OF_DIGIT, g.id[2]!),
+            type: entryOf(TYPE_OF_DIGIT, g.id.charAt(2)),
             county: g.countyName,
             fyEnd: g.fiscalYearEnd?.month ?? null,
             seen: year,
@@ -277,7 +276,7 @@ async function main(): Promise<void> {
       d.f.push(row);
     }
     // Census's own totals for the state's local governments, by level.
-    const cy = CENSUS_YEARS.find((c) => c.year === year)!;
+    const cy = censusYear(year);
     const table = parseStateType(
       findEntry(entries, cy.stateTypeFile).read().toString("latin1"),
       year,
@@ -320,14 +319,14 @@ async function main(): Promise<void> {
       // A line with a supplement or sub code is an agency of its parent government.
       const parentOld = `${oldId.slice(0, 9)}00000`;
       const id =
-        (u.newId !== null ? xw.fromSix(u.fipsState, oldId[2]!, u.newId) : undefined) ??
+        (u.newId !== null ? xw.fromSix(u.fipsState, oldId.charAt(2), u.newId) : undefined) ??
         resolveOld(parentOld, u.fipsState, dir.get(parentOld)?.name ?? u.name, u.countyName);
       const people = total.fullTimeEmployees + total.partTimeEmployees;
       let d = id === undefined ? undefined : drafts.get(id);
       // A government with employees and no finances of its own in these files (New Hampshire's
       // school administrative units, which share a superintendent among districts) is still a
       // local government in Census's employment totals: it is listed, under its 14-digit ID.
-      const type = TYPE_OF_DIGIT.get(oldId[2]!);
+      const type = TYPE_OF_DIGIT.get(oldId.charAt(2));
       if (d === undefined && type !== undefined) {
         d = drafts.get(parentOld) ?? {
           id: parentOld,
@@ -351,9 +350,9 @@ async function main(): Promise<void> {
       const pay = total.fullTimeMarchPayroll + total.partTimeMarchPayroll;
       const had = d.e.find((r) => r[E.year] === year);
       if (had !== undefined) {
-        had[E.fullTime]! += total.fullTimeEmployees;
-        had[E.partTime]! += total.partTimeEmployees;
-        had[E.marchPayroll]! += pay;
+        addAt(had, E.fullTime, total.fullTimeEmployees);
+        addAt(had, E.partTime, total.partTimeEmployees);
+        addAt(had, E.marchPayroll, pay);
       } else d.e.push([year, total.fullTimeEmployees, total.partTimeEmployees, pay]);
     }
     log(`${year}: ASPEP lines for ${lines.size} governments`);
@@ -466,9 +465,7 @@ async function main(): Promise<void> {
           a.id.localeCompare(b.id),
       );
     const years = FINANCE_YEARS.filter((y) => units.some((u) => u.f.some((r) => r[0] === y)));
-    const censusYears = years.filter(
-      (y) => CENSUS_YEARS.find((c) => c.year === y)!.censusOfGovernments,
-    );
+    const censusYears = years.filter((y) => censusYear(y).censusOfGovernments);
     const totals: LocalYearTotals[] = years.map((year) => {
       const byType = Object.fromEntries(
         LOCAL_TYPES.map((t) => {

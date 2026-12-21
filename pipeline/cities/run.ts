@@ -13,9 +13,9 @@ import { SCHEMA_VERSION, type PlaceFile, type Source } from "../../schema/types.
 import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
 import { annotateSeries } from "../census/data-notes.ts";
 import { MAPPING_ID } from "../census/mapping.ts";
-import { STATES } from "../census/states.ts";
+import { stateByFips } from "../census/states.ts";
 import { parseStateType } from "../census/statetype.ts";
-import { CENSUS_YEARS } from "../census/years.ts";
+import { CENSUS_YEARS, censusYear } from "../census/years.ts";
 import { fetchCached, type FetchContext, type Fetched } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
@@ -74,7 +74,7 @@ import {
   type UnitItems,
 } from "./units.ts";
 import { fiscalYearEnding } from "../../shared/census-years.ts";
-import { entryOf, firstOf, itemAt } from "../../shared/must.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const log = (line: string) => console.log(`[cities] ${line}`);
@@ -105,7 +105,7 @@ async function loadYear(options: FetchContext, year: number): Promise<YearFiles>
   return {
     zip,
     entries,
-    directoryName: directoryEntry.name.split("/").pop()!,
+    directoryName: lastOf(directoryEntry.name.split("/")),
     directory,
     dataText,
   };
@@ -452,7 +452,8 @@ async function main() {
       if (schoolNames.length > 0) {
         // Census's names for school systems aren't their own ("Boston City Schools"), so the note
         // says what they are and quotes Census's names (QA cities-a P14, cities-b NYC row).
-        const what = schoolKind(schools!.systems.map((id) => entryOf(dependentById, id).level));
+        const systems = must(schools, "the city's school systems, as it has school names").systems;
+        const what = schoolKind(systems.map((id) => entryOf(dependentById, id).level));
         const listed = listOf(schoolNames.map((n) => `“${n}”`));
         notes.push(
           y === year
@@ -558,7 +559,7 @@ async function main() {
         `${c.qualifying.name}: ${c.qualifying.population.toLocaleString("en-US")} residents on July 1, ${POPEST.selectionYear} (500,000 or more)`,
       );
     if (c.reasons.largestInState) {
-      const stateName = STATES.find((s) => s.fips === c.stateId)!.name;
+      const stateName = stateByFips(c.stateId).name;
       reasons.push(
         `Largest city in ${stateName} (${c.qualifying.name}, ${c.qualifying.population.toLocaleString("en-US")} residents on July 1, ${POPEST.selectionYear})`,
       );
@@ -566,7 +567,7 @@ async function main() {
     entries.push({
       id: c.id,
       name: c.name,
-      state: STATES.find((s) => s.fips === c.stateId)!.postal,
+      state: stateByFips(c.stateId).postal,
       slug: c.slug,
       reasons,
       qualifying: c.qualifying,
@@ -659,7 +660,7 @@ async function main() {
   // same release as the unit file, must be Honolulu's own items.
   const honoluluId = "1517000";
   for (const y of MUNICIPAL_LEVEL_CHECK.years) {
-    const cy = CENSUS_YEARS.find((x) => x.year === y)!;
+    const cy = censusYear(y);
     const levels = parseStateType(
       findEntry(entryOf(years, y).entries, cy.stateTypeFile).read().toString("latin1"),
       y,
@@ -667,7 +668,10 @@ async function main() {
     );
     const published = levels.get(`${MUNICIPAL_LEVEL_CHECK.state}|${MUNICIPAL_LEVEL_CHECK.level}`);
     const own = itemsOf(
-      cities.find((c) => c.id === honoluluId)!,
+      must(
+        cities.find((c) => c.id === honoluluId),
+        "Honolulu among the cities",
+      ),
       y,
     )?.items;
     const ours = new Map([...(own ?? [])].map(([code, i]) => [code, i.amount]));

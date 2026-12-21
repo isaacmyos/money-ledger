@@ -23,7 +23,7 @@ import { THRESHOLDS, type Anomaly, type Cause } from "./anomalies.ts";
 import { DEBT_ITEMS, REVENUE_MAPPING, SPENDING_MAPPING, type CensusScope } from "./mapping.ts";
 import { itemKey, parseStateType } from "./statetype.ts";
 import { CENSUS_YEARS } from "./years.ts";
-import { capture, entryOf, getOrInsert } from "../../shared/must.ts";
+import { capture, entryOf, getOrInsert, itemAt } from "../../shared/must.ts";
 
 export interface Item {
   /** Thousands of dollars. */
@@ -113,7 +113,8 @@ function fieldCodes(field: string, isCity: boolean): (code: string) => boolean {
   if (field === "revenue.total") return isGeneralRevenueItem;
   if (field === "spending.total") return isGeneralExpenditureItem;
   if (field === "debtOutstanding") return (c) => DEBT_ITEMS.includes(c);
-  const [kind, key] = [field.split(".")[0], field.split(".")[2]!];
+  const parts = field.split(".");
+  const [kind, key] = [parts[0], itemAt(parts, 2)];
   const list =
     kind === "revenue"
       ? isCity
@@ -340,7 +341,7 @@ const imputedShare = (items: Items) =>
 const letter =
   (...letters: string[]) =>
   (d: Delta) =>
-    letters.includes(d.code[0]!);
+    letters.includes(d.code.charAt(0));
 
 /** What the rules need from the rest of a case's series. */
 export interface SeriesContext {

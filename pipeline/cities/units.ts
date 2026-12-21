@@ -85,7 +85,7 @@ export function layoutFor(surveyYear: number): Layout {
   return y.stateCodes === "census_alpha" ? GID : PID;
 }
 
-const typeOf = (id: string) => id[2]!;
+const typeOf = (id: string) => id.charAt(2);
 
 /**
  * Directory lines Census published with a broken ID, skipped rather than guessed at. Each names a

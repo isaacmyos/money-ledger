@@ -95,9 +95,8 @@ export function parseUnitLines(
     if (!/^\d{14}$/.test(id) || !/^\d{3}$/.test(item) || raw.slice(14, 17) !== "   ") {
       throw new Error(`${where}: bad ID or item: ${raw}`);
     }
-    const flags = [raw[31]!, raw[45]!, raw[57]!, raw[71]!].map((f) =>
-      f.trim(),
-    ) as UnitLine["flags"];
+    const flag = (at: number) => raw.charAt(at).trim();
+    const flags: UnitLine["flags"] = [flag(31), flag(45), flag(57), flag(71)];
     if (flags.some((f) => !/^[A-Z]?$/.test(f))) throw new Error(`${where}: bad flags: ${raw}`);
     const n = (a: number, b: number, what: string) =>
       wholeNumber(raw.slice(a, b), `${where} ${what}`);

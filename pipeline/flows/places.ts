@@ -35,7 +35,7 @@ export function readPlaces(kind: "state" | "city", dir = PLACES_DIR): PlaceRef[]
       }),
     );
     const place = parsed.place;
-    if (!place || place.kind !== kind) continue;
+    if (place?.kind !== kind) continue;
     const stateCode = firstOf(place.slug.split("/")).toUpperCase();
     if (!/^[A-Z]{2}$/.test(stateCode))
       throw new Error(`Cannot read a state code from slug ${place.slug}`);

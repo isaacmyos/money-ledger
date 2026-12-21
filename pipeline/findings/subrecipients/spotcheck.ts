@@ -16,7 +16,7 @@ import { readManifest } from "../../lib/manifest.ts";
 import { fetchYear, passRow, WORKER } from "./fetch.ts";
 import { matcher, normalize, readAliases } from "./match.ts";
 import { targets } from "./targets.ts";
-import { entryOf } from "../../../shared/must.ts";
+import { entryOf, must } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
 
 export const CHECKS = [
@@ -33,7 +33,10 @@ async function main(): Promise<void> {
   const m = matcher(all, readAliases());
   const own = new Map(placeAudits().map((p) => [p.placeId, new Set(p.reportIds)]));
   for (const c of CHECKS) {
-    const t = all.find((x) => x.placeId === c.fips)!;
+    const t = must(
+      all.find((x) => x.placeId === c.fips),
+      `a target for ${c.fips}`,
+    );
     const word = t.name.toLowerCase();
     // The state's name anywhere, or its postal code first ("VT Agency of Education", "State of VT").
     const code = t.postal.toLowerCase();
@@ -52,7 +55,10 @@ async function main(): Promise<void> {
     const file = validateSubrecipientsFile(
       JSON.parse(readFileSync(join(ROOT, "data/subrecipients", `${c.fips}.json`), "utf8")),
     );
-    const year = file.years.find((y) => y.auditYear === c.year)!;
+    const year = must(
+      file.years.find((y) => y.auditYear === c.year),
+      `audit year ${c.year} in ${c.fips}`,
+    );
     const why = new Map<string, string>(); // report id -> verdict (counted wins)
     for (const r of rows) {
       const g = general.get(r.report_id);

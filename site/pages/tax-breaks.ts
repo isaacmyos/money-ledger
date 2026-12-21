@@ -62,7 +62,7 @@ function taxCard(f: TaxBreaksFile, t: TaxBreakTable): string {
   const groups: { name: string | null; rows: string[] }[] = [];
   t.rows.forEach((r, i) => {
     const last = groups.at(-1);
-    if (last === undefined || last.name !== r.group) groups.push({ name: r.group, rows: [] });
+    if (last?.name !== r.group) groups.push({ name: r.group, rows: [] });
     lastOf(groups).rows.push(line(f, t, r, i));
   });
   const body = groups

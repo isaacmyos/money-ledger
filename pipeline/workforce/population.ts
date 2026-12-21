@@ -42,8 +42,9 @@ export function cityPopulation(
         )
       : at(placeRow(rows, fips), year),
   );
-  if (parts.some((p) => p === undefined)) {
-    throw new Error(`${city.name}: no ${year} estimate for ${city.population.fips.join(", ")}`);
-  }
-  return parts.reduce<number>((sum, p) => sum + p!, 0);
+  return parts.reduce<number>((sum, p) => {
+    if (p === undefined)
+      throw new Error(`${city.name}: no ${year} estimate for ${city.population.fips.join(", ")}`);
+    return sum + p;
+  }, 0);
 }

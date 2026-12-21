@@ -1,4 +1,4 @@
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, addAt } from "../../shared/must.ts";
 /** Whole dollars, rounding half away from zero. */
 export function centsToDollars(cents: number): number {
   const dollars = Math.round(Math.abs(cents) / 100);
@@ -23,7 +23,7 @@ export function apportionTo(partsCents: number[], targetDollars: number): number
     .map((cents, index) => ({ index, error: (cents / 100 - itemAt(rounded, index)) * step }))
     .sort((a, b) => b.error - a.error || a.index - b.index);
   for (let i = 0; difference !== 0; i = (i + 1) % order.length) {
-    rounded[itemAt(order, i).index]! += step;
+    addAt(rounded, itemAt(order, i).index, step);
     difference -= step;
   }
   return rounded;

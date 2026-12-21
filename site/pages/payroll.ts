@@ -302,9 +302,11 @@ const headLabel = (p: PayrollFile, y: PayrollYear) =>
               : `${Units(p)} in the ${yr(p, y.year)} count`
             : `${Units(p)} on ${date(y.headcountDate)}`;
 /** Each year's headcount in words. */
-const eachYearPeople = (p: PayrollFile) =>
-  averageOf(p) !== null
-    ? `${Units(p)}, each ${yearNoun(p)}'s average of ${averagedOver(p)}, as ${averageOf(p)!.by} reports them`
+const eachYearPeople = (p: PayrollFile) => {
+  const average = averageOf(p);
+  const listed = snap(p);
+  return average !== null
+    ? `${Units(p)}, each ${yearNoun(p)}'s average of ${averagedOver(p)}, as ${average.by} reports them`
     : budgetCount(p)
       ? `${Units(p)} for each ${yearNoun(p)}, as ${govWho(p)}'s budget lists them`
       : p.fields.headcount.kind === "year"
@@ -312,14 +314,16 @@ const eachYearPeople = (p: PayrollFile) =>
         : roster(p) !== null
           ? `${Units(p)} on each ${yearNoun(p)}'s roster as read`
           : unstated(p)
-            ? snap(p) !== null
-              ? `Employees in ${govWho(p)}'s ${snap(p)!.name} each ${yearNoun(p)}`
+            ? listed !== null
+              ? `Employees in ${govWho(p)}'s ${listed.name} each ${yearNoun(p)}`
               : `Employees counted once a year; ${govWho(p)} doesn't publish the date`
             : countDays(p)
               ? `Employees on one day each ${yearNoun(p)}, as ${govWho(p)} dates it (${p.years.map((y) => date(y.headcountDate)).join("; ")})`
               : `People on the payroll on the last day of each ${yearNoun(p)}`;
-const trendTitle = (p: PayrollFile) =>
-  averageOf(p) !== null
+};
+const trendTitle = (p: PayrollFile) => {
+  const listed = snap(p);
+  return averageOf(p) !== null
     ? `${Units(p)}, each ${yearNoun(p)}'s average`
     : budgetCount(p)
       ? `${Units(p)} each ${yearNoun(p)}`
@@ -328,12 +332,13 @@ const trendTitle = (p: PayrollFile) =>
         : roster(p) !== null
           ? `${Units(p)} on the roster as read`
           : unstated(p)
-            ? snap(p) !== null
-              ? `Employees in the ${snap(p)!.name} each ${yearNoun(p)}`
+            ? listed !== null
+              ? `Employees in the ${listed.name} each ${yearNoun(p)}`
               : "Employees, counted once a year"
             : countDays(p)
               ? `Employees on ${govWho(p)}'s count day each ${yearNoun(p)}`
               : `Employees on the last day of the ${yearNoun(p)}`;
+};
 /** Wages that are pay so far in the year, through the headcount date (Illinois's roster). */
 const toDate = (p: PayrollFile) => p.fields.payToDate === true;
 /** When pay was paid: "in 2025", or "so far in 2026, through December 13, 2026". */
@@ -560,16 +565,18 @@ function missingLine(p: PayrollFile, defsHref: string, short = false): string {
   ].filter((x): x is string[] => x !== null);
   const r = roster(p);
   const y = lastOf(p.years);
+  const average = averageOf(p);
+  const listed = snap(p);
   const day =
-    averageOf(p) !== null
-      ? ` These are the average of each ${yearNoun(p)}'s ${averagedOver(p).replace(/^its /, "")}, as ${averageOf(p)!.by} reports them, not a count on any day.`
+    average !== null
+      ? ` These are the average of each ${yearNoun(p)}'s ${averagedOver(p).replace(/^its /, "")}, as ${average.by} reports them, not a count on any day.`
       : budgetCount(p)
         ? ` These are ${unitOf(p)[1]} for each ${yearNoun(p)}, as ${govWho(p)}'s budget lists them, not a count of people on any day.`
         : r !== null
           ? ` ${capitalFirst(govWho(p))} replaces its roster ${CADENCE[r.cadence]}; these are the ${unitOf(p)[1]} on ${r.asOf !== undefined ? `the roster as of ${monthWords(r.asOf)}, ${r.updated === "read" ? "read on" : "published"} ${date(y.headcountDate)}` : r.updated === "read" ? `it as read on ${date(y.headcountDate)}` : `the roster last updated ${date(y.headcountDate)}`}.`
           : unstated(p)
-            ? snap(p) !== null
-              ? ` ${capitalFirst(govWho(p))} lists its employees ${SNAP_CADENCE[snap(p)!.cadence]} and doesn't publish the day of each list; the site reads the ${snap(p)!.name} of each ${yearNoun(p)}.`
+            ? listed !== null
+              ? ` ${capitalFirst(govWho(p))} lists its employees ${SNAP_CADENCE[listed.cadence]} and doesn't publish the day of each list; the site reads the ${listed.name} of each ${yearNoun(p)}.`
               : ` Employees are counted once a year; ${govWho(p)} doesn't publish the date.`
             : "";
   // What a count is not (an average, a budget's positions) stays on every page; a roster's day
@@ -1387,7 +1394,7 @@ function censusStrip(c: Context, p: PayrollFile): string {
   for (const f of wf.values()) {
     if ((f.place.kind === "city") !== (p.kind === "city")) continue;
     const r = f.records.find((x) => x.scope === scope && x.year === year);
-    if (r === undefined || r.derived.employeesPer10kResidents.kind !== "value") continue;
+    if (r?.derived.employeesPer10kResidents.kind !== "value") continue;
     peers.push(r.derived.employeesPer10kResidents.amount / 10);
   }
   peers.sort((a, b) => a - b);
@@ -1769,6 +1776,7 @@ export const payrollChips = (c: Context, p: PayrollFile): string =>
 
 function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): SubPage {
   const y = lastOf(p.years);
+  const grouping = groupingOf(p, a.id);
   const base = payrollBase(c);
   const jobs = card({
     id: "pr-agency-jobs",
@@ -1783,7 +1791,7 @@ function agencyPage(c: Context, p: PayrollFile, a: PayrollAgency): SubPage {
     { label: a.name },
   ])}${pageHead({
     title: a.name,
-    sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}, from the ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${esc(y.label)}` : ""} published by ${esc(publisherOf(p))}.${groupingOf(p, a.id) === null ? "" : ` Not an agency: ${esc(groupingOf(p, a.id)!.note)}`}${((joined, href) => (joined !== null ? ` <a href="${esc(joined)}">Everything the site has on it</a>: payments, budget, staff and audits.` : href === null ? "" : ` <a href="${esc(href)}">Who it paid</a>, from the checkbook on the Payees tab.`))(agencyPageFor(c, "payroll", a.id), groupingOf(p, a.id) === null ? agencyPaymentsHref(c, a.name) : null)}`,
+    sub: `${esc(count(a.n))} ${p.fields.headcount.kind === "year" ? "people" : unitOf(p)[1]} ${esc(when(p, y))}, from the ${payless(p) ? "file" : "payroll file"}${roster(p) === null ? ` for ${esc(y.label)}` : ""} published by ${esc(publisherOf(p))}.${grouping === null ? "" : ` Not an agency: ${esc(grouping.note)}`}${((joined, href) => (joined !== null ? ` <a href="${esc(joined)}">Everything the site has on it</a>: payments, budget, staff and audits.` : href === null ? "" : ` <a href="${esc(href)}">Who it paid</a>, from the checkbook on the Payees tab.`))(agencyPageFor(c, "payroll", a.id), groupingOf(p, a.id) === null ? agencyPaymentsHref(c, a.name) : null)}`,
   })}${((org, notes) =>
     stack(
       // No job level and no charts: the card and the notes beside the years (or divisions),

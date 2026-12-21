@@ -6,6 +6,7 @@
 // Only large funds with reported (not estimated) figures are compared: Census's imputation gives
 // many small systems the same estimated figures, which is not the same thing.
 import type { PensionLevel, PensionSystem } from "../../schema/pensions.ts";
+import { itemAt } from "../../shared/must.ts";
 
 /** Funds this large are compared. */
 const MIN_ASSETS = 1_000_000_000;
@@ -40,7 +41,7 @@ export function findDuplicates(systems: readonly PensionSystem[]): Duplicate[] {
     });
     for (let i = 0; i < rows.length; i++) {
       for (let j = i + 1; j < rows.length; j++) {
-        const [p, q] = [rows[i]!, rows[j]!];
+        const [p, q] = [itemAt(rows, i), itemAt(rows, j)];
         const close =
           Math.abs(p.assets - q.assets) <= ASSET_TOLERANCE * Math.max(p.assets, q.assets);
         if (p.benefits !== q.benefits || !close) continue;

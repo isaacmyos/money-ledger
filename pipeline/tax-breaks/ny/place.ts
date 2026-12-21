@@ -106,7 +106,9 @@ function tableOf(html: string, n: number): { caption: string; heads: string[]; r
       ),
     );
   if (table === undefined) throw new Error(`Table ${n} not found`);
-  const caption = decode(capture(/<caption[^>]*>([\s\S]*?)<\/caption>/i.exec(table)!, 1));
+  const captioned = /<caption[^>]*>([\s\S]*?)<\/caption>/i.exec(table);
+  if (captioned === null) throw new Error(`Table ${n} has no caption`);
+  const caption = decode(capture(captioned, 1));
   const rows = [...table.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map((m) => m[0]);
   const heads = cellsOf(firstOf(rows)).map((c) => c.text);
   return { caption, heads, rows: rows.slice(1) };
@@ -154,23 +156,24 @@ function mainTable(
   const printed: TaxBreakTable["printed"] = [];
   const checks: TaxBreakCheck[] = [];
   const close = () => {
-    if (parent?.row == null || parent.parts.length === 0) return;
+    const open = parent;
+    if (open?.row == null || open.parts.length === 0) return;
     // The parent's figures are the parts' subtotal: printed, not a tax break of its own.
-    out.splice(out.indexOf(parent.row), 1);
-    const label = `${parent.ref}. ${parent.name} (subtotal of its parts)`;
-    printed.push({ label, values: parent.row.values });
-    parent.row.values.forEach((v, k) => {
+    out.splice(out.indexOf(open.row), 1);
+    const label = `${open.ref}. ${open.name} (subtotal of its parts)`;
+    printed.push({ label, values: open.row.values });
+    open.row.values.forEach((v, k) => {
       if (typeof v !== "number") return;
-      const parts = parent!.parts.map((x) => itemAt(x.values, k));
+      const parts = open.parts.map((x) => itemAt(x.values, k));
       const extracted = sumFigures(parts);
       const tolerance = 100_000 * parts.length;
       const head = itemAt(heads, itemAt(keep, k));
       checks.push({
-        what: `Table ${p.table}, ${parent!.ref}. ${parent!.name}, ${head}`,
+        what: `Table ${p.table}, ${open.ref}. ${open.name}, ${head}`,
         printed: v,
         extracted,
         tolerance,
-        differs: differs(p.table, parent!.ref, head, v - extracted, tolerance),
+        differs: differs(p.table, open.ref, head, v - extracted, tolerance),
       });
     });
   };
@@ -196,16 +199,27 @@ function mainTable(
       throw new Error(`Table ${p.table}: not an item: ${cells.map((c) => c.text).join(" | ")}`);
     if (cells.length !== heads.length)
       throw new Error(`Table ${p.table} ${label}: ${cells.length} cells`);
-    const row: TaxBreakRow = {
-      ref: numbered ? capture(numbered, 1) : `${parent!.ref}${lettered![1]}`,
-      name: numbered ? capture(numbered, 2) : capture(lettered!, 2),
-      group: numbered ? group : parent!.name,
-      values: keep.map((i) => cellOf(itemAt(cells, i).text, MILLION, MARKS)),
-    };
-    out.push(row);
-    if (numbered)
+    const values = keep.map((i) => cellOf(itemAt(cells, i).text, MILLION, MARKS));
+    if (numbered !== null) {
+      const row: TaxBreakRow = {
+        ref: capture(numbered, 1),
+        name: capture(numbered, 2),
+        group,
+        values,
+      };
+      out.push(row);
       parent = { ref: capture(numbered, 1), name: capture(numbered, 2), row, parts: [] };
-    else parent!.parts.push(row);
+    } else if (lettered !== null && parent !== null) {
+      // A lettered line is a part of the numbered item above it.
+      const row: TaxBreakRow = {
+        ref: `${parent.ref}${capture(lettered, 1)}`,
+        name: capture(lettered, 2),
+        group: parent.name,
+        values,
+      };
+      out.push(row);
+      parent.parts.push(row);
+    }
   }
   close();
   return {
@@ -257,7 +271,8 @@ function crossArticle(
       throw new Error(`Table 8 ${credit.ref} ${label}: ${values.length} values`);
     const cellsIn = values.map((v) => cellOf(v.text, MILLION, MARKS));
     if (label === "Total") {
-      const lines = out.slice(credit.first);
+      const { ref, name, first } = credit;
+      const lines = out.slice(first);
       keep.forEach((_, k) => {
         const printed = itemAt(cellsIn, k);
         if (typeof printed !== "number") return;
@@ -267,11 +282,11 @@ function crossArticle(
         const tolerance = 100_000 * parts.length;
         const head = itemAt(heads, itemAt(keep, k));
         checks.push({
-          what: `Table 8, ${credit!.ref}. ${credit!.name}, total, ${head}`,
+          what: `Table 8, ${ref}. ${name}, total, ${head}`,
           printed,
           extracted,
           tolerance,
-          differs: differs(8, credit!.ref, head, printed - extracted, tolerance),
+          differs: differs(8, ref, head, printed - extracted, tolerance),
         });
       });
       continue;

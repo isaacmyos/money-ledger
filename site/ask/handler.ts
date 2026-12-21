@@ -30,6 +30,7 @@ import { METHODS_FILE, methodsGuideSchema, type MethodsGuide } from "./methods.t
 import { storeFor, type Store } from "./store.ts";
 import type { Facts } from "./tools/define.ts";
 import { statusOf } from "../../shared/http-status.ts";
+import { nonEmpty } from "../../shared/non-empty.ts";
 
 type Env = Record<string, string | undefined>;
 
@@ -69,8 +70,8 @@ export function configFrom(env: Env): Config {
   return {
     enabled: env.ASK_ENABLED !== "0",
     apiKey,
-    apiBase: (env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/$/, ""),
-    model: env.ASK_MODEL || DEFAULT_MODEL,
+    apiBase: (nonEmpty(env.ANTHROPIC_BASE_URL) ?? "https://api.anthropic.com").replace(/\/$/, ""),
+    model: nonEmpty(env.ASK_MODEL) ?? DEFAULT_MODEL,
     maxTurns: num("ASK_MAX_TURNS", 5),
     maxTokens: num("ASK_MAX_OUTPUT_TOKENS", 1200),
     perIpHour: num("ASK_PER_IP_HOUR", 10),
@@ -84,7 +85,7 @@ export function configFrom(env: Env): Config {
       .split(",")
       .map((x) => x.trim())
       .filter(Boolean),
-    salt: env.ASK_SALT || sha(`ask:${apiKey || "dev"}`),
+    salt: nonEmpty(env.ASK_SALT) ?? sha(`ask:${nonEmpty(apiKey) ?? "dev"}`),
     price: {
       in: num("PRICE_INPUT", 0.1),
       out: num("PRICE_OUTPUT", 0.5),

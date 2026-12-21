@@ -65,19 +65,19 @@ function gasbFigures(u: UnitSystem, assets: number | null) {
   const fnp = fnpRaw === null || (fnpRaw === 0 && (assets ?? 0) > 0) ? null : Math.round(fnpRaw);
   const notes: string[] = [];
   let usable = fnp !== null && tpl !== null;
-  if (usable && assets !== null && assets > 0) {
-    if (Math.abs(fnp! - assets) > NET_POSITION_TOLERANCE * assets) {
+  if (fnp !== null && tpl !== null) {
+    if (assets !== null && assets > 0 && Math.abs(fnp - assets) > NET_POSITION_TOLERANCE * assets) {
       notes.push(
-        `The fiduciary net position the plan reported ($${fnp!.toLocaleString("en-US")}) is far from its cash and investments ($${assets.toLocaleString("en-US")}); one of them may be in the wrong units, so this year's funded status is left out of the totals.`,
+        `The fiduciary net position the plan reported ($${fnp.toLocaleString("en-US")}) is far from its cash and investments ($${assets.toLocaleString("en-US")}); one of them may be in the wrong units, so this year's funded status is left out of the totals.`,
       );
       usable = false;
     }
-  }
-  if (usable && fnp! / tpl! > MAX_FUNDED_RATIO) {
-    notes.push(
-      `The reported figures give a funded ratio above ${MAX_FUNDED_RATIO * 100}%, which no public plan has; this year's funded status is left out of the totals.`,
-    );
-    usable = false;
+    if (usable && fnp / tpl > MAX_FUNDED_RATIO) {
+      notes.push(
+        `The reported figures give a funded ratio above ${MAX_FUNDED_RATIO * 100}%, which no public plan has; this year's funded status is left out of the totals.`,
+      );
+      usable = false;
+    }
   }
   const imputed = (code: string) => {
     const i = u.items.get(code);
@@ -170,7 +170,7 @@ export function buildSystem(units: readonly UnitSystem[]): BuiltSystem {
       censusId: latest.pid,
       name: latest.name,
       state: latest.state,
-      governmentType: GOVERNMENT_TYPES[latest.type]!,
+      governmentType: must(GOVERNMENT_TYPES[latest.type], `government type ${latest.type}`),
       administeredBy: latest.type === 0 ? "state" : "local",
       years,
     },

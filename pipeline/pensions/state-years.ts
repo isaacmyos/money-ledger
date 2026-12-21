@@ -20,6 +20,7 @@ import { MATERIAL_SHARE } from "../../shared/missing.ts";
 import { bulkKey, type Bulk } from "./bulk.ts";
 import { LEVEL_CODES, MEASURES, type Measure } from "./items.ts";
 import { CENSUS_OF_GOVERNMENTS_YEARS, periodLabel } from "./sources.ts";
+import { itemAt } from "../../shared/must.ts";
 
 type StateYear = StatePensionFile["years"][number];
 type Level = StateYear["levels"][PensionLevel];
@@ -117,7 +118,7 @@ export function buildStateYears(
 /** Reported zeros that follow a material figure become not_reported (see the file comment). */
 function applyZeroRule(years: StateYear[]): void {
   for (let i = 1; i < years.length; i++) {
-    const [before, here] = [years[i - 1]!, years[i]!];
+    const [before, here] = [itemAt(years, i - 1), itemAt(years, i)];
     for (const level of ["state", "local"] as const) {
       for (const m of VALUE_MEASURES) {
         const now = here.levels[level][m];

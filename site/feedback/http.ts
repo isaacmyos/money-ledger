@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { z } from "zod";
 import { parseJson } from "../../shared/read-json.ts";
+import { nonEmpty } from "../../shared/non-empty.ts";
 
 export type Req = IncomingMessage & { body?: unknown };
 type Env = Record<string, string | undefined>;
@@ -77,6 +78,6 @@ export function addressHash(req: Req, env: Env, token: string): string {
     req.socket?.remoteAddress ||
     "unknown"
   ).trim();
-  const salt = env.FEEDBACK_SALT || sha(`feedback-salt:${token}`);
+  const salt = nonEmpty(env.FEEDBACK_SALT) ?? sha(`feedback-salt:${token}`);
   return sha(`ip:${ip}:${salt}`).slice(0, 24);
 }

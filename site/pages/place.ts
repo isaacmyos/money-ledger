@@ -526,7 +526,7 @@ export function heroDetail(c: Context, longChange: number | null, firstYear: num
       size: "small",
       receipt: receiptRows(c.data, c.latest, "population"),
     });
-    const after = cmp !== null && cmp.text.endsWith(", after inflation");
+    const after = cmp?.text.endsWith(", after inflation") === true;
     // Mid-sentence, so a change that starts "About the same" is lowercased.
     const changeWords = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
     const yearChange =

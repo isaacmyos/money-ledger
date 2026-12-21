@@ -1,5 +1,5 @@
 import { centsToDollars } from "./money.ts";
-import { itemAt } from "../../shared/must.ts";
+import { itemAt, addAt } from "../../shared/must.ts";
 
 /**
  * Round each part to whole dollars so that the parts add up to the rounded total.
@@ -17,7 +17,7 @@ export function apportionDollars(partsCents: number[], totalCents: number): numb
     .map((cents, index) => ({ index, error: (cents / 100 - itemAt(rounded, index)) * step }))
     .sort((a, b) => b.error - a.error || a.index - b.index);
   for (let i = 0; difference !== 0; i = (i + 1) % order.length) {
-    rounded[itemAt(order, i).index]! += step;
+    addAt(rounded, itemAt(order, i).index, step);
     difference -= step;
   }
   return rounded;

@@ -15,13 +15,17 @@ import {
   type ToolResult,
 } from "./define.ts";
 import { dollars } from "./words.ts";
+import { must } from "../../../shared/must.ts";
 
 /** What get_grants answers, given the place's name and its grants facts. */
 function grantsResult(name: string, grants: AskGrants, fiscalYear: number | null): ToolResult {
   const summary: string[] = [];
   const records = grants.records.map((r) => {
     const year = fiscalYear === null ? undefined : r.years.find(([y]) => y === fiscalYear);
-    const lead = r.years.find(([y]) => y === r.lead)!;
+    const lead = must(
+      r.years.find(([y]) => y === r.lead),
+      `${r.name}'s lead year`,
+    );
     const shown = year ?? lead;
     summary.push(`${r.name}, ${shown[1]}: ${dollars(shown[2])}.`);
     const top = r.recipients?.rows[0];

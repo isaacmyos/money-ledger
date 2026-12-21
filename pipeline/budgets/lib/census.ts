@@ -42,7 +42,7 @@ export function censusCrosscheck(
         `Census comparison: ${want.cycle} is biennium-only; Census is per fiscal year and a two-year figure is never compared with it`,
       );
     const snapshot = cycle?.snapshots.find((s) => s.id === want.snapshot);
-    if (!snapshot || snapshot.stage !== "adopted")
+    if (snapshot?.stage !== "adopted")
       throw new Error(`Census comparison: no adopted snapshot ${want.cycle}/${want.snapshot}`);
     const total = snapshot.totals.find((t) => t.measure === "spending" && t.scope === "all_funds");
     if (!total) throw new Error(`Census comparison: ${want.snapshot} has no all-funds spending`);

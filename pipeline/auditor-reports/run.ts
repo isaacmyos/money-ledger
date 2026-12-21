@@ -6,7 +6,7 @@
 import { join } from "node:path";
 import { validateAuditorReportsFile } from "../../schema/auditor-reports.ts";
 import type { Source } from "../../schema/types.ts";
-import { STATES } from "../census/states.ts";
+import { stateByFips } from "../census/states.ts";
 import { fetchCached } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
@@ -59,7 +59,7 @@ async function build(office: Office, manifest: Manifest, offline: boolean): Prom
   const reader = READERS[must(office.reader, "office.reader")];
   const used: string[] = [];
   const result = await reader(getter(manifest, offline, used));
-  const state = STATES.find((s) => s.fips === office.fips)!;
+  const state = stateByFips(office.fips);
   const entries = manifest.entries.filter((e) =>
     used.includes(sourceId(itemAt(e.path.split(`${WORKER}/`), 1))),
   );

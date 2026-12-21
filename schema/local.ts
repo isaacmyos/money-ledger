@@ -17,7 +17,7 @@
 import { z } from "zod";
 import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "./types.ts";
 import { ValidationError } from "./validate.ts";
-import { firstOf, itemAt } from "../shared/must.ts";
+import { addAt, firstOf, itemAt } from "../shared/must.ts";
 
 export const LOCAL_SCHEMA_VERSION = 1;
 
@@ -254,12 +254,12 @@ export const localFileSchema = z
           if (u.type !== type) continue;
           const r = u.f.find((x) => x[0] === t.year);
           if (r === undefined) continue;
-          want[T.units]! += 1;
-          want[T.revenue]! += itemAt(r, F.revenue);
-          want[T.spending]! += itemAt(r, F.spending);
-          want[T.debt]! += itemAt(r, F.debt);
-          want[T.fromLocal]! += itemAt(r, F.fromLocal);
-          want[T.toLocal]! += itemAt(r, F.toLocal);
+          addAt(want, T.units, 1);
+          addAt(want, T.revenue, itemAt(r, F.revenue));
+          addAt(want, T.spending, itemAt(r, F.spending));
+          addAt(want, T.debt, itemAt(r, F.debt));
+          addAt(want, T.fromLocal, itemAt(r, F.fromLocal));
+          addAt(want, T.toLocal, itemAt(r, F.toLocal));
         }
         const got = t.byType[type] ?? [0, 0, 0, 0, 0, 0];
         if (got.join() !== want.join()) issue(`${t.year} ${type}: totals aren't the units' sums`);

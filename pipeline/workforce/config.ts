@@ -10,6 +10,7 @@
 //   files inside the downloadable-data zips) and 2020 and 2021 (workbooks).
 import { POPEST, POPEST_2010S } from "../cities/config.ts";
 import { must } from "../../shared/must.ts";
+import { lastOf } from "../../shared/must.ts";
 
 export const WORKER = "workforce";
 export const RAW_DIR = "data/raw/workforce";
@@ -166,6 +167,6 @@ export const popestSourceId = (year: number): string =>
 
 /** The cached copy of a URL: data/raw/workforce/<sub>/<file name>. */
 export function rawPath(url: string, sub: string): string {
-  const name = decodeURIComponent(url.split("/").pop()!).replace(/\s+/g, "_");
+  const name = decodeURIComponent(lastOf(url.split("/"))).replace(/\s+/g, "_");
   return `${RAW_DIR}/${sub}/${name}`;
 }

@@ -353,7 +353,7 @@ function tiles(c: Context, a: AgencyFacts): string {
   const b = a.budget;
   const lead = b?.rows.find((r) => r.scope === "all_funds") ?? b?.rows[0];
   if (b !== null && lead !== undefined) {
-    const at = lead.adopted ?? lead.proposed!;
+    const at = must(lead.adopted ?? lead.proposed, `a budget figure for ${a.entry.name}`);
     const stage = lead.adopted === null ? "Proposed" : "Adopted";
     t.push({
       display: show(v(at.amount)),

@@ -3,6 +3,7 @@
 import type { Layer } from "../layers.ts";
 import type { Series, Unit } from "./series.ts";
 import type { FileState, Receipt, Snapshot } from "./snapshot.ts";
+import { must } from "../../shared/must.ts";
 
 /** A settled period whose value moves more than this share is listed under "Needs a look". */
 export const SETTLED_MOVE = 0.01;
@@ -162,7 +163,8 @@ function compareSeries(
   for (const key of new Set([...before.keys(), ...after.keys()])) {
     const was = before.get(key);
     const now = after.get(key);
-    const s = (now ?? was)!;
+    // Each key came from one of the two maps.
+    const s = must(now ?? was, `series ${key}`);
     const changes = periodChanges(was, now);
     if (changes.length === 0) continue;
     out.push({ placeId: s.placeId, label: s.label, unit: s.unit, changes });

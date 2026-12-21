@@ -54,8 +54,9 @@ export const PARTIAL_STATE_AUDIT: Readonly<
 > = {
   "15": (audits) => {
     const [latest, ...earlier] = audits;
+    if (latest === undefined) throw new Error("Hawaii's partial audit note needs an audit");
     const spent = [
-      `${millions(latest!.totalFederalExpended)} of federal spending in fiscal ${latest!.auditYear}`,
+      `${millions(latest.totalFederalExpended)} of federal spending in fiscal ${latest.auditYear}`,
       ...earlier.map((a) => `${millions(a.totalFederalExpended)} in fiscal ${a.auditYear}`),
     ].join(" and ");
     return `Hawaii has no single audit of its whole state government: its departments file their own. The one shown here, filed by the Department of Accounting and General Services, covered ${spent}. The Departments of Human Services, Education, Health and Transportation, the Judiciary and other agencies file separate single audits, which this site doesn't combine, so these findings cover only part of the state's federal programs.`;

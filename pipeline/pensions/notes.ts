@@ -28,7 +28,7 @@ export function revisionNotes(
     Math.abs((d.bulk ?? 0) - d.summary * (MEASURES[d.measure].dollars ? 1000 : 1));
   const example = firstOf([...mine].sort((a, b) => gap(b) - gap(a)));
   const file = decodeURIComponent(
-    must(SUMMARY_URLS[year], `SUMMARY_URLS[${year}]`).split("/").pop()!,
+    lastOf(must(SUMMARY_URLS[year], `SUMMARY_URLS[${year}]`).split("/")),
   );
   return [
     `Census revised ${mine.length} of these ${year} figures after first publishing them in its summary table (${file}); for example, ${measureWords(example.measure)} of ${levelWords(example.level)}: ${shown(example, example.summary, true)} first, ${shown(example, example.bulk, false)} now. We show the revised figures, from Census's time series, which match its unit file.`,

@@ -19,7 +19,7 @@ import { placeAudits, type PlaceAudits } from "./places.ts";
 import { readSummaries } from "./summaries.ts";
 import { z } from "zod";
 import { readJson, readJsonKeepingKeys } from "../../shared/read-json.ts";
-import { entryOf, itemAt } from "../../shared/must.ts";
+import { entryOf, itemAt, must } from "../../shared/must.ts";
 
 export const VERIFY_DIR = join(import.meta.dirname, "verification");
 
@@ -62,13 +62,14 @@ const STRATA: { id: string; n: number; take: (r: Row) => boolean }[] = [
   { id: "other states, the rest", n: 34, take: () => true },
 ];
 
+const gradeSchema = z.enum(["accurate", "minor", "wrong"]);
 const sampleEntry = z.object({
   key: z.string(),
   place: z.string(),
   stratum: z.string(),
   /** The summary as graded. */
   summary: z.string(),
-  grade: z.enum(["accurate", "minor", "wrong"]).nullable(),
+  grade: gradeSchema.nullable(),
   note: z.string(),
 });
 export type SampleEntry = z.infer<typeof sampleEntry>;
@@ -98,7 +99,12 @@ async function sample(
 ): Promise<void> {
   const all = await rows();
   const rand = rng(seed);
-  const stratumOf = (r: Row): string => STRATA.find((s) => s.take(r))!.id;
+  // The last stratum takes every row, so each row has one.
+  const stratumOf = (r: Row): string =>
+    must(
+      STRATA.find((s) => s.take(r)),
+      "a stratum",
+    ).id;
   const picked: { r: Row; stratum: string }[] = [];
   if (uniform !== undefined) {
     for (const r of draw(all, uniform, rand)) picked.push({ r, stratum: stratumOf(r) });
@@ -177,13 +183,14 @@ async function grade(name: string, tsv: string): Promise<void> {
   for (const line of readFileSync(tsv, "utf8").split("\n")) {
     if (!line.trim()) continue;
     const [n, g, note = ""] = line.split("\t");
-    if (!["accurate", "minor", "wrong"].includes(g!)) throw new Error(`bad grade line: ${line}`);
+    const grade = gradeSchema.safeParse(g);
+    if (!grade.success) throw new Error(`bad grade line: ${line}`);
     const targets =
       n === "*" ? data.entries.filter((_, i) => !listed.has(i)) : [data.entries[Number(n) - 1]];
     if (n !== "*") listed.add(Number(n) - 1);
     for (const e of targets) {
       if (!e) throw new Error(`bad grade line: ${line}`);
-      e.grade = g as SampleEntry["grade"];
+      e.grade = grade.data;
       e.note = n === "*" ? "" : note.trim();
     }
   }
@@ -192,10 +199,11 @@ async function grade(name: string, tsv: string): Promise<void> {
 }
 
 const [cmd, a, b, scale = "1", dir = "/tmp/findings-verify"] = process.argv.slice(2);
-if (cmd === "sample") await sample(Number(a), b!, dir, Number(scale));
-else if (cmd === "sample-uniform") await sample(Number(a), b!, dir, 1, Number(scale));
-else if (cmd === "tally") tally(a!);
-else if (cmd === "grade") await grade(a!, b!);
+const name = (arg: string | undefined) => must(arg, "the sample's name (usage below)");
+if (cmd === "sample") await sample(Number(a), name(b), dir, Number(scale));
+else if (cmd === "sample-uniform") await sample(Number(a), name(b), dir, 1, Number(scale));
+else if (cmd === "tally") tally(name(a));
+else if (cmd === "grade") await grade(name(a), must(b, "the grades file (usage below)"));
 else
   console.log(
     "usage: verify.ts sample <seed> <name> [scale] [dir] | sample-uniform <seed> <name> <n> [dir] | tally <name> | grade <name> <tsv>",

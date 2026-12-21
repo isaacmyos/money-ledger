@@ -147,7 +147,7 @@ function checkbookFacts(
       year: y,
     }));
   if (years.length === 0) return null;
-  const lead = [...years].reverse().find((y) => y.complete) ?? years.at(-1)!;
+  const lead = [...years].reverse().find((y) => y.complete) ?? lastOf(years);
   let payees: AgencyCheckbook["payees"] = null;
   const mine = ledger?.agencies.filter((a) => ids.has(a.id)) ?? [];
   const ay = ledger?.agencyYears.at(-1);

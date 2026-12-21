@@ -5,7 +5,7 @@
 //
 //   NODE_USE_ENV_PROXY=1 npx tsx pipeline/findings/subrecipients/run.ts [--offline] [--year 2025]...
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, basename } from "node:path";
 import type { Source } from "../../../schema/types.ts";
 import { type SubrecipientYear, validateSubrecipientsFile } from "../../../schema/subrecipients.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
@@ -28,10 +28,7 @@ export function sourcesFromManifest(): Source[] {
   return readSubManifest()
     .entries.filter((e) => !e.path.includes("spotcheck"))
     .map((e) => ({
-      id: `${WORKER}-${e.path
-        .split("/")
-        .pop()!
-        .replace(/\.json$/, "")}`,
+      id: `${WORKER}-${basename(e.path, ".json")}`,
       name: "Federal Audit Clearinghouse, single audit data (api.fac.gov)",
       // A keyed API call is no receipt a reader can open, so the source links FAC's public search;
       // the exact request URL and its sha256 are in the manifest.

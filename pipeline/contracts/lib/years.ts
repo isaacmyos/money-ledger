@@ -1,8 +1,6 @@
 // Year labels and completeness for the contracts pipeline. A period is complete when it ended
 // before the data's own date; labels are in words, as readers see them.
-import { MONTHS } from "../../../shared/months.ts";
-
-const monthName = (m: number): string => MONTHS[m - 1]!;
+import { monthName } from "../../../shared/months.ts";
 
 /** "December 15, 2026" from "2026-12-15". */
 export const dateWords = (iso: string): string =>

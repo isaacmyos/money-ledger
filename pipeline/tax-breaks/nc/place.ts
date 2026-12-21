@@ -14,7 +14,7 @@ import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
 import { sourceOf } from "../../lib/receipts.ts";
-import { capture, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { capture, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
 
 const PAGE = "https://www.ncdor.gov/news/reports-and-statistics/biennial-tax-expenditure-report";
 const FILE =
@@ -205,7 +205,7 @@ function tableOne(text: string): { rows: SummaryRow[]; totals: SummaryRow } {
       if (!sum) throw new Error("Table 1's sum isn't above its Totals line");
       totals = {
         count: Number(t[1]),
-        sum: scaledDollars(capture(sum, 1), MILLION)!,
+        sum: must(scaledDollars(capture(sum, 1), MILLION), "Table 1's sum"),
         small: Number(t[2]),
         unavailable: Number(t[3]),
       };
@@ -215,7 +215,7 @@ function tableOne(text: string): { rows: SummaryRow[]; totals: SummaryRow } {
     if (m)
       rows.push({
         count: Number(m[1]),
-        sum: scaledDollars(capture(m, 2), MILLION)!,
+        sum: must(scaledDollars(capture(m, 2), MILLION), `the sum in "${l}"`),
         small: Number(m[3]),
         unavailable: Number(m[4]),
       });
@@ -264,7 +264,7 @@ export const northCarolina: TaxBreaksPlace = {
     const checks: TaxBreakCheck[] = [];
     CHAPTERS.forEach((c, n) => {
       const its = items(
-        lines.slice(starts[n], n + 1 < starts.length ? starts[n + 1]! : end),
+        lines.slice(starts[n], n + 1 < starts.length ? itemAt(starts, n + 1) : end),
         c.tax,
       );
       const want = itemAt(summary.rows, n);

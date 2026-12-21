@@ -200,7 +200,10 @@ async function main() {
     for (const d of findDuplicates(inState.map((b) => b.system))) {
       const note = duplicateNote(d);
       for (const sys of [d.a, d.b])
-        sys.years.find((y) => y.surveyYear === d.year)!.notes.push(note);
+        must(
+          sys.years.find((y) => y.surveyYear === d.year),
+          `${sys.censusId}'s survey ${d.year}`,
+        ).notes.push(note);
       entryOf(systems, d.b.censusId).duplicateOf.set(d.year, d.a.censusId);
       const key = `${s.fips}|${d.year}`;
       duplicateNotes.set(key, [...(duplicateNotes.get(key) ?? []), note]);

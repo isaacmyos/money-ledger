@@ -40,7 +40,7 @@ import type {
 } from "./types.ts";
 import { MONTHS } from "../../../shared/months.ts";
 import { dollarsToCents } from "../../lib/money.ts";
-import { entryOf, firstOf, getOrInsert, itemAt, must } from "../../../shared/must.ts";
+import { entryOf, firstOf, getOrInsert, itemAt, must, addAt } from "../../../shared/must.ts";
 
 // ---------- Years ----------
 
@@ -251,7 +251,7 @@ class Acc {
     this.schedule[p.primary.schedule]++;
     if (p.primary.temporary) this.temporary++;
     if (p.tenure !== null) {
-      this.tenureHist[binIndex(TENURE_BINS, p.tenure)]!++;
+      addAt(this.tenureHist, binIndex(TENURE_BINS, p.tenure), 1);
       this.tenureSum += p.tenure;
       this.tenureN++;
     }
@@ -264,7 +264,7 @@ class Acc {
 
   group(id: string): PayrollGroup {
     const hist = new Array<number>(SALARY_BINS.length).fill(0);
-    for (const r of this.rates) hist[binIndex(SALARY_BINS, r)]!++;
+    for (const r of this.rates) addAt(hist, binIndex(SALARY_BINS, r), 1);
     return {
       id,
       name: this.name,
@@ -472,9 +472,7 @@ export function aggregateYear(input: YearInput): YearResult {
     place.addPerson(p);
     const a = agencyOf(primary);
     a.acc.addPerson(p);
-    if (input.detail)
-      for (const kind of BREAKDOWN_KINDS)
-        if (primary.facets?.[kind] !== undefined) facetOf(kind, primary)!.addPerson(p);
+    if (input.detail) for (const kind of BREAKDOWN_KINDS) facetOf(kind, primary)?.addPerson(p);
     if (input.detail) {
       const d = divisionOf(a, primary);
       if (d !== null) {
@@ -494,9 +492,7 @@ export function aggregateYear(input: YearInput): YearResult {
       if (pos.schedule !== "full_time" || pos.annualRate === null || pos.annualRate <= 0) continue;
       const r = pos.annualRate;
       place.rates.push(r);
-      if (input.detail)
-        for (const kind of BREAKDOWN_KINDS)
-          if (pos.facets?.[kind] !== undefined) facetOf(kind, pos)!.rates.push(r);
+      if (input.detail) for (const kind of BREAKDOWN_KINDS) facetOf(kind, pos)?.rates.push(r);
       const pa = agencyOf(pos);
       pa.acc.rates.push(r);
       if (input.detail) {

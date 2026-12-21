@@ -1,7 +1,7 @@
 // Normalization shared by every state: money to whole cents, readable agency names and fiscal
 // periods (payee keys and slugs are shared/names.ts). States add their own overrides in their
 // folders under pipeline/checkbooks/.
-import { MONTHS } from "../../../shared/months.ts";
+import { monthName } from "../../../shared/months.ts";
 
 /** Whole dollars from whole millions with one decimal, as some sites publish ("1234.5" → $1,234,500,000). */
 export function millionsToDollars(millions: number): number {
@@ -99,8 +99,8 @@ export function fiscalYearLabel(
   kind: "State" | "City" = "State",
 ): string {
   if (startMonth === 1) return `${kind} fiscal year ${year} (January to December ${year})`;
-  const endMonth = MONTHS[(startMonth + 10) % 12]!;
-  return `${kind} fiscal year ${year} (${MONTHS[startMonth - 1]} ${year - 1} to ${endMonth} ${year})`;
+  const endMonth = monthName(((startMonth + 10) % 12) + 1);
+  return `${kind} fiscal year ${year} (${monthName(startMonth)} ${year - 1} to ${endMonth} ${year})`;
 }
 
 /** Calendar month ("2024-07") of period `period` (1 = first month) of fiscal year `year`. */

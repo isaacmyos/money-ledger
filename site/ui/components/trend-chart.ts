@@ -99,7 +99,7 @@ function segments(points: readonly Plotted[]): Plotted[][] {
   let run: Plotted[] = [];
   points.forEach((p, i) => {
     const prev = points[i - 1];
-    const contiguous = prev !== undefined && prev.year === p.year - 1 && prev.y !== null;
+    const contiguous = prev?.year === p.year - 1 && prev.y !== null;
     if (p.y === null) {
       if (run.length > 0) runs.push(run);
       run = [];

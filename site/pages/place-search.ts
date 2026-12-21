@@ -101,16 +101,17 @@ function buildIndex(data: SiteData, file: PlaceFile): PlaceIndex | null {
     const y =
       cb.years.find((v) => v.fiscalYear === cb.coverage.latestCompleteYear) ?? cb.years.at(-1);
     const filtered = new Set(ledger?.agencies.map((a) => a.id) ?? []);
-    for (const a of [...(y?.byAgency ?? [])].sort((p, q) => q.amount - p.amount))
-      rows.push([
-        "a",
-        a.name.replace(/\s+/g, " ").trim(),
-        `${capitalWord(words.one)} · paid ${money(a.amount)} in fiscal ${y!.fiscalYear}`,
-        agencyPageFor({ file, data }, "checkbook", a.id) ??
-          (filtered.has(a.id)
-            ? agencyFilterHref({ file }, a.id)
-            : `/${file.place.slug}/agencies/#agencies`),
-      ]);
+    if (y !== undefined)
+      for (const a of [...y.byAgency].sort((p, q) => q.amount - p.amount))
+        rows.push([
+          "a",
+          a.name.replace(/\s+/g, " ").trim(),
+          `${capitalWord(words.one)} · paid ${money(a.amount)} in fiscal ${y.fiscalYear}`,
+          agencyPageFor({ file, data }, "checkbook", a.id) ??
+            (filtered.has(a.id)
+              ? agencyFilterHref({ file }, a.id)
+              : `/${file.place.slug}/agencies/#agencies`),
+        ]);
   }
 
   // The payroll file's agencies, divisions with a page, and job titles.

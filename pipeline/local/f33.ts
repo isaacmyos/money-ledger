@@ -93,7 +93,7 @@ export function parseF33(text: string, year: number): SchoolSystem[] {
       gid = r[idx.gid] ?? "";
       if (!/^\d{14}$/.test(gid)) throw new Error(`${where}: IDCENSUS "${gid}"`);
       state = fipsFromCensusAlphaCode(gid.slice(0, 2)) ?? "";
-      unitType = gid[2]!;
+      unitType = gid.charAt(2);
     }
     if (!/^\d{2}$/.test(state) || !/^\d$/.test(unitType))
       throw new Error(`${where}: state "${state}", type "${unitType}"`);

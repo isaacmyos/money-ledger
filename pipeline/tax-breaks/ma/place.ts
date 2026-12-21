@@ -280,7 +280,7 @@ export const massachusetts: TaxBreaksPlace = {
     for (const c of checks) {
       if (Math.abs(c.printed - c.extracted) <= c.tolerance) continue;
       const known = DIFFERS[c.what];
-      if (known === undefined || c.printed - c.extracted !== known.by)
+      if (c.printed - c.extracted !== known?.by)
         throw new Error(`${c.what}: printed ${c.printed}, read ${c.extracted}`);
       c.differs = known.text;
     }

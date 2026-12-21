@@ -117,15 +117,13 @@ export const KNOWN_ITEMS: ReadonlySet<string> = new Set([
  */
 const UTILITY_OR_LIQUOR = new Set(["90", "91", "92", "93", "94"]);
 export function isGeneralRevenueItem(code: string): boolean {
-  const kind = code[0]!;
-  if ("TBCDU".includes(kind)) return true;
-  return kind === "A" && !UTILITY_OR_LIQUOR.has(code.slice(1));
+  if (/^[TBCDU]/.test(code)) return true;
+  return code.startsWith("A") && !UTILITY_OR_LIQUOR.has(code.slice(1));
 }
 export function isGeneralExpenditureItem(code: string): boolean {
-  const kind = code[0]!;
-  if ("EFG".includes(kind)) return !UTILITY_OR_LIQUOR.has(code.slice(1));
-  if (kind === "I") return code === "I89";
-  return "JLMQS".includes(kind);
+  if (/^[EFG]/.test(code)) return !UTILITY_OR_LIQUOR.has(code.slice(1));
+  if (code.startsWith("I")) return code === "I89";
+  return /^[JLMQS]/.test(code);
 }
 
 const codes = (prefixes: string, suffixes: string): string[] =>

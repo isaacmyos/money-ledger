@@ -53,7 +53,7 @@ export function askGrants(data: SiteData, file: PlaceFile): AskGrants | null {
   const records: AskGrantRecord[] = [];
   const cb = g.checkbook;
   if (cb?.status === "built") {
-    const lead = [...cb.years].reverse().find((y) => y.complete) ?? cb.years.at(-1)!;
+    const lead = [...cb.years].reverse().find((y) => y.complete) ?? lastOf(cb.years);
     records.push({
       id: "checkbook",
       name: "Checkbook payments under the source's own grant codes",
@@ -70,7 +70,7 @@ export function askGrants(data: SiteData, file: PlaceFile): AskGrants | null {
   }
   if (g.subawards !== null) {
     const s = g.subawards;
-    const lead = [...s.years].reverse().find((y) => y.settled) ?? s.years.at(-1)!;
+    const lead = [...s.years].reverse().find((y) => y.settled) ?? lastOf(s.years);
     records.push({
       id: "subawards",
       name: "Federal grant subawards reported to USAspending",

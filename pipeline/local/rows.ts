@@ -20,6 +20,7 @@ import {
   SPENDING_FIELDS,
 } from "../cities/mapping.ts";
 import type { UnitItem } from "../cities/units.ts";
+import { addAt } from "../../shared/must.ts";
 
 /** Item code -> row position, for every item of an in-basis source or function. */
 const POSITION: ReadonlyMap<string, number> = (() => {
@@ -51,9 +52,9 @@ const POSITION: ReadonlyMap<string, number> = (() => {
  * districts (D11).
  */
 function fallback(code: string): number | undefined {
-  const giver = { B: "federal_aid", C: "state_aid", D: "local_aid" }[code[0]!];
+  const giver = { B: "federal_aid", C: "state_aid", D: "local_aid" }[code.charAt(0)];
   if (giver !== undefined) return F.sources + LOCAL_REVENUE_KEYS.indexOf(giver as never);
-  if (!"LMQ".includes(code[0]!)) return undefined;
+  if (!/^[LMQ]/.test(code)) return undefined;
   const own = POSITION.get(`E${code.slice(1)}`);
   if (own !== undefined && own >= functionsAt) return own;
   return functionsAt + LOCAL_SPENDING_KEYS.indexOf("other");
@@ -85,7 +86,7 @@ export function financeRow(
   let general = 0;
   let estimated = 0;
   for (const [code, item] of items) {
-    if (DEBT.has(code)) row[F.debt]! += item.amount;
+    if (DEBT.has(code)) addAt(row, F.debt, item.amount);
     const rev = isGeneralRevenueItem(code);
     const exp = !rev && isGeneralExpenditureItem(code);
     if (!rev && !exp) continue;
@@ -95,10 +96,10 @@ export function financeRow(
       unmapped.push(code);
       continue;
     }
-    row[pos]! += item.amount;
-    row[rev ? F.revenue : F.spending]! += item.amount;
-    if (rev && isFromLocal(code)) row[F.fromLocal]! += item.amount;
-    if (exp && isToLocal(code)) row[F.toLocal]! += item.amount;
+    addAt(row, pos, item.amount);
+    addAt(row, rev ? F.revenue : F.spending, item.amount);
+    if (rev && isFromLocal(code)) addAt(row, F.fromLocal, item.amount);
+    if (exp && isToLocal(code)) addAt(row, F.toLocal, item.amount);
     general += Math.abs(item.amount);
     if (item.flag === IMPUTED) estimated += Math.abs(item.amount);
   }

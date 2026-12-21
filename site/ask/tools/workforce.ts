@@ -123,7 +123,7 @@ function run(facts: Facts, input: Input): ToolOutput {
     };
   }
   const want = within(input.fiscal_year, 1900, 2100, 0);
-  const y = p.years.find((x) => x.year === want) ?? p.years.at(-1)!;
+  const y = p.years.find((x) => x.year === want) ?? lastOf(p.years);
   const prev = p.years.find((x) => x.year === y.year - 1);
   const latest = lastOf(p.years);
   const limit = within(input.limit, 1, 25, 10);

@@ -45,7 +45,7 @@ import type { Context, SubPage } from "./place.ts";
 import { chips, sourceChip } from "./receipts.ts";
 import { packNames } from "./local-names.ts";
 import { gapFor, whyPanel } from "./gap-tabs.ts";
-import { entryOf, firstOf, itemAt } from "../../shared/must.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 /** Governments with a page of their own, at most. */
 export const LOCAL_PAGES = 40;
 /** At least this many of each type get a page, when the type has them, before the rest by size. */
@@ -73,6 +73,12 @@ export interface LocalPlan {
 const plans = new WeakMap<LocalFile, LocalPlan>();
 
 const rowOf = (u: LocalUnit, year: number) => u.f.find((r) => r[F.year] === year);
+/** A year's totals: the file has them for every year it covers (schema/local.ts checks). */
+const totalsIn = (f: LocalFile, year: number) =>
+  must(
+    f.totals.find((t) => t.year === year),
+    `totals for ${year}`,
+  );
 const latestRow = (u: LocalUnit) => u.f.at(-1);
 const spendingIn = (u: LocalUnit, year: number) => rowOf(u, year)?.[F.spending] ?? 0;
 /** Size for ranking: spending in the lead year, else the latest year the unit has. */
@@ -80,7 +86,7 @@ const sizeOf = (u: LocalUnit, lead: number) =>
   rowOf(u, lead)?.[F.spending] ?? latestRow(u)?.[F.spending] ?? 0;
 
 export function leadYear(f: LocalFile): number {
-  return f.censusYears.at(-1) ?? f.financeYears.at(-1)!;
+  return f.censusYears.at(-1) ?? lastOf(f.financeYears);
 }
 
 export function localPlan(data: SiteData, f: LocalFile): LocalPlan {
@@ -303,7 +309,7 @@ export function localTab(c: Context): string {
   if (f === null) return "";
   const plan = localPlan(c.data, f);
   const lead = plan.lead;
-  const t = f.totals.find((x) => x.year === lead)!;
+  const t = totalsIn(f, lead);
   const listed = LOCAL_TYPES.reduce((a, type) => a + (t.byType[type]?.[T.units] ?? 0), 0);
   const statePop = c.file.place.population[String(lead)];
   const people = f.units.reduce((a, u) => a + (employeesIn(u, lead) ?? 0), 0);
@@ -395,7 +401,7 @@ function tableCard(c: Context, f: LocalFile, plan: LocalPlan): string {
   const rows = sorted
     .slice(0, STATIC_ROWS)
     .map(({ u, i }) => {
-      const r = rowOf(u, lead)!;
+      const r = must(rowOf(u, lead), `${u.name}'s ${lead} row`);
       const href = plan.links.get(i);
       const name =
         href === undefined
@@ -471,7 +477,7 @@ function reconcileCard(c: Context, f: LocalFile): string {
           (x.kind === "local_total" ? x.what === "all spending" : x.kind === "coverage"),
       );
       if (total === undefined) return "";
-      const units = f.totals.find((t) => t.year === y)!;
+      const units = totalsIn(f, y);
       const n = LOCAL_TYPES.reduce((a, type) => a + (units.byType[type]?.[T.units] ?? 0), 0);
       const words = complete
         ? total.ratio === 1
@@ -503,7 +509,7 @@ function aboutNote(c: Context, f: LocalFile): string {
 
 function unitPage(c: Context, f: LocalFile, plan: LocalPlan, i: number, s: string): SubPage {
   const u = itemAt(f.units, i);
-  const last = latestRow(u)!;
+  const last = lastOf(u.f);
   const year = itemAt(last, F.year);
   const n = people(u, year);
   const school = u.type === "school_district";

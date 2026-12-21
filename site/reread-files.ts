@@ -26,7 +26,11 @@ export class RereadFiles<F> implements ReadonlyMap<string, F> {
 
   get(id: string): F | undefined {
     const path = this.paths.get(id);
-    if (path === undefined) return undefined;
+    return path === undefined ? undefined : this.read(id, path);
+  }
+
+  /** The file at `path`, kept, or read again (and kept, letting the oldest go). */
+  private read(id: string, path: string): F {
     let file = this.kept.get(id);
     if (file !== undefined) this.kept.delete(id);
     // Checked when the build started, so the file holds what its schema returns.
@@ -44,11 +48,11 @@ export class RereadFiles<F> implements ReadonlyMap<string, F> {
   }
 
   *values(): MapIterator<F> {
-    for (const id of this.paths.keys()) yield this.get(id)!;
+    for (const [id, path] of this.paths) yield this.read(id, path);
   }
 
   *entries(): MapIterator<[string, F]> {
-    for (const id of this.paths.keys()) yield [id, this.get(id)!];
+    for (const [id, path] of this.paths) yield [id, this.read(id, path)];
   }
 
   [Symbol.iterator](): MapIterator<[string, F]> {

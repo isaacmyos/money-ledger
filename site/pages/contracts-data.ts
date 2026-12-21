@@ -9,6 +9,7 @@ import type { PlaceFile } from "../../schema/types.ts";
 import type { SiteData } from "./data.ts";
 import { layerFile } from "./extras-data.ts";
 import { agencyNameMatcher } from "./findings-depth-data.ts";
+import { lastOf } from "../../shared/must.ts";
 
 export function contractsFile(data: SiteData, placeId: string): ContractsFile | null {
   return layerFile(data, "contracts", placeId);
@@ -23,7 +24,7 @@ export const contractsHref = (c: { file: PlaceFile }): string =>
 
 /** The period a dataset's lists lead with: its latest complete one, else its latest. */
 export function leadPeriod(d: ContractDataset): ContractPeriod {
-  return [...d.periods].reverse().find((p) => p.complete) ?? d.periods.at(-1)!;
+  return [...d.periods].reverse().find((p) => p.complete) ?? lastOf(d.periods);
 }
 
 /** The record in words: "contracts", "purchasing". */

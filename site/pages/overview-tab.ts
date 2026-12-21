@@ -66,7 +66,7 @@ function overviewKpis(c: Context): string {
   const before = c.previous;
   const popBefore = before === undefined ? null : people(c, before);
   const perBefore =
-    before !== undefined && before.spending.total.kind === "value" && popBefore !== null
+    before?.spending.total.kind === "value" && popBefore !== null
       ? before.spending.total.amount / popBefore
       : null;
   const prevLabel = before === undefined ? "" : fyOf(c, before.fiscalYear);

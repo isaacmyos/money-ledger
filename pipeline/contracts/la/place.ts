@@ -16,7 +16,7 @@ import { TERMS } from "../lib/terms.ts";
 import { fetchPlaceFile } from "../../lib/place-layer.ts";
 import { toCents } from "../../lib/money.ts";
 import { type Fetched } from "../../lib/fetch/index.ts";
-import { capture, itemAt } from "../../../shared/must.ts";
+import { capture, itemAt, lastOf, must } from "../../../shared/must.ts";
 
 const BASE = "https://checkbook.la.gov/Reports";
 /** The fiscal years whose source data adds up to the annual report (fiscal 2020's doesn't). */
@@ -149,7 +149,8 @@ export const louisiana: ContractsPlace = {
       rows.push(...yearRows);
       last = book;
     }
-    const asOf = savedDate(last!.bytes);
+    const newest = must(last, "the newest year's workbook");
+    const asOf = savedDate(newest.bytes);
     return [
       buildDataset({
         rows,
@@ -184,9 +185,9 @@ export const louisiana: ContractsPlace = {
           ],
         },
         receipt: {
-          url: sourceUrl(LA_YEARS.at(-1)!),
+          url: sourceUrl(lastOf(LA_YEARS)),
           dataset: `the Act 589 annual report source data workbooks for fiscal ${LA_YEARS[0]} to ${LA_YEARS.at(-1)} (${LA_YEARS.map(sourceUrl).join(", ")}), each checked against its annual report's Overview (${LA_YEARS.map(reportUrl).join(", ")}) and its own Sum row`,
-          entry: last!.entry,
+          entry: newest.entry,
         },
       }),
     ];

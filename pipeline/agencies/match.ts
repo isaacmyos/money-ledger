@@ -73,6 +73,12 @@ export function buildCrosswalk(
       all.push({ ...n, layer, key: key(bare) });
     }
   };
+  /** A layer's row by id: every id a group or row names came from `all`. */
+  const lookup = (layer: AgencyLayer, id: string) =>
+    must(
+      all.find((n) => n.layer === layer && n.id === id),
+      `${layer} row ${id}`,
+    );
   // A checkbook whose rows aren't agencies (Kansas City's cost centers, `agencyUnit`) isn't joined:
   // a cost center named like a department is only part of it.
   const unit = layers.checkbook?.file.agencyUnit;
@@ -154,9 +160,7 @@ export function buildCrosswalk(
   const free = (n: Named) => !used.has(`${n.layer} ${n.id}`) && !blocked.has(`${n.layer} ${n.id}`);
   for (const group of groups) {
     const keys = new Set(
-      AGENCY_LAYERS.flatMap((l) =>
-        [...group.ids[l]].map((id) => all.find((n) => n.layer === l && n.id === id)!.key),
-      ),
+      AGENCY_LAYERS.flatMap((l) => [...group.ids[l]].map((id) => lookup(l, id).key)),
     );
     for (const layer of AGENCY_LAYERS) {
       if (group.how[layer] === "alias") continue;
@@ -186,8 +190,6 @@ export function buildCrosswalk(
   }
 
   // A checkbook row of an earlier year joins its agency when its key is one of the agency's.
-  const lookup = (layer: AgencyLayer, id: string) =>
-    all.find((n) => n.layer === layer && n.id === id)!;
 
   // Entries, with names, display name and slug.
   const prevBy = new Map<string, string>();
@@ -349,6 +351,6 @@ function displayName(layers: PlaceLayers, g: Group): string {
   const bu = latest("budget");
   if (bu !== undefined) return bu;
   if (cb !== undefined) return readableAgencyName(cb);
-  const pr = latest("payroll")!;
+  const pr = must(latest("payroll"), "a payroll name, as the agency has no other");
   return hasLower(pr) ? pr : readableAgencyName(pr);
 }

@@ -89,6 +89,13 @@ export const CENSUS_YEARS: readonly CensusYear[] = Object.entries(unitZips).map(
 
 export const LATEST_YEAR = Math.max(...CENSUS_YEARS.map((y) => y.year));
 
+/** A survey year's files; an error for a year this list doesn't configure. */
+export function censusYear(year: number): CensusYear {
+  const y = CENSUS_YEARS.find((c) => c.year === year);
+  if (y === undefined) throw new Error(`No Census survey year ${year} is configured`);
+  return y;
+}
+
 /** Population estimates used for per-person figures (July 1 of each fiscal year's end year). */
 export const POPULATION_FILES = {
   intercensal: {

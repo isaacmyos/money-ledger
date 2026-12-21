@@ -67,7 +67,7 @@ export class Crosswalk {
   learn(oldId: string, fipsState: string, six: string): void {
     // Lines with a supplement or sub code are agencies of a government, not governments.
     if (!oldId.endsWith("00000")) return;
-    const id = this.fromSix(fipsState, oldId[2]!, six);
+    const id = this.fromSix(fipsState, oldId.charAt(2), six);
     if (id !== undefined) this.old.set(oldId, id);
   }
 

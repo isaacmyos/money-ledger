@@ -1,5 +1,6 @@
 // Where every pensions file comes from, and the years each one covers. All of them are on
 // www2.census.gov, so all are public domain (US government work).
+import { lastOf } from "../../shared/must.ts";
 
 export const TERMS = "Public domain (US government work)";
 export const SURVEY_NAME =
@@ -61,7 +62,7 @@ export const SUMMARY_URLS: Readonly<Record<number, string>> = {
 
 /** Repo-relative cache path for a downloaded file. */
 export function rawPath(url: string): string {
-  const name = decodeURIComponent(url.split("/").pop()!).replace(/[^A-Za-z0-9._-]/g, "_");
+  const name = decodeURIComponent(lastOf(url.split("/"))).replace(/[^A-Za-z0-9._-]/g, "_");
   return `data/raw/pensions/${name}`;
 }
 

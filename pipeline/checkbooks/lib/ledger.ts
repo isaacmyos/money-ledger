@@ -16,7 +16,7 @@ import {
 } from "../../../schema/checkbook-payees.ts";
 import type { CheckbookFile } from "../../../schema/checkbook.ts";
 import { nameKey } from "../../../shared/names.ts";
-import { entryOf, itemAt } from "../../../shared/must.ts";
+import { entryOf, itemAt, addAt } from "../../../shared/must.ts";
 
 /** One year of the ledger, in whole dollars, as assembleYear builds it. */
 export interface LedgerYear {
@@ -111,7 +111,7 @@ export function collectLedgerYear(y: LedgerYear): void {
           key: itemAt(keys, i),
           amount: itemAt(amounts, i),
           name: name ?? plain ?? m.name,
-          joinKey: name === undefined ? itemAt(keys, i) : nameKey(name) || keys[i]!,
+          joinKey: name === undefined ? itemAt(keys, i) : nameKey(name) || itemAt(keys, i),
         };
       }
     },
@@ -182,8 +182,8 @@ export function buildLedgerFile(
   years.forEach((y, i) => {
     for (const r of y.rows) {
       if (isPerson(r.key)) {
-        heldExtra[i]! += r.amount;
-        heldExtraPayees[i]! += 1;
+        addAt(heldExtra, i, r.amount);
+        addAt(heldExtraPayees, i, 1);
         continue;
       }
       const jk = r.joinKey ?? (nameKey(r.name) || r.key);
@@ -204,7 +204,7 @@ export function buildLedgerFile(
       j.name = r.name;
       j.kind = r.kind === "government" ? "g" : "o";
       j.spellings = [...new Set([...r.originalNames, ...j.spellings])];
-      j.amounts[i]! += r.amount;
+      addAt(j.amounts, i, r.amount);
       j.max = Math.max(j.max, itemAt(j.amounts, i));
     }
   });
@@ -234,8 +234,8 @@ export function buildLedgerFile(
       if (!index.has(p.key))
         p.amounts.forEach((a, i) => {
           if (a === 0) return;
-          below[i]! += a;
-          belowPayees[i]! += 1;
+          addAt(below, i, a);
+          addAt(belowPayees, i, 1);
         });
     const ledgerYears = years.map((y, i) => {
       const rows = listed.reduce((s, p) => s + itemAt(p.amounts, i), 0);

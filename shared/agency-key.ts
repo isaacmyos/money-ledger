@@ -108,7 +108,7 @@ export function agencyKey(name: string, place: PlaceWords): string {
   // The place's own name is set aside wherever it appears, a multi-word one ("new jersey") as a
   // run of words, never word by word: "New Jersey Transit" loses "new jersey", "New Schools" keeps
   // "new".
-  const words = new Set(names.filter((r) => r.length === 1).map((r) => r[0]!));
+  const words = new Set(names.flatMap((r) => (r.length === 1 ? r : [])));
   let ts = tokens(name);
   for (const run of names.filter((r) => r.length > 1))
     for (let i = 0; i + run.length <= ts.length; i++)

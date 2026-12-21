@@ -4,6 +4,7 @@
 // contact details, with private people and firms taken out.
 import { conditionHeadingAt } from "./condition.ts";
 import { redact, type Hit } from "./redact.ts";
+import { itemAt } from "../../shared/must.ts";
 
 interface Redacted {
   text: string;
@@ -82,7 +83,7 @@ export function gist(text: string, max = 230): string {
       ? list.findIndex((x) => OBSERVED.test(x) && !RULE.test(x))
       : list.findIndex((x) => OBSERVED.test(x));
   if (pick < 0) return (list[0] ?? from).slice(0, max);
-  let out = list[pick]!;
+  let out = itemAt(list, pick);
   const next = list[pick + 1];
   if (next && out.length < 120) out = `${out} ${next}`;
   return out.slice(0, max);

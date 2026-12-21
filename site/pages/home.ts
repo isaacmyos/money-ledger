@@ -69,7 +69,7 @@ function nationalKpis(data: SiteData): {
       ),
     });
   }
-  if (federal !== undefined && federal.debtOutstanding.kind === "value") {
+  if (federal?.debtOutstanding.kind === "value") {
     const asOf = data.federal.summary?.years.find((y) => y.fiscalYear === federal.fiscalYear)
       ?.debtHeldByPublic.asOf;
     const when = asOf === undefined ? `end of fiscal ${federal.fiscalYear}` : date(asOf);

@@ -57,7 +57,7 @@ export function checkCityFile(file: PlaceFile): string[] {
   const problems: string[] = [];
   const resp = file.responsibilities;
   if (file.place.kind !== "city") problems.push("kind is not city");
-  if (!resp || resp.placeId !== file.place.id) problems.push("responsibilities are missing");
+  if (resp?.placeId !== file.place.id) problems.push("responsibilities are missing");
   if (file.records.length === 0) problems.push("has no records");
   // One record per survey year, oldest first: each survey year is a different fiscal year.
   file.records.forEach((r, i) => {

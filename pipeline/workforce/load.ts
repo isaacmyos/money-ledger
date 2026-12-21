@@ -14,7 +14,7 @@ import {
   rawPath,
   SOURCE_IDS,
   TERMS,
-  UNIT_YEARS,
+  unitYear,
   type PublishedScope,
 } from "./config.ts";
 import type { PopulationTable } from "./population.ts";
@@ -131,7 +131,7 @@ export async function loadUnitYear(
   year: number,
   select: (directory: ReadonlyMap<string, Unit>) => ReadonlySet<string>,
 ): Promise<UnitYearData> {
-  const y = UNIT_YEARS.find((u) => u.year === year)!;
+  const y = unitYear(year);
   const raw = await fetchCached(
     options,
     y.url,

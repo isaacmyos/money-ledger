@@ -42,6 +42,7 @@ import {
   type SeriesContext,
 } from "./anomaly-causes.ts";
 import { FINDINGS, findingFor } from "./anomaly-findings.ts";
+import { must } from "../../shared/must.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const DOC_PATH = "docs/data-anomalies.md";
@@ -55,8 +56,10 @@ const ABOUT =
 
 /** The case's field in the records after it, its last pre-2020 value, and the later raw items. */
 function seriesContext(index: ItemIndex, places: readonly PlaceFile[], a: Anomaly): SeriesContext {
-  const records = places
-    .find((p) => p.place.id === a.placeId)!
+  const records = must(
+    places.find((p) => p.place.id === a.placeId),
+    `place file ${a.placeId}`,
+  )
     .records.filter((r) => r.scope === a.scope)
     .sort((x, y) => x.fiscalYear - y.fiscalYear);
   const later = records.filter((r) => r.fiscalYear > a.fiscalYear);
@@ -91,19 +94,21 @@ function classifyAll(anomalies: readonly Anomaly[]): Allowlist {
   for (const a of anomalies) {
     const key = anomalyKey(a);
     const { before, after } = itemsFor(index, a);
-    if (!after || (a.kind === "change" && !before)) throw new Error(`No raw items for ${key}`);
+    if (!after) throw new Error(`No raw items for ${key}`);
+    // A change is read against the year before it, which a ratio doesn't need.
+    const earlier = () => must(before, `the raw items before ${key}`);
     const finding = findingFor(a);
     if (finding) {
       const evidence =
         a.kind === "change"
-          ? evidenceOf(deltasFor(a, before!, after))
+          ? evidenceOf(deltasFor(a, earlier(), after))
           : classifyRatio(a, after).evidence;
       add(finding.id, finding.cause, true, finding.reason, key, evidence);
       continue;
     }
     const { rule, evidence } =
       a.kind === "change"
-        ? classifyChange(a, before!, after, seriesContext(index, places, a))
+        ? classifyChange(a, earlier(), after, seriesContext(index, places, a))
         : classifyRatio(a, after);
     add(rule.id, rule.cause, rule.checked ?? false, rule.reason, key, evidence);
   }

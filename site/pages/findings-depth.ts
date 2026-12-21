@@ -99,7 +99,8 @@ export function subrecipientsCard(data: SiteData, file: PlaceFile, sub: Subrecip
     className: "af-table af-years",
   });
   const chipId =
-    sub.sourceIds.find((id) => id.includes(`passthrough-${latest.auditYear}`)) ?? sub.sourceIds[0]!;
+    sub.sourceIds.find((id) => id.includes(`passthrough-${latest.auditYear}`)) ??
+    firstOf(sub.sourceIds);
   const covers = `<p class="cap af-sub-covers">Only subrecipients big enough to need a single audit, and only federal money: smaller subrecipients, and state or city money given to the same organizations, aren't here.</p>`;
   const note = `<details class="af-sub-note"><summary>What this covers</summary><ul>
 <li>Only organizations that spent enough federal money in a year to need a single audit: $750,000, or $1,000,000 for fiscal years that began on or after October 1, 2024. Smaller subrecipients file none and aren't here.</li>

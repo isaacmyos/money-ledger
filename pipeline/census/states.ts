@@ -102,6 +102,13 @@ export function fipsFromCensusAlphaCode(code: string): string | undefined {
   return STATES[Number(code) - 1]?.fips;
 }
 
+/** The state (or DC) with this two-digit FIPS code; an error for any other code. */
+export function stateByFips(fips: string): StateInfo {
+  const state = STATES.find((s) => s.fips === fips);
+  if (state === undefined) throw new Error(`No state has FIPS code ${fips}`);
+  return state;
+}
+
 export function stateByName(name: string): StateInfo | undefined {
   const wanted = name.replace(/\s+/g, " ").trim().toLowerCase();
   return STATES.find((s) => s.name.toLowerCase() === wanted);

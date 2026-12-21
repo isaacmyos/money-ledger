@@ -9,6 +9,7 @@ import { readFirstSheet } from "../lib/xlsx.ts";
 import { LINES, type CensusScope } from "./mapping.ts";
 import { stateByName } from "./states.ts";
 import { parseGs00, publishedKey } from "./summary.ts";
+import { must } from "../../shared/must.ts";
 
 export interface Totals {
   generalRevenue: number | null;
@@ -104,7 +105,7 @@ export function revisionNote(
     return a !== null && b !== null && Math.abs(a - b) > 1;
   });
   if (changed.length === 0) return null;
-  const list = changed.map((k) => `${NAMES[k]} ${dollars(theirs[k]!)}`).join(", ");
+  const list = changed.map((k) => `${NAMES[k]} ${dollars(must(theirs[k], NAMES[k]))}`).join(", ");
   return other.newer
     ? `Census revised this figure in the ${other.label} (${list}). We use the ${other.ours}, the latest release that matches Census's item-level detail for this year.`
     : `Census revised this figure in the ${other.ours}, which we use as the latest; its ${other.label} had ${list}.`;

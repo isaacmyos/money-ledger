@@ -844,7 +844,7 @@ function payrollOf(data: SiteData, file: PlaceFile): AskPayroll | null {
 function censusWorkforceOf(data: SiteData, file: PlaceFile): AskCensusWorkforce | null {
   const scope = payrollScope(file);
   const r = extras(data, file).workforceFor(scope)?.at(-1);
-  if (r === undefined || r.totals.totalEmployees.kind !== "value") return null;
+  if (r?.totals.totalEmployees.kind !== "value") return null;
   const per = r.derived.employeesPer10kResidents;
   return {
     payPeriod: r.payPeriod,

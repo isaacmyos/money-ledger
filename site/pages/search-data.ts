@@ -27,7 +27,7 @@ export function searchIndex(data: SiteData): SearchEntry[] {
   const lead = (file: Parameters<typeof scopesOf>[0]): string => {
     const [scope] = scopesOf(file);
     const h = scope === undefined ? null : headline(file, scope);
-    if (h === null || h.perResident === null) return "";
+    if (h?.perResident == null) return "";
     return `${money(h.perResident)}${h.estimated ? " (Census estimate)" : ""} · fiscal ${h.year}`;
   };
   const federal = federalFile(data);

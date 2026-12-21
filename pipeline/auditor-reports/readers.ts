@@ -5,7 +5,7 @@ import { z } from "zod";
 import type { AuditorReport } from "../../schema/auditor-reports.ts";
 import { parseJson } from "../../shared/read-json.ts";
 import type { ReaderId } from "./offices.ts";
-import { MONTHS } from "../../shared/months.ts";
+import { MONTHS, monthName } from "../../shared/months.ts";
 import { capture, firstOf } from "../../shared/must.ts";
 
 export type Get = (url: string, file: string) => Promise<string>;
@@ -48,7 +48,7 @@ export function monthYear(s: string): string | null {
 export function monthWords(date: string): string {
   const m = /^(\d{4})-(\d{2})/.exec(date);
   if (m === null) return date;
-  return `${MONTHS[Number(m[2]) - 1]!} ${m[1]}`;
+  return `${monthName(Number(capture(m, 2)))} ${capture(m, 1)}`;
 }
 
 const newestFirst = (a: AuditorReport, b: AuditorReport): number =>

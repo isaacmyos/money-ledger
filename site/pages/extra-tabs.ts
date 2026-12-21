@@ -73,6 +73,7 @@ import { scopeBase } from "./tabs.ts";
 import { shortenedNames, shownName } from "./shortened.ts";
 import { executionSection } from "./budget-execution.ts";
 import { capitalLine } from "./capital.ts";
+import { firstOf } from "../../shared/must.ts";
 
 // ---------- Shared ----------
 
@@ -623,6 +624,53 @@ const amountDisplay = (measure: string, amount: number): Display =>
       }
     : show(v(amount));
 
+/**
+ * Proposed versus adopted: every total the book prints for `measures`, one column per version of
+ * the budget, and the adopted minus the proposed figure where both print it on the same basis.
+ */
+function versusTable(o: {
+  data: SiteData;
+  cycle: BudgetCycleFile;
+  snaps: readonly (AnySnapshot & { stageLabel: string })[];
+  adopted: AnySnapshot | undefined;
+  proposed: AnySnapshot | undefined;
+  measures: readonly (keyof typeof MEASURE_WORDS)[];
+  /** What each figure covers, in its receipt: "fiscal 2026". */
+  covers: string;
+  /** The first column's head, and the table's name for screen readers. */
+  head: string;
+  name: string;
+  /** The caption's period, as HTML. */
+  when: string;
+}): string {
+  const { adopted, proposed } = o;
+  const both = adopted !== undefined && proposed !== undefined;
+  const rows = o.measures.flatMap((m) =>
+    (["all_funds", "general_fund", "non_general_fund"] as const).flatMap((sc) => {
+      const cells = o.snaps.map((s) => totalOf(s, m, sc));
+      if (cells.every((t) => t === undefined)) return [];
+      const a = adopted === undefined ? undefined : totalOf(adopted, m, sc);
+      const p = proposed === undefined ? undefined : totalOf(proposed, m, sc);
+      const diff =
+        a !== undefined && p !== undefined && a.basisKey === p.basisKey
+          ? a.value.amount - p.value.amount
+          : null;
+      return [
+        `<tr><th scope="row">${escText(MEASURE_WORDS[m])}, ${escText(SCOPE_WORDS[sc])}</th>${cells
+          .map((t) =>
+            t === undefined
+              ? `<td class="st-num"><span class="muted">Not printed</span></td>`
+              : `<td class="st-num">${tappable(amountDisplay(m, t.value.amount), `${MEASURE_WORDS[m]}, ${SCOPE_WORDS[sc]}, ${o.covers}`, budgetRows(o.data, o.cycle, t.value.receipt))}</td>`,
+          )
+          .join(
+            "",
+          )}${both ? `<td class="st-num">${diff === null ? `<span class="muted">—</span>` : escText(`${diff >= 0 ? "+" : "−"}${m === "positions" ? `${count(Math.abs(Math.round(diff)))} FTE` : money(Math.abs(diff))}`)}</td>` : ""}</tr>`,
+      ];
+    }),
+  );
+  return `<div class="st-wrap" tabindex="0" role="region" aria-label="${o.name}"><table class="st-table"><caption class="sr">${o.name}, ${o.when}</caption><thead><tr><th scope="col">${o.head}</th>${o.snaps.map((s) => `<th scope="col" class="st-num">${escText(s.stageLabel)}</th>`).join("")}${both ? `<th scope="col" class="st-num">Adopted minus proposed</th>` : ""}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+}
+
 /** The latest cycle's budget year: the first fiscal year the latest book proposes or adopts. */
 function budgetYear(cycle: BudgetCycleFile): number {
   const main = cycle.snapshots.filter(
@@ -677,7 +725,6 @@ export function budgetTab(c: Context): string {
       ? `fiscal ${fy}, the first year of the ${lower(cycle.cycleLabel)}`
       : lower(cycle.cycleLabel);
   const vote = cycle.events.find((e) => e.kind === "adopted" && e.status === "scheduled");
-  const both = adopted !== undefined && proposed !== undefined;
 
   const tile = (
     label: string,
@@ -712,35 +759,22 @@ export function budgetTab(c: Context): string {
 
   const timeline = budgetTimeline(data, cycle);
 
-  // Proposed versus adopted: every total the book prints, side by side, on the same basis only.
-  const rowsPV = (["spending", "revenue", "positions"] as const).flatMap((m) =>
-    (["all_funds", "general_fund", "non_general_fund"] as const).flatMap((sc) => {
-      const cells = snaps.map((s) => totalOf(s, m, sc));
-      if (cells.every((t) => t === undefined)) return [];
-      const a = adopted === undefined ? undefined : totalOf(adopted, m, sc);
-      const p = proposed === undefined ? undefined : totalOf(proposed, m, sc);
-      const diff =
-        a !== undefined && p !== undefined && a.basisKey === p.basisKey
-          ? a.value.amount - p.value.amount
-          : null;
-      return [
-        `<tr><th scope="row">${escText(MEASURE_WORDS[m])}, ${escText(SCOPE_WORDS[sc])}</th>${cells
-          .map((t) =>
-            t === undefined
-              ? `<td class="st-num"><span class="muted">Not printed</span></td>`
-              : `<td class="st-num">${tappable(amountDisplay(m, t.value.amount), `${MEASURE_WORDS[m]}, ${SCOPE_WORDS[sc]}, fiscal ${fy}`, budgetRows(data, cycle, t.value.receipt))}</td>`,
-          )
-          .join(
-            "",
-          )}${both ? `<td class="st-num">${diff === null ? `<span class="muted">—</span>` : escText(`${diff >= 0 ? "+" : "−"}${m === "positions" ? `${count(Math.abs(Math.round(diff)))} FTE` : money(Math.abs(diff))}`)}</td>` : ""}</tr>`,
-      ];
-    }),
-  );
   const versus = card({
     id: "proposed-adopted",
     title: adopted === undefined ? "Proposed" : "Proposed versus adopted",
     cap: `Fiscal ${fy}, as each version of the budget prints it. A difference is shown only between figures on the same basis.${adopted === undefined ? " The adopted budget isn't recorded yet." : ""}`,
-    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="Proposed and adopted totals"><table class="st-table"><caption class="sr">Proposed and adopted totals, fiscal ${fy}</caption><thead><tr><th scope="col">Total</th>${snaps.map((s) => `<th scope="col" class="st-num">${escText(s.stageLabel)}</th>`).join("")}${both ? `<th scope="col" class="st-num">Adopted minus proposed</th>` : ""}</tr></thead><tbody>${rowsPV.join("")}</tbody></table></div>`,
+    body: versusTable({
+      data,
+      cycle,
+      snaps,
+      adopted,
+      proposed,
+      measures: ["spending", "revenue", "positions"],
+      covers: `fiscal ${fy}`,
+      head: "Total",
+      name: "Proposed and adopted totals",
+      when: `fiscal ${fy}`,
+    }),
   });
 
   // Departments and revenue, from the leading version, with the proposed figure beside.
@@ -883,7 +917,6 @@ function bienniumBudgetTab(
   const proposed = [...snaps].reverse().find((s) => s.stage === "proposed");
   const lead = adopted ?? proposed ?? snaps[0];
   if (lead === undefined) return "";
-  const both = adopted !== undefined && proposed !== undefined;
   const isCity = c.file.place.kind === "city";
   const who = isCity ? capitalize(`the ${c.govNoun}`) : c.name;
   const vote = cycle.events.find((e) => e.kind === "adopted" && e.status === "scheduled");
@@ -924,35 +957,22 @@ function bienniumBudgetTab(
     "Two-year totals only",
   );
 
-  // Proposed versus adopted: every two-year total the books print, side by side, on the same basis only.
-  const rowsPV = (["spending", "revenue"] as const).flatMap((m) =>
-    (["all_funds", "general_fund", "non_general_fund"] as const).flatMap((sc) => {
-      const cells = snaps.map((s) => totalOf(s, m, sc));
-      if (cells.every((t) => t === undefined)) return [];
-      const a = adopted === undefined ? undefined : totalOf(adopted, m, sc);
-      const p = proposed === undefined ? undefined : totalOf(proposed, m, sc);
-      const diff =
-        a !== undefined && p !== undefined && a.basisKey === p.basisKey
-          ? a.value.amount - p.value.amount
-          : null;
-      return [
-        `<tr><th scope="row">${escText(MEASURE_WORDS[m])}, ${escText(SCOPE_WORDS[sc])}</th>${cells
-          .map((t) =>
-            t === undefined
-              ? `<td class="st-num"><span class="muted">Not printed</span></td>`
-              : `<td class="st-num">${tappable(amountDisplay(m, t.value.amount), `${MEASURE_WORDS[m]}, ${SCOPE_WORDS[sc]}, ${twoYear}`, budgetRows(data, cycle, t.value.receipt))}</td>`,
-          )
-          .join(
-            "",
-          )}${both ? `<td class="st-num">${diff === null ? `<span class="muted">—</span>` : escText(`${diff >= 0 ? "+" : "−"}${money(Math.abs(diff))}`)}</td>` : ""}</tr>`,
-      ];
-    }),
-  );
   const versus = card({
     id: "proposed-adopted",
     title: adopted === undefined ? "Proposed" : "Proposed versus adopted",
     cap: `The ${escText(span)}: two-year totals, as each version of the budget prints them. A difference is shown only between figures on the same basis.${adopted === undefined ? " The adopted budget isn't recorded yet." : ""}`,
-    body: `<div class="st-wrap" tabindex="0" role="region" aria-label="Proposed and adopted two-year totals"><table class="st-table"><caption class="sr">Proposed and adopted two-year totals, ${escText(span)}</caption><thead><tr><th scope="col">Two-year total</th>${snaps.map((s) => `<th scope="col" class="st-num">${escText(s.stageLabel)}</th>`).join("")}${both ? `<th scope="col" class="st-num">Adopted minus proposed</th>` : ""}</tr></thead><tbody>${rowsPV.join("")}</tbody></table></div>`,
+    body: versusTable({
+      data,
+      cycle,
+      snaps,
+      adopted,
+      proposed,
+      measures: ["spending", "revenue"],
+      covers: twoYear,
+      head: "Two-year total",
+      name: "Proposed and adopted two-year totals",
+      when: escText(span),
+    }),
   });
 
   // Each table of the leading version (by agency, by fund, by source), with the proposal beside.
@@ -1573,7 +1593,7 @@ export function extraLinkCards(
     const snaps = cycle.snapshots.filter((s) => s.fiscalYear === fy);
     const adopted = snaps.find((s) => s.stage === "adopted");
     const proposed = [...snaps].reverse().find((s) => s.stage === "proposed");
-    const t = totalOf(adopted ?? proposed ?? snaps[0]!, "spending", "all_funds");
+    const t = totalOf(adopted ?? proposed ?? firstOf(snaps), "spending", "all_funds");
     const next = [...cycle.events]
       .filter((e) => e.status === "scheduled")
       .sort((a, b) => a.date.localeCompare(b.date))[0];

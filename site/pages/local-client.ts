@@ -106,6 +106,8 @@ function init(): void {
 
   const render = (): void => {
     if (index === null) return;
+    // The callbacks below don't see that narrowing.
+    const ix = index;
     const y = Number(yearSel.value);
     const file = years.get(y);
     if (file === undefined) return;
@@ -113,7 +115,7 @@ function init(): void {
     const kind = LETTER[typeSel.value] ?? "";
     const list: Shown[] = [];
     file.i.forEach((i, j) => {
-      if (kind !== "" && index!.types[i] !== kind) return;
+      if (kind !== "" && ix.types[i] !== kind) return;
       const name = names[i] ?? "";
       if (words.length > 0) {
         const hay = norm(`${name} ${counties[i] ?? ""}`);
@@ -131,7 +133,13 @@ function init(): void {
       list.push({ i, name, people, vals });
     });
     const key = (x: Shown): number | null =>
-      sortCol === 1 ? (x.people > 0 ? x.people : null) : sortCol >= 2 ? x.vals[sortCol - 2]! : null;
+      sortCol === 1
+        ? x.people > 0
+          ? x.people
+          : null
+        : sortCol >= 2
+          ? (x.vals[sortCol - 2] ?? null)
+          : null;
     list.sort((a, b) => {
       if (sortCol === 0) return a.name < b.name ? -1 : a.name > b.name ? 1 : a.i - b.i;
       const ka = key(a);
@@ -154,7 +162,7 @@ function init(): void {
           href === undefined
             ? `<span class="pe-nm">${esc(x.name)}</span>`
             : `<a class="pe-nm" href="${esc(href)}">${esc(x.name)}</a>`;
-        const t = index!.types[x.i] ?? "";
+        const t = ix.types[x.i] ?? "";
         const county = counties[x.i] ?? "";
         const sub = `${KIND[t] ?? ""}${county === "" || t === "c" ? "" : `, ${county} County`}`;
         return `<tr><th scope="row">${nm}<span class="st-sub">${esc(sub)}</span></th><td>${x.people > 0 ? esc(count(x.people)) : "–"}</td>${x.vals.map((v, c) => `<td>${esc(fmt(v, c))}</td>`).join("")}</tr>`;

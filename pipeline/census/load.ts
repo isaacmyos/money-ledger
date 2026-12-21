@@ -14,6 +14,8 @@ import { ASFIN_2023_URL, asfinStateTotals, gs00Totals, type OtherRelease } from 
 import { parseStateType } from "./statetype.ts";
 import { parseGs00, parseSummaryWorkbook, type PublishedTable } from "./summary.ts";
 import { GS00_TABLE_PAGE, GS00_URL, POPULATION_FILES, type CensusYear } from "./years.ts";
+import type { Manifest, RawFileEntry } from "../lib/manifest.ts";
+import { must } from "../../shared/must.ts";
 
 export const TERMS = "Public domain (US government work)";
 const FINANCE_NAME = "US Census Bureau, Annual Survey of State and Local Government Finances";
@@ -80,7 +82,7 @@ export async function loadYear(
     published = parseGs00(await gs00Text(), y.year);
     const id = `census-aslgf-gs00localfin-${y.year}`;
     summarySourceId = () => id;
-    const gs00 = options.manifest.entries.find((e) => e.url === GS00_URL)!;
+    const gs00 = gs00Entry(options.manifest);
     sources.push({
       id,
       name: FINANCE_NAME,
@@ -131,6 +133,13 @@ export async function loadPopulation(options: FetchContext, sources: Source[]) {
   return byYear;
 }
 
+/** The GS00LOCALFIN bulk table's manifest entry, which gs00Loader's first call made. */
+const gs00Entry = (manifest: Manifest): RawFileEntry =>
+  must(
+    manifest.entries.find((e) => e.url === GS00_URL),
+    "the GS00LOCALFIN download in the census manifest",
+  );
+
 /** The GS00LOCALFIN.dat text, fetched and unzipped once per run. */
 export function gs00Loader(options: FetchContext): () => Promise<string> {
   let text: string | null = null;
@@ -162,7 +171,7 @@ export async function loadOtherRelease(
 ): Promise<OtherRelease | null> {
   if (y.summary.kind === "workbook" && y.year >= 2017) {
     const text = await gs00Text();
-    const retrieved = options.manifest.entries.find((e) => e.url === GS00_URL)!.retrieved;
+    const retrieved = gs00Entry(options.manifest).retrieved;
     return {
       label: `GS00LOCALFIN time series on data.census.gov (retrieved ${retrieved})`,
       ours: `${y.year} Table 1 workbook`,

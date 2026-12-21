@@ -35,7 +35,7 @@ export function parseCents(text: string): number {
   const whole = m[2] === "" ? 0 : Number.parseInt(capture(m, 2), 10);
   const fraction = (m[3] ?? "").padEnd(3, "0");
   let cents = whole * 100 + Number.parseInt(fraction.slice(0, 2), 10);
-  if (Number.parseInt(fraction[2]!, 10) >= 5) cents += 1;
+  if (Number.parseInt(fraction.charAt(2), 10) >= 5) cents += 1;
   const signed = m[1] ? -cents : cents;
   if (!Number.isSafeInteger(signed)) throw new Error(`Amount out of range: "${text}"`);
   return signed;
