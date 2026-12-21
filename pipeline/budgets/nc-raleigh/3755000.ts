@@ -42,6 +42,7 @@ import type { BudgetSnapshot, BudgetTable, BudgetTotal } from "../../../schema/b
 import type { TableMeta } from "../lib/build.ts";
 import type { CycleDraft, DocumentSpec, PlaceBudgetSpec, PlaceContext } from "../lib/place.ts";
 import { arcgisSum, arcgisTable, arcgisUrl, type ArcgisCite } from "./arcgis.ts";
+import { lastOf } from "../../../shared/must.ts";
 
 const PUBLISHER = "City of Raleigh (Open Data, ArcGIS Online organization OpenData_ral)";
 const TERMS =
@@ -301,6 +302,10 @@ const CYCLE_NOTES = [
   "No dates are recorded: the City Manager's presentation, the public hearing and the Council's adoption of the budget ordinance are documented on raleighnc.gov and raleigh.legistar.com, which this workspace cannot read (Cloudflare and Akamai 403s).",
 ];
 
+/** On the latest cycle: why nothing after it is recorded (rechecked December 21, 2026). */
+const LATER_YEARS_NOTE =
+  "Later budgets are not recorded. The City's open data tables end with FY 2019 (their description says \"Update Frequency: Never\"), and its budget books from FY 2020 on are posted only on raleighnc.gov, which doesn't allow automated collection (checked December 21, 2026).";
+
 function cycle(ctx: PlaceContext, fy: number): CycleDraft {
   return {
     cycle: `fy${fy}`,
@@ -308,7 +313,7 @@ function cycle(ctx: PlaceContext, fy: number): CycleDraft {
     cadence: "annual",
     events: [],
     snapshots: [snapshot(ctx, fy)],
-    notes: CYCLE_NOTES,
+    notes: fy === lastOf(FISCAL_YEARS) ? [...CYCLE_NOTES, LATER_YEARS_NOTE] : CYCLE_NOTES,
   };
 }
 
