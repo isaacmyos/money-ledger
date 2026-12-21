@@ -35,6 +35,7 @@ import {
   fiscalMonths,
 } from "../../pipeline/checkbooks/nv-las-vegas/run.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, LV.rawDir);
@@ -155,7 +156,7 @@ describe("Las Vegas", () => {
     for (const y of lv.years) {
       const pw = y.byAgency.filter((a) => a.name === "Public Works");
       expect(pw).toHaveLength(1);
-      expect(y.byAgency[0]!.name).toBe("Public Works");
+      expect(firstOf(y.byAgency).name).toBe("Public Works");
     }
   });
 

@@ -37,6 +37,7 @@
 import { classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { nameKey } from "../../../shared/names.ts";
+import { capture } from "../../../shared/must.ts";
 
 export const SAC = {
   /** The raw manifest's label ("checkbooks-sacramento"), kept from the first run. */
@@ -117,7 +118,7 @@ export const PERSON_DBA_TYPE = "a person's name, in the possessive, doing busine
 export function sacPayeeType(raw: string): string | null {
   const m = /^(.*?)['’]S\s+dba\b/i.exec(sacCleanName(raw));
   if (!m) return null;
-  return classifyName(m[1]!.trim()).kind === "person" ? PERSON_DBA_TYPE : null;
+  return classifyName(capture(m, 1).trim()).kind === "person" ? PERSON_DBA_TYPE : null;
 }
 
 export const SAC_PRIVACY: PrivacyConfig = {

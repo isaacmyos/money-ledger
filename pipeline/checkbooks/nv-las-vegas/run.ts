@@ -36,9 +36,10 @@ import {
   REPO_ROOT,
   runOptions,
   writeOutputs,
+  printRuleTotals,
 } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
+import { ratioChecks, sourceTotalCheck, type RatioBand, internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { LV_CATEGORY_RULES } from "./categories.ts";
@@ -73,6 +74,8 @@ import {
   type Sum,
   type YearFiles,
 } from "./fetch.ts";
+import { entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -312,8 +315,8 @@ async function main(): Promise<void> {
   const redactions: Built["redaction"][] = [];
   const reconciliation: CheckbookReconciliation[] = [];
   const sources: Source[] = [];
-  const latest = files.loads[0]!;
-  const previous = files.loads[1]!;
+  const latest = firstOf(files.loads);
+  const previous = itemAt(files.loads, 1);
   for (const y of files.years) {
     const fy = y.fiscalYear;
     const built = buildYear(y, await fetchGrantPayees(options, fy, grantActivities(y)));
@@ -321,7 +324,7 @@ async function main(): Promise<void> {
     redactions.push(built.redaction);
     reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
     // The copy's sum by fiscal year (a separate query, grouped by FISCAL_YEAR) is the source total.
-    const own = latest.byYear.get(fy)!;
+    const own = entryOf(latest.byYear, fy);
     if (own.lines !== y.table.lines || own.cents !== y.table.cents)
       throw new Error(`FY${fy}: the copy's yearly sums disagree with its year total`);
     const check = sourceTotalCheck(built.year, centsToDollars(own.cents), paymentsSourceId(fy));
@@ -329,7 +332,7 @@ async function main(): Promise<void> {
       ...check,
       note: `${check.note} The table's own count and sum of TRANSACTION_AMOUNT over the newest copy (OBJECTID ${LATEST_LOAD.first} to ${LATEST_LOAD.last}) by FISCAL_YEAR (${own.lines.toLocaleString("en-US")} lines, the same count as the pages), by a statistics query grouped by year (${loadUrl(LATEST_LOAD)}).`,
     });
-    const prior = previous.byYear.get(fy)!;
+    const prior = entryOf(previous.byYear, fy);
     reconciliation.push({
       check: "published_crosscheck",
       fiscalYear: fy,
@@ -395,7 +398,7 @@ async function main(): Promise<void> {
   );
   reconciliation.push(...census);
   const ratioText = (rs: { fiscalYear: number; ratio: number | null }[]) =>
-    rs.map((r) => `FY${r.fiscalYear} ${r.ratio!.toFixed(2)}`).join(", ");
+    rs.map((r) => `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
   const counts = years.map((y) => y.byAgency.length);
   const sumRule = (fy: number, rule: string) =>
     files.years
@@ -458,16 +461,10 @@ async function main(): Promise<void> {
     `Wrote data/checkbooks/${LV.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
   console.log(`Census ratios: ${ratioText(census)}; ACFR ratios: ${ratioText(acfr)}`);
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and code, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(`${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.amount}`);
+  printRuleTotals(years);
+  if (process.argv.includes("--rules"))
     for (const y of years)
       for (const a of y.byAgency) console.log(`${y.fiscalYear}\tagency\t${a.name}\t${a.amount}`);
-  }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

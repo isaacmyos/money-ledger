@@ -23,6 +23,7 @@ import {
 } from "../../pipeline/checkbooks/md/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -129,7 +130,7 @@ describe("Maryland", () => {
           if (line.trim() === "") continue;
           const m = /"(\d+)(?:\.(\d+))?","\d+"$/.exec(line);
           if (!m) throw new Error(`${path}: unexpected line ${line}`);
-          cents += BigInt(m[1]!) * 100n + BigInt(((m[2] ?? "") + "00").slice(0, 2));
+          cents += BigInt(capture(m, 1)) * 100n + BigInt(((m[2] ?? "") + "00").slice(0, 2));
         }
         return cents;
       };

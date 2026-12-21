@@ -9,6 +9,8 @@ import {
   type CheckbookYear,
   type ReconciliationCheck,
 } from "../../../schema/checkbook.ts";
+import { entryOf, itemAt } from "../../../shared/must.ts";
+import { centsToDollars } from "./apportion.ts";
 
 const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
 
@@ -109,6 +111,20 @@ export function sourceTotalCheck(
   };
 }
 
+/**
+ * A year's internal checks, then its total against the source's own total in cents, the check's
+ * note saying what that total is (`about`).
+ */
+export function yearChecks(
+  y: CheckbookYear,
+  sourceId: string,
+  sourceCents: number,
+  about: string,
+): CheckbookReconciliation[] {
+  const check = sourceTotalCheck(y, centsToDollars(sourceCents), sourceId);
+  return [...internalChecks(y, sourceId), { ...check, note: `${check.note} ${about}` }];
+}
+
 export interface RatioBand {
   /** Lowest and highest expected checkbook / comparator ratio for this state. */
   low: number;
@@ -133,9 +149,9 @@ export function ratioChecks(
 ): CheckbookReconciliation[] {
   const pairs = years
     .filter((y) => y.complete && theirs.has(y.fiscalYear))
-    .map((y) => ({ y, t: theirs.get(y.fiscalYear)! }));
+    .map((y) => ({ y, t: entryOf(theirs, y.fiscalYear) }));
   const ratios = pairs.map(({ y, t }) => y.total / t.amount).sort((a, b) => a - b);
-  const median = ratios.length === 0 ? 0 : ratios[Math.floor((ratios.length - 1) / 2)]!;
+  const median = ratios.length === 0 ? 0 : itemAt(ratios, Math.floor((ratios.length - 1) / 2));
   return pairs.map(({ y, t }) => {
     const ratio = Math.round((y.total / t.amount) * 10_000) / 10_000;
     const inBand = ratio >= band.low && ratio <= band.high;

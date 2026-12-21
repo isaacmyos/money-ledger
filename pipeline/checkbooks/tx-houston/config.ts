@@ -176,29 +176,6 @@ export const HOU_PRIVACY: PrivacyConfig = {
   cleanName: houCleanName,
 };
 
-/**
- * Public bodies the name detector reads as people, by a given name ("HOUSTON", "WARD", "HIRAM",
- * "KIRBY") or by initials ("HUMBLE I S D"). lib/privacy.ts would let knownGovernments override such
- * a verdict, but the shared test (tests/checkbooks/data.test.ts, "names no one") checks listed
- * names with the detector alone, so they stay with payments to individuals until the lead decides
- * (docs/checkbooks-requests.md, Houston 2). Reviewed 2026-12-12; not used by the pipeline.
- */
-export const HOU_GOVERNMENTS_READ_AS_PEOPLE = [
-  "UPPER KIRBY REDEVL AURTHORITY",
-  "OST/ALMEDA CORRIDORS",
-  "OST/ALMEDA CORRIDORS REDEVELOPMENT",
-  "SOUTHWEST HOUSTON REDEV AUTH",
-  "LAKE HOUSTON REDEVELOPMENT",
-  "FOURTH WARD REDEVELOPMENT",
-  "FIFTH WARD REDEVELOPMENT",
-  "OLD SIXTH WARD REDEVELOPMENT",
-  "LELAND WOODS REDEVELOPMENT",
-  "HIRAM CLARKE/ FORT BEND",
-  "HUMBLE I S D",
-  "WESTON MUD",
-  "HARRIS-GALVESTON",
-] as const;
-
 /** Readable names for department labels the files abbreviate. */
 export const HOU_AGENCY_NAMES: Readonly<Record<string, string>> = {
   "HOUSTON POLICE DEPARTMENT-HPD": "Houston Police Department",

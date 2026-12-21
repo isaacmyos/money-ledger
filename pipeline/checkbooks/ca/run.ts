@@ -14,13 +14,13 @@ import type { Source } from "../../../schema/types.ts";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { ratioChecks, sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { filesDigest } from "../lib/sources.ts";
 import { CA_CATEGORY_RULES } from "./categories.ts";
@@ -40,6 +40,7 @@ import {
 } from "./config.ts";
 import { ensureAllAggregates, sidecarPath, sidecarSchema, type Sidecar } from "./fetch.ts";
 import { readJson } from "../../../shared/read-json.ts";
+import { entryOf, firstOf, must } from "../../../shared/must.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -94,7 +95,11 @@ async function readSpending(fy: number, files: readonly RawFileEntry[]): Promise
       y.totalCents += cents;
       y.periods.set(period, (y.periods.get(period) ?? 0) + cents);
       const dept = r.department_name || `Business unit ${r.business_unit}`;
-      const a = y.agencies.get(dept) ?? { bu: r.business_unit!, cents: 0, lines: 0 };
+      const a = y.agencies.get(dept) ?? {
+        bu: must(r.business_unit, "r.business_unit"),
+        cents: 0,
+        lines: 0,
+      };
       a.cents += cents;
       a.lines += lines;
       y.agencies.set(dept, a);
@@ -126,7 +131,10 @@ async function readVendors(files: readonly RawFileEntry[]): Promise<{
     for await (const r of csvFileRecords(join(REPO_ROOT, f.path))) {
       const c = Number(r.cents);
       cents += c;
-      byName.set(r.VENDOR_NAME!, (byName.get(r.VENDOR_NAME!) ?? 0) + c);
+      byName.set(
+        must(r.VENDOR_NAME, "r.VENDOR_NAME"),
+        (byName.get(must(r.VENDOR_NAME, "r.VENDOR_NAME")) ?? 0) + c,
+      );
     }
   return { byName, cents };
 }
@@ -146,7 +154,7 @@ function agencyNamer(years: readonly SpendingYear[]): (raw: string) => string {
     const bu = buOf.get(raw);
     const m = bu ? labels.get(bu) : undefined;
     const label = m
-      ? [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]![0]
+      ? firstOf([...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])))[0]
       : raw;
     return CA_AGENCY_NAMES[label] ?? readableAgencyName(caAgencyLabel(label), CA_ACRONYMS);
   };
@@ -180,11 +188,7 @@ function buildYear(
     });
     return { code: c.code, name: c.name, ...mapped, cents: c.cents };
   });
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * y.totalCents)
-    throw new Error(`FY${fy}: ${(unmapped / y.totalCents).toFixed(4)} of dollars are unmapped`);
+  checkUnmapped(`FY${fy}`, categories, y.totalCents, MAX_UNMAPPED_SHARE);
 
   // Vendor lines are payments with a vendor name; the rest of the year's spending (payroll,
   // accruals, journal entries, transfers and other entries without a vendor) is not itemized.
@@ -264,7 +268,7 @@ function fileSource(
     id,
     ...base,
     dataset: `${base.dataset}; sha256 is of the sorted "<sha256>  <path>" lines of its ${entries.length} files in data/raw-manifests/checkbooks/06.json (the sha256 of each source file as downloaded)`,
-    retrieved: entries.map((e) => e.retrieved).sort()[0]!,
+    retrieved: firstOf(entries.map((e) => e.retrieved).sort()),
     sha256: filesDigest(entries),
   };
 }
@@ -277,7 +281,7 @@ async function main(): Promise<void> {
 
   const spending: SpendingYear[] = [];
   for (let fy = CA.firstFileYear; fy <= CA.lastYear; fy++)
-    spending.push(await readSpending(fy, files.spending.get(fy)!));
+    spending.push(await readSpending(fy, entryOf(files.spending, fy)));
   const shown = spending.filter((y) => y.fiscalYear >= CA.firstYear);
   const agencyName = agencyNamer(shown);
 
@@ -288,19 +292,19 @@ async function main(): Promise<void> {
   const terms = `Open FI$Cal terms of use (${CA.termsUrl}): public information of the State of California`;
   for (const y of shown) {
     const fy = y.fiscalYear;
-    const vendors = await readVendors(files.vendor.get(fy)!);
+    const vendors = await readVendors(entryOf(files.vendor, fy));
     const { year, redaction } = buildYear(
       y,
       vendors,
-      files.spending.get(fy)!,
-      files.vendor.get(fy)!,
+      entryOf(files.spending, fy),
+      entryOf(files.vendor, fy),
       agencyName,
     );
     years.push(year);
     redactions.push(redaction);
     reconciliation.push(...internalChecks(year, sourceId(fy)));
     sources.push(
-      fileSource(sourceId(fy), [...files.spending.get(fy)!, ...files.vendor.get(fy)!], {
+      fileSource(sourceId(fy), [...entryOf(files.spending, fy), ...entryOf(files.vendor, fy)], {
         name: "California Department of FI$Cal, Open FI$Cal expenditure downloads",
         dataset: `Monthly Spending Transaction Files and Monthly Vendor Transaction Files, fiscal year ${fy} (FY${fileYear(fy)}, periods P01 to P12), uploaded 2026-08-01; each file summed while streaming (pipeline/checkbooks/ca/fetch.ts)`,
         url: CA.downloadPage,
@@ -315,7 +319,7 @@ async function main(): Promise<void> {
 
   // The independent total: the same spending published again as one file per department.
   for (const fy of CA.deptTotalYears) {
-    const dept = files.dept.get(fy)!;
+    const dept = entryOf(files.dept, fy);
     const cents = dept.reduce((s, e) => s + sidecarOf(e).cents, 0);
     const year = years.find((y) => y.fiscalYear === fy)!;
     reconciliation.push(sourceTotalCheck(year, centsToDollars(cents), deptSourceId(fy)));
@@ -345,13 +349,13 @@ async function main(): Promise<void> {
         : 0,
     ]),
   );
-  const comparable = years.map((y) => ({ ...y, total: y.total - benefits.get(y.fiscalYear)! }));
+  const comparable = years.map((y) => ({ ...y, total: y.total - entryOf(benefits, y.fiscalYear) }));
   const withBenefitsNote = (checks: CheckbookReconciliation[], why: string) =>
     checks.map((c) => {
       const year = years.find((y) => y.fiscalYear === c.fiscalYear)!;
       return {
         ...c,
-        note: `${c.note} Compared without the Employment Development Department's benefit payments ($${(benefits.get(c.fiscalYear)! / 1e9).toFixed(1)} billion of the checkbook's $${(year.total / 1e9).toFixed(1)} billion), since ${why}.`,
+        note: `${c.note} Compared without the Employment Development Department's benefit payments ($${(entryOf(benefits, c.fiscalYear) / 1e9).toFixed(1)} billion of the checkbook's $${(year.total / 1e9).toFixed(1)} billion), since ${why}.`,
       };
     });
   reconciliation.push(

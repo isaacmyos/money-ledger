@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { roundingTolerance, validateCheckbookFile } from "../../schema/checkbook.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const good = JSON.parse(
   readFileSync(join(import.meta.dirname, "..", "..", "data", "checkbooks", "09.json"), "utf8"),
@@ -17,19 +18,19 @@ describe("validateCheckbookFile", () => {
 
   it("refuses a failed reconciliation check", () => {
     const f = copy();
-    (f.reconciliation as { status: string }[])[0]!.status = "fail";
+    firstOf(f.reconciliation as { status: string }[]).status = "fail";
     expect(() => validateCheckbookFile(f)).toThrow(/reconciliation check failed/);
   });
 
   it("refuses categories that don't add up to the total", () => {
     const f = copy();
-    (f.years[0]!.byCategory as { amount: number }[])[0]!.amount += 1;
+    firstOf(firstOf(f.years).byCategory as { amount: number }[]).amount += 1;
     expect(() => validateCheckbookFile(f)).toThrow(/byCategory sums/);
   });
 
   it("refuses payees that don't add up", () => {
     const f = copy();
-    (f.years[0]!.payees as { other: number }).other += 1;
+    (firstOf(f.years).payees as { other: number }).other += 1;
     expect(() => validateCheckbookFile(f)).toThrow(/payee rows/);
   });
 
@@ -41,13 +42,14 @@ describe("validateCheckbookFile", () => {
 
   it("refuses any other label for payments to individuals", () => {
     const f = copy();
-    (f.years[0]!.payees as { individuals: { label: string } }).individuals.label = "Individuals";
+    (firstOf(f.years).payees as { individuals: { label: string } }).individuals.label =
+      "Individuals";
     expect(() => validateCheckbookFile(f)).toThrow();
   });
 
   it("refuses a person as a payee row kind", () => {
     const f = copy();
-    (f.years[0]!.payees as { rows: { kind: string }[] }).rows[0]!.kind = "individual";
+    firstOf((firstOf(f.years).payees as { rows: { kind: string }[] }).rows).kind = "individual";
     expect(() => validateCheckbookFile(f)).toThrow();
   });
 

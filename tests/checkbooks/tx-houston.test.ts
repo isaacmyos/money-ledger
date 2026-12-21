@@ -25,6 +25,7 @@ import { agencyName, prorate, sumYear } from "../../pipeline/checkbooks/tx-houst
 import { testDir } from "../support/temp.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -151,7 +152,7 @@ describe("Houston", () => {
     expect(agencyName("Parks & Recreation")).toBe("Parks and Recreation");
     expect(clearingDate("06/30/2024")).toBe("2024-06-30");
     const fy2026 = hou.years.find((y) => y.fiscalYear === 2026)!;
-    expect(fy2026.byAgency[0]!.name).toBe("Houston Public Works");
+    expect(firstOf(fy2026.byAgency).name).toBe("Houston Public Works");
   });
 });
 
@@ -565,7 +566,7 @@ describe("Houston raw files", () => {
       const m = /,\d{4},\d{2}\/\d{2}\/\d{4},(-?)(\d+)(?:\.(\d{1,2}))?,/.exec(line);
       expect(m, line).not.toBeNull();
       lines += 1;
-      const c = BigInt(m![2]!) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
+      const c = BigInt(capture(m!, 2)) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
       cents += m![1] ? -c : c;
     }
     return { lines, cents };

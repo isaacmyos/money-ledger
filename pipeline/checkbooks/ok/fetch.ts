@@ -18,6 +18,7 @@ import {
 import { z } from "zod";
 import { parseJson, readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture } from "../../../shared/must.ts";
 
 export const filePath = (y: OkYearSource, r: OkResource) =>
   `${OK.rawDir}/fy${y.fiscalYear}/${r.file}`;
@@ -87,7 +88,7 @@ export function okDate(text: string): string {
   if (t === "" || t === "0:00") return "";
   let m = /^(\d{2})-([A-Za-z]{3})-(\d{4})$/.exec(t);
   if (m) {
-    const mm = MONTHS[m[2]!.toUpperCase()];
+    const mm = MONTHS[capture(m, 2).toUpperCase()];
     if (!mm) throw new Error(`Unreadable date ${text}`);
     return `${m[3]}-${mm}-${m[1]}`;
   }

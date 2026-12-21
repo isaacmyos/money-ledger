@@ -11,6 +11,7 @@ import {
 } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { nameKey } from "../../shared/names.ts";
 import { PRIVACY_RULES } from "../../pipeline/checkbooks/lib/rules-text.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const CONFIG: PrivacyConfig = {
   redactedLabels: ["Undisclosed"],
@@ -230,8 +231,9 @@ describe("a checkbook file built from people's payments", () => {
     for (const name of PEOPLE.filter((n) => n !== "Undisclosed"))
       expect(text).not.toContain(name.toUpperCase());
     expect(text).not.toContain("MYSTERY THINGS");
-    if (!("rows" in file.years[0]!.payees)) throw new Error("payees expected");
-    expect(file.years[0]!.payees.individuals).toEqual({
+    const totals = firstOf(file.years).payees;
+    if (!("rows" in totals)) throw new Error("payees expected");
+    expect(totals.individuals).toEqual({
       label: INDIVIDUALS_LABEL,
       amount: 900_000,
       payees: 4,

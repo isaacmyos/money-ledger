@@ -5,6 +5,7 @@
 import { sha256Hex } from "../../lib/hash.ts";
 import type { Manifest } from "../../lib/manifest.ts";
 import type { Source } from "../../../schema/types.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 export function filesDigest(files: readonly { path: string; sha256: string }[]): string {
   const lines = [...files]
@@ -21,8 +22,8 @@ export function sourceFromManifest(
 ): Source {
   const files = manifest.entries.filter((e) => e.path.startsWith(pathPrefix));
   if (files.length === 0) throw new Error(`No cached files under ${pathPrefix}`);
-  const retrieved = files.map((f) => f.retrieved).sort()[0]!;
-  const sha256 = files.length === 1 ? files[0]!.sha256 : filesDigest(files);
+  const retrieved = firstOf(files.map((f) => f.retrieved).sort());
+  const sha256 = files.length === 1 ? firstOf(files).sha256 : filesDigest(files);
   const how =
     files.length === 1
       ? ""

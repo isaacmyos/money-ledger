@@ -29,6 +29,7 @@ import { nvAmountCents, nvCode, nvSummaryTotalCents } from "../../pipeline/check
 import { nvAgencyName } from "../../pipeline/checkbooks/nv/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nv = validateCheckbookFile(
@@ -403,7 +404,7 @@ describe("Nevada", () => {
     const names = new Set(nv.years.flatMap((y) => y.byAgency.map((a) => a.name)));
     expect(names.has("Uccsn")).toBe(false);
     const fy2024 = nv.years.find((y) => y.fiscalYear === 2024)!;
-    expect(fy2024.byAgency[0]!.name).toBe("Department of Health and Human Services");
+    expect(firstOf(fy2024.byAgency).name).toBe("Department of Health and Human Services");
   });
 
   it("reads amounts, codes and the statewide summary total", () => {
@@ -477,7 +478,7 @@ describe("Nevada", () => {
       expect(text).toMatch(/2015\s+2016\s+2017\s+2018\s+2019\s+2020\s+2021\s+2022\s+2023\s+2024/);
       const row = /^Total expenditures\s+\$?(.*)$/m.exec(text);
       expect(row).not.toBeNull();
-      const values = row![1]!
+      const values = capture(row!, 1)
         .split(/\s+\$?\s*/)
         .filter((v) => v !== "" && v !== "$")
         .map((v) => Number(v.replace(/,/g, "")));
@@ -544,7 +545,7 @@ describe("Nevada", () => {
         const c = Math.round(Number(f[11]) * 100);
         expect(Number.isFinite(c), line).toBe(true);
         total += c;
-        const name = nvAgencyName(f[1]!.trim());
+        const name = nvAgencyName(itemAt(f, 1).trim());
         byAgency.set(name, (byAgency.get(name) ?? 0) + c);
       };
       for await (const chunk of createReadStream(join(ROOT, rel), { encoding: "utf8" })) {

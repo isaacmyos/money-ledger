@@ -10,13 +10,12 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
 import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import {
@@ -39,6 +38,7 @@ import {
   yearDir,
   type SacYearData,
 } from "./fetch.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export const checksSourceId = (fy: number) => `sacramento-checks-issued-fy${fy}`;
 export const ACFR_SOURCE = "sacramento-acfr-fy2025";
@@ -201,12 +201,14 @@ async function main(): Promise<void> {
     const built = buildYear(d);
     years.push(built.year);
     redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, checksSourceId(fy)));
-    const check = sourceTotalCheck(built.year, centsToDollars(d.total.cents), checksSourceId(fy));
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The service's own count and sum for the year (${d.total.checks.toLocaleString("en-US")} checks, the same count as the payee and month queries), from its statistics query: ${d.receipts.total}`,
-    });
+    reconciliation.push(
+      ...yearChecks(
+        built.year,
+        checksSourceId(fy),
+        d.total.cents,
+        `The service's own count and sum for the year (${d.total.checks.toLocaleString("en-US")} checks, the same count as the payee and month queries), from its statistics query: ${d.receipts.total}`,
+      ),
+    );
     sources.push(
       sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
         id: checksSourceId(fy),
@@ -331,4 +333,4 @@ const SAC_NOTES: string[] = [
   "Settlements paid to a law firm are listed under the firm's name, as the check is written.",
 ];
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

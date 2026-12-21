@@ -26,6 +26,7 @@ import {
 } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 /** Requests spaced ANC.minIntervalMs apart (the client's retries included). */
 const spaced = paced(ANC.minIntervalMs);
@@ -214,7 +215,7 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
   );
   return {
     fiscalYear: fy,
-    table: sumOf(t[0]!),
+    table: sumOf(firstOf(t)),
     months: m.rows.map((r) => ({ period: Number(r.Month_Fiscal_Period), ...sumOf(r) })),
     ledger: ledger.groups,
     payees: payees.groups,

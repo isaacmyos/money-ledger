@@ -26,6 +26,7 @@ import {
 import { resolveDepartment, voucherDepartment } from "../../pipeline/checkbooks/il-chicago/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -125,7 +126,7 @@ describe("Chicago", () => {
       const log = chi.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
       const people = log.byReason.filter((r) => r.reason === "person_like_name");
       // Chicago pays refunds and settlements to people by name every year.
-      expect(people[0]!.payees).toBeGreaterThan(5000);
+      expect(firstOf(people).payees).toBeGreaterThan(5000);
       const withheld = log.byReason
         .filter((r) => r.reason !== "unverified_name_held")
         .reduce((s, r) => s + r.amount, 0);

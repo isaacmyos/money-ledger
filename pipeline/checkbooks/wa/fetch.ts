@@ -19,6 +19,7 @@ import {
   workbookUrl,
 } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export async function cacheWaBiennium(options: FetchContext, firstFy: number): Promise<void> {
   const code = bienniumCode(firstFy);
@@ -123,7 +124,7 @@ export async function* waRows(repoRoot: string, firstFy: number): AsyncGenerator
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta)) {
   const options = runOptions(WA);
   for (const b of BIENNIA) {
     await cacheWaBiennium(options, b);

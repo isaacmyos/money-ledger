@@ -10,6 +10,7 @@
 // /Departments/ pages are not disallowed. Requests are spaced five seconds apart.
 import { nameKey } from "../../../shared/names.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
+import { capture } from "../../../shared/must.ts";
 
 export const MAN = {
   /** The raw manifest's label ("checkbooks-manchester"), kept from the first run. */
@@ -152,7 +153,7 @@ export const isCityUnit = (name: string): boolean =>
 export function manCleanName(raw: string): string {
   const name = raw.replace(/\s+/g, " ").trim();
   const m = /^(?:P-CARD|BMO)\s+(.+)$/i.exec(name);
-  return m && m[1]!.trim() !== "" ? m[1]!.trim() : name;
+  return m && capture(m, 1).trim() !== "" ? capture(m, 1).trim() : name;
 }
 
 /** Readable department names where the list abbreviates. */

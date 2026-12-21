@@ -37,6 +37,8 @@ import {
   ncVendorPath,
 } from "./config.ts";
 import { fetchNcLedger, fetchNcYear, type NcYearData } from "./fetch.ts";
+import { must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const ACFR_SOURCE = "nc-osc-acfr-fy2025";
 const sourceId = (fy: number) => `nc-osbm-vendor-payments-fy${fy}`;
@@ -51,7 +53,7 @@ export function ncAgencyName(label: string): string {
     const budgetCode = label.slice(NC_NO_AGENCY.length + 2, -1);
     const prefix = Object.keys(NC_NO_AGENCY_BY_BUDGET_PREFIX).find((p) => budgetCode.startsWith(p));
     if (!prefix) throw new Error(`No department for agency-less budget code "${budgetCode}"`);
-    return NC_NO_AGENCY_BY_BUDGET_PREFIX[prefix]!;
+    return must(NC_NO_AGENCY_BY_BUDGET_PREFIX[prefix], `NC_NO_AGENCY_BY_BUDGET_PREFIX[${prefix}]`);
   }
   const name = NC_AGENCY_NAMES[label];
   if (!name) throw new Error(`Agency label "${label}" has no name in NC_AGENCY_NAMES`);
@@ -259,7 +261,7 @@ async function main(): Promise<void> {
       ? String(counts[0])
       : `${Math.min(...counts)}-${Math.max(...counts)}`;
   const ratios = (rs: CheckbookReconciliation[]) =>
-    rs.map((r) => `FY${r.fiscalYear} ${r.ratio!.toFixed(2)}`).join(", ");
+    rs.map((r) => `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
 
   const file: CheckbookFile = {
     schemaVersion: 1,
@@ -320,4 +322,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts")) await main();
+if (isMain(import.meta)) await main();

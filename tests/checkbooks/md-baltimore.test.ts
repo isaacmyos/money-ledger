@@ -33,6 +33,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -78,7 +79,7 @@ describe("Baltimore", () => {
       expect(months.at(-1)).toBe(`${y.fiscalYear}-06`);
       expect(months).toHaveLength(y.fiscalYear === 2023 ? 11 : 12);
     }
-    expect(bal.years[0]!.notes.join(" ")).toContain("August 10, 2022");
+    expect(firstOf(bal.years).notes.join(" ")).toContain("August 10, 2022");
   });
 
   it("equals the table's own totals every year, and every sum adds up", () => {
@@ -543,10 +544,10 @@ describe.runIf(hasRaw(RAW))("Baltimore raw files", () => {
         header = r.map((h) => h.replace(/^\uFEFF/, ""));
         continue;
       }
-      const date = r[header.indexOf("Payment_Date")]!;
-      const [m, , yr] = date.split(" ")[0]!.split("/").map(Number);
+      const date = itemAt(r, header.indexOf("Payment_Date"));
+      const [m, , yr] = firstOf(date.split(" ")).split("/").map(Number);
       const fy = yr! + (m! >= 7 ? 1 : 0);
-      const [whole, frac = ""] = r[header.indexOf("Payment_Amount_split")]!.split(".");
+      const [whole, frac = ""] = itemAt(r, header.indexOf("Payment_Amount_split")).split(".");
       const sign = whole!.startsWith("-") ? -1 : 1;
       const cents = sign * (Math.abs(Number(whole)) * 100 + Number(frac.padEnd(2, "0")));
       const s = sums.get(fy) ?? { rows: 0, cents: 0 };

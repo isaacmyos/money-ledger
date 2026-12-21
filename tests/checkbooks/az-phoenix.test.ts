@@ -29,6 +29,7 @@ import { agencyName, fiscalYearOf } from "../../pipeline/checkbooks/az-phoenix/r
 import { testDir } from "../support/temp.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, entryOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -423,7 +424,8 @@ describe("Phoenix raw files", () => {
       const amount = /^\s*(\(|-)?\$?([\d,]+)(?:\.(\d{1,2}))?\)?\s*$/.exec(last);
       if (!amount) throw new Error(`${path}: amount in ${line}`);
       const c =
-        BigInt(amount[2]!.replace(/,/g, "")) * 100n + BigInt((amount[3] ?? "").padEnd(2, "0"));
+        BigInt(capture(amount, 2).replace(/,/g, "")) * 100n +
+        BigInt((amount[3] ?? "").padEnd(2, "0"));
       const y = byYear.get(fy) ?? { lines: 0, cents: 0n };
       y.lines += 1;
       y.cents += amount[1] ? -c : c;
@@ -438,7 +440,7 @@ describe("Phoenix raw files", () => {
       for (const e of manifest().entries.filter((e) => e.path.endsWith(".csv")))
         await recount(join(ROOT, e.path), byYear);
       for (const y of phx.years) {
-        const r = byYear.get(y.fiscalYear)!;
+        const r = entryOf(byYear, y.fiscalYear);
         expect(r.lines, `${y.fiscalYear} lines`).toBe(y.paymentCount);
         const cents = r.cents;
         expect(Number((cents + (cents < 0n ? -50n : 50n)) / 100n), `${y.fiscalYear}`).toBe(y.total);

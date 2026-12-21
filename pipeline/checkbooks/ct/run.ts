@@ -10,13 +10,13 @@ import type {
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
 import { centsToDollars } from "../lib/apportion.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { sourceTotalCheck, internalChecks, ratioChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { CT_CATEGORY_RULES } from "./categories.ts";
 import {
@@ -28,6 +28,7 @@ import {
   ctAgencyLabel,
 } from "./config.ts";
 import { fetchCtExpenseLedger, fetchCtYear, type CtLedgerRow, type CtYearData } from "./fetch.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -46,7 +47,8 @@ function buildYear(d: CtYearData): {
 } {
   const fy = d.fiscalYear;
   const other = d.status.filter((s) => s.status !== "Paid" && s.status !== "Canceled");
-  if (other.length > 0) throw new Error(`FY${fy}: unexpected payment status ${other[0]!.status}`);
+  if (other.length > 0)
+    throw new Error(`FY${fy}: unexpected payment status ${firstOf(other).status}`);
   const paid = d.status.find((s) => s.status === "Paid");
   if (!paid) throw new Error(`FY${fy}: no paid payments`);
   const totalCents = d.ledger.reduce((s, r) => s + r.cents, 0);
@@ -78,13 +80,7 @@ function buildYear(d: CtYearData): {
   for (const g of d.grantPayees)
     if (grantKeys.has(keyOf(g))) grants.add(keyOf(g), g.agency, g.vendor, g.cents);
   const categories: CategoryInput[] = grants.split(rows);
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped accounts`,
-    );
+  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.vendor, cents: p.cents, stateType: p.vendorType })),

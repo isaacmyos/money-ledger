@@ -27,6 +27,7 @@ import {
   fiscalMonths,
 } from "../../pipeline/checkbooks/ca-sacramento/run.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, SAC.rawDir);
@@ -55,7 +56,7 @@ describe("Sacramento", () => {
     expect(sac.coverage.missingYears.map((m) => m.fiscalYear)).toEqual([
       2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022,
     ]);
-    expect(sac.coverage.missingYears.at(-1)!.reason).toMatch(/December 9, 2021/);
+    expect(lastOf(sac.coverage.missingYears).reason).toMatch(/December 9, 2021/);
     expect(sac.coverage.latestCompleteYear).toBe(2026);
     for (const y of sac.years) {
       expect(y.complete).toBe(true);
@@ -68,7 +69,7 @@ describe("Sacramento", () => {
       expect(!Array.isArray(y.byCategory) && y.byCategory.note).toMatch(/no department, fund/);
       expect(y.receipts.byCategory).toBeUndefined();
       expect(y.byAgency.map((a) => a.name)).toEqual([SAC_AGENCY]);
-      expect(y.byAgency[0]!.amount).toBe(y.total);
+      expect(firstOf(y.byAgency).amount).toBe(y.total);
       expect("rows" in y.payees).toBe(true);
       expect(y.monthly.kind).toBe("value");
       if (y.monthly.kind === "value")
@@ -226,7 +227,7 @@ describe.runIf(hasRaw(RAW))("Sacramento raw files", () => {
       expect(Math.round(total / 100), `FY${y.fiscalYear}`).toBe(y.total);
       expect(checks).toBe(y.paymentCount);
       expect(names.size).toBe((read(join(dir, "payee-count.json")) as { count: number }).count);
-      const own = features(join(dir, "total.json"))[0]!;
+      const own = firstOf(features(join(dir, "total.json")));
       expect(Number(own.checks)).toBe(checks);
       expect(Math.abs(cents(own.total) - total)).toBeLessThanOrEqual(1);
       const months = features(join(dir, "monthly.json"));

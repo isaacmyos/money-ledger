@@ -34,12 +34,12 @@ import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
-import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { BAL_CATEGORY_RULES } from "./categories.ts";
@@ -65,6 +65,8 @@ import {
   type TableTotal,
 } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -100,7 +102,7 @@ const DATE = /^(\d{1,2})\/(\d{1,2})\/(\d{4}) ([45]):00:00 AM$/;
 export function paymentDate(text: string): string {
   const m = DATE.exec(text.trim());
   if (!m) throw new Error(`Payment date not understood: "${text}"`);
-  return `${m[3]}-${m[1]!.padStart(2, "0")}-${m[2]!.padStart(2, "0")}`;
+  return `${m[3]}-${capture(m, 1).padStart(2, "0")}-${capture(m, 2).padStart(2, "0")}`;
 }
 
 /** The fiscal year (July to June, named for the year it ends) of an ISO date. */
@@ -142,17 +144,17 @@ export async function* balLines(path: string): AsyncGenerator<BalLine> {
     }
     if (r.Category !== "Supplier Payment")
       throw new Error(`${path}: a row of category "${r.Category}"`);
-    const amount = r.Payment_Amount_split!.trim();
+    const amount = must(r.Payment_Amount_split, "r.Payment_Amount_split").trim();
     if (!AMOUNT.test(amount)) throw new Error(`${path}: amount "${amount}"`);
-    const code = r.Spend_Category!.trim();
+    const code = must(r.Spend_Category, "r.Spend_Category").trim();
     if (code === "") throw new Error(`${path}: a row without a spend category`);
     yield {
-      date: paymentDate(r.Payment_Date!),
-      payee: r.Supplier_Name!,
-      agency: cleanText(r.Agency!),
-      fund: cleanText(r.Fund_Description!),
+      date: paymentDate(must(r.Payment_Date, "r.Payment_Date")),
+      payee: must(r.Supplier_Name, "r.Supplier_Name"),
+      agency: cleanText(must(r.Agency, "r.Agency")),
+      fund: cleanText(must(r.Fund_Description, "r.Fund_Description")),
       code,
-      name: cleanText(r.Spend_Category_Description!),
+      name: cleanText(must(r.Spend_Category_Description, "r.Spend_Category_Description")),
       cents: parseCents(amount),
     };
   }
@@ -316,17 +318,7 @@ export function buildYear(y: BalYearSums, total: TableTotal): Built {
       agency: r.agency || NO_AGENCY,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * y.cents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / y.cents).toFixed(4)} of dollars are in unmapped categories: ${[
-        ...new Set(
-          categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => `${c.code}/${c.name}`),
-        ),
-      ].join(", ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, y.cents, MAX_UNMAPPED_SHARE, (c) => `${c.code}/${c.name}`);
 
   const payees = buildPayees(
     [...y.payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -528,16 +520,7 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${BAL.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and code, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
-  }
+  printRuleTotals(years);
 }
 
 const CENSUS_BAND = { min: 0.2, max: 0.5 } as const;
@@ -552,4 +535,4 @@ const ACFR_JUSTIFICATION =
   "Expected gap: the governmental funds' expenditures in the City's ACFR hold payroll and benefits (police, fire and general government), debt service and the City's payments for education ($417-423 million a year in FY2024-FY2025), which are mostly not supplier payments; the checkbook holds the water, wastewater and stormwater utilities' operating and capital payments, which are in the enterprise funds, outside the governmental funds, and money passed through to others. Payroll is the larger, so the checkbook sits at about half of the governmental funds.";
 const ACFR_EXPLAINED: Readonly<Record<number, string>> = {};
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

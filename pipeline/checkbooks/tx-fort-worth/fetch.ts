@@ -12,6 +12,7 @@ import { sortedManifest } from "../../lib/manifest.ts";
 import { checkbookManifestPath, runOptions } from "../lib/output.ts";
 import { cacheFile, type FetchContext, paced, refusingRedirects } from "../../lib/fetch/index.ts";
 import { FTW, FTW_ACFR, fileRelPath, fileUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export const acfrRelPath = `${FTW.rawDir}/${FTW_ACFR.file}`;
 
@@ -52,4 +53,4 @@ async function main(): Promise<void> {
   if (!options.offline) await saveManifest(options.manifest);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

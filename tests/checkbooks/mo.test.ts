@@ -12,6 +12,7 @@ import { MO_CATEGORY_RULES, moPayeeType } from "../../pipeline/checkbooks/mo/cat
 import { MO_ACFR, MO_ACFR_EXPENSES } from "../../pipeline/checkbooks/mo/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const mo = validateCheckbookFile(
@@ -90,7 +91,7 @@ describe("Missouri", () => {
         .split("\n")
         .map(numbers)
         .filter((n) => n.length === 6)
-        .find((n) => n[0]! > 20_000_000)!;
+        .find((n) => firstOf(n) > 20_000_000)!;
       expect([...recent, ...older]).toEqual(
         [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016].map(
           (fy) => MO_ACFR_EXPENSES[fy],
@@ -144,7 +145,7 @@ describe("Missouri", () => {
         expect(createHash("sha256").update(page).digest("hex"), pageRel).toBe(hashes.get(pageRel));
         const pageCents = [
           ...page.toString("utf8").matchAll(/open_export\('\d+','\d+'\)>\$(-?[\d,]+\.\d\d)</g),
-        ].reduce((s, m) => s + cents(m[1]!.replace(/,/g, "")), 0);
+        ].reduce((s, m) => s + cents(capture(m, 1).replace(/,/g, "")), 0);
         expect(pageCents, `FY${fy} agency page`).toBe(total);
       }
     },

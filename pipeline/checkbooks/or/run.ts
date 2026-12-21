@@ -37,6 +37,7 @@ import {
   orSfmaDataset,
 } from "./config.ts";
 import { fetchOrYear, orYearDir, type OrRow, type OrYearData } from "./fetch.ts";
+import { must } from "../../../shared/must.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -133,7 +134,7 @@ function buildYear(d: OrYearData) {
     c.cents += r.cents;
     categories.set(ck, c);
 
-    const vendor = OR_PRIVACY.cleanName!(r.vendor);
+    const vendor = must(OR_PRIVACY.cleanName, "OR_PRIVACY.cleanName")(r.vendor);
     const stateType = payeeStateType(r, vendor);
     const pk = `${vendor}\u0000${stateType ?? ""}`;
     const p = payees.get(pk) ?? { name: vendor, cents: 0, stateType };

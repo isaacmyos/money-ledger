@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import type { RedactionReason } from "../../../schema/checkbook.ts";
 import { classifyName, looksGovernmental } from "./person.ts";
 import { nameKey } from "../../../shared/names.ts";
-import { getOrInsert } from "../../../shared/must.ts";
+import { firstOf, getOrInsert } from "../../../shared/must.ts";
 
 export interface PrivacyConfig {
   /** Names the state uses in place of a withheld payee ("Undisclosed"). Compared by nameKey. */
@@ -239,13 +239,13 @@ export function buildPayees(
     if (rows.length >= topN || g.cents <= 0) break;
     if (!cls.verified) {
       withheld.push({ key: g.key, reason: "unverified_name_held", rule: cls.rule, cents: g.cents });
-      heldForReview.push({ name: spellingsByAmount(g)[0]!, cents: g.cents });
+      heldForReview.push({ name: firstOf(spellingsByAmount(g)), cents: g.cents });
       continue;
     }
     const spellings = spellingsByAmount(g);
     rows.push({
       key: g.key,
-      name: displayName(spellings[0]!),
+      name: displayName(firstOf(spellings)),
       originalNames: spellings,
       kind: cls.kind,
       cents: g.cents,
@@ -271,7 +271,7 @@ export function buildPayees(
     const spellings = spellingsByAmount(g);
     ledgerRows.push({
       key: g.key,
-      name: displayName(spellings[0]!),
+      name: displayName(firstOf(spellings)),
       originalNames: spellings,
       kind: cls.kind,
       cents: g.cents,

@@ -21,6 +21,7 @@ import { checkbookManifestPath, runOptions } from "../lib/output.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { BAL, BAL_ACFR, csvUrl, totalUrl } from "./config.ts";
 import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export type { TableTotal };
 
@@ -77,4 +78,4 @@ async function main(): Promise<void> {
   if (!options.offline) await saveManifest(options.manifest);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

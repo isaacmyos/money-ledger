@@ -13,11 +13,17 @@ import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
-import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+  printRuleTotals,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { SF_CATEGORY_RULES } from "./categories.ts";
@@ -41,6 +47,8 @@ import {
   type SfYearData,
 } from "./fetch.ts";
 import { paced } from "../../lib/fetch/index.ts";
+import { must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -52,7 +60,11 @@ export const ACFR_SOURCE = "sf-acfr-fy2024";
  *  unknown. */
 export function payeeKind(raw: string, nonprofit: string): string {
   const type = payeeTypeOf(nonprofit);
-  const cls = classifyPayee(SF_PRIVACY.cleanName!(raw), type ? [type] : [], SF_PRIVACY);
+  const cls = classifyPayee(
+    must(SF_PRIVACY.cleanName, "SF_PRIVACY.cleanName")(raw),
+    type ? [type] : [],
+    SF_PRIVACY,
+  );
   if (cls.bucket === "individual") return "person";
   if (cls.bucket === "not_itemized") return "withheld";
   return cls.kind === "government" ? "government" : cls.verified ? "organization" : "unknown";
@@ -138,17 +150,7 @@ function buildYear(d: SfYearData): Built {
       agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped accounts: ${[
-        ...new Set(
-          categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => `${c.code} ${c.name}`),
-        ),
-      ].join(", ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
 
   const payees = buildPayees(
     d.payees.map((p) => ({
@@ -329,16 +331,7 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${SF.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and account, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `FY${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
-  }
+  printRuleTotals(years);
 }
 
 const CENSUS_BAND = { min: 0.7, max: 1.2 } as const;
@@ -361,4 +354,4 @@ const SF_NOTES: string[] = [
   "Amounts are dollars with up to four decimals, summed exactly on the portal and rounded to the dollar once per figure; negative records (corrections) are netted.",
 ];
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

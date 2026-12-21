@@ -29,6 +29,8 @@ import {
   sdYearDir,
 } from "./config.ts";
 import { fetchOpenCheckbookTotal, fetchSdYear, type SdYearData } from "./fetch.ts";
+import { entryOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const ACFR_SOURCE = "sd-bfm-acfr-fy2025";
 const OPEN_CHECKBOOK_SOURCE = "sd-bfm-open-checkbook";
@@ -169,7 +171,7 @@ async function main(): Promise<void> {
       theirs,
       ratio: Math.round((y.total / theirs) * 10_000) / 10_000,
       status: "explained",
-      note: `BFM's interactive Open Checkbook reports $${theirs.toLocaleString("en-US")} in ${app.count.toLocaleString("en-US")} transactions for FY${fy}; the detail file sums to $${gap.toLocaleString("en-US")} more (${(share * 100).toFixed(3)}%). The app files payments by accounting period and expense category, the detail file by payment date, and its transactions are accounting lines (${app.count.toLocaleString("en-US")} against ${data.get(fy)!.rows.toLocaleString("en-US")} rows); BFM does not document the difference.`,
+      note: `BFM's interactive Open Checkbook reports $${theirs.toLocaleString("en-US")} in ${app.count.toLocaleString("en-US")} transactions for FY${fy}; the detail file sums to $${gap.toLocaleString("en-US")} more (${(share * 100).toFixed(3)}%). The app files payments by accounting period and expense category, the detail file by payment date, and its transactions are accounting lines (${app.count.toLocaleString("en-US")} against ${entryOf(data, fy).rows.toLocaleString("en-US")} rows); BFM does not document the difference.`,
       sourceId: OPEN_CHECKBOOK_SOURCE,
     });
   }
@@ -214,7 +216,9 @@ async function main(): Promise<void> {
     SD_ACFR_BAND,
   );
   reconciliation.push(...census, ...acfr);
-  const acfrRatios = acfr.map((r) => `FY${r.fiscalYear} ${r.ratio!.toFixed(2)}`).join(", ");
+  const acfrRatios = acfr
+    .map((r) => `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`)
+    .join(", ");
 
   const file: CheckbookFile = {
     schemaVersion: 1,
@@ -275,4 +279,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts")) await main();
+if (isMain(import.meta)) await main();

@@ -15,6 +15,7 @@ import {
 } from "../../lib/fetch/index.ts";
 import { PHX, PHX_RESOURCES, resourceUrl, type PhxDataset } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, lastOf } from "../../../shared/must.ts";
 
 export interface PhxFile {
   dataset: PhxDataset;
@@ -88,7 +89,7 @@ export function paymentDate(text: string): string {
   const iso = /^(\d{4})-(\d{2})-(\d{2})(T00:00:00)?$/.exec(t);
   if (iso) return `${iso[1]}-${iso[2]}-${iso[3]}`;
   const us = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
-  if (us) return `${us[3]}-${us[1]!.padStart(2, "0")}-${us[2]!.padStart(2, "0")}`;
+  if (us) return `${us[3]}-${capture(us, 1).padStart(2, "0")}-${capture(us, 2).padStart(2, "0")}`;
   throw new Error(`Not a payment date: "${text}"`);
 }
 
@@ -96,7 +97,7 @@ export function paymentDate(text: string): string {
 export function amountCents(text: string): number {
   const t = text.trim();
   const paren = /^\((.*)\)$/.exec(t);
-  if (paren) return -parseCents(paren[1]!);
+  if (paren) return -parseCents(capture(paren, 1));
   if (!/^-?\$?[\d,]+(\.\d{1,2})?$/.test(t)) throw new Error(`Not an amount: "${text}"`);
   return parseCents(t);
 }
@@ -131,7 +132,7 @@ export async function* phxLines(path: string, read: PhxFileRead): AsyncGenerator
     }
     if (row.slice(0, -1).every((f) => f.trim() === "")) {
       if (read.totalRow !== null) throw new Error(`${path}: two total rows`);
-      read.totalRow = amountCents(row[row.length - 1]!);
+      read.totalRow = amountCents(lastOf(row));
       continue;
     }
     if (row.length !== Math.max(...cols) + 1)

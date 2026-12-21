@@ -24,19 +24,19 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { censusScopeFor, censusStateSpending } from "../lib/census.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import {
   checkbookManifestPath,
   printHeldForReview,
   REPO_ROOT,
   runOptions,
   writeOutputs,
+  printRuleTotals,
 } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
+import { ratioChecks, type RatioBand, yearChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DC_CATEGORY_RULES } from "./categories.ts";
@@ -61,6 +61,8 @@ import {
   type PayeeGroup,
   type YearFiles,
 } from "./fetch.ts";
+import { entryOf, firstOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -99,7 +101,7 @@ export function codeNamesOf(years: readonly YearFiles[]): Map<string, string> {
   return new Map(
     [...by.entries()].map(([code, m]) => [
       code,
-      [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]![0],
+      firstOf([...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])))[0],
     ]),
   );
 }
@@ -183,11 +185,7 @@ function buildYear(y: YearFiles, codeNames: ReadonlyMap<string, string>): Built 
     pairs.push({ name: g.supplier, cents: g.cents, agency: label });
     if (g.cents === 0) zeroLines += g.lines;
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(`FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are unmapped`);
+  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
 
   const built = buildPayees(
     [...payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -275,9 +273,9 @@ function laterYearsNote(files: DcFiles): string {
     byYear.set(r.fiscalYear, t);
   }
   const years = [...byYear.keys()].sort((a, b) => a - b);
-  const first = byYear.get(DC_LATER_YEARS.firstYear)!;
+  const first = entryOf(byYear, DC_LATER_YEARS.firstYear);
   for (const fy of years.slice(1))
-    if (byYear.get(fy)!.po !== byYear.get(fy)!.all)
+    if (entryOf(byYear, fy).po !== entryOf(byYear, fy).all)
       throw new Error(`FY${fy}: lines other than transaction code 225`);
   const before = files.byYearAndCode.filter(
     (r) => r.fiscalYear <= DC.lastYear && r.fiscalYear >= DC.firstYear,
@@ -312,12 +310,14 @@ async function main(): Promise<void> {
     const built = buildYear(y, codeNames);
     years.push(built.year);
     redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const check = sourceTotalCheck(built.year, centsToDollars(y.table.cents), paymentsSourceId(fy));
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The table's own count and sum of PAYMENTAMOUNT for FISCALYEAR ${fy} (${y.table.lines.toLocaleString("en-US")} lines, the same count as the pages), by a statistics query with no grouping (${totalUrl(fy)}).`,
-    });
+    reconciliation.push(
+      ...yearChecks(
+        built.year,
+        paymentsSourceId(fy),
+        y.table.cents,
+        `The table's own count and sum of PAYMENTAMOUNT for FISCALYEAR ${fy} (${y.table.lines.toLocaleString("en-US")} lines, the same count as the pages), by a statistics query with no grouping (${totalUrl(fy)}).`,
+      ),
+    );
     sources.push(
       sourceFromManifest(options.manifest, yearDir(fy), {
         id: paymentsSourceId(fy),
@@ -371,7 +371,7 @@ async function main(): Promise<void> {
       throw new Error(`FY${c.fiscalYear}: Census ratio ${c.ratio} outside the band`);
   reconciliation.push(...census);
   const ratioText = (rs: { fiscalYear: number; ratio: number | null }[]) =>
-    rs.map((r) => `FY${r.fiscalYear} ${r.ratio!.toFixed(2)}`).join(", ");
+    rs.map((r) => `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
   const counts = years.map((y) => y.byAgency.length);
   const medicaid = files.years.map((y) =>
     y.groups
@@ -432,18 +432,10 @@ async function main(): Promise<void> {
     `Wrote data/checkbooks/${DC.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
   console.log(`Census ratios: ${ratioText(census)}; ACFR ratios: ${ratioText(acfr)}`);
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and code, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
+  printRuleTotals(years);
+  if (process.argv.includes("--rules"))
     for (const y of years)
       for (const a of y.byAgency) console.log(`${y.fiscalYear}\tagency\t${a.name}\t${a.amount}`);
-  }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

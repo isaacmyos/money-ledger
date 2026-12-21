@@ -13,6 +13,7 @@ import {
 } from "../lib/socrata.ts";
 import type { FetchContext } from "../../lib/fetch/index.ts";
 import { DE, DE_GRANT_CATEGORIES } from "./config.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 type QueryName = "ledger" | "grants" | "payees" | "monthly" | "total";
 
@@ -165,7 +166,7 @@ export async function fetchDeYear(options: FetchContext, fy: number): Promise<De
     grants,
     payees,
     monthly,
-    total: totals[0]!,
+    total: firstOf(totals),
     receipts: {
       ledger: soqlUrl(q.ledger),
       grants: soqlUrl(q.grants),

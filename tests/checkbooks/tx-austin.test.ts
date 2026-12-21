@@ -28,6 +28,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -517,7 +518,7 @@ describe.runIf(hasRaw(RAW))("Austin raw files", () => {
               header = f;
               continue;
             }
-            s.cents += cents(f[header.indexOf("total_amount")]!);
+            s.cents += cents(itemAt(f, header.indexOf("total_amount")));
             s.records += Number(f[header.indexOf("records")]);
           }
         }

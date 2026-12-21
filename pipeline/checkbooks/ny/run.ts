@@ -10,13 +10,12 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import { assembleYear } from "../lib/assemble.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { checkRules, UNMAPPED_RULE } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { ratioChecks, yearChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { NY_CATEGORY_RULES, nyCategories } from "./categories.ts";
 import { NY, nyAcfrUrl, nyAgencyName, nyPrivacy } from "./config.ts";
@@ -120,12 +119,14 @@ async function main(): Promise<void> {
     const { year, redaction } = buildYear(data, summary.cents);
     years.push(year);
     redactions.push(redaction);
-    reconciliation.push(...internalChecks(year, sourceId(fy)));
-    const check = sourceTotalCheck(year, centsToDollars(summary.cents), sourceId(fy));
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The Comptroller's State Payments search, summary by agency, for payment dates ${fy - 1}-04-01 to ${fy}-03-31: "Total Amount" over ${summary.agencies} agency rows (${nySummaryUrl(fy)}, POST).`,
-    });
+    reconciliation.push(
+      ...yearChecks(
+        year,
+        sourceId(fy),
+        summary.cents,
+        `The Comptroller's State Payments search, summary by agency, for payment dates ${fy - 1}-04-01 to ${fy}-03-31: "Total Amount" over ${summary.agencies} agency rows (${nySummaryUrl(fy)}, POST).`,
+      ),
+    );
     sources.push(
       sourceFromManifest(options.manifest, `${NY.rawDir}/fy${fy}.txt.zip`, {
         id: sourceId(fy),

@@ -36,6 +36,7 @@ import {
   splitAccount,
 } from "../../pipeline/checkbooks/ak-anchorage/run.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf, firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, ANC.rawDir);
@@ -101,7 +102,7 @@ describe("Anchorage", () => {
     expect(totals.every((r) => r.status === "pass" && r.ours === r.theirs)).toBe(true);
     const copies = anc.reconciliation.filter((r) => r.check === "published_crosscheck");
     expect(copies.map((r) => r.fiscalYear)).toEqual([2023]);
-    expect(copies[0]!.status).toBe("pass");
+    expect(firstOf(copies).status).toBe("pass");
     const sums = anc.reconciliation.filter((r) =>
       ["category_sum", "agency_sum", "payee_sum", "monthly_sum"].includes(r.check),
     );
@@ -122,8 +123,8 @@ describe("Anchorage", () => {
       expect(band.justification).toContain(`${r.fiscalYear} ${r.ratio!.toFixed(2)}`);
     }
     const totals = censusStateSpending(ROOT, ANC.placeId, "city_government");
-    expect(totals.get(2023)!.amount).toBe(1_699_212_000);
-    expect(totals.get(2023)!.amount).toBeGreaterThan(totals.get(2022)!.amount);
+    expect(entryOf(totals, 2023).amount).toBe(1_699_212_000);
+    expect(entryOf(totals, 2023).amount).toBeGreaterThan(entryOf(totals, 2022).amount);
     const place = read(join(ROOT, "data", "places", "0203000.json")) as {
       records: {
         scope: string;
@@ -143,7 +144,7 @@ describe("Anchorage", () => {
     expect(agencyName("Health and Human Services")).toBe("Health and Human Services");
     expect(agencyName("")).toBe("Department not recorded");
     for (const y of anc.years) {
-      expect(y.byAgency[0]!.name).toBe("General Government");
+      expect(firstOf(y.byAgency).name).toBe("General Government");
       expect(y.byAgency).toHaveLength(16);
     }
   });
@@ -203,7 +204,7 @@ describe("Anchorage", () => {
     for (const y of anc.years) {
       if (!("rows" in y.payees)) continue;
       expect(y.payees.rows).toHaveLength(ANC.topPayees);
-      expect(y.payees.rows[0]!.name).toBe("Premera Blue Cross US Bank 1397");
+      expect(firstOf(y.payees.rows).name).toBe("Premera Blue Cross US Bank 1397");
       expect(y.payees.notItemized.labels).toContain(NO_VENDOR_LABEL);
       expect(y.payees.notItemized.amount).toBeGreaterThan(0.6 * y.total);
       for (const r of y.payees.rows)
@@ -447,20 +448,22 @@ describe.runIf(hasRaw(RAW))("Anchorage raw recompute", () => {
     for (const fy of YEARS) {
       const own = pick(fy, "No");
       expect(own).toHaveLength(1);
-      expect(String(own[0]!.SourceFile)).toMatch(/ YTD\.\d{4}\.xlsx$/);
-      expect(Number(own[0]!.lines)).toBe(BY_HAND[fy]!.lines);
-      expect(cents(own[0]!.total)).toBe(BY_HAND[fy]!.cents);
+      expect(String(firstOf(own).SourceFile)).toMatch(/ YTD\.\d{4}\.xlsx$/);
+      expect(Number(firstOf(own).lines)).toBe(BY_HAND[fy]!.lines);
+      expect(cents(firstOf(own).total)).toBe(BY_HAND[fy]!.cents);
     }
     for (const fy of ANC_HELD_YEARS)
-      expect(String(pick(fy, "No")[0]!.SourceFile)).not.toMatch(/YTD/);
-    const yes2023 = pick(2023, "Yes")[0]!;
+      expect(String(firstOf(pick(fy, "No")).SourceFile)).not.toMatch(/YTD/);
+    const yes2023 = firstOf(pick(2023, "Yes"));
     expect(String(yes2023.SourceFile)).toBe("OD0606 Unaudited Expenditure Non-Payroll.2023.xlsx");
     expect([Number(yes2023.lines), cents(yes2023.total)]).toEqual([
       BY_HAND[2023]!.lines,
       BY_HAND[2023]!.cents,
     ]);
     // 2026: more rows than 2025 and rows flagged as duplicates.
-    expect(Number(pick(2026, "No")[0]!.lines)).toBeGreaterThan(2 * BY_HAND[2025]!.lines * 0.95);
+    expect(Number(firstOf(pick(2026, "No")).lines)).toBeGreaterThan(
+      2 * BY_HAND[2025]!.lines * 0.95,
+    );
     expect(pick(2026, "Yes")).toHaveLength(1);
 
     const scope = join(RAW, "scope");

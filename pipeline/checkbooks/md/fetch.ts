@@ -7,6 +7,7 @@ import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/so
 import type { FetchContext } from "../../lib/fetch/index.ts";
 import { MD } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 export function mdQueries(fy: number): Record<"ledger" | "payees" | "total", SoqlQuery> {
   const base = { domain: MD.domain, dataset: MD.dataset };
@@ -94,13 +95,13 @@ export async function fetchMdYear(options: FetchContext, fy: number): Promise<Md
       cents: parseCents(r.amount_sum ?? ""),
       rows: count(r.row_count),
     });
-  if (totals.length !== 1 || totals[0]!.year !== fy)
+  if (totals.length !== 1 || firstOf(totals).year !== fy)
     throw new Error(`FY${fy}: the total query returned ${totals.length} rows`);
   return {
     fiscalYear: fy,
     ledger,
     payees,
-    total: { cents: totals[0]!.cents, rows: totals[0]!.rows },
+    total: { cents: firstOf(totals).cents, rows: firstOf(totals).rows },
     receipts: {
       ledger: soqlUrl(q.ledger),
       payees: soqlUrl(q.payees),

@@ -33,6 +33,7 @@
 //   in place of a specific individual's name". Those generic terms are listed below.
 import { nameKey } from "../../../shared/names.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
+import { must } from "../../../shared/must.ts";
 
 export const NC = {
   st: "nc",
@@ -88,9 +89,9 @@ export const NC_BUDGET_FILES: Readonly<Record<number, { url: string; file: strin
 };
 
 export const ncVendorPath = (fy: number): string =>
-  `${NC.rawDir}/vendor/${NC_VENDOR_FILES[fy]!.file}`;
+  `${NC.rawDir}/vendor/${must(NC_VENDOR_FILES[fy], `NC_VENDOR_FILES[${fy}]`).file}`;
 export const ncBudgetPath = (fy: number): string =>
-  `${NC.rawDir}/budget/${NC_BUDGET_FILES[fy]!.file}`;
+  `${NC.rawDir}/budget/${must(NC_BUDGET_FILES[fy], `NC_BUDGET_FILES[${fy}]`).file}`;
 
 export const NC_VENDOR_HEADER = [
   "fiscal_year",

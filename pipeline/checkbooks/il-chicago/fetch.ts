@@ -10,7 +10,7 @@ import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { CHI, CHI_ACFR, CHI_BUDGET_DATASETS } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
-import { getOrInsert } from "../../../shared/must.ts";
+import { firstOf, getOrInsert, must } from "../../../shared/must.ts";
 
 /** Rows dated in fiscal (calendar) year `fy`: itemized "MM/DD/YYYY" and yearly rollups "YYYY". */
 export const yearWhere = (fy: number) => `(check_date = '${fy}' OR check_date like '%/${fy}')`;
@@ -183,7 +183,7 @@ export function contractType(info: ContractInfo | undefined): string {
 export function contractDepartment(info: ContractInfo | undefined): string {
   if (!info) return "";
   const depts = [...info.departments.keys()].filter((d) => d !== "");
-  return depts.length === 1 ? depts[0]! : "";
+  return depts.length === 1 ? firstOf(depts) : "";
 }
 
 export async function fetchContracts(
@@ -274,7 +274,9 @@ export async function fetchAcfrReports(options: FetchContext): Promise<AcfrRepor
 /** Throw unless the ACFR PDF at `path` prints the year's audited total expenditures. */
 export function checkAcfrTotal(fy: number, path: string): void {
   const text = pdfLayoutText(path);
-  const total = CHI_ACFR[fy]!.totalExpendituresThousands.toLocaleString("en-US");
+  const total = must(CHI_ACFR[fy], `CHI_ACFR[${fy}]`).totalExpendituresThousands.toLocaleString(
+    "en-US",
+  );
   if (!text.includes(total))
     throw new Error(`ACFR ${fy}: the City's PDF does not show total expenditures of ${total}`);
 }

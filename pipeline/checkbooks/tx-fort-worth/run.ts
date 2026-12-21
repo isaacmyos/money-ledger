@@ -27,6 +27,7 @@
 //   page says information that could reveal protected privacy details is excluded, yet people
 //   paid by the City (refunds, reimbursements, settlements, small contractors) still appear by
 //   name, so the shared name detector counts them only as payments to individuals.
+import { internalChecks } from "../lib/reconcile.ts";
 import type {
   CheckbookFile,
   CheckbookReconciliation,
@@ -35,11 +36,10 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
-import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { excelDate, xlsxRows } from "../lib/xlsx.ts";
@@ -55,6 +55,8 @@ import {
 } from "./config.ts";
 import { acfrRelPath, fetchAcfr, fetchRegister, saveManifest } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
+import { entryOf, itemAt } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -151,7 +153,8 @@ export async function* ftwLines(path: string, printed: FtwPrinted): AsyncGenerat
         if (HEADER.some((h, i) => cleanText(c[i] ?? "") !== h))
           throw new Error(`${path}: header ${JSON.stringify(c)}`);
         header = true;
-      } else if (first === "CHECKBOOK USED FOR WEBSITE") printed.rows = Number(cleanText(c[1]!));
+      } else if (first === "CHECKBOOK USED FOR WEBSITE")
+        printed.rows = Number(cleanText(itemAt(c, 1)));
       else if (first.startsWith("Payment From Date = ")) printed.from = first.slice(20);
       else if (first.startsWith("Payment Through Date = ")) printed.through = first.slice(23);
       else throw new Error(`${path}: row ${r.row} above the header: ${JSON.stringify(c)}`);
@@ -334,17 +337,7 @@ export function buildYear(y: FtwYearSums): Built {
       agency: r.fund,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * y.cents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / y.cents).toFixed(4)} of dollars are in unmapped categories: ${[
-        ...new Set(
-          categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => `${c.code}/${c.name}`),
-        ),
-      ].join(", ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, y.cents, MAX_UNMAPPED_SHARE, (c) => `${c.code}/${c.name}`);
 
   const payees = buildPayees(
     [...y.payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -365,7 +358,7 @@ export function buildYear(y: FtwYearSums): Built {
   const rows = `${fileUrl(fy)}: rows below the header with Payment Status "Paid"`;
   const methods = ["ACH", "EFT", "CHK", "WIR"]
     .filter((m) => y.methods.has(m))
-    .map((m) => `${m} ${dollars(y.methods.get(m)!)}`)
+    .map((m) => `${m} ${dollars(entryOf(y.methods, m))}`)
     .join(", ");
   const notes: string[] = [
     `Counts are rows as published (${count(y.lines)} paid rows this year), one for each voucher line paid, not payments: a payment covering several invoices, funds or accounts has a row for each.`,
@@ -555,16 +548,7 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${FTW.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and code, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
-  }
+  printRuleTotals(years);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

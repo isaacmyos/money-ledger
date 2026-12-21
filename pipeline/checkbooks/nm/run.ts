@@ -31,6 +31,8 @@ import {
   nmYearDir,
 } from "./config.ts";
 import { fetchNmYear, type NmYearData } from "./fetch.ts";
+import { must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const ACFR_SOURCE = "nm-dfa-acfr-fy2025";
 const sourceId = (fy: number) => `nm-ssp-purchases-fy${fy}`;
@@ -183,7 +185,7 @@ async function main(): Promise<void> {
   );
   const censusRatios = reconciliation
     .filter((r) => r.check === "census_ratio")
-    .map((r) => r.ratio!.toFixed(2));
+    .map((r) => must(r.ratio, "r.ratio").toFixed(2));
 
   const file: CheckbookFile = {
     schemaVersion: 1,
@@ -237,4 +239,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts")) await main();
+if (isMain(import.meta)) await main();

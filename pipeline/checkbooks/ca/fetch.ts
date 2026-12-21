@@ -25,6 +25,8 @@ import { fastCsvRows } from "./fast-csv.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
+import { entryOf, itemAt } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export type FileKind = "spending" | "vendor" | "dept";
 
@@ -227,11 +229,11 @@ async function streamAggregate(
     }
     if (row.length !== width)
       throw new Error(`${url}: line ${lines + 2} has ${row.length} fields, not ${width}`);
-    const amount = parseCents(row[amountIndex]!);
+    const amount = parseCents(itemAt(row, amountIndex));
     lines += 1;
     cents += amount;
     let key = "";
-    for (let i = 0; i < getters.length; i++) key += (i === 0 ? "" : "\t") + getters[i]!(row);
+    for (let i = 0; i < getters.length; i++) key += (i === 0 ? "" : "\t") + itemAt(getters, i)(row);
     const g = groups.get(key);
     if (g) {
       g.cents += amount;
@@ -243,7 +245,7 @@ async function streamAggregate(
   const out = [[...AGGREGATE_KEYS[kind], "cents", "lines"].join(",")];
   let groupCents = 0;
   for (const k of keys) {
-    const g = groups.get(k)!;
+    const g = entryOf(groups, k);
     groupCents += g.cents;
     out.push([...k.split("\t").map(csvField), String(g.cents), String(g.lines)].join(","));
   }
@@ -336,7 +338,7 @@ async function pool<T>(tasks: (() => Promise<T>)[], limit: number): Promise<T[]>
   const worker = async () => {
     while (next < tasks.length) {
       const i = next++;
-      results[i] = await tasks[i]!();
+      results[i] = await itemAt(tasks, i)();
     }
   };
   await Promise.all(Array.from({ length: Math.min(limit, tasks.length) }, worker));
@@ -402,4 +404,4 @@ async function main(): Promise<void> {
   console.log(`${options.manifest.entries.length} files in the manifest`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

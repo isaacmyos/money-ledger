@@ -21,6 +21,7 @@ import { bosAmount, headerKey } from "../../pipeline/checkbooks/ma-boston/fetch.
 import { agencyName } from "../../pipeline/checkbooks/ma-boston/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -133,7 +134,7 @@ describe("Boston", () => {
     expect(headerKey("c6_Digit_Org_Name")).toBe(headerKey("6 Digit Org Name"));
     expect(headerKey("﻿Voucher".replace("﻿", ""))).toBe("voucher");
     const fy2026 = bos.years.find((y) => y.fiscalYear === 2026)!;
-    expect(fy2026.byAgency[0]!.name).toBe("Boston Public Schools");
+    expect(firstOf(fy2026.byAgency).name).toBe("Boston Public Schools");
   });
 });
 
@@ -310,7 +311,7 @@ describe("Boston raw files", () => {
       const m = /,(-?)(\d+)(?:\.(\d+))?(?:E\+(\d+))?\s*$/i.exec(line);
       if (!m) continue; // the first part of a record whose quoted field holds a line break
       lines += 1;
-      let c = BigInt(m[2]!) * 100n + BigInt((m[3] ?? "").padEnd(2, "0").slice(0, 2));
+      let c = BigInt(capture(m, 2)) * 100n + BigInt((m[3] ?? "").padEnd(2, "0").slice(0, 2));
       if (m[4])
         c =
           BigInt(`${m[2]}${m[3] ?? ""}`) * 10n ** BigInt(Number(m[4]) - (m[3] ?? "").length) * 100n;

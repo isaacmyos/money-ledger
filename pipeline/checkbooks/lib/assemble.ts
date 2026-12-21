@@ -15,7 +15,7 @@ import { nameKey, slug } from "../../../shared/names.ts";
 import type { PayeeTotals } from "./privacy.ts";
 import { collectLedgerYear, type LedgerYear } from "./ledger.ts";
 import { collectGrantRows } from "./grant-rows.ts";
-import { getOrInsert } from "../../../shared/must.ts";
+import { getOrInsert, itemAt } from "../../../shared/must.ts";
 
 export interface AgencyInput {
   /** The state's own agency label. */
@@ -103,7 +103,7 @@ function agencies(input: YearInput, total: number): CheckbookYear["byAgency"] {
       id,
       name: g.name,
       originalNames: [...g.originals.entries()].sort((a, b) => b[1] - a[1]).map(([n]) => n),
-      amount: dollars[i]!,
+      amount: itemAt(dollars, i),
       paymentCount: g.count,
     };
   });
@@ -140,7 +140,7 @@ function categories(input: YearInput, total: number): CheckbookYear["byCategory"
         : null;
     return {
       category: c.category,
-      amount: dollars[i]!,
+      amount: itemAt(dollars, i),
       // A rounded source's own categories are kept only when they add up to the shared one.
       stateCategories:
         inner === null && c.list.length > 1
@@ -148,7 +148,7 @@ function categories(input: YearInput, total: number): CheckbookYear["byCategory"
           : c.list.map((r, j) => ({
               code: r.code,
               name: r.name,
-              amount: inner ? inner[j]! : dollars[i]!,
+              amount: inner ? itemAt(inner, j) : itemAt(dollars, i),
               rule: r.rule,
             })),
     };
@@ -166,10 +166,10 @@ function payees(input: YearInput, total: number): CheckbookYear["payees"] {
     name: r.name,
     originalNames: r.originalNames,
     kind: r.kind,
-    amount: rounded[i]!,
+    amount: itemAt(rounded, i),
   }));
-  const individuals = rounded[p.rows.length]!;
-  const notItemized = rounded[p.rows.length + 1]!;
+  const individuals = itemAt(rounded, p.rows.length);
+  const notItemized = itemAt(rounded, p.rows.length + 1);
   const listed = rows.reduce((s, r) => s + r.amount, 0);
   return {
     rows,
@@ -191,7 +191,10 @@ function monthly(input: YearInput, total: number): CheckbookYear["monthly"] {
     total,
     input.precision,
   );
-  return { kind: "value", months: months.map((m, i) => ({ month: m.month, amount: dollars[i]! })) };
+  return {
+    kind: "value",
+    months: months.map((m, i) => ({ month: m.month, amount: itemAt(dollars, i) })),
+  };
 }
 
 /** sha256 of the empty string: no names withheld because no payee names were read. */
@@ -207,7 +210,7 @@ function ledgerYear(input: YearInput, year: CheckbookYear): LedgerYear | null {
   const yp = year.payees;
   const top = new Map<string, number>();
   p.rows.forEach((r, i) => {
-    if (r.key !== undefined) top.set(r.key, yp.rows[i]!.amount);
+    if (r.key !== undefined) top.set(r.key, itemAt(yp.rows, i).amount);
   });
   const dollarsOf = (key: string, cents: number) => top.get(key) ?? centsToDollars(cents);
   // An agency label to the id the year's agency rows give it.

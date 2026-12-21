@@ -15,6 +15,7 @@ import {
 } from "../../pipeline/checkbooks/vt/categories.ts";
 import { VT_PRIVACY, visionPersonForm } from "../../pipeline/checkbooks/vt/config.ts";
 import { hasRaw } from "../support/raw.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -161,7 +162,7 @@ describe("Vermont", () => {
         const [header, ...rows] = records(readFileSync(path, "utf8"));
         const col = header!.indexOf("amount");
         expect(col, path).toBeGreaterThanOrEqual(0);
-        return rows.reduce((s, r) => s + mills(r[col]!), 0n);
+        return rows.reduce((s, r) => s + mills(itemAt(r, col)), 0n);
       };
       for (const y of vt.years) {
         const dir = join(raw, `fy${y.fiscalYear}`);

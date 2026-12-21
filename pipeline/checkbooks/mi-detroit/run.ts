@@ -26,6 +26,7 @@
 //   GARNISHMENTS mark people paid as suppliers. Many people are recorded under labels in place of
 //   names ("Taxpayer", "Employee", "Poll Worker"): see DET_REDACTED_LABELS.
 // - FY2021 holds only the November and December 2020 periods, so it is left out.
+import { cityRatioChecks } from "../lib/city-ratios.ts";
 import type {
   CheckbookFile,
   CheckbookReconciliation,
@@ -34,14 +35,19 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+  printRuleTotals,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DET_CATEGORY_RULES } from "./categories.ts";
@@ -61,6 +67,8 @@ import {
 } from "./config.ts";
 import { fetchDetroit, type DetFiles } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
+import { entryOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -143,17 +151,20 @@ export async function* detLines(path: string): AsyncGenerator<DetLine> {
         throw new Error(`${path}: unexpected header ${Object.keys(r).join(", ")}`);
       checked = true;
     }
-    const amount = r.invoice_payment_dist_amount!.trim();
+    const amount = must(r.invoice_payment_dist_amount, "r.invoice_payment_dist_amount").trim();
     if (!/^-?\d+(\.\d{1,2})?$/.test(amount)) throw new Error(`${path}: amount "${amount}"`);
     yield {
-      fiscalYear: Number.parseInt(r.fiscal_year!, 10),
-      month: periodMonth(r.period_name!),
-      status: r.status_code!.trim(),
-      payee: r.vendor_name!,
-      payeeType: payeeTypeOf(r.party_type!, r.vendor_type!),
-      agency: r.agency_desc!.trim(),
-      group: r.object_desc_shorthand!.trim(),
-      object: r.object_desc!.trim(),
+      fiscalYear: Number.parseInt(must(r.fiscal_year, "r.fiscal_year"), 10),
+      month: periodMonth(must(r.period_name, "r.period_name")),
+      status: must(r.status_code, "r.status_code").trim(),
+      payee: must(r.vendor_name, "r.vendor_name"),
+      payeeType: payeeTypeOf(
+        must(r.party_type, "r.party_type"),
+        must(r.vendor_type, "r.vendor_type"),
+      ),
+      agency: must(r.agency_desc, "r.agency_desc").trim(),
+      group: must(r.object_desc_shorthand, "r.object_desc_shorthand").trim(),
+      object: must(r.object_desc, "r.object_desc").trim(),
       cents: parseCents(amount),
     };
   }
@@ -284,17 +295,13 @@ function buildYear(fy: number, files: DetFiles, sums: DetYearSums): Built {
       agency: r.agency,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped objects: ${[
-        ...new Set(
-          categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => `${c.code}/${c.name}`),
-        ),
-      ].join(", ")}`,
-    );
+  checkUnmapped(
+    `FY${fy}`,
+    categories,
+    totalCents,
+    MAX_UNMAPPED_SHARE,
+    (c) => `${c.code}/${c.name}`,
+  );
 
   const payees = buildPayees(
     [...sums.payees.entries()].flatMap(([name, p]) =>
@@ -382,12 +389,12 @@ async function main(): Promise<void> {
   const reconciliation: CheckbookReconciliation[] = [];
   const sources: Source[] = [];
   for (let fy = DET.firstYear; fy <= DET.lastYear; fy++) {
-    const sums = sumsByYear.get(fy)!;
+    const sums = entryOf(sumsByYear, fy);
     const built = buildYear(fy, files, sums);
     years.push(built.year);
     redactions.push(built.redaction);
     reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const table = files.tableTotals.get(fy)!;
+    const table = entryOf(files.tableTotals, fy);
     const check = sourceTotalCheck(built.year, centsToDollars(table.cents), paymentsSourceId(fy));
     reconciliation.push({
       ...check,
@@ -469,16 +476,7 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${DET.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and object, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
-  }
+  printRuleTotals(years);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

@@ -10,15 +10,20 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { millions } from "../lib/format.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+  printRuleTotals,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DALLAS_CATEGORY_RULES } from "./categories.ts";
@@ -35,6 +40,8 @@ import {
 import { acfrRelPath, fetchAcfrs, fetchDallasYear, yearDir, type DallasYearData } from "./fetch.ts";
 import { paced } from "../../lib/fetch/index.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -154,17 +161,7 @@ function buildYear(d: DallasYearData): Built {
       agency: r.dept === "" ? NO_DEPARTMENT : r.dept,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped objects: ${[
-        ...new Set(
-          categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => `${c.code} ${c.name}`),
-        ),
-      ].join(", ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
 
   const payees = buildPayees(
     d.payees.map((p) => ({
@@ -187,11 +184,8 @@ function buildYear(d: DallasYearData): Built {
   const monthly = [...monthCentsBy.entries()]
     .sort((a, b) => a[0].localeCompare(b[0]))
     .map(([month, cents]) => ({ month, cents }));
-  const first = d.monthly.map((m) => m.firstRun).sort()[0]!;
-  const last = d.monthly
-    .map((m) => m.lastRun)
-    .sort()
-    .at(-1)!;
+  const first = firstOf(d.monthly.map((m) => m.firstRun).sort());
+  const last = lastOf(d.monthly.map((m) => m.lastRun).sort());
   const period13 = d.monthly.find((m) => m.period === 13);
 
   const negative = d.ledger.filter((r) => r.cents < 0).reduce((s, r) => s + r.cents, 0);
@@ -202,7 +196,7 @@ function buildYear(d: DallasYearData): Built {
   });
   const docText = Object.keys(DOC_TYPES)
     .filter((t) => byDocType.has(t))
-    .map((t) => `${DOC_TYPES[t]} ${millions(byDocType.get(t)!)}`)
+    .map((t) => `${DOC_TYPES[t]} ${millions(entryOf(byDocType, t))}`)
     .join(", ");
   const notes: string[] = [
     `Counts are accounting lines as published (${records.toLocaleString("en-US")} this year), not payments: a payment charged to several objects or departments is one line for each.`,
@@ -267,16 +261,14 @@ async function main(): Promise<void> {
     const built = buildYear(d);
     years.push(built.year);
     redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const check = sourceTotalCheck(
-      built.year,
-      centsToDollars(built.portal.cents),
-      paymentsSourceId(fy),
+    reconciliation.push(
+      ...yearChecks(
+        built.year,
+        paymentsSourceId(fy),
+        built.portal.cents,
+        `The portal's own total for fy ${fy}, summed by payment document type (${built.portal.records.toLocaleString("en-US")} lines, the same count as the department, object and payee query), from its own SoQL sum: ${d.receipts.total}`,
+      ),
     );
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The portal's own total for fy ${fy}, summed by payment document type (${built.portal.records.toLocaleString("en-US")} lines, the same count as the department, object and payee query), from its own SoQL sum: ${d.receipts.total}`,
-    });
     sources.push(
       sourceFromManifest(options.manifest, `${yearDir(fy)}/`, {
         id: paymentsSourceId(fy),
@@ -373,16 +365,7 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${DALLAS.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and object, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `FY${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
-  }
+  printRuleTotals(years);
 }
 
 const CENSUS_BAND = { min: 0.2, max: 0.5 } as const;
@@ -404,4 +387,4 @@ const DALLAS_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly on the portal; negative lines (credits and reversals) are netted.",
 ];
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

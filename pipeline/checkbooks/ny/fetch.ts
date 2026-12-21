@@ -18,6 +18,7 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { isNyGrant } from "./categories.ts";
 import { NY, nyAcfrUrl, nyPayeeKind, PAYEE_KINDS, type PayeeKind } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture } from "../../../shared/must.ts";
 
 /** "Fiscal Year 2025 - 2026.txt.zip" for fiscal year 2026 (April 2025 to March 2026). */
 export function nyExportFileName(fy: number): string {
@@ -107,7 +108,10 @@ export function parseSummaryPage(html: string): { cents: number; agencies: numbe
   const total = /Total Amount \$(-?[\d,]+\.\d{2})/.exec(text);
   const rows = /Showing \d+ to \d+ of ([\d,]+) rows/.exec(text);
   if (!total || !rows) throw new Error("Summary page has no Total Amount");
-  return { cents: parseCents(total[1]!), agencies: Number(rows[1]!.replace(/,/g, "")) };
+  return {
+    cents: parseCents(capture(total, 1)),
+    agencies: Number(capture(rows, 1).replace(/,/g, "")),
+  };
 }
 
 /** Lines of the text file inside a cached zip, streamed through `unzip -p`. */

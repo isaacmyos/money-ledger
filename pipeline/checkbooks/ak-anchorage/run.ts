@@ -32,7 +32,7 @@ import { sortedManifest } from "../../lib/manifest.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { censusScopeFor, censusStateSpending } from "../lib/census.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
 import { fiscalPeriodMonth, readableAgencyName } from "../lib/normalize.ts";
 import {
@@ -41,9 +41,10 @@ import {
   REPO_ROOT,
   runOptions,
   writeOutputs,
+  printRuleTotals,
 } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
+import { ratioChecks, sourceTotalCheck, type RatioBand, internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { ANC_CATEGORY_RULES } from "./categories.ts";
@@ -81,6 +82,8 @@ import {
   type Sum,
   type YearFiles,
 } from "./fetch.ts";
+import { capture, entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -96,7 +99,7 @@ export const SCOPE_SOURCE = "anchorage-open-checkbook-scope";
 export function splitAccount(label: string): { code: string; name: string } {
   const m = /^\s*(\d+)\s*(?::\s*(.*?))?\s*$/.exec(label);
   if (!m) return { code: label.trim() || "none", name: label.trim() || "Account not recorded" };
-  const code = m[1]!.replace(/^0+(?=\d{6})/, "");
+  const code = capture(m, 1).replace(/^0+(?=\d{6})/, "");
   return { code, name: m[2] || `Account ${code}` };
 }
 
@@ -216,15 +219,7 @@ function buildYear(y: YearFiles, grantRows: readonly GrantPayeeGroup[]): Built {
   for (const g of grantRows)
     if (grantKeys.has(ledgerKey(g))) grants.add(ledgerKey(g), g.businessArea, g.vendor, g.cents);
   const categories: CategoryInput[] = grants.split(rows);
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are unmapped: ${[
-        ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.code)),
-      ].join("; ")}`,
-    );
+  checkUnmapped(`${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
 
   const built = buildPayees(
     y.payees.map((g) => ({ name: g.vendor, cents: g.cents, stateType: ancPayeeType(g.vendor) })),
@@ -325,7 +320,7 @@ export function scopeYears(files: AncFiles): ScopeYear[] {
       balanceSheet: acct(/^2\d{5}$/),
       opebAccrual: acct(/^501901$/),
       leaseEntries: acct(/^571240$/),
-      sourceFile: own[0]!.sourceFile,
+      sourceFile: firstOf(own).sourceFile,
     });
   }
   return out;
@@ -477,12 +472,12 @@ async function main(): Promise<void> {
   const censusScope = censusScopeFor(REPO_ROOT, ANC.placeId);
   const censusTotals = censusStateSpending(REPO_ROOT, ANC.placeId, censusScope);
   // "Census shows no fall" in 2023 (the held-years note).
-  if (censusTotals.get(2023)!.amount < censusTotals.get(2022)!.amount)
+  if (entryOf(censusTotals, 2023).amount < entryOf(censusTotals, 2022).amount)
     throw new Error("Census general expenditure fell in 2023: check ANC_HELD_YEARS_NOTE");
   const census = ratioChecks("census_ratio", years, censusTotals, ANC_CENSUS_BAND);
   reconciliation.push(...census);
   const ratioText = (rs: { fiscalYear: number; ratio: number | null }[]) =>
-    rs.map((r) => `${r.fiscalYear} ${r.ratio!.toFixed(2)}`).join(", ");
+    rs.map((r) => `${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
   const counts = years.map((y) => y.byAgency.length);
   const ruleCents = (fy: number, rule: string) =>
     files.years
@@ -538,7 +533,7 @@ async function main(): Promise<void> {
       `About two thirds of the dollars carry no vendor name: the contribution to the Anchorage School District, debt service, transfers between funds, retirement benefits, claims and accounting entries. They are shown as not itemized under "${NO_VENDOR_LABEL}".`,
       "Accounting entries that are not payments (pension and retiree health adjustments, lease and subscription right-to-use entries, capital asset contra accounts, amortization) are counted as other, with settlements and miscellaneous lines; transfers between the Municipality's own funds, its utilities' service assessments and dividends, and fleet rental charges between funds are counted as transfers between government accounts.",
       `Some vendors appear under two spellings: a full name for invoices paid by the Municipality and an 18-character merchant name for purchase-card charges ("CHUGACH ELECTRIC A"); they are not combined.`,
-      ...files.years.slice(1).map((y, i) => changeNote(files.years[i]!, y)),
+      ...files.years.slice(1).map((y, i) => changeNote(itemAt(files.years, i), y)),
       ANC_HELD_YEARS_NOTE,
       scopeNote,
       ANC_PARTIAL_YEAR_NOTE,
@@ -554,18 +549,10 @@ async function main(): Promise<void> {
     `Wrote data/checkbooks/${ANC.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
   console.log(`Census ratios: ${ratioText(census)}`);
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and code, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
+  printRuleTotals(years);
+  if (process.argv.includes("--rules"))
     for (const y of years)
       for (const a of y.byAgency) console.log(`${y.fiscalYear}\tagency\t${a.name}\t${a.amount}`);
-  }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

@@ -29,6 +29,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -119,7 +120,7 @@ describe("Providence", () => {
     expect(agencyName("Parks  Mary E. Sharpe Fund (Alt-fund)")).toBe("Parks Mary E. Sharpe Fund");
     expect(agencyName("Public Safety")).toBe("Public Safety");
     for (const y of providence.years) {
-      expect(y.byAgency[0]!.name).toBe("Providence Public Schools");
+      expect(firstOf(y.byAgency).name).toBe("Providence Public Schools");
       const log = providence.redactionLog.years.find((r) => r.fiscalYear === y.fiscalYear)!;
       expect(log.byReason.find((r) => r.reason === "person_like_name")!.payees).toBeGreaterThan(
         1_000,
@@ -320,7 +321,7 @@ describe.runIf(hasRaw(RAW))("Providence raw files", () => {
           const amount = header!.indexOf("total_amount");
           const records = header!.indexOf("records");
           for (const r of rows) {
-            s.cents += cents(r[amount]!);
+            s.cents += cents(itemAt(r, amount));
             s.records += Number(r[records]);
           }
         }

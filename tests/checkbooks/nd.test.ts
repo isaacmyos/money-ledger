@@ -23,6 +23,7 @@ import {
 import { amountCents } from "../../pipeline/checkbooks/nd/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nd = validateCheckbookFile(
@@ -124,7 +125,7 @@ describe("North Dakota", () => {
       const rows1 = page1!.split("\n").filter((l) => numbers(l).length === 4);
       const at = rows1.findIndex((l) => l.includes("Total Expenditures"));
       const rows2 = page2!.split("\n").filter((l) => numbers(l).length === 6);
-      expect([...numbers(rows1[at]!), ...numbers(rows2[at]!)]).toEqual(
+      expect([...numbers(itemAt(rows1, at)), ...numbers(itemAt(rows2, at))]).toEqual(
         [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025].map(
           (fy) => ND_ACFR_EXPENDITURES[fy],
         ),
@@ -155,7 +156,7 @@ describe("North Dakota", () => {
       const sheets = listing.split("\n").filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/i.test(n));
       const shared = listing.includes("xl/sharedStrings.xml")
         ? [...unzip("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) =>
-            [...m[1]!.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(""),
+            [...capture(m, 1).matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(""),
           )
         : [];
       const cellText = (attrs: string, body: string) => {
@@ -171,8 +172,10 @@ describe("North Dakota", () => {
         let amountCol = "";
         for (const row of xml.matchAll(/<row [^>]*>([\s\S]*?)<\/row>/g)) {
           const cells = new Map<string, string>();
-          for (const c of row[1]!.matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g))
-            cells.set(c[1]!, cellText(c[2]!, c[3] ?? ""));
+          for (const c of capture(row, 1).matchAll(
+            /<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,
+          ))
+            cells.set(capture(c, 1), cellText(capture(c, 2), c[3] ?? ""));
           if (cells.get("A")?.trim() === "Biennium") {
             for (const [col, text] of cells) {
               if (text.trim() === "Vendor") vendorCol = col;

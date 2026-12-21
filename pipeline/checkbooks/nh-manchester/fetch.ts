@@ -14,6 +14,7 @@ import { sortedManifest } from "../../lib/manifest.ts";
 import { checkbookManifestPath, runOptions } from "../lib/output.ts";
 import { cacheFile, type FetchContext, paced, refusingRedirects } from "../../lib/fetch/index.ts";
 import { MAN, MAN_CHECK_PAGES, MAN_PAGES, pageRelPath, pageUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Requests spaced MAN.pauseMs apart; a redirect stops the run instead of being followed. */
 const pacedFetch = paced(MAN.pauseMs, { inner: refusingRedirects() });
@@ -43,4 +44,4 @@ async function main(): Promise<void> {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

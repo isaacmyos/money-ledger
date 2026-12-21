@@ -13,13 +13,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
 import { centsToDollars } from "../lib/apportion.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { GrantPayees } from "../lib/grant-rows.ts";
 import { buildPayees, type PayeeInput } from "../lib/privacy.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck, type RatioBand } from "../lib/reconcile.ts";
+import { sourceTotalCheck, type RatioBand, internalChecks, ratioChecks } from "../lib/reconcile.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { MO_CATEGORY_RULES, moPayeeType } from "./categories.ts";
@@ -167,13 +167,7 @@ function buildYear(d: YearData): {
       return { key, row: { code: r.detail, name, ...mapped, cents: r.cents } };
     }),
   );
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * d.totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / d.totalCents).toFixed(4)} of dollars are in unmapped details`,
-    );
+  checkUnmapped(`FY${fy}`, categories, d.totalCents, MAX_UNMAPPED_SHARE);
 
   const payeeInputs: PayeeInput[] = [...d.payees].map(([name, cents]) => ({ name, cents }));
   const payees = buildPayees(

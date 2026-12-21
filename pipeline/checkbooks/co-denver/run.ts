@@ -27,16 +27,21 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+  printRuleTotals,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { DEN_CATEGORY_RULES } from "./categories.ts";
@@ -53,6 +58,8 @@ import {
 } from "./config.ts";
 import { acfrRelPath, fetchAcfr, fetchDenYear, yearDir, type DenYearFiles } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -84,7 +91,7 @@ export function payeeKind(name: string): string {
 export function paymentMonth(text: string): string | null {
   const t = text.trim();
   let m = /^(\d{1,2})\/(\d{1,2})\/(\d{4}) 12:00:00 AM$/.exec(t);
-  if (m) return `${m[3]}-${m[1]!.padStart(2, "0")}`;
+  if (m) return `${m[3]}-${capture(m, 1).padStart(2, "0")}`;
   m = /^(\d{4})\/(\d{2})\/(\d{2}) 0[67]:00:00\+00$/.exec(t);
   if (m) return `${m[1]}-${m[2]}`;
   if (t === "00:00.0") return null;
@@ -132,16 +139,16 @@ export async function* denLines(path: string): AsyncGenerator<DenLine> {
         throw new Error(`${path}: unexpected header ${Object.keys(r).join(", ")}`);
       checked = true;
     }
-    const amount = r.Amount!.trim();
+    const amount = must(r.Amount, "r.Amount").trim();
     if (!/^-?\d+(\.\d{1,2})?$/.test(amount)) throw new Error(`${path}: amount "${amount}"`);
     yield {
-      rowId: r.RowId!,
-      payee: r.Payee!,
-      department: r.Department!.trim(),
-      year: Number.parseInt(r.Year!, 10),
-      month: paymentMonth(r.PaymentDate!),
-      category: r.ExpenseCategory!.trim(),
-      subCategory: r.ExpenseSubCategory!.trim(),
+      rowId: must(r.RowId, "r.RowId"),
+      payee: must(r.Payee, "r.Payee"),
+      department: must(r.Department, "r.Department").trim(),
+      year: Number.parseInt(must(r.Year, "r.Year"), 10),
+      month: paymentMonth(must(r.PaymentDate, "r.PaymentDate")),
+      category: must(r.ExpenseCategory, "r.ExpenseCategory").trim(),
+      subCategory: must(r.ExpenseSubCategory, "r.ExpenseSubCategory").trim(),
       cents: parseCents(amount),
     };
   }
@@ -250,15 +257,7 @@ function buildYear(files: DenYearFiles, sums: DenYearSums): Built {
       agency: r.dept,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped categories: ${[
-        ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.code)),
-      ].join(", ")}`,
-    );
+  checkUnmapped(`${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
 
   const payees = buildPayees(
     [...sums.payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -340,17 +339,15 @@ async function main(): Promise<void> {
     const built = buildYear(files, sums);
     years.push(built.year);
     redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const check = sourceTotalCheck(
-      built.year,
-      centsToDollars(files.tableTotal.cents),
-      paymentsSourceId(fy),
+    reconciliation.push(
+      ...yearChecks(
+        built.year,
+        paymentsSourceId(fy),
+        files.tableTotal.cents,
+        `The feature service's own count and sum of Amount for the same table (${files.tableTotal.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
+      ),
     );
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The feature service's own count and sum of Amount for the same table (${files.tableTotal.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
-    });
-    const t = DEN_TABLES[fy]!;
+    const t = must(DEN_TABLES[fy], `DEN_TABLES[${fy}]`);
     sources.push(
       sourceFromManifest(options.manifest, yearDir(fy), {
         id: paymentsSourceId(fy),
@@ -458,20 +455,11 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${DEN.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and category, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
-  }
+  printRuleTotals(years);
 }
 
 const CENSUS_BAND = { min: 0.45, max: 0.85 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll and bond interest, which are not in the checkbook, and Denver's whole consolidated city-county government; the checkbook holds what Census leaves out of general expenditure or counts as pay: pension and health contributions withheld from pay and passed on, the wastewater utility, and money held for others. Payroll is the larger part, so the checkbook sits well below Census: observed 2018-2022 0.58-0.61, 2023 0.69.";
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

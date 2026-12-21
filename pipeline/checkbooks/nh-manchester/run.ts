@@ -25,6 +25,8 @@
 // - "Waterworks" (Manchester Water Works) has rows from FY2010 to FY2023 and none in FY2024 or
 //   FY2025; no other department takes its place.
 // - There is no school department: the Manchester School District's payments are not in the lists.
+import { cityRatioChecks } from "../lib/city-ratios.ts";
+import { internalChecks } from "../lib/reconcile.ts";
 import { readFileSync } from "node:fs";
 import type {
   CheckbookFile,
@@ -33,12 +35,10 @@ import type {
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
-import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { MAN_CATEGORY_RULES } from "./categories.ts";
@@ -58,6 +58,8 @@ import {
 } from "./config.ts";
 import { fetchPage, saveManifest } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, entryOf, firstOf, itemAt } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -117,17 +119,21 @@ export function parseList(html: string, label: string): ManList {
   const intro = cellText(/(Accounts payable[^<]*)</.exec(html)?.[1] ?? "");
   const tables = [...html.matchAll(/<table[^>]*id="[^"]*grdData"[^>]*>([\s\S]*?)<\/table>/g)];
   if (tables.length !== 1) throw new Error(`${label}: ${tables.length} data tables`);
-  const trs = [...tables[0]![1]!.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => m[1]!);
-  const header = [...trs[0]!.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => cellText(m[1]!));
+  const trs = [...capture(firstOf(tables), 1).matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((m) =>
+    capture(m, 1),
+  );
+  const header = [...firstOf(trs).matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) =>
+    cellText(capture(m, 1)),
+  );
   if (JSON.stringify(header) !== JSON.stringify(HEADER))
     throw new Error(`${label}: header ${JSON.stringify(header)}`);
   if (html.includes("Page$")) throw new Error(`${label}: the table is paged`);
   const rows: ManRow[] = [];
   let shifted = 0;
   for (const [i, tr] of trs.slice(1).entries()) {
-    const c = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => cellText(m[1]!));
+    const c = [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => cellText(capture(m, 1)));
     if (c.length !== 5) throw new Error(`${label}: row ${i + 1} has ${c.length} cells`);
-    const department = c[0]!;
+    const department = firstOf(c);
     let [description, vendor, vendorNumber] = [c[1]!, c[2]!, c[3]!];
     if (vendorNumber === "" && /^\d{1,9}$/.test(vendor)) {
       [description, vendor, vendorNumber] = ["Not recorded", description, vendor];
@@ -139,7 +145,7 @@ export function parseList(html: string, label: string): ManList {
     vendorNumber = vendorNumber.padStart(9, "0");
     if (department === "" || description === "" || vendor === "")
       throw new Error(`${label}: row ${i + 1} has an empty cell`);
-    rows.push({ department, description, vendor, vendorNumber, cents: amountCents(c[4]!) });
+    rows.push({ department, description, vendor, vendorNumber, cents: amountCents(itemAt(c, 4)) });
   }
   return { title, intro, rows, shifted };
 }
@@ -206,15 +212,7 @@ export function buildYear(fy: number, list: ManList): Built {
     });
     payeeCents.set(r.vendor, (payeeCents.get(r.vendor) ?? 0) + r.cents);
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are unmapped: ${[
-        ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.name)),
-      ].join(" | ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.name);
 
   const payees = buildPayees(
     [...payeeCents.entries()].map(([name, cents]) => ({ name, cents })),
@@ -382,7 +380,7 @@ async function main(): Promise<void> {
     if (!list.title.startsWith("2025 ")) throw new Error(`${page.key}: heading "${list.title}"`);
     checkLists.push(list);
   }
-  const x = crossCheck(lists.get(2025)!, checkLists);
+  const x = crossCheck(entryOf(lists, 2025), checkLists);
   const y2025 = years.find((y) => y.fiscalYear === 2025)!;
   const ours = Math.round(x.combinedCents / 100);
   const theirs = Math.round(x.pageCents / 100);
@@ -483,12 +481,7 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${MAN.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules"))
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(`${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.name}\t${s.amount}`);
+  printRuleTotals(years);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

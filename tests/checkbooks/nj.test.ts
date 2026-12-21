@@ -20,6 +20,7 @@ import {
 } from "../../pipeline/checkbooks/nj/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -123,8 +124,8 @@ describe("New Jersey", () => {
     expect(njAgencyName("TREASURY")).toBe("Department of the Treasury");
     expect(njAgencyName("JUVENILE JUSTICE COMMISSION")).toBe("Juvenile Justice Commission");
     const fy2025 = nj.years.find((y) => y.fiscalYear === 2025)!;
-    expect(fy2025.byAgency[0]!.name).toBe("Department of Human Services");
-    expect(fy2025.byAgency[0]!.originalNames).toEqual(["HUMAN SERVICES"]);
+    expect(firstOf(fy2025.byAgency).name).toBe("Department of Human Services");
+    expect(firstOf(fy2025.byAgency).originalNames).toEqual(["HUMAN SERVICES"]);
   });
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "34");
@@ -157,16 +158,16 @@ describe("New Jersey", () => {
       };
       const sumFile = (path: string) => {
         const lines = readFileSync(path, "utf8").split("\n");
-        const header = fields(lines[0]!);
+        const header = fields(firstOf(lines));
         const at = header.indexOf("expended_sum");
         let cents = 0n;
         for (const line of lines.slice(1)) {
           if (line.trim() === "") continue;
           const row = fields(line);
           expect(row.length, line).toBe(header.length);
-          const m = /^(-)?(\d+)(?:\.(\d{1,2}))?$/.exec(row[at]!);
+          const m = /^(-)?(\d+)(?:\.(\d{1,2}))?$/.exec(itemAt(row, at));
           if (!m) throw new Error(`${path}: unexpected amount ${row[at]}`);
-          const value = BigInt(m[2]!) * 100n + BigInt((m[3] ?? "").padEnd(2, "0"));
+          const value = BigInt(capture(m, 2)) * 100n + BigInt((m[3] ?? "").padEnd(2, "0"));
           cents += m[1] ? -value : value;
         }
         return cents;
@@ -205,7 +206,7 @@ describe("New Jersey", () => {
         .split("\n")
         .filter((l) => /^\$\s/.test(l))
         .map(numbers)
-        .find((v) => v.length === 7 && v[0]! > 50_000)!;
+        .find((v) => v.length === 7 && firstOf(v) > 50_000)!;
       const expected = Object.entries(NJ_ACFR_EXPENSES_MILLIONS)
         .sort((a, b) => Number(b[0]) - Number(a[0]))
         .map(([, v]) => v);

@@ -16,6 +16,7 @@ import {
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
+import { must } from "../../../shared/must.ts";
 
 export interface SdYearData {
   fiscalYear: number;
@@ -80,9 +81,9 @@ export async function fetchSdYear(options: FetchContext, fy: number): Promise<Sd
         throw new Error(`${path}: unexpected columns ${keys.join(",")}`);
       headerChecked = true;
     }
-    const cents = parseCents(r[SD_FIELDS.amount]!);
-    const agency = r[SD_FIELDS.agency]!.trim();
-    const paid = r[SD_FIELDS.paymentDate]!.trim();
+    const cents = parseCents(must(r[SD_FIELDS.amount], `r[${SD_FIELDS.amount}]`));
+    const agency = must(r[SD_FIELDS.agency], `r[${SD_FIELDS.agency}]`).trim();
+    const paid = must(r[SD_FIELDS.paymentDate], `r[${SD_FIELDS.paymentDate}]`).trim();
     if (sdFiscalYearOfDate(paid) !== fy)
       throw new Error(`${path}: payment date ${paid} is outside FY${fy}; update SD_DETAIL_FILES`);
     data.totalCents += cents;
@@ -91,12 +92,12 @@ export async function fetchSdYear(options: FetchContext, fy: number): Promise<Sd
       data.negative.rows += 1;
       data.negative.cents += cents;
     }
-    vouchers.add(r[SD_FIELDS.voucher]!);
+    vouchers.add(must(r[SD_FIELDS.voucher], `r[${SD_FIELDS.voucher}]`));
     const a = data.agencies.get(agency) ?? { cents: 0, rows: 0 };
     a.cents += cents;
     a.rows += 1;
     data.agencies.set(agency, a);
-    const vendor = r[SD_FIELDS.vendorName]!;
+    const vendor = must(r[SD_FIELDS.vendorName], `r[${SD_FIELDS.vendorName}]`);
     data.vendors.set(vendor, (data.vendors.get(vendor) ?? 0) + cents);
     const pair = `${agency}\u0000${vendor}`;
     data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
@@ -104,7 +105,7 @@ export async function fetchSdYear(options: FetchContext, fy: number): Promise<Sd
     data.months.set(month, (data.months.get(month) ?? 0) + cents);
     if (paid < data.paymentDates.first) data.paymentDates.first = paid;
     if (paid > data.paymentDates.last) data.paymentDates.last = paid;
-    const doc = r[SD_FIELDS.documentDate]!.trim();
+    const doc = must(r[SD_FIELDS.documentDate], `r[${SD_FIELDS.documentDate}]`).trim();
     if (doc < data.firstDocumentDate) data.firstDocumentDate = doc;
   }
   data.vouchers = vouchers.size;

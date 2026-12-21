@@ -15,6 +15,7 @@ import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { MONTHS } from "../../../shared/months.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 /** FY2003-FY2016: the "Downloadable Data Sets" ZIPs on legacyindex.php. */
 export const vaLegacyUrl = (fy: number) =>
@@ -220,7 +221,7 @@ const monthOf = (date: string) => {
   const m = /^(\d{2})-\d{2}-(\d{2})$/.exec(d);
   if (m) return `20${m[2]}-${m[1]}`;
   const o = /^\d{2}-([A-Z]{3})-(\d{2})$/.exec(d);
-  const month = o ? ABBREVIATIONS.indexOf(o[1]!) + 1 : 0;
+  const month = o ? ABBREVIATIONS.indexOf(capture(o, 1)) + 1 : 0;
   if (!o || month === 0) throw new Error(`Not a date: "${date}"`);
   return `20${o[2]}-${String(month).padStart(2, "0")}`;
 };
@@ -263,7 +264,7 @@ export async function* vaRows(
   const first = `${fy - 1}-07`;
   const last = `${fy}-06`;
   for (const entry of zipEntries(zipPath)) {
-    stats.files.push(entry.split("/").at(-1)!);
+    stats.files.push(lastOf(entry.split("/")));
     let header: string[] | null = null;
     let fixed = false;
     let pending = "";
@@ -304,12 +305,12 @@ export async function* vaRows(
         }
         if (Number(tail[2]) !== fy) throw new Error(`FY${fy} ${entry}: FISCAL_YEAR ${tail[2]}`);
         row = {
-          agency: f[2]!,
-          category: f[8]!,
-          expense: f[9]!,
-          vendor: tail[4]!,
-          cents: parseCents(tail[3]!),
-          month: monthOf(tail[1]!),
+          agency: itemAt(f, 2),
+          category: itemAt(f, 8),
+          expense: itemAt(f, 9),
+          vendor: capture(tail, 4),
+          cents: parseCents(capture(tail, 3)),
+          month: monthOf(capture(tail, 1)),
         };
       } else {
         const line = pending === "" ? raw : `${pending}\n${raw}`;
@@ -323,22 +324,22 @@ export async function* vaRows(
           throw new Error(`FY${fy} ${entry}: ${f.length} fields: ${line.slice(0, 160)}`);
         if (stats.format === "legacy") {
           row = {
-            agency: f[0]!,
+            agency: firstOf(f),
             category: "",
-            expense: f[4]!,
-            vendor: f[6]!,
-            cents: parseCents(f[1]!),
-            month: monthOf(f[8]!),
+            expense: itemAt(f, 4),
+            vendor: itemAt(f, 6),
+            cents: parseCents(itemAt(f, 1)),
+            month: monthOf(itemAt(f, 8)),
           };
         } else {
           if (Number(f[11]) !== fy) throw new Error(`FY${fy} ${entry}: FISCAL_YEAR ${f[11]}`);
           row = {
-            agency: f[2]!,
-            category: f[8]!,
-            expense: f[9]!,
-            vendor: f[13]!,
-            cents: parseCents(f[12]!),
-            month: monthOf(f[10]!),
+            agency: itemAt(f, 2),
+            category: itemAt(f, 8),
+            expense: itemAt(f, 9),
+            vendor: itemAt(f, 13),
+            cents: parseCents(itemAt(f, 12)),
+            month: monthOf(itemAt(f, 10)),
           };
         }
       }

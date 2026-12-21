@@ -25,6 +25,7 @@ import { readTableTotal } from "../../pipeline/checkbooks/lib/arcgis.ts";
 import { agencyName, paymentMonth } from "../../pipeline/checkbooks/co-denver/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -455,10 +456,10 @@ describe("Denver raw files", () => {
       }
       const fields = splitCsv(line);
       expect(fields.length, line).toBe(width);
-      const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(fields[amountAt]!);
+      const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(itemAt(fields, amountAt));
       expect(m, line).not.toBeNull();
       lines += 1;
-      const c = BigInt(m![2]!) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
+      const c = BigInt(capture(m!, 2)) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
       cents += m![1] ? -c : c;
     }
     return { lines, cents };

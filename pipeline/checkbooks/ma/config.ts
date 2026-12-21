@@ -13,6 +13,7 @@
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { fiscalPeriodMonth } from "../lib/normalize.ts";
 import { nameKey } from "../../../shared/names.ts";
+import { capture } from "../../../shared/must.ts";
 
 export const MA = {
   st: "ma",
@@ -173,7 +174,7 @@ export function maAgencyLabel(raw: string): string {
 export function splitCoded(text: string): { code: string; name: string } {
   const m = /^\(([^)]*)\)\s*(.*)$/.exec(text.trim());
   if (!m) return { code: text.trim(), name: text.trim() };
-  return { code: m[1]!.trim(), name: (m[2] ?? "").trim() || m[1]!.trim() };
+  return { code: capture(m, 1).trim(), name: (m[2] ?? "").trim() || capture(m, 1).trim() };
 }
 
 /**

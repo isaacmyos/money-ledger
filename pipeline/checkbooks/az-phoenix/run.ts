@@ -4,6 +4,7 @@
 // against Census city-government general expenditure and the audited governmental-funds
 // expenditures in the FY2025 ACFR, and writes data/checkbooks/0455000.json. Field meanings are in
 // config.ts.
+import { internalChecks } from "../lib/reconcile.ts";
 import type {
   CheckbookFile,
   CheckbookReconciliation,
@@ -14,17 +15,17 @@ import { writeJsonIfChanged } from "../../lib/json.ts";
 import { sortedManifest } from "../../lib/manifest.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars } from "../lib/format.ts";
 import {
   checkbookManifestPath,
   printHeldForReview,
   runOptions,
   writeOutputs,
+  printRuleTotals,
 } from "../lib/output.ts";
 import { classifyName } from "../lib/person.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { filesDigest, sourceFromManifest } from "../lib/sources.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
@@ -45,6 +46,8 @@ import {
   type PhxFile,
   type PhxFileRead,
 } from "./fetch.ts";
+import { firstOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -194,15 +197,7 @@ function buildYear(y: PhxYearSums): Built {
     });
   }
   if (mapped) {
-    const unmapped = categories
-      .filter((c) => c.rule === UNMAPPED_RULE)
-      .reduce((s, c) => s + Math.abs(c.cents), 0);
-    if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-      throw new Error(
-        `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped items: ${[
-          ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.name)),
-        ].join(", ")}`,
-      );
+    checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.name);
     // Item names are published: none may read as a person's name.
     for (const name of new Set(categories.map((c) => c.name)))
       if (classifyName(name).kind === "person" && !PHX_ITEM_NAMES_REVIEWED.has(name))
@@ -320,9 +315,9 @@ async function main(): Promise<void> {
       id: paymentsSourceId(fy),
       name: "City of Phoenix, City Checkbook",
       dataset: `City Checkbook (phoenixopendata.com city-checkbook and city-checkbook26), the ${yearFiles.length} CSV files holding FY${fy} payments (${fileList(y)}), ${yearSelection(fy)}, every line summed; sha256 is of the sorted "<sha256>  <path>" lines of those cached files (data/raw-manifests/)`,
-      url: [...y.files][0]!.dataset === "city-checkbook26" ? PHX.datasetUrl26 : PHX.datasetUrl,
+      url: firstOf([...y.files]).dataset === "city-checkbook26" ? PHX.datasetUrl26 : PHX.datasetUrl,
       coversYear: fy,
-      retrieved: yearFiles.map((f) => f.retrieved).sort()[0]!,
+      retrieved: firstOf(yearFiles.map((f) => f.retrieved).sort()),
       sha256: filesDigest(yearFiles),
       terms: PHX.terms,
     });
@@ -417,14 +412,7 @@ async function main(): Promise<void> {
   );
   for (const r of reconciliation.filter((c) => c.ratio !== null))
     console.log(`${r.check} FY${r.fiscalYear}: ${r.ratio}`);
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and item, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(`FY${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.name}\t${s.amount}`);
-  }
+  printRuleTotals(years);
 }
 
 const CENSUS_BAND = { min: 0.7, max: 1.2 } as const;
@@ -457,4 +445,4 @@ const PHX_NOTES: string[] = [
   "Amounts are dollars and cents, summed exactly; negative lines are netted.",
 ];
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

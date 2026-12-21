@@ -26,6 +26,7 @@ import {
 import { readTableTotals } from "../../pipeline/checkbooks/lib/arcgis.ts";
 import { agencyName, periodMonth } from "../../pipeline/checkbooks/mi-detroit/run.ts";
 import { hasRaw } from "../support/raw.ts";
+import { capture, entryOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -495,9 +496,9 @@ describe("Detroit raw files", () => {
       }
       const fields = splitCsv(line);
       expect(fields.length, line).toBe(width);
-      const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(fields[amountAt]!);
+      const m = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(itemAt(fields, amountAt));
       expect(m, line).not.toBeNull();
-      const c = BigInt(m![2]!) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
+      const c = BigInt(capture(m!, 2)) * 100n + BigInt((m![3] ?? "").padEnd(2, "0"));
       const fy = Number(fields[yearAt]);
       const o = out.get(fy) ?? { lines: 0, cents: 0n };
       o.lines += 1;
@@ -512,14 +513,14 @@ describe("Detroit raw files", () => {
     async () => {
       const sums = await recount();
       expect([...sums.keys()].sort()).toEqual([2018, 2019, 2020, 2021]);
-      expect(sums.get(DET_PARTIAL.year)!.lines).toBe(DET_PARTIAL.lines);
+      expect(entryOf(sums, DET_PARTIAL.year).lines).toBe(DET_PARTIAL.lines);
       const table = readTableTotals(join(raw, "table-totals.json"));
       for (const [fy, s] of sums) {
-        expect(table.get(fy)!.lines, `${fy}`).toBe(s.lines);
-        expect(BigInt(table.get(fy)!.cents), `${fy}`).toBe(s.cents);
+        expect(entryOf(table, fy).lines, `${fy}`).toBe(s.lines);
+        expect(BigInt(entryOf(table, fy).cents), `${fy}`).toBe(s.cents);
       }
       for (const y of det.years) {
-        const s = sums.get(y.fiscalYear)!;
+        const s = entryOf(sums, y.fiscalYear);
         expect(s.lines, `${y.fiscalYear} lines`).toBe(y.paymentCount);
         expect(Number((s.cents + (s.cents < 0n ? -50n : 50n)) / 100n), `${y.fiscalYear}`).toBe(
           y.total,

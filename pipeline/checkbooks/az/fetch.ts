@@ -32,6 +32,8 @@ import { azCsvRows, type RowStats } from "./csv.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, entryOf, firstOf, itemAt } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Bump when the aggregation changes, so cached aggregates are rebuilt. */
 export const AGGREGATE_VERSION = 1;
@@ -113,7 +115,7 @@ const ckanResource = z.object({ name: z.string(), url: z.string(), size: z.numbe
 export function parseResourceName(name: string): { fiscalYear: number; part: number } {
   const m = /FY(\d{4}|\d{2})(?:_(\d{3}))?/i.exec(name);
   if (!m) throw new Error(`Unexpected resource name ${name}`);
-  const year = m[1]!.length === 2 ? 2000 + Number(m[1]) : Number(m[1]);
+  const year = capture(m, 1).length === 2 ? 2000 + Number(m[1]) : Number(m[1]);
   return { fiscalYear: year, part: m[2] ? Number(m[2]) : 0 };
 }
 
@@ -272,18 +274,18 @@ export async function aggregateRows(chunks: AsyncIterable<Uint8Array | string>, 
       throw new Error(`${label}: line ${line} has ${row.length} fields, not ${width}`);
     const i = ix!;
     const type = clean(row[i.type]);
-    const amount = row[i.amount]!.trim();
+    const amount = itemAt(row, i.amount).trim();
     const cents = parseCents(amount);
     const t = (byType[type] ??= { lines: 0, cents: 0 });
     t.lines += 1;
     t.cents += cents;
-    const rec = row[i.recordNumber]!.trim();
+    const rec = itemAt(row, i.recordNumber).trim();
     if (minRecord === "" || numericLess(rec, minRecord)) minRecord = rec;
     if (maxRecord === "" || numericLess(maxRecord, rec)) maxRecord = rec;
     if (type !== EXPENDITURE_TYPE) continue;
     if (hasSubCent(amount)) subCentLines += 1;
-    const fy = wholeNumber(row[i.fiscalYear]!);
-    const period = i.period < 0 ? "" : wholeNumber(row[i.period]!);
+    const fy = wholeNumber(itemAt(row, i.fiscalYear));
+    const period = i.period < 0 ? "" : wholeNumber(itemAt(row, i.period));
     const y = (byYear[fy] ??= { lines: 0, cents: 0 });
     y.lines += 1;
     y.cents += cents;
@@ -314,7 +316,7 @@ export async function aggregateRows(chunks: AsyncIterable<Uint8Array | string>, 
     let sum = 0;
     const out = [[...keys, "cents", "lines"].join(",")];
     for (const k of sorted) {
-      const g = m.get(k)!;
+      const g = entryOf(m, k);
       sum += g.cents;
       out.push([...k.split("\t").map(csvField), String(g.cents), String(g.lines)].join(","));
     }
@@ -415,7 +417,7 @@ async function aggregateFile(f: AzFile, keep: boolean) {
     .split("\n")
     .filter((l) => l.startsWith("-"));
   if (listing.length !== 1) throw new Error(`${label}: ${listing.length} entries in the archive`);
-  const parts = listing[0]!.trim().split(/\s+/);
+  const parts = firstOf(listing).trim().split(/\s+/);
   const entry = { name: parts.slice(9).join(" "), bytes: Number(parts[3]) };
   const p = spawn("unzip", ["-p", zipPath], { stdio: ["ignore", "pipe", "pipe"] });
   let err = "";
@@ -532,7 +534,7 @@ export async function ensureAll(
 async function main(): Promise<void> {
   const options = runOptions(AZ);
   const i = process.argv.indexOf("--only");
-  const only = i > 0 ? process.argv[i + 1]!.split(",") : null;
+  const only = i > 0 ? itemAt(process.argv, i + 1).split(",") : null;
   const keep = process.argv.includes("--keep");
   const done = await ensureAll(
     options,
@@ -545,4 +547,4 @@ async function main(): Promise<void> {
     );
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

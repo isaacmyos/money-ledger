@@ -10,6 +10,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { OK_CATEGORY_RULES, okPayeeType } from "../../pipeline/checkbooks/ok/categories.ts";
 import { OK_INCOMPLETE, OK_LEDGER, OK_YEARS } from "../../pipeline/checkbooks/ok/config.ts";
 import { hasRaw } from "../support/raw.ts";
+import { capture, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ok = validateCheckbookFile(
@@ -99,7 +100,7 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
       };
       // Fields of one CSV record (quoted fields may hold commas and doubled quotes).
       const fields = (record: string) =>
-        [...record.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map((m) => m[1]!);
+        [...record.matchAll(/(?:^|,)("(?:[^"]|"")*"|[^,]*)/g)].map((m) => capture(m, 1));
       // Stream a file's records, hashing its bytes; a record spans lines while its quotes are open.
       async function readCsv(rel: string, take: (f: string[], header: string[]) => void) {
         const hash = createHash("sha256");
@@ -135,7 +136,7 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
           let col = -1;
           await readCsv(rel, (f, header) => {
             if (col < 0) col = header.indexOf("PYMNT_AMT");
-            total += cents(f[col]!);
+            total += cents(itemAt(f, col));
           });
         }
         const year = ok.years.find((y) => y.fiscalYear === src.fiscalYear)!;
@@ -147,7 +148,7 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
       const q4 = fy2016.resources.find((r) => r.quarter === 4)!;
       const months = new Set<string>();
       await readCsv(`data/raw/checkbooks/40/fy2016/${q4.file}`, (f, header) => {
-        const date = f[header.indexOf("TO_CHAR(A.PYMNT_DT,'DD-MON-YYYY')")]!.trim();
+        const date = itemAt(f, header.indexOf("TO_CHAR(A.PYMNT_DT,'DD-MON-YYYY')")).trim();
         if (date !== "") months.add(date.slice(3));
       });
       expect([...months].sort()).toEqual(["Feb-2016", "Jan-2016", "Mar-2016"]);
@@ -156,7 +157,7 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
       for (const f of OK_LEDGER.files.filter((l) => YEARS.includes(l.fiscalYear))) {
         let total = 0;
         await readCsv(`data/raw/checkbooks/40/ledger/fy${f.fiscalYear}-${f.file}`, (row) => {
-          total += cents(row[10]!);
+          total += cents(itemAt(row, 10));
         });
         const check = ok.reconciliation.find(
           (r) => r.check === "state_ledger_ratio" && r.fiscalYear === f.fiscalYear,

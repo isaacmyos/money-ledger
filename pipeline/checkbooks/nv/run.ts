@@ -38,6 +38,8 @@ import {
   nvSummaryPath,
 } from "./config.ts";
 import { fetchNvYear, type NvYearData } from "./fetch.ts";
+import { must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const ACFR_SOURCE = "nv-controller-acfr-fy2024";
 const sourceId = (fy: number) => `nv-openbudget-expenditures-fy${fy}`;
@@ -226,7 +228,7 @@ async function main(): Promise<void> {
   );
   reconciliation.push(...census, ...acfr);
   const ratios = (rs: CheckbookReconciliation[]) =>
-    rs.map((r) => `FY${r.fiscalYear} ${r.ratio!.toFixed(2)}`).join(", ");
+    rs.map((r) => `FY${r.fiscalYear} ${must(r.ratio, "r.ratio").toFixed(2)}`).join(", ");
   console.log(`Census: ${ratios(census)}`);
   console.log(`ACFR: ${ratios(acfr)}`);
   const counts = years.map((y) => y.byAgency.length);
@@ -285,4 +287,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts")) await main();
+if (isMain(import.meta)) await main();

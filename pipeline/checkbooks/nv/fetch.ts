@@ -20,6 +20,7 @@ import {
   nvVendorType,
 } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, firstOf, itemAt } from "../../../shared/must.ts";
 
 export interface NvCategoryRow {
   code: string;
@@ -62,7 +63,7 @@ export function nvAmountCents(text: string): number {
   const m = /^(-)?(\d+)(?:\.(\d+))?[eE]([+-]?\d+)$/.exec(t);
   if (!m) return parseCents(t);
   const digits = `${m[2]}${m[3] ?? ""}`;
-  const point = m[2]!.length + Number.parseInt(m[4]!, 10);
+  const point = capture(m, 2).length + Number.parseInt(capture(m, 4), 10);
   let plain: string;
   if (point <= 0) plain = `0.${"0".repeat(-point)}${digits}`;
   else if (point >= digits.length) plain = digits + "0".repeat(point - digits.length);
@@ -84,7 +85,7 @@ export function nvSummaryTotalCents(html: string): number {
   if (!m) throw new Error("Statewide summary: no totals record");
   const all = [...html.matchAll(/"totals":\{[^{}]*?"expTotalAmount":(-?[\d.]+(?:E-?\d+)?)/g)];
   if (all.some((x) => x[1] !== m[1])) throw new Error("Statewide summary: totals disagree");
-  return nvAmountCents(m[1]!);
+  return nvAmountCents(capture(m, 1));
 }
 
 export async function cacheNvYear(
@@ -111,7 +112,7 @@ export async function* nvCsvRecords(
   const rows = csvRows(createReadStream(absPath, { encoding: "utf8", highWaterMark: 1 << 20 }));
   for await (const row of rows) {
     if (!header) {
-      const first = row[0]!.trim();
+      const first = firstOf(row).trim();
       if (first.startsWith("Fiscal Year:")) {
         if (first !== `Fiscal Year: ${fy}`) throw new Error(`${absPath}: "${first}"`);
         yearSeen = true;
@@ -127,7 +128,7 @@ export async function* nvCsvRecords(
     if (row.length !== NV_HEADER.length)
       throw new Error(`${absPath}: a row of ${row.length} fields: ${row.join(",")}`);
     const r = {} as Record<(typeof NV_HEADER)[number], string>;
-    NV_HEADER.forEach((h, i) => (r[h] = row[i]!));
+    NV_HEADER.forEach((h, i) => (r[h] = itemAt(row, i)));
     yield r;
   }
   if (!header) throw new Error(`${absPath}: no header row`);

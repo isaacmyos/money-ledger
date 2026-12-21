@@ -29,6 +29,7 @@
 import { nameKey } from "../../../shared/names.ts";
 import { CENSUS_GIVEN_NAMES, classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
+import { capture, lastOf } from "../../../shared/must.ts";
 
 export const AUSTIN = {
   /** The raw manifest's label ("checkbooks-austin"), kept from the first run. */
@@ -161,13 +162,11 @@ export function austinCleanName(raw: string): string {
   const name = raw.replace(/\s+/g, " ").trim();
   const m = /^(.*\S) (L L C|L L P|L P)([.,]?)$/i.exec(name);
   if (!m) return name;
-  const before = m[1]!
-    .split(" ")
-    .at(-1)!
+  const before = lastOf(capture(m, 1).split(" "))
     .replace(/[^A-Za-z]/g, "")
     .toUpperCase();
   if (before.length <= 1 || GIVEN.has(before)) return name;
-  return `${m[1]} ${m[2]!.replace(/ /g, "")}${m[3]}`;
+  return `${m[1]} ${capture(m, 2).replace(/ /g, "")}${m[3]}`;
 }
 
 export const AUSTIN_PRIVACY: PrivacyConfig = {

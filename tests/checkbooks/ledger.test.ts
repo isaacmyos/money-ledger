@@ -21,6 +21,7 @@ import { buildLedgerFile, takeLedgerYears } from "../../pipeline/checkbooks/lib/
 import { nameKey } from "../../shared/names.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { buildPayees, type PrivacyConfig } from "../../pipeline/checkbooks/lib/privacy.ts";
+import { entryOf, firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -41,7 +42,7 @@ const year = (fy: number, inputs: Parameters<typeof buildPayees>[0], extraCents 
     cents: inputs.filter((p) => (p.agency ?? "Dept") === name).reduce((s, p) => s + p.cents, 0),
     count: null,
   }));
-  agencies[0]!.cents += extraCents;
+  firstOf(agencies).cents += extraCents;
   return assembleYear({
     fiscalYear: fy,
     startMonth: 7,
@@ -85,7 +86,7 @@ describe("buildPayees and the ledger", () => {
       "DELTA INC",
     ]);
     expect(p.ledger.heldCents).toBe(150_00);
-    const parks = p.ledger.byAgency!.get("Parks")!;
+    const parks = entryOf(p.ledger.byAgency!, "Parks");
     expect(parks.individualsCents).toBe(400_00);
     expect(parks.payees.get(nameKey("ACME CORP"))).toBe(100_00);
     expect([...parks.payees.keys()]).not.toContain(nameKey("SMITH JOHN"));
@@ -109,8 +110,8 @@ describe("buildPayees and the ledger", () => {
     const l = buildLedgerFile(file, takeLedgerYears())!;
     validatePayeeLedger(l);
     expect(l.payees.map((r) => r[0])).toEqual(["ACME CORP"]);
-    expect(l.years[0]!.held).toBe(700);
-    expect(l.years[1]!.individuals).toBe(500);
+    expect(firstOf(l.years).held).toBe(700);
+    expect(itemAt(l.years, 1).individuals).toBe(500);
   });
 });
 

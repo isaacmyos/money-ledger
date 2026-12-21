@@ -17,6 +17,7 @@ import { z } from "zod";
 import { arcgisItemSummary, arcgisStatsAnswer, readArcgis } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
+import { firstOf, lastOf } from "../../../shared/must.ts";
 
 /** Requests spaced DC.minIntervalMs apart (the client's retries included). */
 const spaced = paced(DC.minIntervalMs);
@@ -135,9 +136,9 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
   const t = readStats(abs(totalPath)).rows;
   if (t.length !== 1) throw new Error(`${totalPath}: expected one row`);
   const table = {
-    lines: Number(t[0]!.lines),
-    cents: statCents(t[0]!.total ?? null),
-    voucherCents: statCents(t[0]!.vouchers ?? null),
+    lines: Number(firstOf(t).lines),
+    cents: statCents(firstOf(t).total ?? null),
+    voucherCents: statCents(firstOf(t).vouchers ?? null),
   };
 
   const monthsPath = `${yearDir(fy)}months.json`;
@@ -179,8 +180,8 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
       groups.push(...rows.map(read));
       break;
     }
-    const last = rows.at(-1)!.SUPPLIERNAME;
-    if (typeof last !== "string" || rows[0]!.SUPPLIERNAME === last)
+    const last = lastOf(rows).SUPPLIERNAME;
+    if (typeof last !== "string" || firstOf(rows).SUPPLIERNAME === last)
       throw new Error(`${path}: a full page holds one supplier; keyset paging cannot advance`);
     // The last name's groups may go on past this page: they are read from the next page.
     groups.push(...rows.filter((r) => r.SUPPLIERNAME !== last).map(read));

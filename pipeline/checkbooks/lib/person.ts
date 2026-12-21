@@ -9,6 +9,7 @@
 import { join } from "node:path";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
+import { firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 export type NameKind = "person" | "organization" | "unknown";
 export interface NameVerdict {
@@ -357,7 +358,7 @@ function joinSpelledLegalForm(name: string): string {
     const dotted = form.includes(".");
     if (!dotted && letters.length < 3) return name;
     const ws = words(before);
-    if (ws.length === 0 || ws.at(-1)!.length === 1) return name;
+    if (ws.length === 0 || lastOf(ws).length === 1) return name;
     if (personLike(ws) || embedsPersonName(ws)) return name;
   }
   return `${before} ${letters}`;
@@ -390,10 +391,10 @@ function personLike(ws: string[]): string | null {
 /** A given name next to a middle initial ("LAURA B PLATT", "PLATT LAURA B") anywhere in the name. */
 function embedsPersonName(ws: string[]): boolean {
   for (let i = 0; i + 1 < ws.length; i++) {
-    const a = ws[i]!;
-    const b = ws[i + 1]!;
+    const a = itemAt(ws, i);
+    const b = itemAt(ws, i + 1);
     if (GIVEN.has(a) && b.length === 1) return true;
-    if (a.length === 1 && i > 0 && GIVEN.has(ws[i - 1]!)) return true;
+    if (a.length === 1 && i > 0 && GIVEN.has(itemAt(ws, i - 1))) return true;
   }
   return false;
 }
@@ -417,7 +418,7 @@ export function classifyName(name: string): NameVerdict {
   // An honorific counts only when no company suffix or organization word follows ("MR TANNER
   // DEVELOPMENT AND CONSTRUCTION INC" is a company).
   if (
-    HONORIFICS.has(ws[0]!) &&
+    HONORIFICS.has(firstOf(ws)) &&
     ws.length >= 2 &&
     !ws.some((w) => LEGAL_FORMS.has(w) || ORG_WORDS.has(w))
   )

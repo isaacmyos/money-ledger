@@ -4,7 +4,11 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { validatePayeeLedger } from "../../../schema/checkbook-payees.ts";
-import { validateCheckbookFile, type CheckbookFile } from "../../../schema/checkbook.ts";
+import {
+  validateCheckbookFile,
+  type CheckbookFile,
+  type CheckbookYear,
+} from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
 import { validateSources } from "../../../schema/validate.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
@@ -66,6 +70,24 @@ export function printHeldForReview(
 }
 
 /** How the payee ledger was built, when a run knows more than the shared defaults. */
+/**
+ * With --rules, prints every year's dollars by category, rule and code (console only), to check a
+ * place's category mapping by hand.
+ */
+export function printRuleTotals(
+  years: readonly CheckbookYear[],
+  argv: readonly string[] = process.argv,
+): void {
+  if (!argv.includes("--rules")) return;
+  for (const y of years)
+    if (Array.isArray(y.byCategory))
+      for (const c of y.byCategory)
+        for (const s of c.stateCategories)
+          console.log(
+            `FY${y.fiscalYear}\t${c.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
+          );
+}
+
 export interface LedgerOptions {
   /** A line for the ledger's notes, e.g. where agency × payee comes from. */
   basisNote?: string;

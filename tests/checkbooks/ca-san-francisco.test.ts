@@ -24,6 +24,7 @@ import {
   unitsToCents,
 } from "../../pipeline/checkbooks/ca-san-francisco/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -432,7 +433,7 @@ describe.runIf(hasRaw(RAW))("San Francisco raw files", () => {
         for (const file of readdirSync(dir).filter((f) => f.startsWith(`${name}-p`))) {
           const [header, ...rows] = records(readFileSync(join(dir, file), "utf8"));
           for (const r of rows) {
-            s.units += units(r[header!.indexOf("paid")]!);
+            s.units += units(itemAt(r, header!.indexOf("paid")));
             s.records += Number(r[header!.indexOf("records")]);
           }
         }

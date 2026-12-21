@@ -5,6 +5,7 @@
 // plain values. The bytes are untrusted: they are parsed as text, never executed.
 import { closeSync, openSync, readSync, statSync, createReadStream } from "node:fs";
 import { createInflateRaw } from "node:zlib";
+import { capture } from "../../../shared/must.ts";
 
 interface ZipEntry {
   name: string;
@@ -108,7 +109,7 @@ export function xmlText(s: string): string {
 /** The text of every <t> element in a fragment (a shared string or an inline string), joined. */
 function textRuns(fragment: string): string {
   let out = "";
-  for (const m of fragment.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)) out += m[1]!;
+  for (const m of fragment.matchAll(/<t(?:\s[^>]*)?>([^<]*)<\/t>/g)) out += capture(m, 1);
   return xmlText(out);
 }
 
@@ -132,8 +133,8 @@ const CELL = /<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
 function parseRow(xml: string, shared: readonly string[]): string[] {
   const cells: string[] = [];
   for (const m of xml.matchAll(CELL)) {
-    const col = columnIndex(m[1]!);
-    const attrs = m[2]!;
+    const col = columnIndex(capture(m, 1));
+    const attrs = capture(m, 2);
     const body = m[3] ?? "";
     const type = /\st="([^"]+)"/.exec(attrs)?.[1] ?? "n";
     let value: string;

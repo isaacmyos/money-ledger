@@ -10,15 +10,20 @@ import type {
   CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
 import { acfrTotals, cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { dollars, millions } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, saveManifest, writeOutputs } from "../lib/output.ts";
+import {
+  printHeldForReview,
+  runOptions,
+  saveManifest,
+  writeOutputs,
+  printRuleTotals,
+} from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { yearChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { HOU_CATEGORY_RULES } from "./categories.ts";
@@ -41,6 +46,8 @@ import {
   yearDir,
   type HouYearFiles,
 } from "./fetch.ts";
+import { firstOf, itemAt } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -91,7 +98,7 @@ export function prorate(cents: number, weights: readonly number[]): number[] {
   const parts = weights.map((w) => Math.round((cents * w) / total));
   let largest = 0;
   for (let i = 1; i < weights.length; i++)
-    if (Math.abs(weights[i]!) > Math.abs(weights[largest]!)) largest = i;
+    if (Math.abs(itemAt(weights, i)) > Math.abs(itemAt(weights, largest))) largest = i;
   parts[largest]! += cents - parts.reduce((s, p) => s + p, 0);
   return parts;
 }
@@ -189,9 +196,9 @@ export async function sumYear(files: HouYearFiles): Promise<HouYearSums> {
     );
     let largest = 0;
     targets.forEach((t, i) => {
-      if (Math.abs(t.cents) > Math.abs(targets[largest]!.cents)) largest = i;
+      if (Math.abs(t.cents) > Math.abs(itemAt(targets, largest).cents)) largest = i;
     });
-    targets.forEach((t, i) => add(t.slot, payee, parts[i]!, i === largest ? lines : 0));
+    targets.forEach((t, i) => add(t.slot, payee, itemAt(parts, i), i === largest ? lines : 0));
   };
 
   // A payment's expense slots, for vendor-account lines whose own invoice has none.
@@ -240,9 +247,12 @@ interface Built {
 function buildYear(files: HouYearFiles, sums: HouYearSums): Built {
   const fy = files.fiscalYear;
   const totalCents = sums.cents;
-  if (files.portalTotal.length !== 1 || files.portalTotal[0]!.fiscalYear !== fy)
+  if (files.portalTotal.length !== 1 || firstOf(files.portalTotal).fiscalYear !== fy)
     throw new Error(`FY${fy}: the datastore holds other fiscal years`);
-  const portal = { cents: files.portalTotal[0]!.cents, lines: files.portalTotal[0]!.lines };
+  const portal = {
+    cents: firstOf(files.portalTotal).cents,
+    lines: firstOf(files.portalTotal).lines,
+  };
   if (portal.lines !== sums.lines)
     throw new Error(`FY${fy}: ${sums.lines} lines in the file, ${portal.lines} in the datastore`);
 
@@ -272,15 +282,7 @@ function buildYear(files: HouYearFiles, sums: HouYearSums): Built {
       agency: r.dept,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped codes: ${[
-        ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.code)),
-      ].join(", ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
 
   const payees = buildPayees(
     [...sums.payees.entries()].map(([name, cents]) => ({ name, cents })),
@@ -353,16 +355,14 @@ async function main(): Promise<void> {
     const built = buildYear(files, sums);
     years.push(built.year);
     redactions.push(built.redaction);
-    reconciliation.push(...internalChecks(built.year, paymentsSourceId(fy)));
-    const check = sourceTotalCheck(
-      built.year,
-      centsToDollars(built.portal.cents),
-      paymentsSourceId(fy),
+    reconciliation.push(
+      ...yearChecks(
+        built.year,
+        paymentsSourceId(fy),
+        built.portal.cents,
+        `The portal's datastore total for the same resource (${built.portal.lines.toLocaleString("en-US")} lines, the same count as the file), summed by its own SQL query.`,
+      ),
     );
-    reconciliation.push({
-      ...check,
-      note: `${check.note} The portal's datastore total for the same resource (${built.portal.lines.toLocaleString("en-US")} lines, the same count as the file), summed by its own SQL query.`,
-    });
     sources.push(
       sourceFromManifest(options.manifest, yearDir(fy), {
         id: paymentsSourceId(fy),
@@ -471,20 +471,11 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${HOU.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and code, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `FY${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
-  }
+  printRuleTotals(years);
 }
 
 const CENSUS_BAND = { min: 0.8, max: 1.3 } as const;
 const CENSUS_JUSTIFICATION =
   "Census city-government general expenditure counts City payroll, which is not in the checkbook; the checkbook holds what Census leaves out of general expenditure or counts as pay: the water and sewer utility, debt principal and short-term note repayments, payroll withholdings passed on, and refunds. The two roughly offset. Observed FY2018-FY2023: 1.09-1.21; FY2024: 0.95, the year Census's fire spending rose from $0.51 billion to $1.20 billion while checkbook payments rose 1%. The drift allowed from the usual ratio is 0.2 for that year.";
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

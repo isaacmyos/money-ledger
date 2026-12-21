@@ -25,6 +25,7 @@ import { ncAmountCents, ncLedgerCents } from "../../pipeline/checkbooks/nc/fetch
 import { ncAgencyName } from "../../pipeline/checkbooks/nc/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nc = validateCheckbookFile(
@@ -347,7 +348,7 @@ describe("North Carolina", () => {
     expect(dhhs.originalNames).toEqual(
       expect.arrayContaining(["CENTRAL ADMINISTRATION", "DEPARTMENT OF HEALTH AND HUMAN SERVICES"]),
     );
-    expect(fy2023.byAgency[0]!.name).toBe("Department of Health and Human Services");
+    expect(firstOf(fy2023.byAgency).name).toBe("Department of Health and Human Services");
   });
 
   it("reads amounts, including floating-point residue, to whole cents", () => {
@@ -423,8 +424,8 @@ describe("North Carolina", () => {
       const row1 = /Total expenditures\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)\s+([\d,]+)/.exec(first);
       expect(row1).not.toBeNull();
       const n = (s: string) => Number(s.replace(/,/g, ""));
-      expect(n(row1![3]!)).toBe(NC_ACFR_EXPENDITURES[2023]);
-      expect(n(row1![4]!)).toBe(NC_ACFR_EXPENDITURES[2022]);
+      expect(n(capture(row1!, 3))).toBe(NC_ACFR_EXPENDITURES[2023]);
+      expect(n(capture(row1!, 4))).toBe(NC_ACFR_EXPENDITURES[2022]);
       // The continuation page prints figures without row labels: match the whole "Total
       // expenditures" row for FY2021-FY2016.
       const second = page(357);
@@ -497,9 +498,9 @@ describe("North Carolina", () => {
         const f = fields(line.replace(/\r$/, ""));
         expect(f.length, line).toBe(9);
         expect(f[0]).toBe(String(fy));
-        const c = cents(f[2]!);
+        const c = cents(itemAt(f, 2));
         total += c;
-        const label = f[3] === "_Not Specified_" ? `_Not Specified_ (${f[5]})` : f[3]!;
+        const label = f[3] === "_Not Specified_" ? `_Not Specified_ (${f[5]})` : itemAt(f, 3);
         const name = ncAgencyName(label);
         byAgency.set(name, (byAgency.get(name) ?? 0) + c);
       };

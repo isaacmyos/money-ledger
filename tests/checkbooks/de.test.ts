@@ -14,6 +14,7 @@ import { DE_ACFR, DE_ACFR_EXPENDITURES, DE_PRIVACY } from "../../pipeline/checkb
 import { parseMills } from "../../pipeline/checkbooks/de/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -141,7 +142,7 @@ describe("Delaware", () => {
         const [header, ...rows] = records(readFileSync(path, "utf8"));
         const col = header!.indexOf("amount");
         expect(col, path).toBeGreaterThanOrEqual(0);
-        return rows.reduce((s, r) => s + BigInt(parseMills(r[col]!)), 0n);
+        return rows.reduce((s, r) => s + BigInt(parseMills(itemAt(r, col))), 0n);
       };
       for (const y of de.years) {
         const dir = join(raw, `fy${y.fiscalYear}`);

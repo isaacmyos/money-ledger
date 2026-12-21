@@ -11,6 +11,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { NY_CATEGORY_RULES } from "../../pipeline/checkbooks/ny/categories.ts";
 import { nyAgencyName, nyPayeeKind, PAYEE_KINDS } from "../../pipeline/checkbooks/ny/config.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ny = validateCheckbookFile(
@@ -44,9 +45,9 @@ describe("New York", () => {
     const checks = ny.reconciliation.filter((r) => r.check === "state_ledger_ratio");
     expect(checks.map((c) => c.fiscalYear)).toEqual(YEARS);
     // Hand-read from the statements: FY2013 $133,314M, FY2024 $255,798M, FY2026 $285,558M.
-    expect(checks[0]!.theirs).toBe(133_314_000_000);
+    expect(firstOf(checks).theirs).toBe(133_314_000_000);
     expect(checks.find((c) => c.fiscalYear === 2024)!.theirs).toBe(255_798_000_000);
-    expect(checks.at(-1)!.theirs).toBe(285_558_000_000);
+    expect(lastOf(checks).theirs).toBe(285_558_000_000);
     for (const c of checks) expect(c.status).toBe("explained");
   });
 
@@ -80,7 +81,7 @@ describe("New York", () => {
             started = line.startsWith('"Vendor ID"');
             continue;
           }
-          const amount = line.split('"\t"')[5]!;
+          const amount = itemAt(line.split('"\t"'), 5);
           const [whole, frac = ""] = amount.split(".");
           const sign = whole!.startsWith("-") ? -1n : 1n;
           cents += sign * (BigInt(whole!.replace("-", "")) * 100n + BigInt(frac.padEnd(2, "0")));

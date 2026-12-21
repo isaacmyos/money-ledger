@@ -11,6 +11,7 @@ import { BOS, BOS_ACFR, BOS_RESOURCES, type BosResource, resourceUrl } from "./c
 import { z } from "zod";
 import { readCkanRecords } from "../../lib/ckan.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture } from "../../../shared/must.ts";
 
 /** One distribution line of a voucher, with the three header styles mapped to one. */
 export interface BosLine {
@@ -73,7 +74,7 @@ export function bosAmount(text: string): {
 export function enteredDate(text: string): string {
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(text.trim());
   if (!m) throw new Error(`Entered date not M/D/YYYY: "${text}"`);
-  return `${m[3]}-${m[1]!.padStart(2, "0")}-${m[2]!.padStart(2, "0")}`;
+  return `${m[3]}-${capture(m, 1).padStart(2, "0")}-${capture(m, 2).padStart(2, "0")}`;
 }
 
 /** Every line of a cached year file, streamed one record at a time. */

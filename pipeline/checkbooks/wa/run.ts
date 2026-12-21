@@ -38,6 +38,7 @@ import {
 } from "./config.ts";
 import { cacheWaBiennium, waRows } from "./fetch.ts";
 import { WA_ACFR, WA_ACFR_EXPENDITURES } from "./acfr.ts";
+import { entryOf } from "../../../shared/must.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -321,7 +322,7 @@ async function main(): Promise<void> {
   for (const firstFy of BIENNIA) {
     const data = await readBiennium(options, firstFy, types);
     for (const fy of [...data.keys()].sort()) {
-      const d = data.get(fy)!;
+      const d = entryOf(data, fy);
       const { year, redaction } = buildYear(d);
       years.push(year);
       redactions.push(redaction);

@@ -20,6 +20,7 @@ import { checkbookManifestPath, runOptions } from "../lib/output.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { LOU, LOU_TABLES, csvFileName, csvUrl, totalUrl } from "./config.ts";
 import { readTableTotal, type TableTotal } from "../lib/arcgis.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export const yearDir = (fy: number) => `${LOU.rawDir}/${fy}/`;
 
@@ -91,4 +92,4 @@ async function main(): Promise<void> {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

@@ -18,6 +18,7 @@ import {
   ncVendorPath,
 } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, must } from "../../../shared/must.ts";
 
 export interface NcCategoryRow {
   code: string;
@@ -64,7 +65,7 @@ export function ncAmountCents(text: string): { cents: number; residue: boolean }
 export function ncLedgerCents(text: string): number {
   const t = text.trim();
   const paren = /^\((.*)\)$/.exec(t);
-  return paren ? -parseCents(paren[1]!) : parseCents(t);
+  return paren ? -parseCents(capture(paren, 1)) : parseCents(t);
 }
 
 function checkHeader(path: string, keys: string[], expected: readonly string[]): void {
@@ -98,9 +99,9 @@ export async function fetchNcYear(options: FetchContext, fy: number): Promise<Nc
       checkHeader(path, Object.keys(r), NC_VENDOR_HEADER);
       headerChecked = true;
     }
-    if (r.fiscal_year!.trim() !== String(fy))
+    if (must(r.fiscal_year, "r.fiscal_year").trim() !== String(fy))
       throw new Error(`${path}: a row of fiscal year ${r.fiscal_year} in the FY${fy} file`);
-    const { cents, residue } = ncAmountCents(r.payment_amount!);
+    const { cents, residue } = ncAmountCents(must(r.payment_amount, "r.payment_amount"));
     if (residue) data.residueRows += 1;
     data.totalCents += cents;
     data.rows += 1;
@@ -108,23 +109,23 @@ export async function fetchNcYear(options: FetchContext, fy: number): Promise<Nc
       data.negative.rows += 1;
       data.negative.cents += cents;
     }
-    const budgetCode = r.Budget_code_description!.trim();
-    const rawAgency = r.agency!.trim();
+    const budgetCode = must(r.Budget_code_description, "r.Budget_code_description").trim();
+    const rawAgency = must(r.agency, "r.agency").trim();
     const agency = rawAgency === NC_NO_AGENCY ? `${NC_NO_AGENCY} (${budgetCode})` : rawAgency;
     data.agencies.set(agency, (data.agencies.get(agency) ?? 0) + cents);
-    const vendor = r.vendor!;
+    const vendor = must(r.vendor, "r.vendor");
     data.vendors.set(vendor, (data.vendors.get(vendor) ?? 0) + cents);
     const pair = `${agency}\u0000${vendor}`;
     data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
     data.budgetCodes.set(budgetCode, (data.budgetCodes.get(budgetCode) ?? 0) + cents);
 
-    const code = r.account_description!.trim();
-    const name = r.Major_Category_of_spending!.trim();
+    const code = must(r.account_description, "r.account_description").trim();
+    const name = must(r.Major_Category_of_spending, "r.Major_Category_of_spending").trim();
     const { category, rule } = mapCategory(NC_CATEGORY_RULES, {
       code,
       name,
       agency: rawAgency,
-      program: `${budgetCode} / ${r.Funds!.trim()}`,
+      program: `${budgetCode} / ${must(r.Funds, "r.Funds").trim()}`,
       payeeType: ncPayeeKind(vendor),
     });
     const key = `${code}\u0000${name}\u0000${rule}`;
@@ -163,13 +164,16 @@ export async function fetchNcLedger(options: FetchContext, fy: number): Promise<
       checkHeader(path, Object.keys(r), NC_BUDGET_HEADER);
       headerChecked = true;
     }
-    if (r.FISCAL_YEAR!.trim() !== String(fy))
+    if (must(r.FISCAL_YEAR, "r.FISCAL_YEAR").trim() !== String(fy))
       throw new Error(`${path}: a row of fiscal year ${r.FISCAL_YEAR} in the FY${fy} file`);
-    if (r.budget_type!.trim() !== "Actual") continue;
-    const cents = ncLedgerCents(r.Requirement!);
+    if (must(r.budget_type, "r.budget_type").trim() !== "Actual") continue;
+    const cents = ncLedgerCents(must(r.Requirement, "r.Requirement"));
     out.actualCents += cents;
-    if (NC_LEDGER_NON_VENDOR_GROUPS.has(r.ACCOUNT_GROUP_TITLE!.trim())) continue;
-    const title = r.BUD_LONG_TITLE!.trim();
+    if (
+      NC_LEDGER_NON_VENDOR_GROUPS.has(must(r.ACCOUNT_GROUP_TITLE, "r.ACCOUNT_GROUP_TITLE").trim())
+    )
+      continue;
+    const title = must(r.BUD_LONG_TITLE, "r.BUD_LONG_TITLE").trim();
     out.vendorLikeByCode.set(title, (out.vendorLikeByCode.get(title) ?? 0) + cents);
   }
   return out;

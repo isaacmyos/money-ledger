@@ -31,6 +31,7 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
+import { capture, firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -120,7 +121,7 @@ describe("Manchester", () => {
   it("checks FY2025 against the departments' own lists, row by row", () => {
     const x = man.reconciliation.filter((r) => r.check === "published_crosscheck");
     expect(x).toHaveLength(1);
-    const c = x[0]!;
+    const c = firstOf(x);
     expect(c.fiscalYear).toBe(2025);
     expect(c.status).toBe("pass");
     expect(c.ours).toBe(189_183_168);
@@ -129,7 +130,7 @@ describe("Manchester", () => {
     expect(c.note).toContain("867 rows");
     expect(c.note).toContain("Library Department ($410,834)");
     // The pages leave out only the Library: the year's total less its rows.
-    expect(man.years.at(-1)!.total - 410_834).toBe(c.ours);
+    expect(lastOf(man.years).total - 410_834).toBe(c.ours);
   });
 
   it("sits in its documented band against Census city-government spending", () => {
@@ -359,7 +360,7 @@ describe("Manchester", () => {
     // This test's own reader: the amount cells, nothing else.
     const amounts = (html: string) =>
       [...html.matchAll(/<td align="right">\$([\d,]+)\.(\d\d)<\/td>/g)].map(
-        (m) => Number(m[1]!.replace(/,/g, "")) * 100 + Number(m[2]),
+        (m) => Number(capture(m, 1).replace(/,/g, "")) * 100 + Number(m[2]),
       );
 
     it(
@@ -390,7 +391,7 @@ describe("Manchester", () => {
     );
 
     it("hold every FY2025 department-page row in the combined list", () => {
-      const combined = readFileSync(join(ROOT, pageRelPath(MAN_PAGES.at(-1)!)), "utf8");
+      const combined = readFileSync(join(ROOT, pageRelPath(lastOf(MAN_PAGES))), "utf8");
       const lists: ManList[] = MAN_CHECK_PAGES.map((p) =>
         parseList(readFileSync(join(ROOT, pageRelPath(p)), "utf8"), p.key),
       );
@@ -403,8 +404,8 @@ describe("Manchester", () => {
       ).reduce((s, v) => s + v, 0);
       expect(pageCents).toBe(x.pageCents);
       expect(x.uncovered.map((u) => u.department)).toEqual(["Library Department"]);
-      expect(BY_HAND[2025]!.cents - pageCents).toBe(x.uncovered[0]!.cents);
-      expect(Math.round(x.uncovered[0]!.cents / 100)).toBe(410_834);
+      expect(BY_HAND[2025]!.cents - pageCents).toBe(firstOf(x.uncovered).cents);
+      expect(Math.round(firstOf(x.uncovered).cents / 100)).toBe(410_834);
       expect(CHECK_DIR.startsWith(MAN.rawDir)).toBe(true);
     });
   });

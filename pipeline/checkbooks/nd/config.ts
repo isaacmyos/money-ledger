@@ -25,6 +25,7 @@
 import { classifyName } from "../lib/person.ts";
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { nameKey } from "../../../shared/names.ts";
+import { capture } from "../../../shared/must.ts";
 
 export const ND = {
   st: "nd",
@@ -155,7 +156,7 @@ export const CATEGORY_CODES: Readonly<Record<string, string>> = {
 export function splitCategory(raw: string): { code: string; name: string } {
   const text = raw.trim();
   const m = /^(\d{6})\s*-\s*(.*)$/.exec(text);
-  if (m) return { code: m[1]!, name: m[2]!.trim() };
+  if (m) return { code: capture(m, 1), name: capture(m, 2).trim() };
   if (text === "") return { code: "none", name: "No expenditure category" };
   return { code: CATEGORY_CODES[text] ?? text, name: text };
 }

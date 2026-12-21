@@ -13,6 +13,7 @@ import { OR_CATEGORY_RULES, orCodedRow } from "../../pipeline/checkbooks/or/cate
 import { OR_ACFR, OR_ACFR_EXPENSES } from "../../pipeline/checkbooks/or/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const or = validateCheckbookFile(
@@ -84,11 +85,11 @@ describe("Oregon", () => {
       // FY2025-FY2022 on the "Total primary government expenses" line; FY2021-FY2016 on the
       // facing page's line that follows "Total business-type activities expenses" there.
       const recent = numbers(lines.find((l) => l.includes("Total primary government expenses"))!);
-      const page2 = text.split("\f")[1]!.split("\n");
+      const page2 = itemAt(text.split("\f"), 1).split("\n");
       const older = page2
         .map(numbers)
         .filter((n) => n.length === 6)
-        .find((n) => n[0]! > 40_000_000)!;
+        .find((n) => firstOf(n) > 40_000_000)!;
       const found = [...recent, ...older];
       expect(found).toEqual(
         [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016].map(

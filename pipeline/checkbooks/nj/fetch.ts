@@ -15,6 +15,7 @@ import {
 import type { FetchContext } from "../../lib/fetch/index.ts";
 import { NJ } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 const LEDGER_GROUP = [
   "ibno_agency",
@@ -129,7 +130,7 @@ export async function fetchNjYear(options: FetchContext, fy: number): Promise<Nj
     fiscalYear: fy,
     ledger,
     payees,
-    total: totals[0]!,
+    total: firstOf(totals),
     receipts: {
       ledger: soqlUrl(q.ledger),
       payees: soqlUrl(q.payees),

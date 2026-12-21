@@ -7,6 +7,7 @@ import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/so
 import type { FetchContext } from "../../lib/fetch/index.ts";
 import { OR, orSfmaDataset } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture } from "../../../shared/must.ts";
 
 export const orYearDir = (fy: number) => `data/raw/checkbooks/or/fy${fy}`;
 
@@ -147,8 +148,8 @@ export async function fetchOrYear(options: FetchContext, fy: number): Promise<Or
       const m = /^(\d+)-(.*)$/.exec(department);
       rows.push({
         system: "lottery",
-        agencyCode: m ? m[1]! : "",
-        agency: m ? m[2]!.trim() : department,
+        agencyCode: m ? capture(m, 1) : "",
+        agency: m ? capture(m, 2).trim() : department,
         budgetClass: "",
         budgetClassName: "",
         expendClass: (r.gl_acct ?? "").trim(),

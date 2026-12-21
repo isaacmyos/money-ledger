@@ -24,6 +24,8 @@ import { arcgisQueryUrl, refuseArcgisError } from "../../lib/arcgis.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
+import { must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const COUNT = {
   statisticType: "count",
@@ -153,7 +155,8 @@ export async function fetchSacYear(options: FetchContext, fy: number): Promise<S
   const dir = yearDir(fy);
   const t = await cachedQuery(options, q.total, `${dir}/total.json`, `Checks Issued FY${fy} total`);
   const a = t.features?.[0]?.attributes;
-  if (!a || t.features!.length !== 1) throw new Error(`FY${fy}: the total query returned no row`);
+  if (!a || must(t.features, "t.features").length !== 1)
+    throw new Error(`FY${fy}: the total query returned no row`);
   const total = {
     checks: num(a.checks),
     cents: sumCents(a.total),
@@ -277,4 +280,4 @@ async function main(): Promise<void> {
   if (!options.offline) await saveManifest(options.manifest);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

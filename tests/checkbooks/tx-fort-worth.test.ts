@@ -32,6 +32,7 @@ import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hashFile } from "../../pipeline/lib/fetch/index.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -189,8 +190,8 @@ describe("Fort Worth", () => {
     expect(fiscalYearOf("2025-10-01")).toBe(2026);
     expect(fiscalYearOf("2026-09-30")).toBe(2026);
     expect(dateInWords("2025-10-01")).toBe("October 1, 2025");
-    const agencies = ftw.years.at(-1)!.byAgency;
-    expect(Array.isArray(agencies) && agencies[0]!.name).toBe("General Fund");
+    const agencies = lastOf(ftw.years).byAgency;
+    expect(Array.isArray(agencies) && firstOf(agencies).name).toBe("General Fund");
   });
 
   it("points at the City's workbooks and its ACFR", () => {
@@ -620,7 +621,7 @@ describe.runIf(hasRaw(RAW))("Fort Worth raw files", () => {
         maxBuffer: 1 << 26,
       });
       const shared = [...sharedXml.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) =>
-        [...m[1]!.matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(""),
+        [...capture(m, 1).matchAll(/<t[^>]*>([^<]*)<\/t>/g)].map((t) => t[1]).join(""),
       );
       let header = false;
       const counts = { rows: 0, paid: 0, void: 0, cents: 0 };
@@ -628,7 +629,7 @@ describe.runIf(hasRaw(RAW))("Fort Worth raw files", () => {
         const cells = new Map<string, string>();
         for (const c of row.matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
           const v = /<v>([^<]*)<\/v>/.exec(c[3] ?? "")?.[1] ?? "";
-          cells.set(c[1]!, c[2]!.includes('t="s"') ? (shared[Number(v)] ?? "") : v);
+          cells.set(capture(c, 1), capture(c, 2).includes('t="s"') ? (shared[Number(v)] ?? "") : v);
         }
         if (!header) {
           header = cells.get("A") === "Payment ID";

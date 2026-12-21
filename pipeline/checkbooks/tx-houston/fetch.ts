@@ -11,6 +11,7 @@ import { HOU, HOU_ACFR, HOU_RESOURCES, csvFileName, resourceUrl } from "./config
 import { z } from "zod";
 import { readCkanRecords } from "../../lib/ckan.ts";
 import { parseCents } from "../../lib/money.ts";
+import { must } from "../../../shared/must.ts";
 
 /** One line of a payment document, with the fields the pipeline uses. */
 export interface HouLine {
@@ -66,18 +67,18 @@ export async function* houLines(path: string): AsyncGenerator<HouLine> {
         throw new Error(`${path}: unexpected header ${header.join(", ")}`);
       checked = true;
     }
-    const amount = r.Amount!.trim();
+    const amount = must(r.Amount, "r.Amount").trim();
     if (!/^-?\d+(\.\d{1,2})?$/.test(amount)) throw new Error(`${path}: amount "${amount}"`);
     yield {
-      document: r["Payment Document Number"]!.trim(),
-      deptId: r["Department ID"]!.trim(),
-      deptName: r["Department Name"]!.trim(),
-      gl: r["GL Account Number"]!.trim(),
-      glName: r["GL Account Description"]!.trim(),
-      vendor: r["Vendor Name"]!,
-      invoice: r["Vendor Invoice"]!.trim(),
-      fiscalYear: Number.parseInt(r["Fiscal Year"]!, 10),
-      cleared: clearingDate(r["Clearing Date"]!),
+      document: must(r["Payment Document Number"], 'r["Payment Document Number"]').trim(),
+      deptId: must(r["Department ID"], 'r["Department ID"]').trim(),
+      deptName: must(r["Department Name"], 'r["Department Name"]').trim(),
+      gl: must(r["GL Account Number"], 'r["GL Account Number"]').trim(),
+      glName: must(r["GL Account Description"], 'r["GL Account Description"]').trim(),
+      vendor: must(r["Vendor Name"], 'r["Vendor Name"]'),
+      invoice: must(r["Vendor Invoice"], 'r["Vendor Invoice"]').trim(),
+      fiscalYear: Number.parseInt(must(r["Fiscal Year"], 'r["Fiscal Year"]'), 10),
+      cleared: clearingDate(must(r["Clearing Date"], 'r["Clearing Date"]')),
       cents: parseCents(amount),
     };
   }

@@ -26,6 +26,7 @@ import {
   fiscalMonths,
 } from "../../pipeline/checkbooks/dc/run.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf, firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -126,7 +127,7 @@ describe("District of Columbia", () => {
       const census = place.records.find(
         (r) => r.scope === "state_and_local" && r.fiscalYear === y.fiscalYear,
       )!.spending.total.amount!;
-      expect(shared.get(y.fiscalYear)!.amount).toBe(census);
+      expect(entryOf(shared, y.fiscalYear).amount).toBe(census);
       const ratio = y.total / census;
       expect(ratio).toBeGreaterThanOrEqual(band.min);
       expect(ratio).toBeLessThanOrEqual(band.max);
@@ -134,7 +135,7 @@ describe("District of Columbia", () => {
       const check = checks.find((r) => r.fiscalYear === y.fiscalYear)!;
       expect(check.status).toBe("explained");
       expect(check.theirs).toBe(census);
-      expect(check.sourceId).toBe(shared.get(y.fiscalYear)!.sourceId);
+      expect(check.sourceId).toBe(entryOf(shared, y.fiscalYear).sourceId);
       expect(check.note).toContain("Census state and local government general expenditure");
     }
     expect(band.justification).toContain("state and local government");
@@ -155,8 +156,8 @@ describe("District of Columbia", () => {
     expect(agencyName("Office of the People?s Counsel for the District of Columbia")).toBe(
       "Office of the People's Counsel for the District of Columbia",
     );
-    const last = dc.years.at(-1)!;
-    expect(last.byAgency[0]!.name).toBe("Department of Health Care Finance");
+    const last = lastOf(dc.years);
+    expect(firstOf(last.byAgency).name).toBe("Department of Health Care Finance");
     expect(last.byAgency.some((a) => a.name.includes("?"))).toBe(false);
   });
 
@@ -519,7 +520,7 @@ describe.runIf(hasRaw(RAW))("District of Columbia raw files", () => {
             features: { attributes: { SUPPLIERNAME: string; LINES: number; TOTAL: number } }[];
           }
         ).features.map((f) => f.attributes);
-        const lastName = rows.at(-1)!.SUPPLIERNAME;
+        const lastName = lastOf(rows).SUPPLIERNAME;
         for (const r of rows) {
           if (i < pages.length - 1 && r.SUPPLIERNAME === lastName) continue;
           lines += r.LINES;
@@ -528,11 +529,13 @@ describe.runIf(hasRaw(RAW))("District of Columbia raw files", () => {
       });
       expect(lines, `FY${fy} lines`).toBe(BY_HAND[fy]!.lines);
       expect(cents, `FY${fy} cents`).toBe(BY_HAND[fy]!.cents);
-      const total = (
-        read(join(dir, "total.json")) as {
-          features: { attributes: { LINES: number; TOTAL: number } }[];
-        }
-      ).features[0]!.attributes;
+      const total = firstOf(
+        (
+          read(join(dir, "total.json")) as {
+            features: { attributes: { LINES: number; TOTAL: number } }[];
+          }
+        ).features,
+      ).attributes;
       expect(total.LINES).toBe(lines);
       expect(Math.round(total.TOTAL * 100)).toBe(cents);
     }

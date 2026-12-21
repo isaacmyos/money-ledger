@@ -3,6 +3,7 @@
 // latest complete fiscal year, summed on the server, with the Contracts dataset (rsxa-ify5) for each
 // contract's department and type and the budget ordinances for department numbers, and writes
 // data/checkbooks/1714000.json. Field meanings and their checks are in config.ts.
+import { cityRatioChecks } from "../lib/city-ratios.ts";
 import type {
   CheckbookFile,
   CheckbookReconciliation,
@@ -11,12 +12,11 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { CHI_CATEGORY_RULES, DV, NOT_LISTED } from "./categories.ts";
@@ -43,6 +43,8 @@ import {
   type ChiYearData,
   type ContractInfo,
 } from "./fetch.ts";
+import { capture, firstOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -60,7 +62,7 @@ export const agencyName = (raw: string): string =>
 /** The department number in a voucher number ("PV27..." → "27"), or "" when it has none. */
 export function voucherDepartment(prefix: string): string {
   const m = /^PV(\d{2})$/.exec(prefix);
-  return m ? m[1]! : "";
+  return m ? capture(m, 1) : "";
 }
 
 export type DeptSource = "payment" | "contract" | "voucher" | "none";
@@ -122,7 +124,7 @@ function buildYear(
   const sourceRecords = d.total.reduce((s, t) => s + t.records, 0);
   const unknownFormat = d.total.filter((t) => t.dateLength !== 4 && t.dateLength !== 10);
   if (unknownFormat.length > 0)
-    throw new Error(`FY${fy}: check_date of length ${unknownFormat[0]!.dateLength}`);
+    throw new Error(`FY${fy}: check_date of length ${firstOf(unknownFormat).dateLength}`);
   const rollups = d.total.find((t) => t.dateLength === 4);
   const itemized = d.total.find((t) => t.dateLength === 10);
 
@@ -168,15 +170,7 @@ function buildYear(
       agency: dept.label,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped codes: ${[
-        ...new Set(categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => c.code)),
-      ].join(", ")}`,
-    );
+  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE, (c) => c.code);
 
   const payees = buildPayees(
     d.payees.map((p) => ({ name: p.payee, cents: p.cents })),
@@ -313,7 +307,7 @@ async function main(): Promise<void> {
   const acfrMissing: number[] = [];
   for (const report of await fetchAcfrReports(options)) {
     const fy = report.fiscalYear;
-    const r = CHI_ACFR[fy]!;
+    const r = must(CHI_ACFR[fy], `CHI_ACFR[${fy}]`);
     if (report.path === null) {
       acfrMissing.push(fy);
       continue;
@@ -411,14 +405,7 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${CHI.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const c of y.byCategory)
-          for (const s of c.stateCategories)
-            console.log(`FY${y.fiscalYear}\t${c.category}\t${s.rule}\t${s.code}\t${s.amount}`);
-  }
+  printRuleTotals(years);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

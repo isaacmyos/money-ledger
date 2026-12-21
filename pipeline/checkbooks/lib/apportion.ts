@@ -1,3 +1,4 @@
+import { itemAt } from "../../../shared/must.ts";
 // Whole-dollar rows that add up exactly to a whole-dollar total. Sources give cents; rounding each
 // row on its own can leave the rows a few dollars off the total, so the leftover dollars go to the
 // rows with the largest remainders (the largest-remainder method), and sums reconcile exactly.
@@ -18,7 +19,7 @@ export function apportion(cents: readonly number[], targetDollars?: number): num
       `Cannot apportion ${total} cents to ${target} dollars over ${cents.length} rows`,
     );
   const order = cents
-    .map((c, i) => ({ i, rem: c - base[i]! * 100 }))
+    .map((c, i) => ({ i, rem: c - itemAt(base, i) * 100 }))
     .sort((a, b) => b.rem - a.rem || a.i - b.i);
   const out = [...base];
   for (const { i } of order) {

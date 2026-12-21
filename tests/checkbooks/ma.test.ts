@@ -19,6 +19,7 @@ import {
 import { classifyPayee } from "../../pipeline/checkbooks/lib/privacy.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -102,7 +103,7 @@ describe("Massachusetts", { timeout: 60_000 }, () => {
         for (const line of lines) {
           if (line.trim() === "") continue;
           const fields = line.split(",");
-          const amount = fields.at(-2)!.replace(/"/g, "");
+          const amount = itemAt(fields, -2).replace(/"/g, "");
           const [whole, frac = ""] = amount.replace("-", "").split(".");
           const c = BigInt(whole!) * 100n + BigInt((frac + "00").slice(0, 2));
           cents += amount.startsWith("-") ? -c : c;

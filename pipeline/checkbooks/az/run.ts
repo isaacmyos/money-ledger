@@ -12,13 +12,13 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { sourceTotalCheck, internalChecks, ratioChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { filesDigest } from "../lib/sources.ts";
 import { cacheFile } from "../../lib/fetch/index.ts";
@@ -39,6 +39,8 @@ import {
   EMPTY_PAYEE_LABEL,
 } from "./config.ts";
 import { ensureAll, type AzFile, type Sidecar } from "./fetch.ts";
+import { firstOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -100,12 +102,12 @@ export async function readYear(
       const lines = Number(r.lines);
       fileCents += cents;
       y.lines += lines;
-      const agency = r.agency!;
+      const agency = must(r.agency, "r.agency");
       const a = y.agencies.get(agency) ?? { cents: 0, lines: 0 };
       a.cents += cents;
       a.lines += lines;
       y.agencies.set(agency, a);
-      const code = r.category_level_3_code!;
+      const code = must(r.category_level_3_code, "r.category_level_3_code");
       const key = [
         code,
         r.category_level_1_name,
@@ -115,24 +117,24 @@ export async function readYear(
       ].join("\u0000");
       const c = y.categories.get(key) ?? {
         code,
-        cat1: r.category_level_1_name!,
-        cat2: r.category_level_2_name!,
-        cat3: r.category_level_3_name!,
+        cat1: must(r.category_level_1_name, "r.category_level_1_name"),
+        cat2: must(r.category_level_2_name, "r.category_level_2_name"),
+        cat3: must(r.category_level_3_name, "r.category_level_3_name"),
         agency,
         cents: 0,
       };
       c.cents += cents;
       y.categories.set(key, c);
     }
-    if (fileCents !== side.byType.EX!.cents)
+    if (fileCents !== must(side.byType.EX, "side.byType.EX").cents)
       throw new Error(
-        `${file.name}: ledger aggregate sums to ${fileCents}, its lines to ${side.byType.EX!.cents}`,
+        `${file.name}: ledger aggregate sums to ${fileCents}, its lines to ${must(side.byType.EX, "side.byType.EX").cents}`,
       );
     let periodCents = 0;
     for await (const r of csvFileRecords(join(REPO_ROOT, side.aggregates.periods.path))) {
       const cents = Number(r.cents);
       periodCents += cents;
-      let month = r.posting_month!;
+      let month = must(r.posting_month, "r.posting_month");
       if (!/^\d{4}-\d{2}$/.test(month)) throw new Error(`${file.name}: posting month "${month}"`);
       if (month < fyStart(fy) || month > fyEnd(fy)) {
         y.foldedCents += cents;
@@ -144,7 +146,7 @@ export async function readYear(
     for await (const r of csvFileRecords(join(REPO_ROOT, side.aggregates.payees.path))) {
       const cents = Number(r.cents);
       payeeCents += cents;
-      const payee = r.payee === "" ? EMPTY_PAYEE_LABEL : r.payee!;
+      const payee = r.payee === "" ? EMPTY_PAYEE_LABEL : must(r.payee, "r.payee");
       y.payees.set(payee, (y.payees.get(payee) ?? 0) + cents);
     }
     if (periodCents !== fileCents || payeeCents !== fileCents)
@@ -166,7 +168,7 @@ function codeLookup(years: readonly YearData[]): Map<string, string> {
       seen.set(k, s);
     }
   const out = new Map<string, string>();
-  for (const [k, s] of seen) if (s.size === 1) out.set(k, [...s][0]!);
+  for (const [k, s] of seen) if (s.size === 1) out.set(k, firstOf([...s]));
   return out;
 }
 
@@ -209,11 +211,7 @@ function fileList(y: YearData): string {
 function buildYear(y: YearData) {
   const fy = y.fiscalYear;
   const categories = categoryInputs(y);
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * Math.abs(y.totalCents))
-    throw new Error(`FY${fy}: ${(unmapped / y.totalCents).toFixed(4)} of dollars are unmapped`);
+  checkUnmapped(`FY${fy}`, categories, y.totalCents, MAX_UNMAPPED_SHARE);
   if (y.months.size !== 12) throw new Error(`FY${fy}: ${y.months.size} months`);
 
   const payees = buildPayees(
@@ -285,8 +283,8 @@ function fileSource(y: YearData): Source {
     dataset: `${names} (every AFIS transaction of fiscal year ${y.fiscalYear}; expenditure lines used), each file summed while streaming (pipeline/checkbooks/az/fetch.ts)${entries.length > 1 ? `; sha256 is of the sorted "<sha256>  <id>" lines of its ${entries.length} files (each file's sha256 as downloaded is in data/raw-manifests/checkbooks/04.json)` : "; sha256 of the file as downloaded"}`,
     url: AZ.datasetPage,
     coversYear: y.fiscalYear,
-    retrieved: y.files.map((f) => f.side.retrieved).sort()[0]!,
-    sha256: entries.length === 1 ? entries[0]!.sha256 : filesDigest(entries),
+    retrieved: firstOf(y.files.map((f) => f.side.retrieved).sort()),
+    sha256: entries.length === 1 ? firstOf(entries).sha256 : filesDigest(entries),
     terms: AZ_TERMS,
   };
 }
@@ -435,4 +433,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

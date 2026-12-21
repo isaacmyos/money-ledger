@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { fetchSoqlPages, pagedRecords, soqlUrl, type SoqlQuery } from "../lib/socrata.ts";
 import { cacheFile, type FetchContext } from "../../lib/fetch/index.ts";
 import { SF, SF_ACFR } from "./config.ts";
+import { capture, firstOf } from "../../../shared/must.ts";
 
 export const yearWhere = (fy: number) => `fiscal_year = '${fy}'`;
 
@@ -117,7 +118,7 @@ export function parseUnits(text: string | undefined): number {
   if (frac.length > 4 && /[1-9]/.test(frac.slice(4)))
     throw new Error(`More than four decimals: "${text}"`);
   const units =
-    (m[2] === "" ? 0 : Number.parseInt(m[2]!, 10)) * 10_000 +
+    (m[2] === "" ? 0 : Number.parseInt(capture(m, 2), 10)) * 10_000 +
     Number.parseInt(frac.slice(0, 4).padEnd(4, "0"), 10);
   const signed = m[1] ? -units : units;
   if (!Number.isSafeInteger(signed)) throw new Error(`Amount out of range: "${text}"`);
@@ -227,7 +228,7 @@ export async function fetchSfYear(options: FetchContext, fy: number): Promise<Sf
     ledger,
     grants,
     payees,
-    total: totals[0]!,
+    total: firstOf(totals),
     receipts: {
       ledger: soqlUrl(q.ledger),
       grants: soqlUrl(q.grants),

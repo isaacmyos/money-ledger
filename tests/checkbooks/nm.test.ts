@@ -22,6 +22,7 @@ import { nmFiscalYearOfDate } from "../../pipeline/checkbooks/nm/fetch.ts";
 import { nmAgencyName } from "../../pipeline/checkbooks/nm/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nm = validateCheckbookFile(
@@ -215,9 +216,9 @@ describe("New Mexico", () => {
             continue;
           }
           expect(f.length).toBe(12);
-          const c = cents(f[10]!);
+          const c = cents(itemAt(f, 10));
           sum += c;
-          if (part === "all") byAgency.set(f[5]!, (byAgency.get(f[5]!) ?? 0) + c);
+          if (part === "all") byAgency.set(itemAt(f, 5), (byAgency.get(itemAt(f, 5)) ?? 0) + c);
         }
         totals[part] = sum;
       }

@@ -38,6 +38,7 @@ import {
 } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { parseCents } from "../../lib/money.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 /** Requests spaced LV.minIntervalMs apart (the client's retries included). */
 const spaced = paced(LV.minIntervalMs);
@@ -209,7 +210,7 @@ async function fetchYear(options: FetchContext, fy: number): Promise<YearFiles> 
   }));
   return {
     fiscalYear: fy,
-    table: sumOf(t[0]!),
+    table: sumOf(firstOf(t)),
     months: m.rows.map((r) => ({ period: Number(r.FISCAL_MONTH), ...sumOf(r) })),
     ledger: ledger.groups,
     payees: payees.groups,
@@ -235,9 +236,9 @@ export async function fetchLv(options: FetchContext): Promise<LvFiles> {
   const e = readStats(abs(extentPath)).rows;
   if (e.length !== 1) throw new Error(`${extentPath}: expected one row`);
   const extent = {
-    lines: Number(e[0]!.lines),
-    first: Number(e[0]!.first),
-    last: Number(e[0]!.last),
+    lines: Number(firstOf(e).lines),
+    first: Number(firstOf(e).first),
+    last: Number(firstOf(e).last),
   };
   const boundary = readArcgis(abs(boundaryPath), z.object({ objectIds: z.array(z.number()) }));
   const loads: LoadTotals[] = [];

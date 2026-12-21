@@ -17,6 +17,7 @@ import {
 } from "../../pipeline/checkbooks/va/config.ts";
 import { fromCp1252, parseCsvLine } from "../../pipeline/checkbooks/va/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const va = validateCheckbookFile(
@@ -49,7 +50,7 @@ describe("Virginia", () => {
       expect(c.ours).toBe(c.theirs);
     }
     // Read by hand from the dashboard's branch files: FY2017 $52,112,947,204.84.
-    expect(checks[0]!.theirs).toBe(52_112_947_205);
+    expect(firstOf(checks).theirs).toBe(52_112_947_205);
   });
 
   it("has these yearly totals, summed by hand from the files (Python, December 14, 2026)", () => {

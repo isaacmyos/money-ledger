@@ -14,6 +14,7 @@ import {
   type NmBranch,
 } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { must } from "../../../shared/must.ts";
 
 export interface NmYearData {
   fiscalYear: number;
@@ -79,7 +80,7 @@ export async function fetchNmYear(options: FetchContext, fy: number): Promise<Nm
   const orders = new Set<string>();
   for await (const r of csvFileRecords(join(options.repoRoot, files.all.path))) {
     const cents = parseCents(r[NM_FIELDS.expended] || "0");
-    const agency = r[NM_FIELDS.agency]!.trim();
+    const agency = must(r[NM_FIELDS.agency], `r[${NM_FIELDS.agency}]`).trim();
     data.totalCents += cents;
     data.lines += 1;
     data.orderedCents += parseCents(r[NM_FIELDS.poAmount] || "0");
@@ -92,11 +93,12 @@ export async function fetchNmYear(options: FetchContext, fy: number): Promise<Nm
     a.cents += cents;
     a.lines += 1;
     data.agencies.set(agency, a);
-    const vendor = r[NM_FIELDS.vendor]!;
+    const vendor = must(r[NM_FIELDS.vendor], `r[${NM_FIELDS.vendor}]`);
     data.vendors.set(vendor, (data.vendors.get(vendor) ?? 0) + cents);
     const pair = `${agency}\u0000${vendor}`;
     data.pairs.set(pair, (data.pairs.get(pair) ?? 0) + cents);
-    if (nmFiscalYearOfDate(r[NM_FIELDS.poDate]!) !== fy) data.datesOutsideYear += 1;
+    if (nmFiscalYearOfDate(must(r[NM_FIELDS.poDate], `r[${NM_FIELDS.poDate}]`)) !== fy)
+      data.datesOutsideYear += 1;
   }
   data.orders = orders.size;
 

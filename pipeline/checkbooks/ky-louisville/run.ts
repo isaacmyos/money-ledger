@@ -29,6 +29,7 @@
 //   <name>" (counted with payments to individuals as the source's own mark of a person). Other
 //   people paid by Metro (refunds, assistance, loans) appear by name, and the name detector counts
 //   them with payments to individuals.
+import { cityRatioChecks } from "../lib/city-ratios.ts";
 import type {
   CheckbookFile,
   CheckbookReconciliation,
@@ -37,14 +38,13 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type AgencyInput, type CategoryInput } from "../lib/assemble.ts";
-import { cityRatioChecks } from "../lib/city-ratios.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { csvFileRecords } from "../lib/csv-stream.ts";
 import { dollars } from "../lib/format.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
-import { printHeldForReview, runOptions, writeOutputs } from "../lib/output.ts";
+import { printHeldForReview, runOptions, writeOutputs, printRuleTotals } from "../lib/output.ts";
 import { buildPayees, classifyPayee } from "../lib/privacy.ts";
-import { internalChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { sourceTotalCheck, internalChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { LOU_CATEGORY_RULES } from "./categories.ts";
@@ -63,6 +63,8 @@ import {
 } from "./config.ts";
 import { fetchLouYear, saveManifest, yearDir, type LouYearFiles } from "./fetch.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, firstOf, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -96,7 +98,7 @@ export function paymentMonth(text: string): string {
   const t = text.trim();
   // The former system: midnight in Louisville, written in UTC (4 AM in summer, 5 AM in winter).
   let m = /^(\d{1,2})\/(\d{1,2})\/(\d{4}) [45]:00:00 AM$/.exec(t);
-  if (m) return `${m[3]}-${m[1]!.padStart(2, "0")}`;
+  if (m) return `${m[3]}-${capture(m, 1).padStart(2, "0")}`;
   // The new layout: "2025-10-09" (some tables write "2023/01/13").
   m = /^(\d{4})([-/])(\d{2})\2(\d{2})$/.exec(t);
   if (m) return `${m[1]}-${m[3]}`;
@@ -159,9 +161,9 @@ export async function* louLines(path: string, layout: LouLayout): AsyncGenerator
       if (missing.length > 0) throw new Error(`${path}: missing ${missing.join(", ")}`);
       checked = true;
     }
-    const amount = r[amountField(layout)]!.trim();
+    const amount = must(r[amountField(layout)], "r[amountField(layout)]").trim();
     if (amount !== "" && !AMOUNT.test(amount)) throw new Error(`${path}: amount "${amount}"`);
-    if (legacy && !NOT_VOIDED.test(r.CheckVoidDt!.trim()))
+    if (legacy && !NOT_VOIDED.test(must(r.CheckVoidDt, "r.CheckVoidDt").trim()))
       throw new Error(`${path}: a voided check (${r.CheckVoidDt})`);
     const category = (legacy ? r.Category : r.expenditure_category)!.trim();
     const budgetType = (legacy ? r.Budget_Type : r.expenditure_type)!.trim();
@@ -329,22 +331,18 @@ export function buildYear(files: LouYearFiles, sums: LouYearSums): Built {
       agency: r.agency,
     });
   }
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped categories: ${[
-        ...new Set(
-          categories.filter((c) => c.rule === UNMAPPED_RULE).map((c) => `${c.code}/${c.name}`),
-        ),
-      ].join(", ")}`,
-    );
+  checkUnmapped(
+    `FY${fy}`,
+    categories,
+    totalCents,
+    MAX_UNMAPPED_SHARE,
+    (c) => `${c.code}/${c.name}`,
+  );
 
   const payees = buildPayees(
     [...sums.payees.entries()].map(([name, cents]) => {
       const types = louPayeeTypes(name);
-      return { name, cents, ...(types.length > 0 ? { stateType: types[0]! } : {}) };
+      return { name, cents, ...(types.length > 0 ? { stateType: firstOf(types) } : {}) };
     }),
     totalCents,
     LOU_PRIVACY,
@@ -380,7 +378,7 @@ export function buildYear(files: LouYearFiles, sums: LouYearSums): Built {
   const notes: string[] = [
     `Counts are payment lines as published (${sums.lines.toLocaleString("en-US")} this year), not checks: a payment covering several invoices or accounts has a line for each.`,
     `${sums.negativeLines.toLocaleString("en-US")} lines are negative (credits and corrections), ${dollars(sums.negativeCents)} in all; they are netted in every figure.`,
-    `Payment dates run from ${monthName(months[0]!)} to ${monthName(months.at(-1)!)}.`,
+    `Payment dates run from ${monthName(firstOf(months))} to ${monthName(lastOf(months))}.`,
   ];
   if (sums.noAmountLines > 0) {
     const names = [...sums.noAmountNames.entries()]
@@ -447,7 +445,7 @@ async function main(): Promise<void> {
       centsToDollars(files.tableTotal.cents),
       paymentsSourceId(fy),
     );
-    const t = LOU_TABLES[fy]!;
+    const t = must(LOU_TABLES[fy], `LOU_TABLES[${fy}]`);
     reconciliation.push({
       ...check,
       note: `${check.note} The feature service's own count and sum of ${amountField(t.layout)} for the same table (${files.tableTotal.lines.toLocaleString("en-US")} lines, the same count as the download), by its statistics query.`,
@@ -530,16 +528,7 @@ async function main(): Promise<void> {
   console.log(
     `Wrote data/checkbooks/${LOU.placeId}.json: ${years.length} years, ${failed.length} failed checks`,
   );
-  if (process.argv.includes("--rules")) {
-    // Console only: dollars by rule and category, to check the mapping by hand.
-    for (const y of years)
-      if (Array.isArray(y.byCategory))
-        for (const cat of y.byCategory)
-          for (const s of cat.stateCategories)
-            console.log(
-              `${y.fiscalYear}\t${cat.category}\t${s.rule}\t${s.code}\t${s.name}\t${s.amount}`,
-            );
-  }
+  printRuleTotals(years);
 }
 
 const CENSUS_BAND = { min: 0.1, max: 0.3 } as const;
@@ -549,4 +538,4 @@ const CENSUS_JUSTIFICATION =
 const CENSUS_EXPLAINED: Readonly<Record<number, string>> = {};
 const CENSUS_EXCEPTIONS: { fiscalYear: number; ratio: number; reason: string }[] = [];
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

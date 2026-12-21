@@ -18,6 +18,7 @@
 import type { PrivacyConfig } from "../lib/privacy.ts";
 import { nameKey } from "../../../shared/names.ts";
 import { CENSUS_GIVEN_NAMES } from "../lib/person.ts";
+import { capture, lastOf } from "../../../shared/must.ts";
 
 export const FTW = {
   /** The raw manifest's label ("checkbooks-fortworth"), kept from the first run. */
@@ -90,13 +91,11 @@ export function ftwCleanName(raw: string): string {
   const name = raw.replace(/\s+/g, " ").trim();
   const m = /^(.*?\S)(,? )(L L C|L L P|L P)$/i.exec(name);
   if (!m) return name;
-  const before = m[1]!
-    .split(" ")
-    .at(-1)!
+  const before = lastOf(capture(m, 1).split(" "))
     .replace(/[^A-Za-z]/g, "")
     .toUpperCase();
   if (before.length <= 1 || GIVEN.has(before)) return name;
-  return `${m[1]}${m[2]}${m[3]!.replace(/ /g, "").toUpperCase()}`;
+  return `${m[1]}${m[2]}${capture(m, 3).replace(/ /g, "").toUpperCase()}`;
 }
 
 export const FTW_PRIVACY: PrivacyConfig = {

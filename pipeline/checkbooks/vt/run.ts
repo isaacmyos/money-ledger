@@ -12,12 +12,12 @@ import type {
 import type { Source } from "../../../schema/types.ts";
 import { centsToDollars } from "../lib/apportion.ts";
 import { assembleYear, type CategoryInput } from "../lib/assemble.ts";
-import { checkRules, mapCategory, UNMAPPED_RULE } from "../lib/category-map.ts";
+import { checkRules, mapCategory, checkUnmapped } from "../lib/category-map.ts";
 import { censusStateSpending } from "../lib/census.ts";
 import { readableAgencyName } from "../lib/normalize.ts";
 import { printHeldForReview, REPO_ROOT, runOptions, writeOutputs } from "../lib/output.ts";
 import { buildPayees } from "../lib/privacy.ts";
-import { internalChecks, ratioChecks, sourceTotalCheck } from "../lib/reconcile.ts";
+import { sourceTotalCheck, internalChecks, ratioChecks } from "../lib/reconcile.ts";
 import { PRIVACY_RULES } from "../lib/rules-text.ts";
 import { sourceFromManifest } from "../lib/sources.ts";
 import { VT_CATEGORY_RULES, vtPayeeStateType, vtPayeeType } from "./categories.ts";
@@ -30,6 +30,7 @@ import {
   vtQuarters,
 } from "./config.ts";
 import { fetchVtYear, vtYearDir, type VtYearData } from "./fetch.ts";
+import { must } from "../../../shared/must.ts";
 
 /** Largest share of a year's dollars allowed to fall to the "unmapped" rule. */
 const MAX_UNMAPPED_SHARE = 0.001;
@@ -126,13 +127,7 @@ function buildYear(d: VtYearData): {
       };
     }),
   ];
-  const unmapped = categories
-    .filter((c) => c.rule === UNMAPPED_RULE)
-    .reduce((s, c) => s + Math.abs(c.cents), 0);
-  if (unmapped > MAX_UNMAPPED_SHARE * totalCents)
-    throw new Error(
-      `FY${fy}: ${(unmapped / totalCents).toFixed(4)} of dollars are in unmapped accounts`,
-    );
+  checkUnmapped(`FY${fy}`, categories, totalCents, MAX_UNMAPPED_SHARE);
 
   const payees = buildPayees(
     d.payees.map((p) => ({
@@ -226,7 +221,7 @@ async function main(): Promise<void> {
   );
 
   const censusChecks = reconciliation.filter((r) => r.check === "census_ratio");
-  const ratios = censusChecks.map((r) => r.ratio!);
+  const ratios = censusChecks.map((r) => must(r.ratio, "r.ratio"));
   const observed = `${Math.min(...ratios).toFixed(2)}-${Math.max(...ratios).toFixed(2)}`;
   const file: CheckbookFile = {
     schemaVersion: 1,

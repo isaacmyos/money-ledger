@@ -14,6 +14,7 @@ import type { CheckbookFile } from "../../../schema/checkbook.ts";
 import { apportion } from "./apportion.ts";
 import type { CategoryInput } from "./assemble.ts";
 import { nameKey } from "../../../shared/names.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 export interface GrantRowInput {
   code: string;
@@ -169,7 +170,7 @@ export function buildGrantRowsFile(
       total: category.amount,
       codes,
       agencies,
-      rows: list.map((g, i) => [g.c, g.a, g.p, amounts[i]!]),
+      rows: list.map((g, i) => [g.c, g.a, g.p, itemAt(amounts, i)]),
     });
   }
   if (years.length === 0) return null;

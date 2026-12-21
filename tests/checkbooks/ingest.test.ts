@@ -23,6 +23,7 @@ import { jsLiteralToJson, jsonObjectAt } from "../../pipeline/checkbooks/mn/fetc
 import { setRobotsBody } from "../../pipeline/lib/fetch/robots.ts";
 import { parseCents } from "../../pipeline/lib/money.ts";
 import { suiteDir } from "../support/temp.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 async function* chunks(text: string, size: number): AsyncGenerator<string> {
   for (let i = 0; i < text.length; i += size) yield text.slice(i, i + size);
@@ -111,11 +112,11 @@ describe("Socrata", () => {
     );
     expect(calls).toBe(3);
 
-    writeFileSync(paths[0]!, "tampered");
+    writeFileSync(firstOf(paths), "tampered");
     await expect(
       fetchSoqlPages(offline, q, "data/raw/checkbooks/test", "payees", 2),
     ).rejects.toThrow(/Offline/);
-    expect(readFileSync(paths[1]!, "utf8")).toBe(pages[1]);
+    expect(readFileSync(itemAt(paths, 1), "utf8")).toBe(pages[1]);
   });
 
   it("refuses to cache outside data/raw/", async () => {
@@ -158,7 +159,8 @@ describe("money and names", () => {
     expect(dollars.reduce((a, b) => a + b, 0)).toBe(
       centsToDollars(rows.reduce((a, b) => a + b, 0)),
     );
-    for (const [i, d] of dollars.entries()) expect(Math.abs(d - rows[i]! / 100)).toBeLessThan(1);
+    for (const [i, d] of dollars.entries())
+      expect(Math.abs(d - itemAt(rows, i) / 100)).toBeLessThan(1);
   });
 
   it("groups spellings and makes slugs", () => {

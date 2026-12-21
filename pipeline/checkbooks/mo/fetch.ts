@@ -15,6 +15,7 @@ import { cacheFile, type FetchContext, nodeFetch, type Transport } from "../../l
 import { requestHeaders } from "../../lib/useragent.ts";
 import { MO } from "./config.ts";
 import { parseCents } from "../../lib/money.ts";
+import { capture, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 /** The manifest URL of a year's file: the download page plus the postback's event target. */
 export const fileUrl = (fy: number) => `${MO.downloadPage}#EXP_${fy}`;
@@ -36,7 +37,7 @@ function decodeHtml(text: string): string {
 export function hiddenFields(html: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const m of html.matchAll(/<input type="hidden" name="([^"]+)" id="[^"]*" value="([^"]*)"/g))
-    out[m[1]!] = decodeHtml(m[2]!);
+    out[capture(m, 1)] = decodeHtml(capture(m, 2));
   return out;
 }
 
@@ -144,12 +145,12 @@ export async function* moRows(repoRoot: string, fy: number): AsyncGenerator<MoRo
     if (f.length < 6) throw new Error(`FY${fy}: short line ${line}`);
     const vendor = f.slice(4, f.length - 1).join("|");
     yield {
-      fiscalYear: Number.parseInt(f[0]!, 10),
-      agency: f[1]!.trim(),
-      category: f[2]!.trim(),
-      detail: f[3]!.trim(),
+      fiscalYear: Number.parseInt(firstOf(f), 10),
+      agency: itemAt(f, 1).trim(),
+      category: itemAt(f, 2).trim(),
+      detail: itemAt(f, 3).trim(),
       vendor: vendor.trim(),
-      cents: parseCents(f[f.length - 1]!.trim()),
+      cents: parseCents(lastOf(f).trim()),
     };
   }
 }
@@ -167,14 +168,17 @@ export function parseAgencyPage(
   const agencies: { name: string; cents: number }[] = [];
   const gridRows = /<tr class="colorGrid(?:Alternate)?Row"[^>]*>([\s\S]*?)<\/tr>/g;
   for (const row of html.matchAll(gridRows)) {
-    const cells = [...row[1]!.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) =>
-      decodeHtml(c[1]!.replace(/<[^>]+>/g, ""))
+    const cells = [...capture(row, 1).matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) =>
+      decodeHtml(capture(c, 1).replace(/<[^>]+>/g, ""))
         .replace(/\s+/g, " ")
         .trim(),
     );
-    if (cells.length !== 3 || !/^\$-?[\d,]+\.\d\d$/.test(cells[2]!)) continue;
-    agencies.push({ name: cells[1]!, cents: parseCents(cells[2]!.replace(/[$,]/g, "")) });
+    if (cells.length !== 3 || !/^\$-?[\d,]+\.\d\d$/.test(itemAt(cells, 2))) continue;
+    agencies.push({
+      name: itemAt(cells, 1),
+      cents: parseCents(itemAt(cells, 2).replace(/[$,]/g, "")),
+    });
   }
   if (agencies.length === 0) throw new Error(`FY${fy}: no agency rows on the agency page`);
-  return { asOf: m[1]!, agencies };
+  return { asOf: capture(m, 1), agencies };
 }

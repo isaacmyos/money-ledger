@@ -21,6 +21,7 @@ import { sdFiscalYearOfDate } from "../../pipeline/checkbooks/sd/fetch.ts";
 import { sdAgencyName } from "../../pipeline/checkbooks/sd/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { capture, firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const sd = validateCheckbookFile(
@@ -87,14 +88,16 @@ describe("South Dakota", () => {
     expect(of("census_ratio")).toHaveLength(0);
     const app = of("published_crosscheck");
     expect(app.map((r) => r.fiscalYear)).toEqual([2026]);
-    expect(app[0]!.status).toBe("explained");
-    expect(app[0]!.theirs).toBe(4_040_895_970);
-    expect(Math.abs(app[0]!.ours - app[0]!.theirs) / app[0]!.theirs).toBeLessThan(0.001);
+    expect(firstOf(app).status).toBe("explained");
+    expect(firstOf(app).theirs).toBe(4_040_895_970);
+    expect(Math.abs(firstOf(app).ours - firstOf(app).theirs) / firstOf(app).theirs).toBeLessThan(
+      0.001,
+    );
     const acfr = of("state_ledger_ratio");
     expect(acfr.map((r) => r.fiscalYear)).toEqual([2025]);
-    expect(acfr[0]!.status).toBe("explained");
-    expect(acfr[0]!.theirs).toBe(7_004_611_000);
-    expect(acfr[0]!.ratio).toBeCloseTo(0.6142, 4);
+    expect(firstOf(acfr).status).toBe("explained");
+    expect(firstOf(acfr).theirs).toBe(7_004_611_000);
+    expect(firstOf(acfr).ratio).toBeCloseTo(0.6142, 4);
     expect(sd.reconciliation.some((r) => r.status === "fail")).toBe(false);
   });
 
@@ -114,7 +117,7 @@ describe("South Dakota", () => {
     for (const y of sd.years)
       for (const a of y.byAgency) {
         expect(a.originalNames).toHaveLength(1);
-        expect(a.name).toBe(SD_AGENCY_NAMES[a.originalNames[0]!]);
+        expect(a.name).toBe(SD_AGENCY_NAMES[firstOf(a.originalNames)]);
       }
     const fy2026 = sd.years.find((y) => y.fiscalYear === 2026)!;
     expect(fy2026.byAgency.slice(0, 3).map((a) => a.name)).toEqual([
@@ -167,7 +170,7 @@ describe("South Dakota", () => {
       expect(text).toMatch(/^\s+2025\s+2024\s+2023\s+2022\s+2021/m);
       const row = /Total Expenditures, as restated\s+([\d,]+)/.exec(text);
       expect(row).not.toBeNull();
-      expect(Number(row![1]!.replace(/,/g, ""))).toBe(SD_ACFR_EXPENDITURES[2025]);
+      expect(Number(capture(row!, 1).replace(/,/g, ""))).toBe(SD_ACFR_EXPENDITURES[2025]);
     },
   );
 
@@ -175,7 +178,7 @@ describe("South Dakota", () => {
   /** Fields of one line where every field is quoted ("a","b",...): this test's own reader. */
   const fields = (line: string) =>
     [...line.replace(/\r$/, "").matchAll(/"((?:[^"]|"")*)"(?:,|$)/g)].map((m) =>
-      m[1]!.replace(/""/g, '"'),
+      capture(m, 1).replace(/""/g, '"'),
     );
   /** Whole cents from a decimal string, without the pipeline's parser. */
   const cents = (s: string) => {
@@ -212,10 +215,10 @@ describe("South Dakota", () => {
         }
         const f = fields(line);
         expect(f.length, line).toBe(9);
-        const c = cents(f[8]!);
+        const c = cents(itemAt(f, 8));
         total += c;
-        byAgency.set(f[0]!, (byAgency.get(f[0]!) ?? 0) + c);
-        const month = `${f[6]!.slice(0, 4)}-${f[6]!.slice(4, 6)}`;
+        byAgency.set(firstOf(f), (byAgency.get(firstOf(f)) ?? 0) + c);
+        const month = `${itemAt(f, 6).slice(0, 4)}-${itemAt(f, 6).slice(4, 6)}`;
         byMonth.set(month, (byMonth.get(month) ?? 0) + c);
       };
       for await (const chunk of createReadStream(join(ROOT, rel), { encoding: "utf8" })) {
@@ -229,7 +232,7 @@ describe("South Dakota", () => {
       expect(Math.round(total / 100)).toBe(HAND_TOTALS[fy]);
       // Every agency and month, recomputed (within a dollar of apportioning to whole dollars).
       for (const a of y.byAgency) {
-        const ours = byAgency.get(a.originalNames[0]!) ?? Number.NaN;
+        const ours = byAgency.get(firstOf(a.originalNames)) ?? Number.NaN;
         expect(Math.abs(ours / 100 - a.amount), a.name).toBeLessThanOrEqual(1);
       }
       expect(byAgency.size).toBe(y.byAgency.length);

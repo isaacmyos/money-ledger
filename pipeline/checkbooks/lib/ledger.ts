@@ -16,6 +16,7 @@ import {
 } from "../../../schema/checkbook-payees.ts";
 import type { CheckbookFile } from "../../../schema/checkbook.ts";
 import { nameKey } from "../../../shared/names.ts";
+import { entryOf, itemAt } from "../../../shared/must.ts";
 
 /** One year of the ledger, in whole dollars, as assembleYear builds it. */
 export interface LedgerYear {
@@ -103,14 +104,14 @@ export function collectLedgerYear(y: LedgerYear): void {
   const rows: Iterable<LedgerRow> = {
     *[Symbol.iterator]() {
       for (let i = 0; i < keys.length; i++) {
-        const { plain, ...m } = meta.get(keys[i]!)!;
+        const { plain, ...m } = entryOf(meta, itemAt(keys, i));
         const name = shown.get(i);
         yield {
           ...m,
-          key: keys[i]!,
-          amount: amounts[i]!,
+          key: itemAt(keys, i),
+          amount: itemAt(amounts, i),
           name: name ?? plain ?? m.name,
-          joinKey: name === undefined ? keys[i]! : nameKey(name) || keys[i]!,
+          joinKey: name === undefined ? itemAt(keys, i) : nameKey(name) || keys[i]!,
         };
       }
     },
@@ -186,7 +187,7 @@ export function buildLedgerFile(
         continue;
       }
       const jk = r.joinKey ?? (nameKey(r.name) || r.key);
-      joinKeys[i]!.set(r.key, jk);
+      itemAt(joinKeys, i).set(r.key, jk);
       let j = joined.get(jk);
       if (j === undefined) {
         j = {
@@ -204,7 +205,7 @@ export function buildLedgerFile(
       j.kind = r.kind === "government" ? "g" : "o";
       j.spellings = [...new Set([...r.originalNames, ...j.spellings])];
       j.amounts[i]! += r.amount;
-      j.max = Math.max(j.max, j.amounts[i]!);
+      j.max = Math.max(j.max, itemAt(j.amounts, i));
     }
   });
   let latest = -1;
@@ -214,7 +215,7 @@ export function buildLedgerFile(
   const lead = latest < 0 ? n - 1 : latest;
   const sorted = [...joined.values()].sort(
     (a, b) =>
-      b.amounts[lead]! - a.amounts[lead]! ||
+      itemAt(b.amounts, lead) - itemAt(a.amounts, lead) ||
       b.amounts.reduce((s, x) => s + x, 0) - a.amounts.reduce((s, x) => s + x, 0) ||
       a.key.localeCompare(b.key),
   );
@@ -237,9 +238,9 @@ export function buildLedgerFile(
           belowPayees[i]! += 1;
         });
     const ledgerYears = years.map((y, i) => {
-      const rows = listed.reduce((s, p) => s + p.amounts[i]!, 0);
-      const held = y.held + heldExtra[i]!;
-      const other = y.total - rows - y.individuals - y.notItemized - held - below[i]!;
+      const rows = listed.reduce((s, p) => s + itemAt(p.amounts, i), 0);
+      const held = y.held + itemAt(heldExtra, i);
+      const other = y.total - rows - y.individuals - y.notItemized - held - itemAt(below, i);
       return {
         fiscalYear: y.fiscalYear,
         label: y.label,
@@ -251,9 +252,9 @@ export function buildLedgerFile(
         individualsPayees: y.individualsPayees,
         notItemized: y.notItemized,
         held,
-        heldPayees: y.heldPayees + heldExtraPayees[i]!,
-        below: below[i]!,
-        belowPayees: belowPayees[i]!,
+        heldPayees: y.heldPayees + itemAt(heldExtraPayees, i),
+        below: itemAt(below, i),
+        belowPayees: itemAt(belowPayees, i),
         other,
       };
     });
@@ -261,14 +262,14 @@ export function buildLedgerFile(
     const agencies = new Map<string, PayeeLedgerFile["agencies"][number]>();
     for (const fy of agencyYears) {
       const yi = years.findIndex((x) => x.fiscalYear === fy);
-      const y = years[yi]!;
+      const y = itemAt(years, yi);
       for (const a of y.agencies ?? []) {
         const pairs: [number, number][] = [];
         let other = a.other;
         let held = a.held;
         const byPayee = new Map<number, number>();
         for (const [key, amount] of a.payees) {
-          const jk = joinKeys[yi]!.get(key);
+          const jk = itemAt(joinKeys, yi).get(key);
           const i = jk === undefined ? undefined : index.get(jk);
           if (isPerson(key)) held += amount;
           else if (i === undefined) other += amount;
@@ -365,7 +366,7 @@ export function restrictLedger(
     let belowPayees = y.belowPayees;
     let listed = 0;
     f.payees.forEach((r, i) => {
-      const a = r[2][k]!;
+      const a = itemAt(r[2], k);
       if (a === 0) return;
       if (keep[i]) listed++;
       else {
