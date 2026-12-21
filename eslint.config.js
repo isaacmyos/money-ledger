@@ -8,12 +8,12 @@ import tseslint from "typescript-eslint";
  * (`npm run lint -- --update-baseline`).
  */
 const BASELINED = {
-  // Being fixed: each leaves this list, and becomes an error, once its count is zero.
-  ...Object.fromEntries(
-    ["no-unnecessary-condition", "prefer-optional-chain", "prefer-nullish-coalescing"].map(
-      (rule) => [`@typescript-eslint/${rule}`, "warn"],
-    ),
-  ),
+  // Each needs a person to read the case: a check the types call needless is often a guard on a
+  // value read from a file, a constant switch (PUBLISH_TRANSPARENCY_SCORES) or a year range in a
+  // place's settings; and `??` for `||` changes what an empty string does.
+  "@typescript-eslint/no-unnecessary-condition": "warn",
+  "@typescript-eslint/prefer-optional-chain": "warn",
+  "@typescript-eslint/prefer-nullish-coalescing": "warn",
   // `x!` is a crash with no message: narrow, or use the helpers in shared/must.ts, which say what
   // was missing.
   "@typescript-eslint/no-non-null-assertion": "warn",

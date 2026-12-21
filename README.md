@@ -23,7 +23,7 @@ npm ci
 npm run build     # the static site, from data/ into dist/ (about a minute)
 npm run serve     # dist/ at http://localhost:4173, with the production headers
 npm test          # the unit tests (about 2 minutes)
-npm run check     # types, lint and format
+npm run check     # types, lint, format and dead code
 ```
 
 The data is committed, so nothing needs downloading to build the site or run the tests.

@@ -44,9 +44,9 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 
 | Folder | Holds |
 | --- | --- |
-| `pipeline/<dataset>/` | Each dataset's pipeline. Per-place datasets (budgets, checkbooks, payroll, capital, contracts, tax breaks) have a shared `lib/` and a small folder per place, named by the place's slug with "/" as "-" (`mn`, `ca-san-francisco`; `pipeline/lib/places.ts`, checked by `tests/refresh/registry.test.ts`) |
-| `pipeline/lib/` | The pipelines' helpers: the fetch client (`fetch/`), the place directory and folder rule (`places.ts`), the flags every script takes (`cli.ts`: `--place`, `--year`), receipts and manifests, the place-layer runner (`place-layer.ts`), ArcGIS, Socrata and CKAN readers, CSV, XLSX, ZIP and PDF readers, money, population, gaps and inventory writers |
-| `shared/` | Code the pipelines and the site both use, depending on neither: JSON read through a zod schema (`read-json.ts`), month names, the missing-is-never-zero rule (`missing.ts`), name keys for payees and agencies (`names.ts`, `agency-key.ts`), Census survey years, the state auditors, the transparency scoring rule |
+| `pipeline/<dataset>/` | Each dataset's pipeline. Per-place datasets (budgets, checkbooks, payroll, capital, contracts, tax breaks) have a shared `lib/` (what places have in common: the year checks and the category map in `checkbooks/lib/`, positions, Census lines and server-counted rosters in `payroll/lib/`, printed-table readers in `budgets/lib/`) and a small folder per place, named by the place's slug with "/" as "-" (`mn`, `ca-san-francisco`; `pipeline/lib/places.ts`, checked by `tests/refresh/registry.test.ts`) |
+| `pipeline/lib/` | The pipelines' helpers: the fetch client (`fetch/`), the place directory and folder rule (`places.ts`), the flags every script takes and the main-module test (`cli.ts`: `--place`, `--year`, `isMain`), receipts and manifests, the place-layer runner (`place-layer.ts`), ArcGIS, Socrata and CKAN readers, CSV, XLSX, ZIP and PDF readers, money, population, gaps and inventory writers |
+| `shared/` | Code the pipelines and the site both use, depending on neither: JSON read through a zod schema (`read-json.ts`), values the compiler can't prove present (`must.ts`), month names, the missing-is-never-zero rule (`missing.ts`), name keys for payees and agencies (`names.ts`, `agency-key.ts`), Census survey years, the state auditors, the transparency scoring rule |
 | `pipeline/refresh/` | The refresh command: plan, run, snapshot, change summary, status, generated docs |
 | `data/` | Validated outputs, receipts (`sources/`) and raw-file manifests (`raw-manifests/`); `gaps.json` says why a place lacks a dataset; `inventory/` records what each government publishes. `raw/` is the local download cache, never committed |
 | `schema/` | Types and runtime validation: the contract between pipelines and site |
@@ -58,7 +58,7 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 | `site/build.ts`, `load.ts`, `provenance.ts` | The build: read and validate `data/`, render `dist/`, record `dist/build-info.json` |
 | `tests/<dataset>/`, `tests/site/`, `tests/ui/`, `tests/ask/` | Unit, data and reconciliation tests (mirroring `pipeline/`), page and component tests |
 | `e2e/` | Playwright: pages, keyboard, axe, the Content-Security-Policy, Ask AI and the feedback form in a browser |
-| `scripts/` | Repository chores: `verify.sh` (what CI runs), `queue.ts` (the per-place build queue) |
+| `scripts/` | Repository chores: `verify.sh` (what CI runs), `lint.ts` (ESLint with the warning baseline, `lint-baseline.json`), `queue.ts` (the per-place build queue) |
 | `docs/` | Indexed in [docs/README.md](README.md): methods, runbooks, checks, requests, reviews |
 
 ## Start here
@@ -78,7 +78,7 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 
 ## Checks: what runs where
 
-- **CI** (`.github/workflows/ci.yml`, on pull requests and pushes to `main`), one job each: `check` (types; type-aware lint, whose warnings may not exceed `scripts/lint-baseline.json`; format), `unit` (`npm test`), `site` (`npm run test:site`), `build` (once; refuses uncommitted inputs), and `e2e` in two halves against that build.
+- **CI** (`.github/workflows/ci.yml`, on pull requests and pushes to `main`), one job each: `check` (types; type-aware lint, whose warnings may not exceed `scripts/lint-baseline.json`; format; dead code with knip), `unit` (`npm test`), `site` (`npm run test:site`), `build` (once; refuses uncommitted inputs), and `e2e` in two halves against that build.
 - **Raw-file reconciliation.** Raw downloads aren't committed, so CI checks the data against committed extracts of each source's published totals (for example `data/census/published-lines.json`). The tests that re-read raw files are declared with `hasRaw` (`tests/support/raw.ts`) and run only with `ML_RAW_TESTS=1`: `npm run test:raw`, and `npm run refresh` for the dataset it refreshed. Without it, `tests/setup/hide-raw.ts` also hides `data/raw/` from the tests, so a local run matches CI.
 - **Test suites** (`vitest.config.ts`): `unit` (everything but the site tests), `site` (tests that load all of `data/` or render every page, with a 1.8 GB heap per worker). `tests/budgets/raw-slow.test.ts` (`BUDGETS_FULL_REREAD=1`) re-reads every budget page with pdfplumber, by hand before a budget release.
 - **Scheduled refresh** (`.github/workflows/refresh.yml`, [operations.md](operations.md)): `npm run refresh` for the group due, then check, tests and build, and a push to `data-refresh` (or `data-refresh-failed`), never to `main`.
