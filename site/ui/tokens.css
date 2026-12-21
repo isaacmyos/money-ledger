@@ -86,7 +86,8 @@
   --gap-kpis: 12px;
   --pad-card: clamp(18px, 2.6vw, 30px);
   --pad-hero: clamp(22px, 3.4vw, 40px);
-  --page-top: clamp(18px, 3vw, 34px);
+  /* Above a page's first block, on top of .main's 24px: room under the tabs, not an empty band. */
+  --page-top: clamp(4px, 0.75vw, 10px);
   --head-h: 64px;
   --tabs-h: 48px;
 

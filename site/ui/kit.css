@@ -669,14 +669,17 @@
 
 /* ---------- Note, coverage list, jump chips ---------- */
 
+/* As wide as its text (lines stop at 72ch), so a three-line note isn't a page-wide empty panel. */
 .note {
   display: grid;
-  gap: var(--space-8);
-  padding: 18px 20px;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 16px;
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-tile);
   font-size: var(--text-15);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 .note ul {
