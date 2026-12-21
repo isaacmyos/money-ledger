@@ -25,3 +25,10 @@ export function monthName(n: number): MonthName {
   if (name === undefined) throw new RangeError(`No month ${n}`);
   return name;
 }
+
+/** "2024-10-01", or a timestamp that starts with one, to "October 1, 2024": dates readers see. */
+export function dateInWords(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) throw new Error(`Not an ISO date: ${iso}`);
+  return `${monthName(Number(m[2]))} ${Number(m[3])}, ${m[1]}`;
+}
