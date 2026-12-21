@@ -635,6 +635,8 @@ export const LAYERS: readonly Layer[] = [
     title: "Federal awards (USAspending)",
     group: "monthly",
     runner: "ci",
+    // The city receipts quote data/transparency/fac-single-audit.json (the city governments' UEIs).
+    after: ["transparency-fac"],
     run: { script: "pipeline/flows/run.ts" },
     outputs: [
       output("data/flows/national.json", validateFlowsNationalFile),

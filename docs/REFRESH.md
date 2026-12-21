@@ -105,7 +105,7 @@ Add an entry to `LAYERS` in `pipeline/layers.ts` (the `capital` entry is the mod
 | [cities](#cities) | City finances (Census) | quarterly | scheduled (quarterly) | census |
 | [federal](#federal) | Federal budget (Treasury) | monthly | scheduled (monthly) | - |
 | [prices](#prices) | Consumer prices (BLS CPI-U) | monthly | paused | - |
-| [flows](#flows) | Federal awards (USAspending) | monthly | scheduled (monthly) | - |
+| [flows](#flows) | Federal awards (USAspending) | monthly | scheduled (monthly) | transparency-fac |
 | [geo](#geo) | State boundaries (Census) | yearly | scheduled (yearly) | - |
 | [findings](#findings) | Audit findings (FAC) | weekly | scheduled (weekly) | transparency-fac |
 | [transparency-fac](#transparency-fac) | Single audit dates (FAC) | weekly | scheduled (weekly) | - |
