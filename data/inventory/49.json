@@ -64,10 +64,10 @@
         "names_present": true
       },
       "dataset_ids": [],
-      "notes": "Transparent Utah (State Auditor) pay lines with fund, org1-org4 (department to unit), cat1-cat3 (for example Employees Wages, Leave Paid, Employee Benefits; whether overtime has its own category was not confirmed), employee_name, title and net_amount. The State of Utah (entity 1) and other large entities are static files at storage.googleapis.com/tu-large-entity-data-response-bucket/entity_compensation/<id>/<year>.json; other entities come from the site's query service (GET ?function=getEntityCompensation). These are the app's own endpoints, not a documented API; no robots.txt on either host. Also covers Salt Lake City (entity 571).",
+      "notes": "Transparent Utah (State Auditor) pay lines with fund, org1-org4 (department to unit), cat1-cat3 (for example Employees Wages, Leave Paid, Employee Benefits; whether overtime has its own category was not confirmed), employee_name, title and net_amount. The State of Utah (entity 1) and other large entities are static files at storage.googleapis.com/tu-large-entity-data-response-bucket/entity_compensation/<id>/<year>.json; other entities come from the site's query service (GET ?function=getEntityCompensation). These are the app's own endpoints, not a documented API; no robots.txt on either host. Also covers Salt Lake City (entity 571). Rechecked 2026-12-21: the site's entity list names fiscal 2026 and 2027 for the State, but the fiscal 2026 file isn't posted (storage object metadata answers 404); fiscal 2025's file was created 2026-10-21.",
       "license": "Creative Commons Attribution 4.0 (site footer); utah.gov Terms of Use not read",
       "verdict": "buildable",
-      "checked": "2026-12-15"
+      "checked": "2026-12-21"
     },
     "grants": {
       "exists": "unknown",
