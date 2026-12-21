@@ -15,7 +15,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { itemAt, lastOf } from "../../shared/must.ts";
+import { itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "34.json"), "utf8");
@@ -57,7 +57,7 @@ describe("New Jersey payroll", () => {
     async () => {
       const paid2026 = new Set<string>();
       for await (const r of csvFileRecords(join(RAW, "master-2026.csv")))
-        if (Number(r.master_ytd_regular_pay) > 0) paid2026.add(r.payroll_id!);
+        if (Number(r.master_ytd_regular_pay) > 0) paid2026.add(must(r.payroll_id, "r.payroll_id"));
       let headcount = 0;
       let peoplePaid = 0;
       let totalCents = 0;
@@ -69,7 +69,7 @@ describe("New Jersey payroll", () => {
         totalCents += Math.round(earn * 100);
         otCents += Math.round(Number(r.master_ytd_overtime_payments) * 100);
         if (earn > 0) peoplePaid++;
-        if (!paid2026.has(r.payroll_id!)) continue;
+        if (!paid2026.has(must(r.payroll_id, "r.payroll_id"))) continue;
         headcount++;
         const s = Number(r.salary_hourly_rate);
         if (r.compensation_method === "ANNUAL SALARY" && s > 0) salaries.push(s);
@@ -86,8 +86,8 @@ describe("New Jersey payroll", () => {
       expect(peoplePaid).toBe(y.peoplePaid);
       expect(Math.round(totalCents / 100)).toBe(y.wages.total);
       expect(Math.round(otCents / 100)).toBe(y.wages.overtime);
-      expect(salaries.length).toBe(y.fullTimeSalary!.count);
-      expect(median).toBe(y.fullTimeSalary!.median);
+      expect(salaries.length).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").count);
+      expect(median).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").median);
     },
     60_000,
   );
@@ -98,14 +98,14 @@ describe("New Jersey payroll", () => {
     expect(file.aspepBand).toMatchObject({ min: 0.38, max: 0.5 });
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("colleges and universities");
     }
     const wages = file.reconciliation.filter((r) => r.check === "aspep_payroll");
     expect(wages).toHaveLength(head.length);
     expect(wages.every((r) => r.status === "explained")).toBe(true);
-    for (const r of wages) expect(r.ratio!).toBeGreaterThan(5);
+    for (const r of wages) expect(r.ratio).toBeGreaterThan(5);
   });
 
   it("lists no group under the suppression size, and says so", () => {
@@ -121,7 +121,7 @@ describe("New Jersey payroll", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     for (const a of L.agencies)
       for (const d of a.divisions ?? []) expect(d.n).toBeGreaterThanOrEqual(MIN_DIVISION);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));
     expect(file.coverage.excludes.join(" ")).toContain("independent authorities");

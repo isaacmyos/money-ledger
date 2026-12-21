@@ -23,7 +23,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, must } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
 import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
@@ -73,7 +73,12 @@ describe("District of Columbia payroll", () => {
 
   it("passes every check", () => {
     expect(file.reconciliation.map((r) => r.check)).toEqual(["tree_sum", "aspep_headcount"]);
-    expect(file.reconciliation.find((r) => r.check === "tree_sum")!.status).toBe("pass");
+    expect(
+      must(
+        file.reconciliation.find((r) => r.check === "tree_sum"),
+        "file.reconciliation.find(…)",
+      ).status,
+    ).toBe("pass");
     expect(file.reconciliation.every((r) => r.status !== "fail")).toBe(true);
   });
 
@@ -89,9 +94,12 @@ describe("District of Columbia payroll", () => {
     expect(file.latest.agencies.length).toBe(88);
     expect(file.latest.otherAgencies).toBeNull();
     expect(y.agencies[0]).toMatchObject({ name: "District of Columbia Public Schools", n: 19_820 });
-    expect(file.latest.agencies.find((a) => a.code === "OSSE DOT")!.name).toBe(
-      "Office of the State Superintendent of Education - Division of Student Transportation",
-    );
+    expect(
+      must(
+        file.latest.agencies.find((a) => a.code === "OSSE DOT"),
+        "file.latest.agencies.find(…)",
+      ).name,
+    ).toBe("Office of the State Superintendent of Education - Division of Student Transportation");
     expect(file.latest.jobs[0]).toMatchObject({ name: "OFFICER", n: 2_806 });
   });
 
@@ -130,7 +138,10 @@ describe("District of Columbia payroll", () => {
           const code = a.DESCRSHORT as string;
           byAgency.set(code, (byAgency.get(code) ?? 0) + n);
           const [yy, m, dd] = (a.HIREDATE_STRING as string).split("-").map(Number);
-          const t = (Date.UTC(2026, 9, 1) - Date.UTC(yy!, m! - 1, dd)) / 86_400_000 / 365.2425;
+          const t =
+            (Date.UTC(2026, 9, 1) - Date.UTC(must(yy, "yy"), must(m, "m") - 1, dd)) /
+            86_400_000 /
+            365.2425;
           for (let k = 0; k < n; k++) tenure.push(Math.max(0, t));
         }
       }
@@ -139,7 +150,8 @@ describe("District of Columbia payroll", () => {
       expect(Math.round((tenure.reduce((s, x) => s + x, 0) / tenure.length) * 10) / 10).toBe(
         file.latest.place.averageTenure,
       );
-      for (const a of file.latest.agencies) expect(byAgency.get(a.code!), a.name).toBe(a.n);
+      for (const a of file.latest.agencies)
+        expect(byAgency.get(must(a.code, "a.code")), a.name).toBe(a.n);
       // The server's own count by agency.
       const server = readArcgis(
         join(RAW, "by-agency.json"),
@@ -158,8 +170,8 @@ describe("District of Columbia payroll", () => {
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(53_627);
     expect(r.ratio).toBe(1.1599);
-    expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-    expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+    expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+    expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
     expect(r.note).toContain("employees of the District government in March 2025");
     expect(r.note).toContain("under state and local government");
     expect(r.note).not.toContain("state government employees");
@@ -180,7 +192,7 @@ describe("District of Columbia payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.coverage.excludes.join(" ")).toContain("Washington Metropolitan Area Transit");
   });

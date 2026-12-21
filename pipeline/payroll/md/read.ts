@@ -10,6 +10,7 @@
 // running number, which stays in memory. Columns are found by header name; a missing or extra column, a count that isn't a
 // non-negative number, or an organization code listed twice in a year stops the run.
 import { createReadStream } from "node:fs";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { ROW_COLUMNS } from "./config.ts";
@@ -35,37 +36,30 @@ const text = (v: string | undefined) => (v ?? "").replace(/\s+/g, " ").trim();
 
 export async function readMdRows(path: string): Promise<MdRow[]> {
   const out: MdRow[] = [];
-  type Index = Record<(typeof ROW_COLUMNS)[number], number>;
-  let idx: Index | null = null;
+  let cell: CellOf<(typeof ROW_COLUMNS)[number]> | null = null;
   let line = 0;
   const seen = new Set<string>();
   for await (const r of csvRows(createReadStream(path, { encoding: "utf8" }))) {
     line++;
-    if (idx === null) {
-      const header = r.map((h) => h.trim());
-      for (const c of ROW_COLUMNS)
-        if (!header.includes(c)) throw new Error(`no ${c} column (columns: ${header.join(", ")})`);
-      for (const h of header)
-        if (!(ROW_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`unexpected column ${h}: the answer must hold no other`);
-      idx = Object.fromEntries(ROW_COLUMNS.map((c) => [c, header.indexOf(c)])) as Index;
+    if (cell === null) {
+      cell = exactColumns(r, ROW_COLUMNS);
       continue;
     }
     const where = `positions line ${line}`;
-    const year = Number(text(r[idx.fiscal_year]));
+    const year = Number(text(cell(r, "fiscal_year")));
     if (!Number.isInteger(year) || year < 2000 || year > 2100)
       throw new Error(`${where}: no fiscal year`);
-    const fteText = text(r[idx.count]);
+    const fteText = text(cell(r, "count"));
     if (!/^\d+(\.\d+)?$/.test(fteText)) throw new Error(`${where}: not a count: "${fteText}"`);
     const row: MdRow = {
       year,
-      agencyCode: text(r[idx.agency_code]),
-      agency: text(r[idx.agency_name]),
-      unitCode: text(r[idx.unit_code]),
-      unit: text(r[idx.unit_name]),
-      programCode: text(r[idx.program_code]),
-      program: text(r[idx.program_name]),
-      org: text(r[idx.organization_code]),
+      agencyCode: text(cell(r, "agency_code")),
+      agency: text(cell(r, "agency_name")),
+      unitCode: text(cell(r, "unit_code")),
+      unit: text(cell(r, "unit_name")),
+      programCode: text(cell(r, "program_code")),
+      program: text(cell(r, "program_name")),
+      org: text(cell(r, "organization_code")),
       fte: Number(fteText),
     };
     for (const [k, v] of Object.entries(row)) if (v === "") throw new Error(`${where}: no ${k}`);

@@ -194,8 +194,8 @@ describe("Texas workforce file", () => {
     ]);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("full-time equivalent employees in fiscal");
       expect(r.note).toContain("state government employees");
       expect(r.note).toContain("part-time");

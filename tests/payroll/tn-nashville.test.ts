@@ -22,7 +22,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -143,8 +143,8 @@ describe("Nashville payroll", () => {
     expect(file.aspepBand.justification).toContain("Metro Nashville Public Schools included");
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).not.toContain("state government");
     }
@@ -152,8 +152,8 @@ describe("Nashville payroll", () => {
     expect(wages.map((r) => r.year)).toEqual(YEARS);
     for (const r of wages) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(9.0);
-      expect(r.ratio!).toBeLessThanOrEqual(10.8);
+      expect(r.ratio).toBeGreaterThanOrEqual(9.0);
+      expect(r.ratio).toBeLessThanOrEqual(10.8);
       expect(r.note).toContain("Nashville Electric Service");
     }
   });
@@ -170,7 +170,7 @@ describe("Nashville payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));
     expect(file.coverage.includes.join(" ")).toContain("Metro Nashville Public Schools");

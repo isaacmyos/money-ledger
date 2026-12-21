@@ -4,13 +4,14 @@
 // names in it to read: the person key is the opaque row identifier the portal computed
 // (config.ts), which stays in memory.
 import { createReadStream } from "node:fs";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { ROW_COLUMNS, WA } from "./config.ts";
 import { readSodaRows } from "../../lib/soda.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
-import { entryOf, firstOf, itemAt } from "../../../shared/must.ts";
+import { entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 
 /** One row of the file, as read: one person's earnings in one agency and title. Pay in cents. */
 export interface WaRow {
@@ -42,31 +43,24 @@ const text = (v: string | undefined) => (v ?? "").replace(/\s+/g, " ").trim();
 export async function readWaFile(path: string): Promise<WaFile> {
   const out: WaFile = { rows: [], totalCents: new Map(), negatives: 0 };
   for (const y of WA.dataYears) out.totalCents.set(y, 0);
-  type Index = Record<(typeof ROW_COLUMNS)[number], number>;
-  let idx: Index | null = null;
+  let cell: CellOf<(typeof ROW_COLUMNS)[number]> | null = null;
   let line = 0;
   for await (const r of csvRows(createReadStream(path, { encoding: "utf8" }))) {
     line++;
-    if (idx === null) {
-      const header = r.map((h) => h.trim());
-      for (const c of ROW_COLUMNS)
-        if (!header.includes(c)) throw new Error(`no ${c} column (columns: ${header.join(", ")})`);
-      for (const h of header)
-        if (!(ROW_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`unexpected column ${h}: the answer must hold no other`);
-      idx = Object.fromEntries(ROW_COLUMNS.map((c) => [c, header.indexOf(c)])) as Index;
+    if (cell === null) {
+      cell = exactColumns(r, ROW_COLUMNS);
       continue;
     }
     const where = `line ${line}`;
-    const person = text(r[idx.person]);
+    const person = text(cell(r, "person"));
     if (!/^row-[\w.~-]+$/.test(person)) throw new Error(`${where}: no person key`);
-    const agency = text(r[idx.agency]);
+    const agency = text(cell(r, "agency"));
     if (!/^\d+$/.test(agency)) throw new Error(`${where}: agency code "${agency}"`);
-    const agencyName = text(r[idx.agencytitle]);
-    const title = text(r[idx.jobtitle]);
+    const agencyName = text(cell(r, "agencytitle"));
+    const title = text(cell(r, "jobtitle"));
     if (agencyName === "" || title === "") throw new Error(`${where}: no agency name or title`);
     const pay = WA.dataYears.map((y) => {
-      const c = waCents(r[idx![`salary${y}`]] ?? "", `${where} ${y}`);
+      const c = waCents(must(cell, "the header")(r, `salary${y}`) ?? "", `${where} ${y}`);
       out.totalCents.set(y, entryOf(out.totalCents, y) + c);
       return c;
     });
@@ -179,7 +173,7 @@ export interface WaYearRows {
  * split them, and the pages say so (fields.payTypes is read off the rows).
  */
 export function waYearRows(file: WaFile, year: number): WaYearRows {
-  const i = (WA.dataYears as readonly number[]).indexOf(year);
+  const i = WA.dataYears.findIndex((x) => x === year);
   if (i < 0) throw new Error(`${year} is not in the file`);
   const byPerson = new Map<string, { row: WaRow; pay: number }[]>();
   let rows = 0;

@@ -16,7 +16,7 @@ import {
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "4805000.json");
@@ -115,7 +115,9 @@ describe("Austin workforce file", () => {
       let n = 0;
       const byDept = new Map<string, number>();
       for (const line of lines.slice(1)) {
-        const cells = line.match(/"((?:[^"]|"")*)"/g)!.map((c) => c.slice(1, -1));
+        const cells = must(line.match(/"((?:[^"]|"")*)"/g), "line.match(…)").map((c) =>
+          c.slice(1, -1),
+        );
         if (cells[0] !== "2024") continue;
         const k = Number(cells[5]);
         n += k;
@@ -132,8 +134,8 @@ describe("Austin workforce file", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS.filter((y) => y >= 2012));
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).toContain("Austin Energy");
     }
@@ -148,7 +150,7 @@ describe("Austin workforce file", () => {
       ...file.years.flatMap((y) => y.agencies),
     ];
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
   });
 

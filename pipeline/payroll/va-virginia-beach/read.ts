@@ -6,6 +6,7 @@
 import type { PositionRow } from "../lib/types.ts";
 import { ROW_FIELDS, VB_PAY_FORMS } from "./config.ts";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { must } from "../../../shared/must.ts";
 
 /** One row of the table as read (Position_ID is never fetched). */
 export interface VbRow {
@@ -29,7 +30,7 @@ export function isoDate(s: string | null | undefined, where: string): string {
   const m = MONTH_DAY_YEAR.exec((s ?? "").trim());
   if (m === null) throw new Error(`${where}: not a date: "${s}"`);
   const [, mm, dd, yyyy] = m;
-  const iso = `${yyyy}-${mm!.padStart(2, "0")}-${dd!.padStart(2, "0")}`;
+  const iso = `${yyyy}-${must(mm, "mm").padStart(2, "0")}-${must(dd, "dd").padStart(2, "0")}`;
   const d = new Date(`${iso}T00:00:00Z`);
   if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== iso)
     throw new Error(`${where}: not a date: "${s}"`);

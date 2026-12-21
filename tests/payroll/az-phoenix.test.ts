@@ -22,7 +22,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { lastOf } from "../../shared/must.ts";
+import { lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0455000.json"), "utf8");
@@ -95,7 +95,10 @@ describe("Phoenix payroll", () => {
     expect(y.medianWagesPaid).toBe(79_856);
     expect(y.paid100k).toBe(5_556);
     expect(y.paid150k).toBe(1_702);
-    const police = file.latest.agencies.find((a) => a.name === "Police Department")!;
+    const police = must(
+      file.latest.agencies.find((a) => a.name === "Police Department"),
+      "file.latest.agencies.find(…)",
+    );
     expect(police.n).toBe(4_296);
   });
 
@@ -107,12 +110,12 @@ describe("Phoenix payroll", () => {
       let header: string[] | null = null;
       for await (const r of csvFileRecords(CSV_2025)) {
         header ??= Object.keys(r);
-        const c = phxCents(r.Compensation!, `row ${r.Row}`);
+        const c = phxCents(must(r.Compensation, "r.Compensation"), `row ${r.Row}`);
         cents += c;
         if (c > 0) paid.push(c);
       }
       expect(header).toEqual([...PHX_COLUMNS]);
-      expect(header!.some((h) => /name/i.test(h))).toBe(false);
+      expect(must(header, "header").some((h) => /name/i.test(h))).toBe(false);
       const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(paid.length).toBe(y.headcount);
@@ -165,13 +168,20 @@ describe("Phoenix payroll", () => {
 
   it("counts the parks department's three payroll departments as one agency", () => {
     const L = file.latest;
-    const parks = L.agencies.find((a) => a.name === "Parks and Recreation")!;
-    expect(parks.divisions!.map((d) => d.name).sort()).toEqual([
+    const parks = must(
+      L.agencies.find((a) => a.name === "Parks and Recreation"),
+      "L.agencies.find(…)",
+    );
+    expect(
+      must(parks.divisions, "parks.divisions")
+        .map((d) => d.name)
+        .sort(),
+    ).toEqual([
       "Parks & Rec. Part-time EEs",
       "Parks & Recreation: Aquatics",
       "Parks and Recreation Dept.",
     ]);
-    expect(parks.divisions!.reduce((s, d) => s + d.n, 0)).toBe(parks.n);
+    expect(must(parks.divisions, "parks.divisions").reduce((s, d) => s + d.n, 0)).toBe(parks.n);
     for (const a of L.agencies.filter((x) => x !== parks)) expect(a.divisions, a.name).toBeNull();
     // The City Court is counted as the Municipal Court, so it appears once a year.
     for (const y of file.years) {
@@ -185,8 +195,8 @@ describe("Phoenix payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
     }
     const wages = file.reconciliation.filter((r) => r.check === "aspep_payroll");
@@ -194,8 +204,8 @@ describe("Phoenix payroll", () => {
     for (const r of wages) {
       const band = r.year === 2016 ? PHX_WAGE_BAND_2016 : PHX_WAGE_BAND;
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(band.min);
-      expect(r.ratio!).toBeLessThanOrEqual(band.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(band.min);
+      expect(r.ratio).toBeLessThanOrEqual(band.max);
       expect(r.note).toContain("imputed");
     }
     expect(file.notes.join(" ")).toContain("imputed all of the City's full-time employees");
@@ -213,10 +223,10 @@ describe("Phoenix payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(500);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     // The Employee Relations Board has one employee: folded, never named.
     expect(L.agencies.some((a) => a.name.includes("Employee Relations"))).toBe(false);
-    expect(L.otherAgencies!.n).toBe(1);
+    expect(must(L.otherAgencies, "L.otherAgencies").n).toBe(1);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(
       expect.arrayContaining(["age", "benefits", "hours", "demographics"]),

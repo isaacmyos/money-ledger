@@ -21,7 +21,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { lastOf } from "../../shared/must.ts";
+import { lastOf, must } from "../../shared/must.ts";
 import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -138,8 +138,8 @@ describe("Sacramento payroll", () => {
     expect(file.aspepBand.justification).toContain("pay period that includes March 12");
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(1.2);
-      expect(r.ratio!).toBeLessThanOrEqual(1.27);
+      expect(r.ratio).toBeGreaterThanOrEqual(1.2);
+      expect(r.ratio).toBeLessThanOrEqual(1.27);
       expect(r.note).toContain("city government employees");
       expect(r.note).not.toContain("state government");
     }
@@ -147,8 +147,8 @@ describe("Sacramento payroll", () => {
     expect(wages.map((r) => r.year)).toEqual(YEARS);
     for (const r of wages) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(11.7);
-      expect(r.ratio!).toBeLessThanOrEqual(12.3);
+      expect(r.ratio).toBeGreaterThanOrEqual(11.7);
+      expect(r.ratio).toBeLessThanOrEqual(12.3);
       expect(r.note).toContain("26 biweekly pay periods");
     }
   });
@@ -165,7 +165,7 @@ describe("Sacramento payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(500);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));
     expect(file.coverage.excludes.join(" ")).toContain("SCERS Pension Payroll");

@@ -48,6 +48,7 @@
 // platform's own terms (Tyler Technologies, class B (platform)) were accepted by the site owner on
 // December 15, 2026, with every class-B term.
 import { sodaQueryUrl } from "../../lib/soda.ts";
+import { isOneOf } from "../../../shared/must.ts";
 
 export const VT = {
   code: "vt",
@@ -183,9 +184,8 @@ export function vtOrg(
   agency: string,
   department: string,
 ): { agency: string; division: string | null } {
-  if ((VT_CATEGORIES as readonly string[]).includes(agency))
-    return { agency: department, division: null };
-  if (agency.startsWith("Agency of ") || (VT_BRANCHES as readonly string[]).includes(agency))
+  if (isOneOf(VT_CATEGORIES, agency)) return { agency: department, division: null };
+  if (agency.startsWith("Agency of ") || isOneOf(VT_BRANCHES, agency))
     return { agency, division: department };
   throw new Error(`Unknown Vermont agency field: "${agency}"`);
 }

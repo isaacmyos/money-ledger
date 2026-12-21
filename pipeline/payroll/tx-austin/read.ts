@@ -6,6 +6,7 @@
 // or extra column, a count that isn't a whole number above zero, or an empty department or title
 // stops the run.
 import { createReadStream } from "node:fs";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { ROW_COLUMNS } from "./config.ts";
@@ -46,35 +47,28 @@ function whole(v: string | undefined, where: string): number {
 
 export async function readAusCounts(path: string): Promise<AusCount[]> {
   const out: AusCount[] = [];
-  type Index = Record<(typeof ROW_COLUMNS)[number], number>;
-  let idx: Index | null = null;
+  let cell: CellOf<(typeof ROW_COLUMNS)[number]> | null = null;
   let line = 0;
   for await (const r of csvRows(createReadStream(path, { encoding: "utf8" }))) {
     line++;
-    if (idx === null) {
-      const header = r.map((h) => h.trim());
-      for (const c of ROW_COLUMNS)
-        if (!header.includes(c)) throw new Error(`no ${c} column (columns: ${header.join(", ")})`);
-      for (const h of header)
-        if (!(ROW_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`unexpected column ${h}: the answer must hold no other`);
-      idx = Object.fromEntries(ROW_COLUMNS.map((c) => [c, header.indexOf(c)])) as Index;
+    if (cell === null) {
+      cell = exactColumns(r, ROW_COLUMNS);
       continue;
     }
     const where = `counts line ${line}`;
-    const year = whole(r[idx.year], `${where} year`);
-    const department = text(r[idx.department]);
-    const title = text(r[idx.title]);
+    const year = whole(cell(r, "year"), `${where} year`);
+    const department = text(cell(r, "department"));
+    const title = text(cell(r, "title"));
     if (department === "") throw new Error(`${where}: no department`);
     if (title === "") throw new Error(`${where}: no title`);
     out.push({
       year,
       department,
       title,
-      level: text(r[idx.level]),
-      class: text(r[idx.class]),
-      n: whole(r[idx.n], `${where} n`),
-      rows: whole(r[idx.rows], `${where} rows`),
+      level: text(cell(r, "level")),
+      class: text(cell(r, "class")),
+      n: whole(cell(r, "n"), `${where} n`),
+      rows: whole(cell(r, "rows"), `${where} rows`),
     });
   }
   return out;

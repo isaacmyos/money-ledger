@@ -6,12 +6,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { UT_COLUMNS, UT_PAY_TYPES } from "../../pipeline/payroll/ut/config.ts";
-import {
-  jsonArrayObjects,
-  KEY_COLUMNS,
-  withoutNames,
-  WITHHELD_NAMES,
-} from "../../pipeline/payroll/ut/fetch.ts";
+import { withoutNames, WITHHELD_NAMES } from "../../pipeline/payroll/ut/fetch.ts";
+import { jsonArrayObjects, KEY_COLUMNS } from "../../pipeline/payroll/lib/transparent-utah.ts";
 import { utCents } from "../../pipeline/payroll/ut/read.ts";
 import {
   MIN_GROUP,
@@ -22,7 +18,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "49.json"), "utf8");
@@ -205,8 +201,8 @@ describe("Utah payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("state government employees");
       expect(r.note).toContain("universities");
     }
@@ -228,7 +224,7 @@ describe("Utah payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(
       expect.arrayContaining(["age", "benefits", "hours", "demographics"]),

@@ -11,12 +11,13 @@
 // missing or extra column, a count that isn't a non-negative number, a fund outside the five, or a
 // program unit and fund listed twice in a year stops the run.
 import { createReadStream } from "node:fs";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import { readSection1, type Section1 } from "../../budgets/de/act.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { FUNDS, ROW_COLUMNS } from "./config.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
-import { entryOf } from "../../../shared/must.ts";
+import { entryOf, isOneOf } from "../../../shared/must.ts";
 import { wholePositions } from "../lib/positions.ts";
 
 export interface DeRow {
@@ -38,39 +39,32 @@ export const apuCode = (r: Pick<DeRow, "deptid">) => r.deptid.slice(0, 4);
 
 export async function readDeRows(path: string): Promise<DeRow[]> {
   const out: DeRow[] = [];
-  type Index = Record<(typeof ROW_COLUMNS)[number], number>;
-  let idx: Index | null = null;
+  let cell: CellOf<(typeof ROW_COLUMNS)[number]> | null = null;
   let line = 0;
   const seen = new Set<string>();
   for await (const r of csvRows(createReadStream(path, { encoding: "utf8" }))) {
     line++;
-    if (idx === null) {
-      const header = r.map((h) => h.trim());
-      for (const c of ROW_COLUMNS)
-        if (!header.includes(c)) throw new Error(`no ${c} column (columns: ${header.join(", ")})`);
-      for (const h of header)
-        if (!(ROW_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`unexpected column ${h}: the answer must hold no other`);
-      idx = Object.fromEntries(ROW_COLUMNS.map((c) => [c, header.indexOf(c)])) as Index;
+    if (cell === null) {
+      cell = exactColumns(r, ROW_COLUMNS);
       continue;
     }
     const where = `positions line ${line}`;
-    const year = Number(text(r[idx.fiscalyear]));
+    const year = Number(text(cell(r, "fiscalyear")));
     if (!Number.isInteger(year) || year < 2000 || year > 2100)
       throw new Error(`${where}: no fiscal year`);
-    const fteText = text(r[idx.amount]);
+    const fteText = text(cell(r, "amount"));
     if (!/^\d+(\.\d+)?$/.test(fteText)) throw new Error(`${where}: not a count: "${fteText}"`);
-    if (text(r[idx.appropriation]) !== "Positions")
+    if (text(cell(r, "appropriation")) !== "Positions")
       throw new Error(`${where}: a position row whose appropriation isn't "Positions"`);
-    const fund = text(r[idx.fund]);
-    if (!(FUNDS as readonly string[]).includes(fund)) throw new Error(`${where}: fund ${fund}`);
+    const fund = text(cell(r, "fund"));
+    if (!isOneOf(FUNDS, fund)) throw new Error(`${where}: fund ${fund}`);
     const row: DeRow = {
       year,
-      deptid: text(r[idx.deptid]),
-      department: text(r[idx.department]),
-      apu: text(r[idx.apu]),
-      ipu: text(r[idx.ipu]),
-      fund: fund as DeRow["fund"],
+      deptid: text(cell(r, "deptid")),
+      department: text(cell(r, "department")),
+      apu: text(cell(r, "apu")),
+      ipu: text(cell(r, "ipu")),
+      fund,
       fte: Number(fteText),
     };
     for (const [k, v] of Object.entries(row)) if (v === "") throw new Error(`${where}: no ${k}`);

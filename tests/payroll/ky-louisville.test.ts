@@ -26,7 +26,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -76,7 +76,10 @@ describe("Louisville payroll", () => {
     expect(server).toHaveLength(YEARS.length * 4);
     expect(server.every((r) => r.status === "pass")).toBe(true);
     // 2021's two rows with no name count as a person each, on top of the distinct names.
-    const people2021 = server.find((r) => r.year === 2021 && r.note.startsWith("People"))!;
+    const people2021 = must(
+      server.find((r) => r.year === 2021 && r.note.startsWith("People")),
+      "server.find(…)",
+    );
     expect(people2021.note).toContain("plus the 2 rows with no name");
   });
 
@@ -157,8 +160,8 @@ describe("Louisville payroll", () => {
     expect(file.aspepBand.justification).toContain("one municipal (city) government");
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).not.toContain("state government");
     }
@@ -166,8 +169,8 @@ describe("Louisville payroll", () => {
     expect(wages.map((r) => r.year)).toEqual(YEARS);
     for (const r of wages) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(7.8);
-      expect(r.ratio!).toBeLessThanOrEqual(9.9);
+      expect(r.ratio).toBeGreaterThanOrEqual(7.8);
+      expect(r.ratio).toBeLessThanOrEqual(9.9);
       expect(r.note).toContain("Transit Authority of River City");
     }
     expect(file.notes.join(" ")).toContain("Census files the merged government as one municipal");
@@ -184,7 +187,7 @@ describe("Louisville payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(500);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(L.agencies.every((a) => a.divisions === null)).toBe(true);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));

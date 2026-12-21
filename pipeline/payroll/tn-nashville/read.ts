@@ -5,6 +5,7 @@
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { NSH_AGENCIES, ROW_FIELDS } from "./config.ts";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { amountCell, checkRowFields, textCell } from "../lib/rows.ts";
 
 /** One row of the file: a person's pay in one business unit and job class in one fiscal year. */
 export interface NshRow {
@@ -26,19 +27,6 @@ export interface NshRow {
   /** Total_Pay as written; null when blank. */
   total: number | null;
 }
-
-const clean = (s: unknown): string | null => {
-  if (s === null || s === undefined) return null;
-  if (typeof s !== "string") throw new Error(`not text: ${JSON.stringify(s)}`);
-  const t = s.replace(/\s+/g, " ").trim();
-  return t === "" ? null : t;
-};
-
-const amount = (v: unknown, where: string): number => {
-  if (v === null || v === undefined) return 0;
-  if (typeof v !== "number" || !Number.isFinite(v)) throw new Error(`${where}: not a number`);
-  return v;
-};
 
 /**
  * The Bonuses column is text, written three ways over the years: "1000.00", "1000" and, in fiscal
@@ -62,26 +50,24 @@ export function readPage(path: string): { rows: NshRow[]; more: boolean } {
   for (const [i, f] of d.features.entries()) {
     const a = f.attributes;
     const where = `${path} row ${i}`;
-    for (const k of Object.keys(a))
-      if (/name/i.test(k)) throw new Error(`${where}: a name field (${k})`);
-    for (const k of [...ROW_FIELDS, "person_key"])
-      if (!(k in a)) throw new Error(`${where}: no ${k} field`);
+    checkRowFields(a, [...ROW_FIELDS, "person_key"], where);
     const year = a.Fiscal_Year;
     if (typeof year !== "number") throw new Error(`${where}: no fiscal year`);
     rows.push({
-      objectId: amount(a.OBJECTID, where),
+      objectId: amountCell(a.OBJECTID, where),
       person: String(a.person_key),
       year,
-      unit: clean(a.Home_Business_Unit),
-      job: clean(a.Job_Class),
-      regular: amount(a.Regular_Pay, where),
-      overtime: amount(a.Overtime_Pay, where),
-      supplemental: amount(a.Supplemental_Pay, where),
-      longevity: amount(a.Longevity, where),
+      unit: textCell(a.Home_Business_Unit),
+      job: textCell(a.Job_Class),
+      regular: amountCell(a.Regular_Pay, where),
+      overtime: amountCell(a.Overtime_Pay, where),
+      supplemental: amountCell(a.Supplemental_Pay, where),
+      longevity: amountCell(a.Longevity, where),
       bonuses: parseBonus(a.Bonuses, where),
-      payouts: amount(a.Payouts, where),
-      otherPay: amount(a.Other_Pay, where),
-      total: a.Total_Pay === null || a.Total_Pay === undefined ? null : amount(a.Total_Pay, where),
+      payouts: amountCell(a.Payouts, where),
+      otherPay: amountCell(a.Other_Pay, where),
+      total:
+        a.Total_Pay === null || a.Total_Pay === undefined ? null : amountCell(a.Total_Pay, where),
     });
   }
   return { rows, more: d.exceededTransferLimit === true };

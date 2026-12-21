@@ -16,7 +16,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4260000.json"), "utf8");
@@ -65,7 +65,10 @@ describe("Philadelphia payroll", () => {
     });
     expect(y.schedule).toEqual({ fullTime: 29_621, partTime: 779, other: 1_316 });
     // The portal's own sums for 2025's four quarters (totals.csv) are the same to the dollar.
-    const st = file.reconciliation.find((r) => r.check === "source_total" && r.year === 2025)!;
+    const st = must(
+      file.reconciliation.find((r) => r.check === "source_total" && r.year === 2025),
+      "file.reconciliation.find(…)",
+    );
     expect(st.theirs).toBe(2_842_785_453);
   });
 
@@ -78,16 +81,16 @@ describe("Philadelphia payroll", () => {
       for await (const r of csvRecords(createReadStream(RAW_2025, { encoding: "utf8" }))) {
         for (const k of PAY) cents += centsOf(r[k]);
         if (r.quarter !== "4" || centsOf(r.base_gross_pay_qtd) <= 0) continue;
-        people.add(r.person!);
-        if (r.salary_type === "Salaried" && !PHL_PART_TIME_TITLES.has(r.title!))
+        people.add(must(r.person, "r.person"));
+        if (r.salary_type === "Salaried" && !PHL_PART_TIME_TITLES.has(must(r.title, "r.title")))
           rates.push(Number(r.base_salary));
       }
       rates.sort((a, b) => a - b);
       const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(people.size).toBe(y.headcount);
-      expect(rates.length).toBe(y.fullTimeSalary!.count);
-      expect(rates[(rates.length - 1) / 2]).toBe(y.fullTimeSalary!.median);
+      expect(rates.length).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").count);
+      expect(rates[(rates.length - 1) / 2]).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").median);
     },
     60_000,
   );
@@ -97,8 +100,8 @@ describe("Philadelphia payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).toContain("Philadelphia Gas Works");
     }
@@ -119,7 +122,7 @@ describe("Philadelphia payroll", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     // The City's file has no level between department and title.
     expect(L.agencies.every((a) => a.divisions === null)).toBe(true);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     // No hire dates: no tenure anywhere.
     expect(L.place.averageTenure).toBeNull();
@@ -158,7 +161,7 @@ describe("Philadelphia payroll", () => {
     for (const s of queried) {
       expect(s.url).toMatch(/^https:\/\/phl\.carto\.com\/api\/v2\/sql\?format=csv&q=/);
       // Names and the City's person number are used only inside the portal's person key.
-      const q = new URL(s.url).searchParams.get("q")!;
+      const q = must(new URL(s.url).searchParams.get("q"), "q");
       const returned = firstOf(
         q.replace(/^SELECT CASE .*? END AS person,/, "SELECT").split(" FROM "),
       );

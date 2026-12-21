@@ -133,7 +133,7 @@ export async function readHoustonFile(path: string, year: number): Promise<HouYe
       out.blankLines++;
       continue;
     }
-    const cell = (n: Column) => (c[col![n]] ?? "").trim();
+    const cell = (n: Column) => (c[must(col, "col")[n]] ?? "").trim();
     const where = `${year} line ${line}`;
     const person = cell("Hash1");
     if (person === "") throw new Error(`${where}: no Hash1`);

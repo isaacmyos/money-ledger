@@ -14,7 +14,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { lastOf } from "../../shared/must.ts";
+import { lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0667000.json"), "utf8");
@@ -55,7 +55,10 @@ describe("San Francisco payroll", () => {
     expect(y.fullTimeSalary).toBeNull();
     expect(file.latest.place.averageTenure).toBeNull();
     // The portal's own SoQL sum of total salary for calendar 2025 (totals.json), to the dollar.
-    const st = file.reconciliation.find((r) => r.check === "source_total" && r.year === 2025)!;
+    const st = must(
+      file.reconciliation.find((r) => r.check === "source_total" && r.year === 2025),
+      "file.reconciliation.find(…)",
+    );
     expect(st.theirs).toBe(5_397_507_982);
   });
 
@@ -73,8 +76,8 @@ describe("San Francisco payroll", () => {
         const t = Math.round(Number(r.total_salary || 0) * 100);
         cents += t;
         overtime += Math.round(Number(r.overtime || 0) * 100);
-        paid.set(r.person!, (paid.get(r.person!) ?? 0) + t);
-        if (r.next_paid === "1") people.add(r.person!);
+        paid.set(must(r.person, "r.person"), (paid.get(must(r.person, "r.person")) ?? 0) + t);
+        if (r.next_paid === "1") people.add(must(r.person, "r.person"));
       }
       const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
@@ -91,12 +94,16 @@ describe("San Francisco payroll", () => {
     // The consolidated city and county: city and county departments alike.
     for (const code of ["POL", "FIR", "MTA", "AIR", "PUC", "DPH", "SHF", "HSA", "DAT", "PDR"])
       expect(by(code), code).toBeDefined();
-    const health = by("DPH")!;
+    const health = must(by("DPH"), "by('DPH')");
     expect(health.name).toBe("Public Health");
-    expect(health.divisions!.map((d) => d.name)).toContain("Nursing");
-    expect(by("POL")!.divisions!.map((d) => d.name)).toContain("Police Services");
+    expect(must(health.divisions, "health.divisions").map((d) => d.name)).toContain("Nursing");
+    expect(
+      must(must(by("POL"), "by('POL')").divisions, "must(by('POL'), 'by('POL')').divisions").map(
+        (d) => d.name,
+      ),
+    ).toContain("Police Services");
     // A renamed department keeps one row under its code, with the latest name.
-    expect(by("ADM")!.name).toBe("City Administrator");
+    expect(must(by("ADM"), "by('ADM')").name).toBe("City Administrator");
     for (const y of file.years) expect(y.agencies.filter((a) => a.id === "police").length).toBe(1);
   });
 
@@ -105,8 +112,8 @@ describe("San Francisco payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).toContain("consolidated city and county");
     }
@@ -127,8 +134,8 @@ describe("San Francisco payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
-    expect(L.otherAgencies!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
+    expect(must(L.otherAgencies, "L.otherAgencies").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(
       expect.arrayContaining(["age", "benefits", "hours", "demographics"]),
@@ -162,7 +169,7 @@ describe("San Francisco payroll", () => {
       expect(ids.has(r.sourceId) || r.sourceId.startsWith("workforce-")).toBe(true);
     for (const s of sources.filter((x) => x.sha256 !== null)) {
       expect(s.url).toMatch(/^https:\/\/data\.sf\.gov\/resource\/88g8-5mnd\.(csv|json)\?/);
-      const q = new URL(s.url).searchParams.get("$query")!;
+      const q = must(new URL(s.url).searchParams.get("$query"), "$query");
       // The name is used only inside window functions on the portal; the final SELECT never has it.
       const final = lastOf(q.split("|>"));
       expect(final).not.toMatch(/employee_identifier/);

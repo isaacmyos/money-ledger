@@ -3,17 +3,14 @@
 // the site's query service, `getEntityCompensation`, for entity 571), 2 seconds apart, and the
 // page's own list of entities.
 //
-// Like the State's files (pipeline/payroll/ut/fetch.ts), the City's carry each employee's name on
-// every pay line ("employee_name"), with no employee ID, and nothing on the site sums them, so they
-// must stream through. They are never stored as published: `withoutNames` rewrites each answer as
-// it arrives, into CSV without the name, putting in its place the line's own number and the number
-// of the first line in the same year with the same name (the person key). The names live only in one
-// map in memory while a year streams, and are gone when it ends. The cached file, the manifest's
-// sha256 and everything after are of the rewritten file; no name is written to disk.
-import type { RawFileEntry } from "../../lib/manifest.ts";
-import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
-// The JSON array reader is the State's; the City's answers have the same shape.
-import { jsonArrayObjects } from "../ut/fetch.ts";
+// Like the State's files, the City's carry each employee's name on every pay line, so they stream
+// through and are stored without names (lib/transparent-utah.ts).
+import type { PayrollFetchOptions } from "../lib/fetch.ts";
+import {
+  fetchTransparentUtah,
+  namesStripper,
+  type TransparentUtahFiles,
+} from "../lib/transparent-utah.ts";
 import {
   compensationUrl,
   entitiesUrl,
@@ -22,13 +19,7 @@ import {
   SLC_HELD_BACK,
   SLC_YEARS,
 } from "./config.ts";
-import { curl, textTransform } from "../../lib/fetch/index.ts";
-import { scalarText } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
-
-/** The key every pay line carries that names the person, and the columns put in its place. */
-export const NAME_KEY = "employee_name";
-export const KEY_COLUMNS = ["row", "person", "redacted"] as const;
 
 /**
  * What the City writes in place of a name it withholds. "REDACTED" (Transparent Utah's own word)
@@ -38,73 +29,23 @@ export const KEY_COLUMNS = ["row", "person", "redacted"] as const;
  * under one "name", on a few lines per title, where no named employee is paid more than $520,000.
  * They were found by comparing a hash of the names paid the most with a list of likely placeholders
  * (in fiscal 2024 to 2026 they are the only names whose words repeat that are paid more than
- * $25,000), so no name was read. Their lines are tied together by department and title instead (`redactedKey`).
+ * $25,000), so no name was read. Their lines are tied together by department and title instead.
  */
 export const WITHHELD_NAMES: readonly string[] = ["REDACTED", "EMPLOYEE EMPLOYEE", "POLICE POLICE"];
 
-/** The key for a line whose name is withheld: its department and title. */
-export const redactedKey = (o: Record<string, unknown>) =>
-  `\u0000${["org1", "title"].map((k) => scalarText(o[k] ?? "", k)).join("\u0000")}`;
-
-const quote = (s: string) => (/[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
-
 /**
- * CSV text without the name: "row,person,redacted,<SLC_COLUMNS>". Row counts pay lines from 1;
- * person is the row of the first line whose name, spaces collapsed and case ignored, is the same.
- * A withheld name (WITHHELD_NAMES) is tied by department and title instead, and redacted is 1; a
- * blank name ties nothing together: person is the line's own number. A line with a key other than
- * the name and SLC_COLUMNS, or without one of them, stops the download, so a new column (another
- * name, an ID) can't slip through. The City writes names "FIRST LAST"; a name of one word that isn't
- * a known placeholder may be a new placeholder that would tie many people together, so it stops the
- * download too (without saying the name). run.ts adds the other guard: no one person key may be
- * paid more than SLC.maxPersonWages in a year.
+ * The City's answers without names. A withheld name's lines are tied by department and title. The
+ * City writes names "FIRST LAST"; a name of one word that isn't a known placeholder may be a new
+ * placeholder that would tie many people together, so it stops the download. run.ts adds the other
+ * guard: no one person key may be paid more than SLC.maxPersonWages in a year.
  */
-export async function* withoutNames(chunks: AsyncIterable<string>): AsyncGenerator<string> {
-  yield `${[...KEY_COLUMNS, ...SLC_COLUMNS].join(",")}\n`;
-  const expected = new Set<string>([NAME_KEY, ...SLC_COLUMNS]);
-  const firstRow = new Map<string, number>();
-  let row = 0;
-  for await (const o of jsonArrayObjects(chunks)) {
-    row++;
-    const keys = Object.keys(o);
-    const odd = keys.filter((k) => !expected.has(k));
-    if (odd.length > 0 || keys.length !== expected.size)
-      throw new Error(`Line ${row}: keys ${keys.join(", ")}`);
-    const raw = o[NAME_KEY];
-    const name = typeof raw === "string" ? raw.replace(/\s+/g, " ").trim().toUpperCase() : "";
-    const redacted = WITHHELD_NAMES.includes(name);
-    if (name !== "" && !redacted && !name.includes(" "))
-      throw new Error(`Line ${row}: a name of one word that is not a known placeholder`);
-    const key = redacted ? redactedKey(o) : name;
-    let person = row;
-    if (key !== "") {
-      const seen = firstRow.get(key);
-      if (seen === undefined) firstRow.set(key, row);
-      else person = seen;
-    }
-    const cells = SLC_COLUMNS.map((k) => {
-      const v = o[k];
-      if (v === null || v === undefined) return "";
-      return scalarText(v, `line ${row}'s ${k}`);
-    });
-    yield `${[String(row), String(person), redacted ? "1" : "0", ...cells].map(quote).join(",")}\n`;
-  }
-}
-
-/**
- * A download through curl whose body is the answer without names (`withoutNames`): the names never
- * reach the disk. The body errors if curl fails or the JSON ends early, so a cut answer is never
- * cached.
- */
-export const strippingFetch = curl({ transform: textTransform(withoutNames) });
-
-/** The same through curl, as it comes (the entity list, which holds no names). */
-export const plainFetch = curl();
-
-export interface SlcRaw {
-  years: { year: number; path: string; entry: RawFileEntry }[];
-  entities: { path: string; entry: RawFileEntry };
-}
+export const withoutNames = namesStripper({
+  columns: SLC_COLUMNS,
+  withheld: WITHHELD_NAMES,
+  withheldKey: ["org1", "title"],
+  isName: (name) => name.includes(" "),
+  odd: "a name of one word that is not a known placeholder",
+});
 
 export const csvPath = (y: number) => `${SLC.rawDir}/salt-lake-city-${y}.csv`;
 export const entitiesPath = `${SLC.rawDir}/entities.json`;
@@ -112,33 +53,26 @@ export const entitiesPath = `${SLC.rawDir}/entities.json`;
 /** Every year the run reads: the held-back years (for the notes) and the published ones. */
 export const ALL_YEARS: readonly number[] = [...SLC_HELD_BACK, ...SLC_YEARS];
 
-export async function fetchSaltLakeCity(
+export const fetchSaltLakeCity = (
   o: PayrollFetchOptions,
   years: readonly number[] = ALL_YEARS,
-): Promise<SlcRaw> {
-  const opts: PayrollFetchOptions = {
-    ...o,
+): Promise<TransparentUtahFiles> =>
+  fetchTransparentUtah(o, {
+    years,
     pauseMs: SLC.pauseMs,
-    transport: o.transport ?? strippingFetch,
-  };
-  const out: SlcRaw["years"] = [];
-  for (const y of years) {
-    const { entry, path } = await cachePayrollFile(
-      opts,
-      compensationUrl(y),
-      csvPath(y),
-      `Salt Lake City compensation, fiscal ${y} (Transparent Utah, entity ${SLC.entity}), stored as CSV without the employee_name key (a person key in its place)`,
-    );
-    out.push({ year: y, path, entry });
-  }
-  const entities = await cachePayrollFile(
-    { ...opts, transport: o.transport ?? plainFetch },
-    entitiesUrl,
-    entitiesPath,
-    "Transparent Utah's list of entities and the fiscal years each has compensation for, as the Compensation Downloader loads it",
-  );
-  return { years: out, entities };
-}
+    stripper: withoutNames,
+    year: (y) => ({
+      url: compensationUrl(y),
+      path: csvPath(y),
+      label: `Salt Lake City compensation, fiscal ${y} (Transparent Utah, entity ${SLC.entity}), stored as CSV without the employee_name key (a person key in its place)`,
+    }),
+    entities: {
+      url: entitiesUrl,
+      path: entitiesPath,
+      label:
+        "Transparent Utah's list of entities and the fiscal years each has compensation for, as the Compensation Downloader loads it",
+    },
+  });
 
 // npx tsx pipeline/payroll/ut-salt-lake-city/fetch.ts [years...]: download (or verify) the years, and
 // record the manifest.

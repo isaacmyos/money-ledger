@@ -7,6 +7,7 @@ import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { HOURLY_WORK_GROUP, LV_AGENCIES, ROW_FIELDS } from "./config.ts";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
 import { firstOf } from "../../../shared/must.ts";
+import { amountCell, checkRowFields } from "../lib/rows.ts";
 
 /** One row of the file: a person's pay in one organization and job in one calendar year. */
 export interface LvRow {
@@ -37,12 +38,6 @@ const clean = (s: unknown, where: string): string => {
   return s.replace(/\s+/g, " ").trim();
 };
 
-const amount = (v: unknown, where: string): number => {
-  if (v === null || v === undefined) return 0;
-  if (typeof v !== "number" || !Number.isFinite(v)) throw new Error(`${where}: not a number`);
-  return v;
-};
-
 /**
  * The calendar year a Year_Ending closes. The service stores December 31 of the year at 20:00 UTC
  * (noon, Pacific standard time, on December 31); the placeholder row has January 1, 2026.
@@ -61,27 +56,24 @@ export function readPage(path: string): { rows: LvRow[]; more: boolean } {
   for (const [i, f] of d.features.entries()) {
     const a = f.attributes;
     const where = `${path} row ${i}`;
-    for (const k of Object.keys(a))
-      if (/name/i.test(k)) throw new Error(`${where}: a name field (${k})`);
-    for (const k of [...ROW_FIELDS, "person_key", "person_rows"])
-      if (!(k in a)) throw new Error(`${where}: no ${k} field`);
+    checkRowFields(a, [...ROW_FIELDS, "person_key", "person_rows"], where);
     rows.push({
-      objectId: amount(a.ObjectId, where),
+      objectId: amountCell(a.ObjectId, where),
       person: String(a.person_key),
-      personRows: amount(a.person_rows, where),
+      personRows: amountCell(a.person_rows, where),
       year: yearOf(a.Year_Ending, where),
       organization: clean(a.Organization, where),
       job: clean(a.Job, where),
       workGroup: clean(a.Work_Group, where),
-      gross: amount(a.Gross_Wages, where),
-      base: amount(a.Base_Salary, where),
-      longevity: amount(a.Longevity_Pay, where),
-      overtime: amount(a.Overtime, where),
-      other: amount(a.Other, where),
-      separation: amount(a.Seperation_Pay, where),
-      buybacks: amount(a.Annual_Buybacks, where),
-      pers: amount(a.PERS_Contributions, where),
-      erPaid: amount(a.ER_Paid, where),
+      gross: amountCell(a.Gross_Wages, where),
+      base: amountCell(a.Base_Salary, where),
+      longevity: amountCell(a.Longevity_Pay, where),
+      overtime: amountCell(a.Overtime, where),
+      other: amountCell(a.Other, where),
+      separation: amountCell(a.Seperation_Pay, where),
+      buybacks: amountCell(a.Annual_Buybacks, where),
+      pers: amountCell(a.PERS_Contributions, where),
+      erPaid: amountCell(a.ER_Paid, where),
     });
   }
   return { rows, more: d.exceededTransferLimit === true };

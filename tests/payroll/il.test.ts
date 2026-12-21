@@ -25,7 +25,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "17.json"), "utf8");
@@ -126,15 +126,18 @@ describe("Illinois payroll", () => {
     const r = firstOf(head);
     expect(file.aspepBand).toMatchObject({ min: IL_ASPEP_BAND.min, max: IL_ASPEP_BAND.max });
     expect(r.theirs).toBe(162_664);
-    expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-    expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+    expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+    expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
     expect(r.note).toContain("March 2025");
     expect(r.note).toContain("state government employees");
     expect(r.note).toContain("Without the 38,234 domestic workers");
     expect(file.aspepBand.justification).toContain("public universities");
-    const pay = file.reconciliation.find((x) => x.check === "aspep_payroll")!;
-    expect(pay.ratio!).toBeGreaterThanOrEqual(IL_WAGE_BAND.min);
-    expect(pay.ratio!).toBeLessThanOrEqual(IL_WAGE_BAND.max);
+    const pay = must(
+      file.reconciliation.find((x) => x.check === "aspep_payroll"),
+      "file.reconciliation.find(…)",
+    );
+    expect(pay.ratio).toBeGreaterThanOrEqual(IL_WAGE_BAND.min);
+    expect(pay.ratio).toBeLessThanOrEqual(IL_WAGE_BAND.max);
     expect(pay.note).toContain("Pay so far in 2026");
   });
 
@@ -150,7 +153,7 @@ describe("Illinois payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.suppression.note).toContain("divisions");
     expect(file.coverage.excludes.join(" ")).toContain("public universities");

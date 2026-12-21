@@ -18,7 +18,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "35.json"), "utf8");
@@ -94,9 +94,12 @@ describe("New Mexico payroll", () => {
     expect(y.headcount).toBe(24_578);
     expect(firstOf(file.latest.agencies).name).toBe("Department of Health");
     expect(firstOf(file.latest.agencies).n).toBe(2_765);
-    const salaries = file.reconciliation.find(
-      (r) => r.check === "published_crosscheck" && r.year === 2026 && r.ours > 1e9,
-    )!;
+    const salaries = must(
+      file.reconciliation.find(
+        (r) => r.check === "published_crosscheck" && r.year === 2026 && r.ours > 1e9,
+      ),
+      "file.reconciliation.find(…)",
+    );
     expect(salaries.ours).toBe(1_910_974_864);
   });
 
@@ -116,16 +119,21 @@ describe("New Mexico payroll", () => {
           continue;
         }
         filled++;
-        salary += nmAmount(r["Annual Salary"]!, `row ${r.Row}`);
-        titles.add(r.Position!.replace(/\s+/g, " ").trim());
+        salary += nmAmount(must(r["Annual Salary"], "r['Annual Salary']"), `row ${r.Row}`);
+        titles.add(must(r.Position, "r.Position").replace(/\s+/g, " ").trim());
         if (r.Organization === "Department of Health") health++;
       }
       expect(header).toEqual([...NM_COLUMNS]);
-      expect(header!.some((h) => /name/i.test(h) && h !== "Name Kind")).toBe(false);
+      expect(must(header, "header").some((h) => /name/i.test(h) && h !== "Name Kind")).toBe(false);
       const y = lastOf(file.years);
       expect(filled).toBe(y.headcount);
       expect(vacant).toBe(5_773);
-      expect(health).toBe(file.latest.agencies.find((a) => a.name === "Department of Health")!.n);
+      expect(health).toBe(
+        must(
+          file.latest.agencies.find((a) => a.name === "Department of Health"),
+          "file.latest.agencies.find(…)",
+        ).n,
+      );
       expect(Math.round(toCents(salary) / 100)).toBe(1_910_974_864);
       const listed = file.latest.jobs.length + (file.latest.otherJobs?.groups ?? 0);
       expect(listed).toBe(titles.size);
@@ -138,8 +146,8 @@ describe("New Mexico payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS.slice(0, -1));
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("universities");
     }
     // The file has no wages: its annual salaries stand in against Census's March payroll.
@@ -147,8 +155,8 @@ describe("New Mexico payroll", () => {
     expect(pay.map((r) => r.year)).toEqual(YEARS.slice(0, -1));
     for (const r of pay) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(NM_SALARY_BAND.min);
-      expect(r.ratio!).toBeLessThanOrEqual(NM_SALARY_BAND.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(NM_SALARY_BAND.min);
+      expect(r.ratio).toBeLessThanOrEqual(NM_SALARY_BAND.max);
       expect(r.note).toContain("annual salaries");
     }
   });
@@ -165,8 +173,8 @@ describe("New Mexico payroll", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     // The file has no level between agency and job title.
     expect(L.agencies.every((a) => a.divisions === null)).toBe(true);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
-    expect(L.otherAgencies!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
+    expect(must(L.otherAgencies, "L.otherAgencies").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.coverage.excludes.join(" ")).toContain("universities");
   });

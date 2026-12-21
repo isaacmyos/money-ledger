@@ -6,11 +6,13 @@
 // count that isn't a whole number, a repeated or empty department, or a missing total row stops
 // the run. An empty cell is no count (Housing on June 7, 2021, before it was listed).
 import { createReadStream } from "node:fs";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { KC_COUNTS, ROW_COLUMNS, TOTAL_ROW, type KcColumn } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
+import { must } from "../../../shared/must.ts";
 
 /** One department's counts: null where the cell is empty. */
 export interface KcDepartment {
@@ -36,26 +38,19 @@ function count(v: string | undefined, where: string): number | null {
 export async function readKcCounts(path: string): Promise<KcTable> {
   const departments: KcDepartment[] = [];
   let total: Record<KcColumn, number> | null = null;
-  type Index = Record<(typeof ROW_COLUMNS)[number], number>;
-  let idx: Index | null = null;
+  let cell: CellOf<(typeof ROW_COLUMNS)[number]> | null = null;
   let line = 0;
   for await (const r of csvRows(createReadStream(path, { encoding: "utf8" }))) {
     line++;
-    if (idx === null) {
-      const header = r.map((h) => h.trim());
-      for (const c of ROW_COLUMNS)
-        if (!header.includes(c)) throw new Error(`no ${c} column (columns: ${header.join(", ")})`);
-      for (const h of header)
-        if (!(ROW_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`unexpected column ${h}: the answer must hold no other`);
-      idx = Object.fromEntries(ROW_COLUMNS.map((c) => [c, header.indexOf(c)])) as Index;
+    if (cell === null) {
+      cell = exactColumns(r, ROW_COLUMNS);
       continue;
     }
     const where = `counts line ${line}`;
-    const department = text(r[idx.department]);
+    const department = text(cell(r, "department"));
     if (department === "") throw new Error(`${where}: no department`);
     const counts = Object.fromEntries(
-      KC_COUNTS.map((c) => [c.as, count(r[idx![c.as]], `${where} ${c.as}`)]),
+      KC_COUNTS.map((c) => [c.as, count(must(cell, "the header")(r, c.as), `${where} ${c.as}`)]),
     ) as Record<KcColumn, number | null>;
     if (department === TOTAL_ROW) {
       if (total !== null) throw new Error(`${where}: a second ${TOTAL_ROW} row`);

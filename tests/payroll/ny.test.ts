@@ -18,7 +18,7 @@ import { agencyName, nyPositions } from "../../pipeline/payroll/ny/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, must } from "../../shared/must.ts";
 import { cellText, count } from "../../pipeline/payroll/lib/counted.ts";
 import { readSodaRows } from "../../pipeline/lib/soda.ts";
 
@@ -58,7 +58,12 @@ describe("New York workforce file", () => {
 
   it("passes every check", () => {
     expect(file.reconciliation.map((r) => r.check)).toEqual(["tree_sum", "aspep_headcount"]);
-    expect(file.reconciliation.find((r) => r.check === "tree_sum")!.status).toBe("pass");
+    expect(
+      must(
+        file.reconciliation.find((r) => r.check === "tree_sum"),
+        "file.reconciliation.find(…)",
+      ).status,
+    ).toBe("pass");
     expect(file.reconciliation.every((r) => r.status !== "fail")).toBe(true);
   });
 
@@ -68,7 +73,11 @@ describe("New York workforce file", () => {
     expect(file.latest.place.n).toBe(149_898);
     // Titles used in more than one agency come under the listing's own "Multiple Agencies".
     expect(y.agencies[0]).toMatchObject({ name: "Multiple Agencies", n: 72_187 });
-    const by = (name: string) => file.latest.agencies.find((a) => a.name === name)!;
+    const by = (name: string) =>
+      must(
+        file.latest.agencies.find((a) => a.name === name),
+        "file.latest.agencies.find(…)",
+      );
     expect(by("Multiple Agencies").code).toBe(MULTIPLE);
     expect(by("Corrections - M/O+Facs").n).toBe(13_809);
     expect(by("State Police, Division of").n).toBe(5_740);
@@ -140,8 +149,8 @@ describe("New York workforce file", () => {
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(277_366);
     expect(r.ratio).toBe(0.5404);
-    expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-    expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+    expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+    expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
     expect(r.note).toContain("March 2025");
     expect(r.note).toContain("state government employees");
     expect(file.aspepBand.justification).toContain("156,021");
@@ -158,8 +167,8 @@ describe("New York workforce file", () => {
     ];
     expect(groups.length).toBeGreaterThan(1_000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
-    expect(L.otherAgencies!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
+    expect(must(L.otherAgencies, "L.otherAgencies").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 filled positions");
   });
 

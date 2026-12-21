@@ -14,7 +14,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "27.json"), "utf8");
@@ -49,7 +49,10 @@ describe("Minnesota payroll", () => {
 
   it("equals the Minnesota Money Ledger's employees, wages and overtime, fiscal 2020 to 2026", () => {
     for (const [fy, site] of Object.entries(MN_SITE_FIGURES)) {
-      const y = file.years.find((x) => x.year === Number(fy))!;
+      const y = must(
+        file.years.find((x) => x.year === Number(fy)),
+        "file.years.find(…)",
+      );
       expect(y.headcount, fy).toBe(site.active);
       expect(Math.round(y.wages.total / 1e5) / 10, fy).toBeCloseTo(site.wagesMillions, 1);
       expect(Math.round(y.wages.overtime / 1e5) / 10, fy).toBeCloseTo(site.otMillions, 1);
@@ -69,8 +72,8 @@ describe("Minnesota payroll", () => {
     ]);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("University of Minnesota");
     }
     const wages = file.reconciliation.filter((r) => r.check === "aspep_payroll");

@@ -11,7 +11,7 @@ import { chiPayKind } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
-import { entryOf, getOrInsert, must } from "../../../shared/must.ts";
+import { entryOf, firstItems, getOrInsert, must } from "../../../shared/must.ts";
 
 const COLUMNS = [
   "employee_dataset_id",
@@ -187,7 +187,7 @@ export async function readChiYear(
   for (const [person, m] of last) {
     const list = [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
     for (const [key, cents] of list) {
-      const [dept, title] = key.split("\t") as [string, string];
+      const [dept, title] = firstItems(key.split("\t"), 2);
       const job = entryOf(titles, title);
       const active = cents > 0;
       const schedule = scheduleOf(job, roster);

@@ -14,6 +14,7 @@ import {
 } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
+import { isOneOf } from "../../../shared/must.ts";
 
 /** One row of the file, as read. Pay in cents. */
 export interface BosRow {
@@ -92,7 +93,7 @@ export function readBosFile(path: string, year: number): BosYearFile {
     if (!fields.includes(c))
       throw new Error(`${year}: no ${c} column (columns: ${fields.join(", ")})`);
   for (const f of fields)
-    if (!(ROW_COLUMNS as readonly string[]).includes(f))
+    if (!isOneOf(ROW_COLUMNS, f))
       throw new Error(`${year}: unexpected column ${f}: the answer must hold no other`);
   const out: BosYearFile = {
     year,

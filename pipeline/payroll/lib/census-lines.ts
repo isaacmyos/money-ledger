@@ -66,3 +66,21 @@ export function higherEducationByYear(
   }
   return out;
 }
+
+/** Employees, full- and part-time, of `functions`' lines in a record. */
+export function employeesOf(record: WorkforceRecord, functions: readonly string[]): number {
+  const s = sumLines(record, functions);
+  return s.ft + s.pt;
+}
+
+/** March payroll, full- and part-time, of `functions`' lines in a record. */
+export function marchPayrollOf(record: WorkforceRecord, functions: readonly string[]): number {
+  const s = sumLines(record, functions);
+  return s.ftPay + s.ptPay;
+}
+
+/** Higher education's employees, and how many of them are part-time, in a record. */
+export function higherEducationOf(record: WorkforceRecord): { people: number; partTime: number } {
+  const h = sumLines(record, HIGHER_EDUCATION);
+  return { people: h.ft + h.pt, partTime: h.pt };
+}

@@ -24,7 +24,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { itemAt, lastOf } from "../../shared/must.ts";
+import { itemAt, lastOf, must } from "../../shared/must.ts";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
 import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
@@ -92,7 +92,7 @@ describe("Charlotte payroll", () => {
     expect(file.latest.agencies[0]).toMatchObject({ code: "POL", name: "Police", n: 2_263 });
     expect(file.latest.jobs[0]).toMatchObject({ name: "Police Officer", n: 1_319 });
     expect(file.years.map((x) => x.headcount)).toEqual([7_725, 7_650, 7_665, 7_919, 8_302, 8_648]);
-    expect(file.years.map((x) => x.fullTimeSalary!.median)).toEqual([
+    expect(file.years.map((x) => must(x.fullTimeSalary, "x.fullTimeSalary").median)).toEqual([
       65_783, 67_664, 71_227, 75_000, 77_436, 83_598,
     ]);
   });
@@ -140,12 +140,13 @@ describe("Charlotte payroll", () => {
       expect(part).toBe(y.schedule.partTime);
       expect(temp).toBe(y.temporary);
       ft.sort((a, b) => a - b);
-      expect(ft.length).toBe(y.fullTimeSalary!.count);
+      expect(ft.length).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").count);
       const mid = ft.length / 2;
       const median =
         ft.length % 2 ? itemAt(ft, Math.floor(mid)) : (itemAt(ft, mid - 1) + itemAt(ft, mid)) / 2;
-      expect(Math.round(median)).toBe(y.fullTimeSalary!.median);
-      for (const a of file.latest.agencies) expect(byUnit.get(a.code!), a.name).toBe(a.n);
+      expect(Math.round(median)).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").median);
+      for (const a of file.latest.agencies)
+        expect(byUnit.get(must(a.code, "a.code")), a.name).toBe(a.n);
       // The server's own count by department.
       const server = readArcgis(
         join(RAW, "by-unit.json"),
@@ -171,8 +172,8 @@ describe("Charlotte payroll", () => {
     expect(file.aspepBand).toMatchObject({ min: CLT_ASPEP_BAND.min, max: CLT_ASPEP_BAND.max });
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).not.toContain("state government");
     }
@@ -196,7 +197,7 @@ describe("Charlotte payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(500);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
   });
 

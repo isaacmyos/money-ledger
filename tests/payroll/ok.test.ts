@@ -36,7 +36,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 import { z } from "zod";
 import { manifestSchema } from "../../pipeline/lib/manifest.ts";
 import { parseJson } from "../../shared/read-json.ts";
@@ -164,7 +164,10 @@ describe("Oklahoma payroll", () => {
   );
 
   it("never asks the portal for a name: names are hashed with a salt inside the query", () => {
-    const y = OK_YEARS.find((x) => x.fy === 2026)!;
+    const y = must(
+      OK_YEARS.find((x) => x.fy === 2026),
+      "OK_YEARS.find(…)",
+    );
     const person = personSql(y, "0123456789abcdef", 0);
     // The answer is one text value per row: the key, the agency and sums.
     expect(person).toMatch(
@@ -227,8 +230,8 @@ describe("Oklahoma payroll", () => {
     for (const r of head) {
       expect(r.status).toBe("explained");
       expect(r.ratio).toBe(0.8038);
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("state government employees in March 2025, Census's latest survey");
     }
     expect(file.aspepBand).toMatchObject({ min: 0.74, max: 0.88 });
@@ -253,7 +256,7 @@ describe("Oklahoma payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(500);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherAgencies!.groups).toBeGreaterThan(0);
+    expect(must(L.otherAgencies, "L.otherAgencies").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.suppression.note).toContain("Pay accounts and agencies");
     expect(file.gaps.map((g) => g.topic)).toEqual(
@@ -300,9 +303,17 @@ describe("Oklahoma payroll", () => {
       expect(s.terms).toContain("no name was downloaded");
     }
     expect(sources.map((s) => s.id)).toEqual(["payroll-ok-fy2026", "payroll-ok-page"]);
-    expect(sources.find((s) => s.id === "payroll-ok-page")!.terms).toContain(
-      "Creative Commons Attribution",
-    );
-    expect(sources.find((s) => s.id === "payroll-ok-fy2026")!.terms).toContain("lists no license");
+    expect(
+      must(
+        sources.find((s) => s.id === "payroll-ok-page"),
+        "sources.find(…)",
+      ).terms,
+    ).toContain("Creative Commons Attribution");
+    expect(
+      must(
+        sources.find((s) => s.id === "payroll-ok-fy2026"),
+        "sources.find(…)",
+      ).terms,
+    ).toContain("lists no license");
   });
 });

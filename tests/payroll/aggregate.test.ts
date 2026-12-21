@@ -14,7 +14,7 @@ import {
 import { assemblePayroll } from "../../pipeline/payroll/lib/assemble.ts";
 import type { EarningsRow, PositionRow } from "../../pipeline/payroll/lib/types.ts";
 import { MIN_GROUP, validatePayrollFile } from "../../schema/payroll.ts";
-import { firstOf, itemAt } from "../../shared/must.ts";
+import { firstOf, itemAt, must } from "../../shared/must.ts";
 
 const NAMES = ["Alice Quarrington", "Bartholomew Zyx", "Cordelia Vantwest"];
 
@@ -141,7 +141,7 @@ describe("counting", () => {
     const sorted = rates.sort((a, b) => a - b);
     expect(y.fullTimeSalary?.count).toBe(13);
     expect(y.fullTimeSalary?.median).toBe(sorted[6]);
-    const place = y.detail!.place;
+    const place = must(y.detail, "y.detail").place;
     expect(place.salaryHist.reduce((a, b) => a + b, 0)).toBe(13);
     expect(place.salaryHist[5]).toBe(5); // $50K-$60K: 50, 52, 54, 56, 58
     // Hired July 1, 2016, counted on June 30, 2026: just under 10 years, so "5-9".
@@ -152,7 +152,7 @@ describe("counting", () => {
 
 describe("suppression", () => {
   it(`folds every group with fewer than ${MIN_GROUP} people into Other`, () => {
-    const d = run().detail!;
+    const d = must(run().detail, "run().detail");
     expect(d.agencies.map((a) => a.name)).toEqual(["Parks Dept"]);
     expect(d.otherAgencies).toEqual({ groups: 1, n: 1, wages: 120_000, under: MIN_GROUP });
     expect(d.jobs.map((j) => j.name)).toEqual(["Ranger", "Clerk"]);

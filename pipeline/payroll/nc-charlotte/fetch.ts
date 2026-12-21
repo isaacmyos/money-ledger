@@ -25,7 +25,7 @@ import {
 } from "./config.ts";
 import { arcgisAnswer, type ArcgisAnswer, refuseArcgisError } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
-import { scalarText } from "../../../shared/must.ts";
+import { must, scalarText } from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
 
 export interface Cached {
@@ -162,7 +162,7 @@ export async function fetchCharlotte(o: PayrollFetchOptions): Promise<CltRaw> {
     const units = [...counts.keys()]
       .map((k) => k.split("|"))
       .filter(([y, q]) => Number(y) === year && Number(q) === CLT.quarter)
-      .map(([, , u]) => u!)
+      .map(([, , u]) => must(u, "u"))
       .sort();
     if (units.length === 0) throw new Error(`No fourth-quarter snapshot for ${year}`);
     for (const unit of units) {

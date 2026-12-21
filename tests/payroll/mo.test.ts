@@ -20,7 +20,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "29.json"), "utf8");
@@ -96,11 +96,13 @@ describe("Missouri payroll", () => {
       let cents = 0;
       const paid = new Map<string, number>();
       for (const line of lines.slice(1)) {
-        const cells = line.match(/"((?:[^"]|"")*)"/g)!.map((c) => c.slice(1, -1));
+        const cells = must(line.match(/"((?:[^"]|"")*)"/g), "line.match(…)").map((c) =>
+          c.slice(1, -1),
+        );
         const [person, , , pay] = cells;
-        const c = moCents(pay!, line);
+        const c = moCents(must(pay, "pay"), line);
         cents += c;
-        paid.set(person!, (paid.get(person!) ?? 0) + c);
+        paid.set(must(person, "person"), (paid.get(must(person, "person")) ?? 0) + c);
       }
       const y = lastOf(file.years);
       expect(lines.length - 1).toBe(73_744);
@@ -116,8 +118,8 @@ describe("Missouri payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS.filter((y) => y >= 2012));
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("state government employees");
       expect(r.note).toContain("universities");
     }
@@ -136,7 +138,7 @@ describe("Missouri payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(
       expect.arrayContaining(["age", "benefits", "hours", "demographics"]),

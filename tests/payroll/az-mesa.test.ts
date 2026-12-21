@@ -18,7 +18,7 @@ import { PART_TIME_TITLE, SEASONAL_TITLE } from "../../pipeline/payroll/az-mesa/
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, must } from "../../shared/must.ts";
 import { count, countedPositions } from "../../pipeline/payroll/lib/counted.ts";
 import { readSodaRows } from "../../pipeline/lib/soda.ts";
 
@@ -65,8 +65,16 @@ describe("Mesa payroll", () => {
       "aspep_headcount",
       "published_crosscheck",
     ]);
-    expect(file.reconciliation.find((r) => r.check === "tree_sum")!.status).toBe("pass");
-    const pub = file.reconciliation.find((r) => r.check === "published_crosscheck")!;
+    expect(
+      must(
+        file.reconciliation.find((r) => r.check === "tree_sum"),
+        "file.reconciliation.find(…)",
+      ).status,
+    ).toBe("pass");
+    const pub = must(
+      file.reconciliation.find((r) => r.check === "published_crosscheck"),
+      "file.reconciliation.find(…)",
+    );
     expect(pub).toMatchObject({ status: "pass", ours: 5_314, theirs: 5_314 });
     expect(file.reconciliation.every((r) => r.status !== "fail")).toBe(true);
   });
@@ -76,8 +84,18 @@ describe("Mesa payroll", () => {
     expect(y.headcount).toBe(5_314);
     expect(file.latest.place.n).toBe(5_314);
     expect(y.agencies[0]).toMatchObject({ name: "Police", n: 1_372 });
-    expect(file.latest.agencies.find((a) => a.name === "Mesa Fire & Medical")!.n).toBe(842);
-    expect(file.latest.agencies.find((a) => a.name === "Solid Waste")!.n).toBe(150);
+    expect(
+      must(
+        file.latest.agencies.find((a) => a.name === "Mesa Fire & Medical"),
+        "file.latest.agencies.find(…)",
+      ).n,
+    ).toBe(842);
+    expect(
+      must(
+        file.latest.agencies.find((a) => a.name === "Solid Waste"),
+        "file.latest.agencies.find(…)",
+      ).n,
+    ).toBe(150);
     // 34 departments, all at least 3 people (Transit Services has 3).
     expect(file.latest.agencies.length).toBe(34);
     expect(file.latest.otherAgencies).toBeNull();
@@ -107,8 +125,14 @@ describe("Mesa payroll", () => {
       const byTitle = new Map<string, number>();
       for (const g of groups) {
         expect(Object.keys(g).sort()).toEqual(["department", "job_title", "n"]);
-        byDept.set(g.department!, (byDept.get(g.department!) ?? 0) + Number(g.n));
-        byTitle.set(g.job_title!, (byTitle.get(g.job_title!) ?? 0) + Number(g.n));
+        byDept.set(
+          must(g.department, "g.department"),
+          (byDept.get(must(g.department, "g.department")) ?? 0) + Number(g.n),
+        );
+        byTitle.set(
+          must(g.job_title, "g.job_title"),
+          (byTitle.get(must(g.job_title, "g.job_title")) ?? 0) + Number(g.n),
+        );
       }
       const n = [...byDept.values()].reduce((s, x) => s + x, 0);
       expect(n).toBe(5_314);
@@ -141,8 +165,8 @@ describe("Mesa payroll", () => {
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(4_847);
     expect(r.ratio).toBe(1.0963);
-    expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-    expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+    expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+    expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
     expect(r.note).toContain("March 2025");
     expect(r.note).toContain("city government employees");
     expect(r.note).not.toContain("state government");
@@ -160,7 +184,7 @@ describe("Mesa payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(300);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
   });
 

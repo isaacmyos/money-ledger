@@ -21,7 +21,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf } from "../../shared/must.ts";
+import { firstOf, must } from "../../shared/must.ts";
 import { readArcgis } from "../../pipeline/lib/arcgis.ts";
 import { z } from "zod";
 
@@ -68,7 +68,12 @@ describe("Virginia Beach payroll", () => {
 
   it("passes every check", () => {
     expect(file.reconciliation.map((r) => r.check)).toEqual(["tree_sum", "aspep_headcount"]);
-    expect(file.reconciliation.find((r) => r.check === "tree_sum")!.status).toBe("pass");
+    expect(
+      must(
+        file.reconciliation.find((r) => r.check === "tree_sum"),
+        "file.reconciliation.find(…)",
+      ).status,
+    ).toBe("pass");
     expect(file.reconciliation.every((r) => r.status !== "fail")).toBe(true);
   });
 
@@ -106,10 +111,19 @@ describe("Virginia Beach payroll", () => {
         for (const { attributes: a } of page.features) {
           rows++;
           expect(Object.keys(a)).not.toContain("Position_ID");
-          if (Number(a.Base_Pay!.replace(/,/g, "")) === 0) continue;
-          byDept.set(a.Department!, (byDept.get(a.Department!) ?? 0) + 1);
-          const [m, d, yy] = a.Initial_Hire_Date!.split("/").map(Number);
-          tenure.push((Date.UTC(2026, 11, 14) - Date.UTC(yy!, m! - 1, d)) / 86_400_000 / 365.2425);
+          if (Number(must(a.Base_Pay, "a.Base_Pay").replace(/,/g, "")) === 0) continue;
+          byDept.set(
+            must(a.Department, "a.Department"),
+            (byDept.get(must(a.Department, "a.Department")) ?? 0) + 1,
+          );
+          const [m, d, yy] = must(a.Initial_Hire_Date, "a.Initial_Hire_Date")
+            .split("/")
+            .map(Number);
+          tenure.push(
+            (Date.UTC(2026, 11, 14) - Date.UTC(must(yy, "yy"), must(m, "m") - 1, d)) /
+              86_400_000 /
+              365.2425,
+          );
         }
       }
       expect(rows).toBe(7_709);
@@ -136,8 +150,8 @@ describe("Virginia Beach payroll", () => {
     expect(file.aspepBand).toMatchObject({ min: VB_ASPEP_BAND.min, max: VB_ASPEP_BAND.max });
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(19_630);
-    expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-    expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+    expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+    expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
     expect(r.note).toContain("March 2025");
     expect(r.note).toContain("city government employees");
     expect(r.note).toContain("without elementary and secondary education the ratio is 1.03");
@@ -158,7 +172,7 @@ describe("Virginia Beach payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(500);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.suppression.note).toContain("divisions");
     expect(file.coverage.excludes.join(" ")).toContain("Virginia Beach City Public Schools");

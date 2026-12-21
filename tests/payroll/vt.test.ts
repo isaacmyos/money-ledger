@@ -22,7 +22,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "50.json"), "utf8");
@@ -139,15 +139,17 @@ describe("Vermont payroll", () => {
       const sums = { pay: 0, overtime: 0, other: 0, total: 0 };
       const paid = new Map<string, number>();
       for (const line of lines.slice(1)) {
-        const cells = line.match(/"((?:[^"]|"")*)"|(?<=,|^)(?=,|$)/g)!.map((c) => c.slice(1, -1));
+        const cells = must(line.match(/"((?:[^"]|"")*)"|(?<=,|^)(?=,|$)/g), "line.match(…)").map(
+          (c) => c.slice(1, -1),
+        );
         expect(cells.length, line).toBe(ROW_COLUMNS.length);
         const [person, , , , , pay, overtime, other, total] = cells;
-        sums.pay += vtCents(pay!, line);
-        sums.overtime += vtCents(overtime!, line);
-        sums.other += vtCents(other!, line);
-        const t = vtCents(total!, line);
+        sums.pay += vtCents(must(pay, "pay"), line);
+        sums.overtime += vtCents(must(overtime, "overtime"), line);
+        sums.other += vtCents(must(other, "other"), line);
+        const t = vtCents(must(total, "total"), line);
         sums.total += t;
-        paid.set(person!, (paid.get(person!) ?? 0) + t);
+        paid.set(must(person, "person"), (paid.get(must(person, "person")) ?? 0) + t);
       }
       const y = lastOf(file.years);
       expect(lines.length - 1).toBe(13_262);
@@ -166,8 +168,8 @@ describe("Vermont payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS.filter((y) => y <= 2025));
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("state government employees");
       expect(r.note).toContain("University of Vermont");
     }
@@ -175,8 +177,8 @@ describe("Vermont payroll", () => {
     expect(wages.map((r) => r.year)).toEqual(YEARS.filter((y) => y <= 2025));
     for (const r of wages) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThan(6.8);
-      expect(r.ratio!).toBeLessThan(8);
+      expect(r.ratio).toBeGreaterThan(6.8);
+      expect(r.ratio).toBeLessThan(8);
     }
   });
 
@@ -192,8 +194,8 @@ describe("Vermont payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
-    expect(L.otherAgencies!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
+    expect(must(L.otherAgencies, "L.otherAgencies").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(
       expect.arrayContaining(["age", "benefits", "hours", "demographics"]),
@@ -226,11 +228,11 @@ describe("Vermont payroll", () => {
     for (const y of YEARS) {
       // The name appears only inside the person key's window function, never as a returned column.
       const q = rowsQuery(y);
-      expect(q.match(/\bname\b/g)!.length, `${y}`).toBe(1);
+      expect(must(q.match(/\bname\b/g), "q.match(…)").length, `${y}`).toBe(1);
       expect(q).toMatch(/OVER \(PARTITION BY \w+, name, \w+\)\) AS person/);
       // The totals query returns only a count of names.
       const t = totalsQuery(y);
-      expect(t.match(/\bname\b/g)!.length, `${y}`).toBe(1);
+      expect(must(t.match(/\bname\b/g), "t.match(…)").length, `${y}`).toBe(1);
       expect(t).toMatch(/count\(DISTINCT case\(\w+ IS NULL, NULL, true, name\)\) AS multinames/);
     }
     for (const s of sources.filter((x) => x.sha256 !== null))

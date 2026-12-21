@@ -21,7 +21,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt } from "../../shared/must.ts";
+import { firstOf, itemAt, must } from "../../shared/must.ts";
 import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
 import { z } from "zod";
 
@@ -67,7 +67,12 @@ describe("Memphis payroll", () => {
 
   it("passes every check", () => {
     expect(file.reconciliation.map((r) => r.check)).toEqual(["tree_sum", "aspep_headcount"]);
-    expect(file.reconciliation.find((r) => r.check === "tree_sum")!.status).toBe("pass");
+    expect(
+      must(
+        file.reconciliation.find((r) => r.check === "tree_sum"),
+        "file.reconciliation.find(…)",
+      ).status,
+    ).toBe("pass");
     expect(file.reconciliation.every((r) => r.status !== "fail")).toBe(true);
   });
 
@@ -123,10 +128,10 @@ describe("Memphis payroll", () => {
       salaries.sort((a, b) => a - b);
       const m = salaries.length / 2;
       expect(Math.round((itemAt(salaries, m - 1) + itemAt(salaries, m)) / 2)).toBe(
-        firstOf(file.years).fullTimeSalary!.median,
+        must(firstOf(file.years).fullTimeSalary, "firstOf(file.years).fullTimeSalary").median,
       );
       expect(Math.round(salaries.reduce((s, x) => s + x, 0) / salaries.length)).toBe(
-        firstOf(file.years).fullTimeSalary!.average,
+        must(firstOf(file.years).fullTimeSalary, "firstOf(file.years).fullTimeSalary").average,
       );
       for (const a of file.latest.agencies) expect(byDivision.get(a.name), a.name).toBe(a.n);
       // The server's own count by division.
@@ -157,8 +162,8 @@ describe("Memphis payroll", () => {
     expect(file.aspepBand).toMatchObject({ min: MEM_ASPEP_BAND.min, max: MEM_ASPEP_BAND.max });
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(11_308);
-    expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-    expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+    expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+    expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
     expect(r.note).toContain("March 2025");
     expect(r.note).toContain("city government employees");
     expect(r.note).toContain(
@@ -179,7 +184,7 @@ describe("Memphis payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(300);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.coverage.excludes.join(" ")).toContain("Memphis Light, Gas and Water");
   });

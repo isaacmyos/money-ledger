@@ -14,7 +14,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { lastOf } from "../../shared/must.ts";
+import { lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4835000.json"), "utf8");
@@ -54,12 +54,15 @@ describe("Houston payroll", () => {
       overtime: 161_231_932,
       other: 134_378_345,
     });
-    expect(y.fullTimeSalary!.median).toBe(70_117);
+    expect(must(y.fullTimeSalary, "y.fullTimeSalary").median).toBe(70_117);
     // No hire date is published.
     expect(file.latest.place.averageTenure).toBeNull();
     expect(file.latest.place.tenureHist.every((n) => n === 0)).toBe(true);
     // The portal's own sum of Gross Pay for 2023 (datastore_search_sql) is the same to the dollar.
-    const st = file.reconciliation.find((r) => r.check === "source_total" && r.year === 2023)!;
+    const st = must(
+      file.reconciliation.find((r) => r.check === "source_total" && r.year === 2023),
+      "file.reconciliation.find(…)",
+    );
     expect(st.theirs).toBe(1_723_104_440);
   });
 
@@ -74,10 +77,11 @@ describe("Houston payroll", () => {
         const g = Math.round(Number(r["Gross Pay"] || 0) * 100);
         gross += g;
         overtime += Math.round(Number(r["Overtime Pay"] || 0) * 100);
-        paid.set(r.Hash1!, (paid.get(r.Hash1!) ?? 0) + g);
-        const end = r["Date Position Ended"]!.trim();
+        paid.set(must(r.Hash1, "r.Hash1"), (paid.get(must(r.Hash1, "r.Hash1")) ?? 0) + g);
+        const end = must(r["Date Position Ended"], "r['Date Position Ended']").trim();
         const open = end === "" || Number(end.slice(-4)) > 2023 || end === "12/31/2023";
-        if (r.Status === "Active" && open && r["Pay Grade"]!.trim() !== "03") held.add(r.Hash1!);
+        if (r.Status === "Active" && open && must(r["Pay Grade"], "r['Pay Grade']").trim() !== "03")
+          held.add(must(r.Hash1, "r.Hash1"));
       }
       const y = lastOf(file.years);
       expect(Math.round(gross / 100)).toBe(y.wages.total);
@@ -93,18 +97,18 @@ describe("Houston payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
-      expect(r.ratio!).toBeGreaterThan(0.98);
-      expect(r.ratio!).toBeLessThan(1.03);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThan(0.98);
+      expect(r.ratio).toBeLessThan(1.03);
       expect(r.note).toContain("city government employees");
     }
     const wages = file.reconciliation.filter((r) => r.check === "aspep_payroll");
     expect(wages.map((r) => r.year)).toEqual(YEARS);
     for (const r of wages) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThan(13);
-      expect(r.ratio!).toBeLessThan(13.5);
+      expect(r.ratio).toBeGreaterThan(13);
+      expect(r.ratio).toBeLessThan(13.5);
     }
   });
 

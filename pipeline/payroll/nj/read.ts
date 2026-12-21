@@ -118,8 +118,8 @@ export async function readNjYear(
   headcountDate: string,
 ): Promise<NjYearRows & { hireAfterHeadcount: number }> {
   const out = {
-    positions: [] as PositionRow[],
-    earnings: [] as EarningsRow[],
+    positions: new Array<PositionRow>(),
+    earnings: new Array<EarningsRow>(),
     rows: 0,
     totalColumnCents: 0,
     departmentNotGiven: 0,

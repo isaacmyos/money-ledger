@@ -7,7 +7,7 @@ import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { SF_COLUMNS, SF_EMPLOYMENT_TYPES } from "./config.ts";
-import { must } from "../../../shared/must.ts";
+import { firstOf, must } from "../../../shared/must.ts";
 
 /** One row of the file, as read. Pay in cents. */
 export interface SfRow {
@@ -187,7 +187,7 @@ export function sfYearRows(file: SfYearFile, names: ReadonlyMap<string, string>)
           (r) =>
             must(SF_EMPLOYMENT_TYPES[r.type], `SF_EMPLOYMENT_TYPES[${r.type}]`).schedule ===
             "full_time",
-        ) ?? held[0]!;
+        ) ?? firstOf(held);
       if (primary.type.startsWith("Permanent")) {
         out.permanent++;
         if (rows.reduce((s, r) => s + r.hours, 0) < 1040) out.permanentUnderHalf++;

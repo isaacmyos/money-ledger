@@ -8,7 +8,7 @@ import { createReadStream, readFileSync } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import { earningsFromPayLines } from "../lib/aggregate.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
-import { KEY_COLUMNS } from "./fetch.ts";
+import { KEY_COLUMNS } from "../lib/transparent-utah.ts";
 import { OLD_WAGES, payTypeKey, SLC, SLC_COLUMNS, slcPayKind } from "./config.ts";
 import { entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 
@@ -80,7 +80,7 @@ export async function readSlcFile(path: string, year: number): Promise<SlcYearFi
     n++;
     const where = `${year} line ${n}`;
     if (cells.length !== Object.keys(at).length) throw new Error(`${where}: ${cells.length} cells`);
-    const get = (k: string) => itemAt(cells, must(at![k], `at![${k}]`));
+    const get = (k: string) => itemAt(cells, must(must(at, "at")[k], `at![${k}]`));
     if (get("entity_name") !== SLC.entityName) throw new Error(`${where}: ${get("entity_name")}`);
     if (get("fiscal_year") !== String(year))
       throw new Error(`${where}: year ${get("fiscal_year")}`);

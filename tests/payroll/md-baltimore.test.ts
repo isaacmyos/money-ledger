@@ -14,7 +14,7 @@ import { baseAgencyName, offRoster } from "../../pipeline/payroll/md-baltimore/r
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { itemAt, lastOf } from "../../shared/must.ts";
+import { itemAt, lastOf, must } from "../../shared/must.ts";
 import { arcgisCount, arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -56,7 +56,12 @@ describe("Baltimore payroll", () => {
     expect(file.latest.agencies.every((a) => a.divisions === null)).toBe(true);
     // Gross pay is one figure: nothing is split into overtime or other pay.
     for (const y of file.years) expect([y.wages.overtime, y.wages.other]).toEqual([0, 0]);
-    expect(file.gaps.find((g) => g.topic === "other")!.text).toContain("overtime can't be shown");
+    expect(
+      must(
+        file.gaps.find((g) => g.topic === "other"),
+        "file.gaps.find(…)",
+      ).text,
+    ).toContain("overtime can't be shown");
   });
 
   it("passes every check: the service's own sums, agencies add up", () => {
@@ -138,7 +143,7 @@ describe("Baltimore payroll", () => {
         count: salaries.length,
         median: Math.round(median),
       });
-      expect(y.fullTimeSalary!.median).toBe(71_652);
+      expect(must(y.fullTimeSalary, "y.fullTimeSalary").median).toBe(71_652);
       // Each row is one person: as many distinct name and hire-date pairs as rows.
       const distinct = readArcgis(join(RAW, "fy2025-distinct.json"), arcgisCount);
       expect(distinct.count).toBe(rows);
@@ -152,8 +157,8 @@ describe("Baltimore payroll", () => {
     expect(file.aspepBand).toMatchObject({ min: 0.42, max: 0.58 });
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).toContain("Baltimore City Public Schools");
     }
@@ -175,7 +180,7 @@ describe("Baltimore payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.n).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").n).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.coverage.excludes.join(" ")).toContain("Baltimore City Public Schools");
   });

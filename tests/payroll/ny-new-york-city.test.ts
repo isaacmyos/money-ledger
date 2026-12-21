@@ -15,7 +15,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3651000.json"), "utf8");
@@ -52,7 +52,10 @@ describe("New York City payroll", () => {
       other: 2_498_011_635,
     });
     // The portal's own SoQL sums for fiscal 2026 (totals.json) are the same to the dollar.
-    const st = file.reconciliation.find((r) => r.check === "source_total" && r.year === 2026)!;
+    const st = must(
+      file.reconciliation.find((r) => r.check === "source_total" && r.year === 2026),
+      "file.reconciliation.find(…)",
+    );
     expect(st.theirs).toBe(36_464_528_679);
   });
 
@@ -65,8 +68,8 @@ describe("New York City payroll", () => {
       for await (const r of csvRecords(createReadStream(RAW_2026, { encoding: "utf8" }))) {
         for (const k of ["regular_gross_paid", "total_ot_paid", "total_other_pay"])
           cents += Math.round(Number(r[k] || 0) * 100);
-        if (!NYC_ON_PAYROLL.has(r.status!)) continue;
-        people.add(r.person!);
+        if (!NYC_ON_PAYROLL.has(must(r.status, "r.status"))) continue;
+        people.add(must(r.person, "r.person"));
         if (r.pay_basis === "per Annum" && Number(r.base_salary) > 0)
           rates.push(Number(r.base_salary));
       }
@@ -74,8 +77,8 @@ describe("New York City payroll", () => {
       const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(people.size).toBe(y.headcount);
-      expect(rates.length).toBe(y.fullTimeSalary!.count);
-      expect(rates[(rates.length - 1) / 2]).toBe(y.fullTimeSalary!.median);
+      expect(rates.length).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").count);
+      expect(rates[(rates.length - 1) / 2]).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").median);
     },
     60_000,
   );
@@ -85,8 +88,8 @@ describe("New York City payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS.slice(0, -1));
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("NYC Health + Hospitals");
     }
     const wages = file.reconciliation.filter((r) => r.check === "aspep_payroll");
@@ -106,7 +109,7 @@ describe("New York City payroll", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     // New York City's file has no level between agency and title.
     expect(L.agencies.every((a) => a.divisions === null)).toBe(true);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));
     expect(file.coverage.excludes.join(" ")).toContain("NYC Health + Hospitals");
@@ -145,7 +148,7 @@ describe("New York City payroll", () => {
       );
     // No query returns a name column: names are used only inside the portal's person key.
     for (const s of sources.filter((x) => x.url.includes("%24query="))) {
-      const q = new URL(s.url).searchParams.get("$query")!;
+      const q = must(new URL(s.url).searchParams.get("$query"), "$query");
       const returned = firstOf(
         q.replace(/^SELECT case\(.*? AS person,/, "SELECT").split(" WHERE "),
       );

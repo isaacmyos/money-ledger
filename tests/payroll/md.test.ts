@@ -19,7 +19,7 @@ import { apportion } from "../../pipeline/payroll/lib/positions.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { entryOf, itemAt, lastOf } from "../../shared/must.ts";
+import { entryOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "24.json");
@@ -170,15 +170,23 @@ describe("Maryland workforce file", () => {
       ["Maryland Department of Health", 10_067],
       ["Department of Public Safety and Correctional Services", 9_217],
     ]);
-    const usm = L.agencies.find((a) => a.name === "University System of Maryland")!;
-    expect(usm.divisions![0]).toMatchObject({
+    const usm = must(
+      L.agencies.find((a) => a.name === "University System of Maryland"),
+      "L.agencies.find(…)",
+    );
+    expect(must(usm.divisions, "usm.divisions")[0]).toMatchObject({
       name: "University of Maryland, College Park Campus",
       n: 10_259,
     });
-    const mdot = L.agencies.find((a) => a.name === "Department of Transportation")!;
-    expect(mdot.divisions!.find((d) => d.name === "Maryland Transportation Authority")?.n).toBe(
-      1_697,
+    const mdot = must(
+      L.agencies.find((a) => a.name === "Department of Transportation"),
+      "L.agencies.find(…)",
     );
+    expect(
+      must(mdot.divisions, "mdot.divisions").find(
+        (d) => d.name === "Maryland Transportation Authority",
+      )?.n,
+    ).toBe(1_697);
   });
 
   it.runIf(hasRaw(RAW))(
@@ -190,7 +198,9 @@ describe("Maryland workforce file", () => {
       let total = 0;
       const byAgency = new Map<string, number>();
       for (const line of lines.slice(1)) {
-        const cells = line.match(/"((?:[^"]|"")*)"/g)!.map((c) => c.slice(1, -1));
+        const cells = must(line.match(/"((?:[^"]|"")*)"/g), "line.match(…)").map((c) =>
+          c.slice(1, -1),
+        );
         if (cells[col("fiscal_year")] !== "2025") continue;
         const h = Math.round(Number(cells[col("count")]) * 100);
         total += h;
@@ -201,7 +211,10 @@ describe("Maryland workforce file", () => {
       expect(Math.round(total / 100)).toBe(lastOf(file.years).headcount);
       // Every agency listed is within one position of its own total.
       for (const a of file.latest.agencies) {
-        const y = lastOf(file.years).agencies.find((x) => x.id === a.id)!;
+        const y = must(
+          lastOf(file.years).agencies.find((x) => x.id === a.id),
+          "lastOf(file.years).agencies.find(…)",
+        );
         expect(y.n).toBe(a.n);
       }
       const usm = entryOf(byAgency, "R30") / 100;
@@ -217,8 +230,8 @@ describe("Maryland workforce file", () => {
     expect(head.map((r) => r.ratio)).toEqual([0.8172, 0.8206, 0.7764, 0.768, 0.7502, 0.7682]);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("budgeted full-time-equivalent positions in fiscal");
       expect(r.note).toContain("state government employees");
       expect(r.note).toContain("higher education");

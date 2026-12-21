@@ -178,7 +178,7 @@ export function readTables(pages: readonly Block[][]): TableRow[] {
       // A block beside several numbers is several rows set together: split it line by line.
       for (const line of nb.lines) {
         const on = beside.find((v) => overlaps(v, line));
-        const to = on ?? [...beside].sort((a, c) => gap(a, line) - gap(c, line))[0]!;
+        const to = on ?? firstOf([...beside].sort((a, c) => gap(a, line) - gap(c, line)));
         entryOf(rows, to).push(line);
       }
     }
@@ -249,7 +249,10 @@ function checkTables(rows: readonly TableRow[]): void {
 export const agencyRows = (rows: readonly TableRow[]) => rows.filter((r) => r.kind === "row");
 /** A table's printed total, in tenths. */
 export const tableTotal = (rows: readonly TableRow[], section: Section) =>
-  rows.find((r) => r.section === section && r.kind === "total")!.tenths;
+  must(
+    rows.find((r) => r.section === section && r.kind === "total"),
+    "rows.find(…)",
+  ).tenths;
 
 /**
  * Whole numbers for parts with exact figures in tenths, by largest remainders: each part gets the

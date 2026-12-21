@@ -5,8 +5,10 @@
 // holds no names: the Row and Person numbers fetch.ts puts in their place stay in memory.
 import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { NO_DEPARTMENT, NO_TITLE, PHX_COLUMNS, phxAgency } from "./config.ts";
+import { must } from "../../../shared/must.ts";
 
 /** One row of the file, as read. Compensation in cents. */
 export interface PhxRow {
@@ -65,22 +67,14 @@ export async function readPhoenixFile(path: string, year: number): Promise<PhxYe
     negativeRows: 0,
     sharedNameRows: 0,
   };
-  let at: Record<(typeof PHX_COLUMNS)[number], number> | null = null;
+  let at: CellOf<(typeof PHX_COLUMNS)[number]> | null = null;
   for await (const cells of csvRows(chunks(path))) {
     if (at === null) {
-      const header = cells.map(text);
-      for (const h of header)
-        if (!(PHX_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`${year}: unexpected column "${h}" (a name column must never be cached)`);
-      const idx = Object.fromEntries(PHX_COLUMNS.map((c) => [c, header.indexOf(c)])) as Record<
-        (typeof PHX_COLUMNS)[number],
-        number
-      >;
-      for (const c of PHX_COLUMNS) if (idx[c] < 0) throw new Error(`${year}: no ${c} column`);
-      at = idx;
+      // Exactly the columns asked for: a name column must never be cached.
+      at = exactColumns(cells.map(text), PHX_COLUMNS, String(year));
       continue;
     }
-    const get = (c: (typeof PHX_COLUMNS)[number]) => cells[at![c]] ?? "";
+    const get = (c: (typeof PHX_COLUMNS)[number]) => must(at, "the header")(cells, c) ?? "";
     const row = Number(get("Row"));
     const where = `${year} row ${row}`;
     if (!Number.isInteger(row) || row < 1) throw new Error(`${year}: row number "${get("Row")}"`);

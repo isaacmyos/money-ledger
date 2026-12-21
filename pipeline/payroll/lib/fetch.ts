@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { cacheFile, type FetchContext, type FetchOptions, paced } from "../../lib/fetch/index.ts";
 import { readManifest, sortedManifest, type RawFileEntry } from "../../lib/manifest.ts";
+import type { Source } from "../../../schema/types.ts";
 
 export const REPO_ROOT = join(import.meta.dirname, "..", "..", "..");
 
@@ -80,6 +81,26 @@ export const cachePayrollFileWithRetry = (
   label: string,
 ): Promise<{ entry: RawFileEntry; path: string }> =>
   cache(o, url, relPath, label, { attempts: 3, retryDelayMs: 60_000 });
+
+/** What a source is: everything but the cached file's address, retrieval date and hash. */
+export type SourceAbout = Omit<Source, "url" | "retrieved" | "sha256">;
+
+/** The source for a cached file: what it is, with the file's address, retrieval date and hash. */
+export function cachedSource(
+  cached: { entry: Pick<RawFileEntry, "url" | "retrieved" | "sha256"> },
+  about: SourceAbout,
+): Source {
+  return {
+    id: about.id,
+    name: about.name,
+    dataset: about.dataset,
+    url: cached.entry.url,
+    coversYear: about.coversYear,
+    retrieved: cached.entry.retrieved,
+    sha256: cached.entry.sha256,
+    terms: about.terms,
+  };
+}
 
 async function cache(
   o: PayrollFetchOptions,

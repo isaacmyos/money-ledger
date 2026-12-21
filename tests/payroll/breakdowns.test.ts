@@ -15,7 +15,7 @@ import {
   validatePayrollFile,
   type PayrollFile,
 } from "../../schema/payroll.ts";
-import { firstOf, itemAt } from "../../shared/must.ts";
+import { firstOf, itemAt, must } from "../../shared/must.ts";
 
 const period = yearPeriod({ kind: "fiscal", startMonth: 7 }, 2026);
 
@@ -96,7 +96,10 @@ const receipts = () => ({
 describe("aggregation", () => {
   it("counts each person once, in their main position's value, with salaries by position", () => {
     const { positions, earnings } = rows();
-    const b = year(positions, earnings).detail!.breakdowns.county!;
+    const b = must(
+      must(year(positions, earnings).detail, "year(positions, earnings).detail").breakdowns.county,
+      "the detail",
+    );
     expect(b.rows.map((r) => [r.name, r.n, r.wages])).toEqual([
       ["Ramsey", 5, 250_000],
       ["Hennepin", 3, 120_000],
@@ -106,7 +109,10 @@ describe("aggregation", () => {
     expect(b.other).toEqual({ groups: 2, n: 2, wages: null });
     // No county (null or blank): counted apart, and also under 3 people.
     expect(b.unknown).toEqual({ groups: 0, n: 2, wages: null });
-    const total = b.rows.reduce((s, r) => s + r.n, 0) + b.other!.n + b.unknown!.n;
+    const total =
+      b.rows.reduce((s, r) => s + r.n, 0) +
+      must(b.other, "b.other").n +
+      must(b.unknown, "b.unknown").n;
     expect(total).toBe(12);
   });
 
@@ -114,7 +120,13 @@ describe("aggregation", () => {
     const { positions, earnings } = rows();
     positions.push(pos("N2", null));
     earnings.push(pay("N2", 30_000));
-    expect(year(positions, earnings).detail!.breakdowns.county!.unknown).toEqual({
+    expect(
+      must(
+        must(year(positions, earnings).detail, "year(positions, earnings).detail").breakdowns
+          .county,
+        "the detail",
+      ).unknown,
+    ).toEqual({
       groups: 0,
       n: 3,
       wages: 60_000,
@@ -124,12 +136,15 @@ describe("aggregation", () => {
 
   it("leaves out a kind no row carries", () => {
     const { positions, earnings } = rows();
-    const d = year(positions, earnings).detail!;
+    const d = must(year(positions, earnings).detail, "year(positions, earnings).detail");
     expect(Object.keys(d.breakdowns).sort()).toEqual(["county", "union"]);
-    const bare = year(
-      positions.map(({ facets: _f, ...p }) => p),
-      earnings,
-    ).detail!;
+    const bare = must(
+      year(
+        positions.map(({ facets: _f, ...p }) => p),
+        earnings,
+      ).detail,
+      "the detail",
+    );
     expect(bare.breakdowns).toEqual({});
   });
 });
@@ -152,7 +167,7 @@ describe("assembly and the schema", () => {
   it("refuses a kind the rows carry without a label, or a label without rows", () => {
     const { positions, earnings } = rows();
     const y = year(positions, earnings);
-    const { union: _u, ...countyOnly } = META.breakdowns!;
+    const { union: _u, ...countyOnly } = must(META.breakdowns, "META.breakdowns");
     expect(() => assemblePayroll({ ...META, breakdowns: countyOnly }, [y], receipts, [])).toThrow(
       /union/,
     );
@@ -171,7 +186,10 @@ describe("assembly and the schema", () => {
 
   it("refuses breakdowns that don't add up, repeat a name, show a small group's wages or go out of order", () => {
     const good = build();
-    const county = good.latest.breakdowns!.county!;
+    const county = must(
+      must(good.latest.breakdowns, "good.latest.breakdowns").county,
+      "the county breakdown",
+    );
     const broken = (c: typeof county): PayrollFile => ({
       ...good,
       latest: { ...good.latest, breakdowns: { county: c } },
@@ -209,12 +227,12 @@ describe("the files built with breakdowns", () => {
 
   it("Minnesota: county, bargaining unit and branch, adding up to the headcount", () => {
     const f = read("27");
-    const b = f.latest.breakdowns!;
+    const b = must(f.latest.breakdowns, "f.latest.breakdowns");
     expect(Object.keys(b).sort()).toEqual([...BREAKDOWN_KINDS].sort());
-    expect(b.county!.field).toBe("LOCATION_COUNTY_NAME");
-    expect(b.union!.field).toBe("BARGAINING_UNIT_NAME");
-    expect(b.tier!.field).toBe("BRANCH_NAME");
-    expect(b.tier!.rows.map((r) => r.name)).toEqual([
+    expect(must(b.county, "b.county").field).toBe("LOCATION_COUNTY_NAME");
+    expect(must(b.union, "b.union").field).toBe("BARGAINING_UNIT_NAME");
+    expect(must(b.tier, "b.tier").field).toBe("BRANCH_NAME");
+    expect(must(b.tier, "b.tier").rows.map((r) => r.name)).toEqual([
       "Executive",
       "Judicial",
       "Legislative",
@@ -223,21 +241,25 @@ describe("the files built with breakdowns", () => {
     // Fiscal 2026: Ramsey County has the most employees; the original site counted 23,960 there
     // and 1,995 with no county (its own rule for people with two positions; ours puts them in
     // their main position, so the counts differ slightly).
-    expect(firstOf(b.county!.rows).name).toBe("Ramsey");
-    expect(Math.abs(firstOf(b.county!.rows).n - 23_960)).toBeLessThan(25);
-    expect(Math.abs(b.county!.unknown!.n - 1_995)).toBeLessThan(25);
-    expect(firstOf(b.union!.rows).name).toBe("MN Assoc of Professional Empl");
-    expect(Math.abs(firstOf(b.union!.rows).n - 18_910)).toBeLessThan(25);
+    expect(firstOf(must(b.county, "b.county").rows).name).toBe("Ramsey");
+    expect(Math.abs(firstOf(must(b.county, "b.county").rows).n - 23_960)).toBeLessThan(25);
+    expect(
+      Math.abs(
+        must(must(b.county, "b.county").unknown, "must(b.county, 'b.county').unknown").n - 1_995,
+      ),
+    ).toBeLessThan(25);
+    expect(firstOf(must(b.union, "b.union").rows).name).toBe("MN Assoc of Professional Empl");
+    expect(Math.abs(firstOf(must(b.union, "b.union").rows).n - 18_910)).toBeLessThan(25);
     // Out-of-state counties of one person each are folded, never named.
     for (const name of ["Wake", "San Diego", "King"])
-      expect(b.county!.rows.some((r) => r.name === name)).toBe(false);
+      expect(must(b.county, "b.county").rows.some((r) => r.name === name)).toBe(false);
   });
 
   it("San Francisco: organization group only", () => {
     const f = read("0667000");
-    const b = f.latest.breakdowns!;
+    const b = must(f.latest.breakdowns, "f.latest.breakdowns");
     expect(Object.keys(b)).toEqual(["tier"]);
-    expect(b.tier!.rows.map((r) => r.name)).toContain("Public Protection");
-    expect(b.tier!.rows.every((r) => r.medianSalary === null)).toBe(true);
+    expect(must(b.tier, "b.tier").rows.map((r) => r.name)).toContain("Public Protection");
+    expect(must(b.tier, "b.tier").rows.every((r) => r.medianSalary === null)).toBe(true);
   });
 });

@@ -7,9 +7,9 @@ import { createReadStream, readFileSync } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import { earningsFromPayLines } from "../lib/aggregate.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
-import { KEY_COLUMNS } from "./fetch.ts";
+import { KEY_COLUMNS } from "../lib/transparent-utah.ts";
 import { COMP_EARNED, NO_TITLE, POOLS, UT, UT_CAT1, UT_COLUMNS, utPayKind } from "./config.ts";
-import { itemAt, must } from "../../../shared/must.ts";
+import { isOneOf, itemAt, must } from "../../../shared/must.ts";
 
 /** One pay line, as read. */
 export interface UtLine {
@@ -77,12 +77,12 @@ export async function readUtFile(path: string, year: number): Promise<UtYearFile
     n++;
     const where = `${year} line ${n}`;
     if (cells.length !== Object.keys(at).length) throw new Error(`${where}: ${cells.length} cells`);
-    const get = (k: string) => itemAt(cells, must(at![k], `at![${k}]`));
+    const get = (k: string) => itemAt(cells, must(must(at, "at")[k], `at![${k}]`));
     if (get("entity_name") !== UT.entityName) throw new Error(`${where}: ${get("entity_name")}`);
     if (get("fiscal_year") !== String(year))
       throw new Error(`${where}: year ${get("fiscal_year")}`);
     const cat1 = get("cat1");
-    if (!(UT_CAT1 as readonly string[]).includes(cat1)) throw new Error(`${where}: cat1 ${cat1}`);
+    if (!isOneOf(UT_CAT1, cat1)) throw new Error(`${where}: cat1 ${cat1}`);
     if (get("cat4") !== "") throw new Error(`${where}: cat4 ${get("cat4")}`);
     const category = text(get("cat3"));
     const cents = utCents(get("net_amount"), where);

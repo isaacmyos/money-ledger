@@ -9,9 +9,11 @@ import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import type { YearResult } from "./aggregate.ts";
+import { entryOf, must } from "../../../shared/must.ts";
 
 const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
-const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
+/** a / b to four decimals, as every ratio check records it. */
+export const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 
 /** Regular + overtime + other against the publisher's own totals (when it has them). */
 export function wageSplitCheck(y: YearResult, sourceId: string): PayrollReconciliation {
@@ -175,5 +177,45 @@ export function publishedCheck(
     status: ok ? "pass" : "fail",
     note: ok ? `${what}: the same.` : `${what}: ours differs by ${Math.abs(ours - theirs)}.`,
     sourceId,
+  };
+}
+
+/**
+ * The file's headcount and wages against Census's state government in each year the ASPEP checks
+ * compared, as the notes quote them, and the same without higher education, which a state's own
+ * payroll file leaves out (the universities run their own payrolls).
+ */
+export function aspepRatios(
+  years: readonly YearResult[],
+  checks: readonly PayrollReconciliation[],
+  aspep: ReadonlyMap<number, AspepYear>,
+  higherEd: ReadonlyMap<number, { employees: number; marchPayroll: number }>,
+): {
+  years: number[];
+  head: number[];
+  wages: number[];
+  withoutHigherEd: { year: number; head: number; wages: number }[];
+} {
+  const head = checks.filter((r) => r.check === "aspep_headcount");
+  const compared = head.map((r) => r.year);
+  return {
+    years: compared,
+    head: head.map((r) => must(r.ratio, "a headcount ratio")),
+    wages: checks
+      .filter((r) => r.check === "aspep_payroll")
+      .map((r) => must(r.ratio, "a payroll ratio")),
+    withoutHigherEd: compared.map((year) => {
+      const a = entryOf(aspep, year);
+      const h = entryOf(higherEd, year);
+      const y = must(
+        years.find((x) => x.period.year === year),
+        `${year} among the years built`,
+      );
+      return {
+        year,
+        head: y.headcount / (a.employees - h.employees),
+        wages: y.wages.total / (a.marchPayroll - h.marchPayroll),
+      };
+    }),
   };
 }

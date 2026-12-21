@@ -4,6 +4,7 @@
 // The file has no names in it to read, and no employee ID: each row is one employee, keyed in
 // memory by its place in the file.
 import { createReadStream } from "node:fs";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { NO_TITLE, ROW_COLUMNS } from "./config.ts";
@@ -37,26 +38,19 @@ const text = (v: string | undefined) => (v ?? "").replace(/\s+/g, " ").trim();
 
 export async function readIlRoster(path: string): Promise<IlRoster> {
   const out: IlRoster = { rows: [], noTitle: 0 };
-  type Index = Record<(typeof ROW_COLUMNS)[number], number>;
-  let idx: Index | null = null;
+  let cell: CellOf<(typeof ROW_COLUMNS)[number]> | null = null;
   let line = 0;
   for await (const r of csvRows(createReadStream(path, { encoding: "utf8" }))) {
     line++;
-    if (idx === null) {
-      const header = r.map((h) => h.trim());
-      for (const c of ROW_COLUMNS)
-        if (!header.includes(c)) throw new Error(`no ${c} column (columns: ${header.join(", ")})`);
-      for (const h of header)
-        if (!(ROW_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`unexpected column ${h}: the answer must hold no other`);
-      idx = Object.fromEntries(ROW_COLUMNS.map((c) => [c, header.indexOf(c)])) as Index;
+    if (cell === null) {
+      cell = exactColumns(r, ROW_COLUMNS);
       continue;
     }
     const where = `line ${line}`;
-    const agency = text(r[idx.agency]);
-    const division = text(r[idx.division]);
+    const agency = text(cell(r, "agency"));
+    const division = text(cell(r, "division"));
     if (agency === "" || division === "") throw new Error(`${where}: no agency or division`);
-    let title = text(r[idx.title]);
+    let title = text(cell(r, "title"));
     if (title === "") {
       out.noTitle++;
       title = NO_TITLE;
@@ -65,8 +59,8 @@ export async function readIlRoster(path: string): Promise<IlRoster> {
       agency,
       division,
       title,
-      rate: ilCents(r[idx.rate] ?? "", `${where} rate`),
-      gross: ilCents(r[idx.gross] ?? "", `${where} gross`),
+      rate: ilCents(cell(r, "rate") ?? "", `${where} rate`),
+      gross: ilCents(cell(r, "gross") ?? "", `${where} gross`),
     });
   }
   if (out.rows.length === 0) throw new Error("no rows");

@@ -4,11 +4,12 @@
 // run. The file has no names in it to read: the person key is the opaque row identifier the portal
 // computed (config.ts), which stays in memory.
 import { createReadStream } from "node:fs";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
 import { isTemporaryType, ROW_COLUMNS, VT_OTHER_TYPES, VT_PERMANENT, vtOrg } from "./config.ts";
 import { readSodaRows } from "../../lib/soda.ts";
-import { firstOf, itemAt } from "../../../shared/must.ts";
+import { firstOf, isOneOf, itemAt } from "../../../shared/must.ts";
 
 /** One row of the file, as read. Amounts in cents. */
 export interface VtRow {
@@ -55,35 +56,27 @@ export async function readVtFile(path: string, year: number): Promise<VtYearFile
     nonPositive: 0,
     noJobType: 0,
   };
-  type Index = Record<(typeof ROW_COLUMNS)[number], number>;
-  let idx: Index | null = null;
+  let cell: CellOf<(typeof ROW_COLUMNS)[number]> | null = null;
   let line = 0;
   for await (const r of csvRows(createReadStream(path, { encoding: "utf8" }))) {
     line++;
-    if (idx === null) {
-      const header = r.map((h) => h.trim());
-      for (const c of ROW_COLUMNS)
-        if (!header.includes(c))
-          throw new Error(`fiscal ${year}: no ${c} column (columns: ${header.join(", ")})`);
-      for (const h of header)
-        if (!(ROW_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`fiscal ${year}: unexpected column ${h}: the answer must hold no other`);
-      idx = Object.fromEntries(ROW_COLUMNS.map((c) => [c, header.indexOf(c)])) as Index;
+    if (cell === null) {
+      cell = exactColumns(r, ROW_COLUMNS, `fiscal ${year}`);
       continue;
     }
     const where = `fiscal ${year} line ${line}`;
-    const person = text(r[idx.person]);
+    const person = text(cell(r, "person"));
     if (!/^row-[\w.~-]+$/.test(person)) throw new Error(`${where}: no person key`);
-    const agency = text(r[idx.agency]);
-    const department = text(r[idx.department]);
-    const title = text(r[idx.title]);
+    const agency = text(cell(r, "agency"));
+    const department = text(cell(r, "department"));
+    const title = text(cell(r, "title"));
     if (agency === "" || department === "" || title === "")
       throw new Error(`${where}: no agency, department or job title`);
-    const jobType = text(r[idx.job_type]);
+    const jobType = text(cell(r, "job_type"));
     if (jobType === "") out.noJobType++;
     else if (
-      !(VT_PERMANENT as readonly string[]).includes(jobType) &&
-      !(VT_OTHER_TYPES as readonly string[]).includes(jobType) &&
+      !isOneOf(VT_PERMANENT, jobType) &&
+      !isOneOf(VT_OTHER_TYPES, jobType) &&
       !isTemporaryType(jobType)
     )
       throw new Error(`${where}: unknown job type "${jobType}"`);
@@ -93,10 +86,10 @@ export async function readVtFile(path: string, year: number): Promise<VtYearFile
       department,
       title,
       jobType,
-      pay: vtCents(r[idx.pay] ?? "", `${where} pay`),
-      overtime: vtCents(r[idx.overtime] ?? "", `${where} overtime`),
-      other: vtCents(r[idx.other] ?? "", `${where} other`),
-      total: vtCents(r[idx.total] ?? "", `${where} total`),
+      pay: vtCents(cell(r, "pay") ?? "", `${where} pay`),
+      overtime: vtCents(cell(r, "overtime") ?? "", `${where} overtime`),
+      other: vtCents(cell(r, "other") ?? "", `${where} other`),
+      total: vtCents(cell(r, "total") ?? "", `${where} total`),
     };
     if (row.pay + row.overtime + row.other !== row.total) out.unbalanced++;
     if (row.total <= 0) out.nonPositive++;
@@ -152,7 +145,7 @@ export function readVtTotals(path: string, year: number): VtTotals {
 
 /** The job type as a schedule: the stand-in fields.schedule declares (run.ts). */
 export function vtSchedule(jobType: string): Schedule {
-  return (VT_PERMANENT as readonly string[]).includes(jobType) ? "full_time" : "other";
+  return isOneOf(VT_PERMANENT, jobType) ? "full_time" : "other";
 }
 
 export interface VtYearRows {

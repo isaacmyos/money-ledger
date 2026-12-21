@@ -16,7 +16,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { entryOf, itemAt, lastOf } from "../../shared/must.ts";
+import { entryOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "09.json"), "utf8");
@@ -68,12 +68,15 @@ describe("Connecticut payroll", () => {
       const cents = (s: string) => Math.round(Number(s) * 100);
       for await (const r of csvFileRecords(join(RAW, "pay-2025.csv"))) {
         expect(Object.keys(r).some((k) => k.includes("name"))).toBe(false);
-        const a = root(r.rec!);
-        const b = root(r.person!);
+        const a = root(must(r.rec, "r.rec"));
+        const b = root(must(r.person, "r.person"));
         if (a !== b) parent.set(a < b ? b : a, a < b ? a : b);
-        gross.set(r.rec!, (gross.get(r.rec!) ?? 0) + cents(r.gross_pay!));
-        totalCents += cents(r.gross_pay!);
-        otCents += cents(r.overtime_pay!);
+        gross.set(
+          must(r.rec, "r.rec"),
+          (gross.get(must(r.rec, "r.rec")) ?? 0) + cents(must(r.gross_pay, "r.gross_pay")),
+        );
+        totalCents += cents(must(r.gross_pay, "r.gross_pay"));
+        otCents += cents(must(r.overtime_pay, "r.overtime_pay"));
       }
       const paid = new Map<string, number>();
       for (const [rec, g] of gross) paid.set(root(rec), (paid.get(root(rec)) ?? 0) + g);
@@ -83,18 +86,20 @@ describe("Connecticut payroll", () => {
         { regular: number; term: string; last: string; best: Record<string, string> }
       >();
       for await (const r of csvFileRecords(join(RAW, "december-2025.csv"))) {
-        const e = recs.get(r.rec!) ?? { regular: 0, term: "", last: "", best: r };
-        e.regular += cents(r.december_regular!);
+        const e = recs.get(must(r.rec, "r.rec")) ?? { regular: 0, term: "", last: "", best: r };
+        e.regular += cents(must(r.december_regular, "r.december_regular"));
         const t = (r.terminated ?? "").slice(0, 10);
         if (t > e.term) e.term = t;
         if (
-          r.last_check! > e.last ||
-          (r.last_check === e.last && cents(r.december_regular!) > cents(e.best.december_regular!))
+          must(r.last_check, "r.last_check") > e.last ||
+          (r.last_check === e.last &&
+            cents(must(r.december_regular, "r.december_regular")) >
+              cents(must(e.best.december_regular, "e.best.december_regular")))
         ) {
-          e.last = r.last_check!;
+          e.last = must(r.last_check, "r.last_check");
           e.best = r;
         }
-        recs.set(r.rec!, e);
+        recs.set(must(r.rec, "r.rec"), e);
       }
       const people = new Set<string>();
       const salaries: number[] = [];
@@ -102,7 +107,8 @@ describe("Connecticut payroll", () => {
         if (e.regular <= 0 || (e.term !== "" && e.term <= "2025-12-31")) continue;
         people.add(root(rec));
         const rate = Number(e.best.rate);
-        const other = CT_CLASSES[e.best.employee_class!]?.other === true;
+        const other =
+          CT_CLASSES[must(e.best.employee_class, "e.best.employee_class")]?.other === true;
         if (e.best.schedule === "F" && !other && rate > 0)
           salaries.push(Math.round(rate * 100) / 100);
       }
@@ -118,8 +124,8 @@ describe("Connecticut payroll", () => {
       expect([...paid.values()].filter((g) => g > 0).length).toBe(y.peoplePaid);
       expect(Math.round(totalCents / 100)).toBe(y.wages.total);
       expect(Math.round(otCents / 100)).toBe(y.wages.overtime);
-      expect(salaries.length).toBe(y.fullTimeSalary!.count);
-      expect(median).toBe(y.fullTimeSalary!.median);
+      expect(salaries.length).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").count);
+      expect(median).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").median);
     },
     60_000,
   );
@@ -130,14 +136,14 @@ describe("Connecticut payroll", () => {
     expect(file.aspepBand).toMatchObject({ min: 0.72, max: 0.95 });
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("University of Connecticut");
     }
     const wages = file.reconciliation.filter((r) => r.check === "aspep_payroll");
     expect(wages).toHaveLength(head.length);
     expect(wages.every((r) => r.status === "explained")).toBe(true);
-    for (const r of wages) expect(r.ratio!).toBeGreaterThan(11);
+    for (const r of wages) expect(r.ratio).toBeGreaterThan(11);
   });
 
   it("lists no group under the suppression size, and says so", () => {
@@ -153,7 +159,7 @@ describe("Connecticut payroll", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     for (const a of L.agencies)
       for (const d of a.divisions ?? []) expect(d.n).toBeGreaterThanOrEqual(MIN_DIVISION);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));
   });

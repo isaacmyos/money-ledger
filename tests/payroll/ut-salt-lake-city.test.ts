@@ -10,11 +10,8 @@ import {
   SLC_COLUMNS,
   SLC_PAY_TYPES,
 } from "../../pipeline/payroll/ut-salt-lake-city/config.ts";
-import {
-  KEY_COLUMNS,
-  withoutNames,
-  WITHHELD_NAMES,
-} from "../../pipeline/payroll/ut-salt-lake-city/fetch.ts";
+import { withoutNames, WITHHELD_NAMES } from "../../pipeline/payroll/ut-salt-lake-city/fetch.ts";
+import { KEY_COLUMNS } from "../../pipeline/payroll/lib/transparent-utah.ts";
 import { slcCents } from "../../pipeline/payroll/ut-salt-lake-city/read.ts";
 import {
   MIN_GROUP,
@@ -25,7 +22,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4967000.json"), "utf8");
@@ -208,8 +205,8 @@ describe("Salt Lake City payroll", () => {
     expect(head.map((r) => r.year)).toEqual(CENSUS_YEARS);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).toContain("Library");
     }
@@ -233,7 +230,7 @@ describe("Salt Lake City payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(300);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(
       expect.arrayContaining(["age", "benefits", "hours", "demographics"]),

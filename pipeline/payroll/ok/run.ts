@@ -8,14 +8,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
-import { validateWorkforceFile } from "../../../schema/workforce.ts";
+import { validateWorkforceFile, type FunctionLine } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
-import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
-import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
 import {
   aspepChecks,
   aspepFigures,
   type AspepYear,
+  ratio4,
   sourceTotalCheck,
   treeSumCheck,
   wageSplitCheck,
@@ -39,7 +38,7 @@ import {
   OK_YEARS,
   type OkYear,
 } from "./config.ts";
-import { fetchOk, type OkRawYear } from "./fetch.ts";
+import { fetchOk } from "./fetch.ts";
 import {
   okYearRows,
   primaryCategory,
@@ -53,8 +52,17 @@ import {
   type PersonRow,
 } from "./read.ts";
 import { MONTHS } from "../../../shared/months.ts";
-import { entryOf, firstOf, getOrInsert, itemAt, lastOf, must } from "../../../shared/must.ts";
+import {
+  addAt,
+  entryOf,
+  firstOf,
+  getOrInsert,
+  itemAt,
+  lastOf,
+  must,
+} from "../../../shared/must.ts";
 import { isMain } from "../../lib/cli.ts";
+import { runPayrollPlace } from "../lib/run-place.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 /** The fiscal year's months, July first. */
@@ -109,9 +117,9 @@ export function completeness(fy: number, rows: readonly PanelRow[]): Completenes
       name: r.agencyName,
       months: Array<number>(12).fill(0),
     }));
-    a.months[r.month]! += r.cents;
+    addAt(a.months, r.month, r.cents);
     if (r.agencyName !== "") a.name = r.agencyName;
-    byMonth[r.month]! += r.cents;
+    addAt(byMonth, r.month, r.cents);
   }
   const t = panelTotals(rows);
   const wages = t.regular + t.overtime + t.other;
@@ -194,7 +202,7 @@ function censusLines(repoRoot: string): Map<number, CensusLines> {
     const e = r.totals.totalEmployees;
     const p = r.totals.totalMarchPayroll;
     if (e.kind !== "value" || p.kind !== "value") continue;
-    const lines = r.byFunction.lines as Record<string, { ft: number; pt: number } | undefined>;
+    const lines: Readonly<Record<string, FunctionLine | undefined>> = r.byFunction.lines;
     const he = ["higher_education_instruction", "higher_education_other"].reduce(
       (s, k) => s + (lines[k]?.ft ?? 0) + (lines[k]?.pt ?? 0),
       0,
@@ -285,276 +293,269 @@ function censusChecks(
   return out;
 }
 
-const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
 const words = (xs: readonly (string | number)[]) =>
   xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`;
 
-async function main(): Promise<void> {
-  const o = payrollRunOptions(OK);
-  let raw: OkRawYear[];
-  try {
-    raw = await fetchOk(o);
-  } finally {
-    writeManifest(o, OK);
-  }
-
-  const checks = new Map<number, Completeness>();
-  const panels = new Map<number, PanelRow[]>();
-  const people = new Map<number, { month: number; agency: string; people: number }[]>();
-  for (const r of raw) {
-    checkMonths(r.year, await readMonths(r.months.path));
-    const rows = await readPanel(r.panel.path);
-    panels.set(r.year.fy, rows);
-    people.set(r.year.fy, await readPeople(r.people.path));
-    const c = completeness(r.year.fy, rows);
-    checks.set(r.year.fy, c);
-    console.log(
-      `FY${r.year.fy}: ${c.monthsPresent} months, pay $${(c.wages / 1e8).toFixed(1)}M, shortfall ${pct(c.shortfall / c.wages, 2)}, June missing ${c.juneMissing.map((a) => a.agency).join(" ") || "none"}, doubled ${c.doubled.join(" ") || "none"}: ${c.passes ? "complete" : "incomplete"}`,
-    );
-    if (r.year.status !== "check" && !c.passes)
-      throw new Error(`Fiscal ${r.year.fy} is meant to be complete: ${heldBackReason(c)}`);
-    if (r.year.status === "check" && c.passes)
-      throw new Error(`Fiscal ${r.year.fy} is held back but now passes the checks: publish it?`);
-  }
-
-  // The break: each university lists far fewer people from its month than a year before.
-  const uniPeople = (fy: number, code: string, month: number) =>
-    people.get(fy)?.find((p) => p.agency === code && p.month === month)?.people ?? 0;
-  const breaks = OK_SCOPE_BREAK.map((b) => ({
-    ...b,
-    before: uniPeople(b.fy - 1, b.code, b.month),
-    after: uniPeople(b.fy, b.code, b.month),
-  }));
-  for (const b of breaks)
-    if (!(b.after < 0.8 * b.before))
-      throw new Error(`${b.name}'s listed staff no longer fall where the notes say`);
-
-  const built: YearResult[] = [];
-  const persons = new Map<number, PersonRow[]>();
-  for (const r of raw.filter((x) => x.year.status !== "check")) {
-    const fy = r.year.fy;
-    const rows = await readPersons(r.persons.map((p) => p.path));
-    persons.set(fy, rows);
-    const period = yearPeriod(BASIS, fy);
-    const { positions, earnings } = okYearRows(rows, agencyNames(entryOf(panels, fy)));
-    const y = aggregateYear({
-      period,
-      headcountDate: period.periodEnd,
-      positions,
-      earnings,
-      // One row per person key and agency, already summed on the portal.
-      dedupe: "sum",
-      detail: fy === OK_LAST_YEAR,
-    });
-    built.push(y);
-    // The person list must add up to the panel, account kind by kind.
-    const t = panelTotals(entryOf(panels, fy));
-    const sum = (k: "regular" | "overtime" | "other" | "notPay") =>
-      rows.reduce((s, p) => s + p[k], 0);
-    for (const k of ["regular", "overtime", "other", "notPay"] as const)
-      if (sum(k) !== t[k]) throw new Error(`Fiscal ${fy}: person list ${k} differs from the panel`);
-    console.log(
-      `FY${fy} (${r.year.status}): ${rows.length} keys, ${y.headcount} on June 30, ${y.peoplePaid} paid, wages $${(y.wages.total / 1e6).toFixed(1)}M (reg ${(y.wages.regular / 1e6).toFixed(1)}, ot ${(y.wages.overtime / 1e6).toFixed(1)}, other ${(y.wages.other / 1e6).toFixed(1)}), median paid $${y.medianWagesPaid}, ${y.agencies.length} agencies`,
-    );
-  }
-  const years = built.filter((y) => OK_PUBLISHED.includes(y.period.year));
-  const before = built.filter((y) => !OK_PUBLISHED.includes(y.period.year));
-
-  const reconciliation: PayrollReconciliation[] = [];
-  for (const y of years) {
-    const fy = y.period.year;
-    const t = panelTotals(entryOf(panels, fy));
-    reconciliation.push(
-      wageSplitCheck(y, OK.sourceId(fy)),
-      sourceTotalCheck(
-        y,
-        Math.round((t.regular + t.overtime + t.other) / 100),
-        OK.sourceId(fy),
-        "the files' amounts on every pay account for the twelve report months, summed by the portal",
-      ),
-      treeSumCheck(y, OK.sourceId(fy)),
-    );
-  }
-  const aspep = aspepFigures(o.repoRoot, OK.placeId);
-  reconciliation.push(...censusChecks(years, aspep));
-
-  // ---- Notes, measured from the files ----
-  const census = censusLines(o.repoRoot);
-  const last = lastOf(years);
-  const ly = last.period.year;
-  const lastPersons = entryOf(persons, ly);
-  const detail = must(last.detail, "last.detail");
-  // Name keys paid regular pay in June by two agencies or more, and those paid $2,000 or more by
-  // each (two full monthly salaries: more likely two people than one).
-  const juneAgencies = new Map<string, number[]>();
-  for (const p of lastPersons)
-    if (p.juneRegular > 0)
-      juneAgencies.set(p.key, [...(juneAgencies.get(p.key) ?? []), p.juneRegular]);
-  const multi = [...juneAgencies.values()].filter((v) => v.length > 1);
-  const multiBig = multi.filter((v) => v.filter((c) => c >= 200_000).length > 1).length;
-  // If names fell on agencies at random, the share of name pairs inside one agency would be the
-  // sum of the agencies' squared shares; scale the pairs seen across agencies by it.
-  const sizes = [
-    ...detail.agencies.map((a) => a.n),
-    ...(detail.otherAgencies ? [detail.otherAgencies.n] : []),
-  ];
-  const share = sizes.reduce((s, n) => s + (n / last.headcount) ** 2, 0);
-  const withinEstimate = Math.round((multiBig * share) / (1 - share));
-
-  const lc = censusFor(aspep, ly)!;
-  const lcl = entryOf(census, lc.a.year);
-  const panelMarch = (fy: number) =>
-    entryOf(panels, fy)
-      .filter((r) => r.month === 8 && okPayKind(r.account))
-      .reduce((s, r) => s + r.cents, 0);
-  const marchPeople = (fy: number) =>
-    (people.get(fy) ?? []).filter((p) => p.month === 8).reduce((s, p) => s + p.people, 0);
-  const uniMarch = (fy: number) => OK_SCOPE_BREAK.reduce((s, u) => s + uniPeople(fy, u.code, 8), 0);
-  const uniDrop = uniMarch(2023) - uniMarch(2025);
-  // The universities' lines and pay on the higher-education non-professional account in March.
-  const nonProf = (fy: number) =>
-    entryOf(panels, fy)
-      .filter(
-        (r) =>
-          r.month === 8 &&
-          r.account === "511160" &&
-          OK_SCOPE_BREAK.some((u) => u.code === r.agency),
-      )
-      .reduce((s, r) => ({ lines: s.lines + r.lines, cents: s.cents + r.cents }), {
-        lines: 0,
-        cents: 0,
-      });
-  const np23 = nonProf(2023);
-  const np25 = nonProf(2025);
-  const c23 = entryOf(census, 2023);
-  const beforeRatios = before.map((y) => {
-    const a = entryOf(aspep, y.period.year);
-    return {
-      fy: y.period.year,
-      head: y.headcount,
-      ratio: y.headcount / a.employees,
-      wages: y.wages.total / a.marchPayroll,
-    };
-  });
-  const heldBack = [
-    ...Object.entries(OK_HELD_BACK_FIXED).map(([fy, text]) => ({ fy: Number(fy), text })),
-    ...[...checks.values()]
-      .filter((c) => !c.passes)
-      .map((c) => ({ fy: c.fy, text: heldBackReason(c) })),
-  ].sort((a, b) => a.fy - b.fy);
-  const lastCheck = entryOf(checks, ly);
-  const catCount = new Map<string, number>();
-  for (const p of lastPersons)
-    if (p.juneRegular > 0) {
-      const cat = primaryCategory(p.byAccount);
-      catCount.set(cat, (catCount.get(cat) ?? 0) + 1);
-    }
-  const [ou, osu] = breaks;
-
-  const notes = [
-    `OMES publishes the State's payroll as pay lines: each check's amount by agency, account (the kind of pay) and report month, with the employee's last name and initials and no employee ID, job, pay rate or hire date. This layer sums the lines on the portal and never downloads a name. A person is a last name, first initial and middle initial within an agency, so two employees of one agency with the same name and initials count as one, and someone paid by two agencies counts in each: in June ${ly}, ${f(multi.length)} name keys were paid regular pay by two agencies or more, ${f(multiBig)} of them $2,000 or more by each, which points to different people with one name more often than to one person with two jobs. Namesakes inside one agency are rarer, since each agency is a small part of the State: scaling the pairs seen across agencies by the agencies' sizes puts them at about ${f(withinEstimate)}.`,
-    `The years are fiscal years, July to June, the State's own. OMES files its datasets by calendar year to 2020 and by fiscal year from fiscal 2021; the layer reads the calendar-year datasets' quarterly files by report month (July to December from one year's dataset, January to June from the next), so no year mixes the two. At the switch nothing changes: the fiscal 2021 dataset's first two files hold the same lines as calendar 2020's last two, and the same agencies and accounts run on both sides.`,
-    `The files list fewer university staff from fiscal 2024. In ${monthName(ou!.fy, ou!.month)} the University of Oklahoma paid regular pay to ${f(ou!.after)} people in the files, against ${f(ou!.before)} a year earlier; in ${monthName(osu!.fy, osu!.month)} Oklahoma State University paid ${f(osu!.after)}, against ${f(osu!.before)}. The lines that went are on the higher-education non-professional pay account (511160), where the two universities had ${f(np23.lines)} lines for ${millions(np23.cents)} in March 2023 and ${f(np25.lines)} for ${millions(np25.cents)} in March 2025: the people no longer listed were paid small monthly amounts, as part-time and student workers are. OMES doesn't say why. Census counts no such drop: its state government employees were ${f(c23.employees)} in March 2023 and ${f(lcl.employees)} in March ${lc.a.year}, while the people the files paid regular pay in March went from ${f(marchPeople(2023))} to ${f(marchPeople(2025))}, ${f(uniDrop)} fewer at the two universities alone. Fiscal ${ly}'s headcount therefore can't be set beside earlier years'.`,
-    `So the layer shows fiscal ${ly} alone. Fiscal ${words(beforeRatios.map((b) => b.fy))} pass every completeness check below, but they come from before the change: on June 30 the files listed ${words(beforeRatios.map((b) => f(b.head)))} people, ${range(beforeRatios.map((b) => b.ratio))} times Census's count for the same March (wages ${range(
-      beforeRatios.map((b) => b.wages),
-      1,
-    )} times its March payroll), against ${f(last.headcount)} in fiscal ${ly}. They are held back so that the drop isn't read as fewer state employees.`,
-    `A year is published only when all of it is there. Every year read is checked agency by agency: an agency with no lines, or under half its usual monthly pay, in a month between its first and last months of the year counts as missing that month, and a year is held back when its missing agency-months come to 1 percent of its pay or more, when an agency is missing from June (the month the headcount is taken), or when a month looks doubled. ${lastCheck.missing.length === 0 ? `No agency-month of fiscal ${ly} is missing.` : `Fiscal ${ly}'s missing agency-months come to ${pct(lastCheck.shortfall / lastCheck.wages, 2)} of its pay.`} ${heldBack.map((h) => h.text).join(" ")}`,
-    `The files don't say what job anyone holds. The pay account stands in for the job: each person is counted under the regular-pay account that paid them the most in the year, as the files name it, for example "Sals-Regular Pay" for state employees, "Sals-H.Ed Teaching Pay" and "Sals-H.Ed Prof.(Non-Teach) Pay" at the universities and colleges, and "Sals-Non-Reg Pay" for non-regular (hourly) staff. On June 30, ${ly}: ${[
-      ...catCount,
-    ]
-      .sort((a, b) => b[1] - a[1])
-      .map(([c, n]) => `${c} ${f(n)}`)
-      .join(", ")}.`,
-    `Census counts the public universities and colleges as part of the state government (${f(lcl.higherEd)} of its ${f(lcl.employees)} Oklahoma state employees in March ${lc.a.year}), and so do OMES's files. Census's survey for March ${ly} isn't out yet, so fiscal ${ly} is set against March ${lc.a.year}: the headcount on June 30 is ${(last.headcount / lc.a.employees).toFixed(2)} times Census's count, below one because June is the universities' and colleges' quiet month (the files paid ${f(marchPeople(2025))} people regular pay in March ${lc.a.year}) and because the files no longer list the university staff above. The year's wages are ${(last.wages.total / lc.a.marchPayroll).toFixed(2)} times Census's March ${lc.a.year} payroll; the files' own March ${lc.a.year} report month pays ${millions(panelMarch(2025))}, ${(panelMarch(2025) / 100 / lc.a.marchPayroll).toFixed(2)} of Census's ${millions(lc.a.marchPayroll * 100)}, so a year of the files' pay comes to fewer than twelve of Census's months.`,
-    `The largest agencies on June 30, ${ly}: ${detail.agencies
-      .slice(0, 4)
-      .map((a) => `${a.name} (${f(a.n)} people, $${f(a.wages / 1e6)} million in wages)`)
-      .join(
-        ", ",
-      )}. Agencies are keyed by their agency number; the files write names in capitals and abbreviated ("UNIV. OF OKLA. HEALTH SCIENCES CENTER"), and the layer shows them as written.`,
-  ];
-
-  const tableNames = (fy: number) =>
-    OK_YEARS.find((y) => y.fy === fy)!
-      .tables.map((t) => t.file)
-      .join(", ");
-  const file = assemblePayroll(
-    {
-      placeId: OK.placeId,
-      name: OK.name,
-      kind: "state",
-      publisher: OK.publisher,
-      yearBasis: BASIS,
-      definitions: OK_DEFINITIONS,
-      coverage: OK_COVERAGE,
-      gaps: OK_GAPS,
-      aspepBand: OK_ASPEP_BAND,
-      // No full- or part-time field and no appointment type.
-      fields: { schedule: { kind: "none" }, temporary: false },
-      labels: { job: { one: "pay account", many: "pay accounts" } },
-      notes,
-    },
-    years,
-    (y) => ({
-      headcount: {
-        sourceId: OK.sourceId(y.period.year),
-        query: `State of Oklahoma Payroll, fiscal ${y.period.year} (${tableNames(y.period.year)}) in data.ok.gov's DataStore: person keys (a salted hash of the name, computed by the portal) and agency numbers with regular-pay lines summing above zero in the June report month, each pair counted once`,
-      },
-      wages: {
-        sourceId: OK.sourceId(y.period.year),
-        query: `The same files, July to June report months: AMOUNT summed on every pay account (config.ts OK_PAY_TYPES), everyone paid in the year`,
-      },
-    }),
-    reconciliation,
-  );
-
-  const terms = (fy: number) => `${fy >= 2025 ? OK_NO_LICENSE : OK_LICENSE} ${OK_ROUTE}`;
-  const name =
-    "Oklahoma Office of Management and Enterprise Services, State of Oklahoma Payroll (data.ok.gov)";
-  const sources: Source[] = [
-    {
-      id: OK.pageSourceId,
-      name,
-      dataset:
-        "The State of Oklahoma Payroll datasets on data.ok.gov: one a calendar year for 2010 to 2020 (a CSV file a quarter), then one a fiscal year (a file a quarter for fiscal 2021, a file a month from fiscal 2022), with the description of what they hold",
-      url: OK.page,
-      coversYear: OK_LAST_YEAR,
-      retrieved: o.today,
-      sha256: null,
-      terms: `${OK_LICENSE} ${OK_NO_LICENSE} ${OK_ROUTE}`,
-    },
-    ...raw
-      .filter((r) => r.year.status === "publish")
-      .map((r) => {
-        const fy = r.year.fy;
-        const datasets = [...new Set(r.year.tables.map((t) => t.dataset))];
-        return {
-          id: OK.sourceId(fy),
-          name,
-          dataset: `State of Oklahoma payroll, fiscal ${fy} (July 1, ${fy - 1} to June 30, ${fy}): the report months July ${fy - 1} to June ${fy} of ${r.year.tables.length} files (${tableNames(fy)}), summed by the portal's DataStore by month, agency and account, and by person key, without names`,
-          url: `${OK.portal}/dataset/${datasets.at(-1)}`,
-          coversYear: fy,
-          retrieved: r.panel.entry.retrieved,
-          sha256: null,
-          terms: terms(fy),
-        };
-      }),
-  ];
-  keepPageSource(o.repoRoot, OK, OK.pageSourceId, sources);
-
-  for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
-    console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
-  for (const n of notes) console.log(`NOTE: ${n}`);
-  await writePayroll(o.repoRoot, OK, file, sources);
-  const fails = file.reconciliation.filter((r) => r.status === "fail");
-  console.log(
-    `Wrote data/payroll/${OK.placeId}.json: ${file.years.length} years, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} pay accounts; ${file.reconciliation.length} checks, ${fails.length} failed`,
-  );
-}
-
 if (isMain(import.meta))
-  main().catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : error);
-    process.exitCode = 1;
+  await runPayrollPlace({
+    place: OK,
+    read: fetchOk,
+    pageSourceId: OK.pageSourceId,
+    async build(raw, o) {
+      const checks = new Map<number, Completeness>();
+      const panels = new Map<number, PanelRow[]>();
+      const people = new Map<number, { month: number; agency: string; people: number }[]>();
+      for (const r of raw) {
+        checkMonths(r.year, await readMonths(r.months.path));
+        const rows = await readPanel(r.panel.path);
+        panels.set(r.year.fy, rows);
+        people.set(r.year.fy, await readPeople(r.people.path));
+        const c = completeness(r.year.fy, rows);
+        checks.set(r.year.fy, c);
+        console.log(
+          `FY${r.year.fy}: ${c.monthsPresent} months, pay $${(c.wages / 1e8).toFixed(1)}M, shortfall ${pct(c.shortfall / c.wages, 2)}, June missing ${c.juneMissing.map((a) => a.agency).join(" ") || "none"}, doubled ${c.doubled.join(" ") || "none"}: ${c.passes ? "complete" : "incomplete"}`,
+        );
+        if (r.year.status !== "check" && !c.passes)
+          throw new Error(`Fiscal ${r.year.fy} is meant to be complete: ${heldBackReason(c)}`);
+        if (r.year.status === "check" && c.passes)
+          throw new Error(
+            `Fiscal ${r.year.fy} is held back but now passes the checks: publish it?`,
+          );
+      }
+
+      // The break: each university lists far fewer people from its month than a year before.
+      const uniPeople = (fy: number, code: string, month: number) =>
+        people.get(fy)?.find((p) => p.agency === code && p.month === month)?.people ?? 0;
+      const breaks = OK_SCOPE_BREAK.map((b) => ({
+        ...b,
+        before: uniPeople(b.fy - 1, b.code, b.month),
+        after: uniPeople(b.fy, b.code, b.month),
+      }));
+      for (const b of breaks)
+        if (!(b.after < 0.8 * b.before))
+          throw new Error(`${b.name}'s listed staff no longer fall where the notes say`);
+
+      const built: YearResult[] = [];
+      const persons = new Map<number, PersonRow[]>();
+      for (const r of raw.filter((x) => x.year.status !== "check")) {
+        const fy = r.year.fy;
+        const rows = await readPersons(r.persons.map((p) => p.path));
+        persons.set(fy, rows);
+        const period = yearPeriod(BASIS, fy);
+        const { positions, earnings } = okYearRows(rows, agencyNames(entryOf(panels, fy)));
+        const y = aggregateYear({
+          period,
+          headcountDate: period.periodEnd,
+          positions,
+          earnings,
+          // One row per person key and agency, already summed on the portal.
+          dedupe: "sum",
+          detail: fy === OK_LAST_YEAR,
+        });
+        built.push(y);
+        // The person list must add up to the panel, account kind by kind.
+        const t = panelTotals(entryOf(panels, fy));
+        const sum = (k: "regular" | "overtime" | "other" | "notPay") =>
+          rows.reduce((s, p) => s + p[k], 0);
+        for (const k of ["regular", "overtime", "other", "notPay"] as const)
+          if (sum(k) !== t[k])
+            throw new Error(`Fiscal ${fy}: person list ${k} differs from the panel`);
+        console.log(
+          `FY${fy} (${r.year.status}): ${rows.length} keys, ${y.headcount} on June 30, ${y.peoplePaid} paid, wages $${(y.wages.total / 1e6).toFixed(1)}M (reg ${(y.wages.regular / 1e6).toFixed(1)}, ot ${(y.wages.overtime / 1e6).toFixed(1)}, other ${(y.wages.other / 1e6).toFixed(1)}), median paid $${y.medianWagesPaid}, ${y.agencies.length} agencies`,
+        );
+      }
+      const years = built.filter((y) => OK_PUBLISHED.includes(y.period.year));
+      const before = built.filter((y) => !OK_PUBLISHED.includes(y.period.year));
+
+      const reconciliation: PayrollReconciliation[] = [];
+      for (const y of years) {
+        const fy = y.period.year;
+        const t = panelTotals(entryOf(panels, fy));
+        reconciliation.push(
+          wageSplitCheck(y, OK.sourceId(fy)),
+          sourceTotalCheck(
+            y,
+            Math.round((t.regular + t.overtime + t.other) / 100),
+            OK.sourceId(fy),
+            "the files' amounts on every pay account for the twelve report months, summed by the portal",
+          ),
+          treeSumCheck(y, OK.sourceId(fy)),
+        );
+      }
+      const aspep = aspepFigures(o.repoRoot, OK.placeId);
+      reconciliation.push(...censusChecks(years, aspep));
+
+      // ---- Notes, measured from the files ----
+      const census = censusLines(o.repoRoot);
+      const last = lastOf(years);
+      const ly = last.period.year;
+      const lastPersons = entryOf(persons, ly);
+      const detail = must(last.detail, "last.detail");
+      // Name keys paid regular pay in June by two agencies or more, and those paid $2,000 or more by
+      // each (two full monthly salaries: more likely two people than one).
+      const juneAgencies = new Map<string, number[]>();
+      for (const p of lastPersons)
+        if (p.juneRegular > 0)
+          juneAgencies.set(p.key, [...(juneAgencies.get(p.key) ?? []), p.juneRegular]);
+      const multi = [...juneAgencies.values()].filter((v) => v.length > 1);
+      const multiBig = multi.filter((v) => v.filter((c) => c >= 200_000).length > 1).length;
+      // If names fell on agencies at random, the share of name pairs inside one agency would be the
+      // sum of the agencies' squared shares; scale the pairs seen across agencies by it.
+      const sizes = [
+        ...detail.agencies.map((a) => a.n),
+        ...(detail.otherAgencies ? [detail.otherAgencies.n] : []),
+      ];
+      const share = sizes.reduce((s, n) => s + (n / last.headcount) ** 2, 0);
+      const withinEstimate = Math.round((multiBig * share) / (1 - share));
+
+      const lc = must(censusFor(aspep, ly), "censusFor(aspep, ly)");
+      const lcl = entryOf(census, lc.a.year);
+      const panelMarch = (fy: number) =>
+        entryOf(panels, fy)
+          .filter((r) => r.month === 8 && okPayKind(r.account))
+          .reduce((s, r) => s + r.cents, 0);
+      const marchPeople = (fy: number) =>
+        (people.get(fy) ?? []).filter((p) => p.month === 8).reduce((s, p) => s + p.people, 0);
+      const uniMarch = (fy: number) =>
+        OK_SCOPE_BREAK.reduce((s, u) => s + uniPeople(fy, u.code, 8), 0);
+      const uniDrop = uniMarch(2023) - uniMarch(2025);
+      // The universities' lines and pay on the higher-education non-professional account in March.
+      const nonProf = (fy: number) =>
+        entryOf(panels, fy)
+          .filter(
+            (r) =>
+              r.month === 8 &&
+              r.account === "511160" &&
+              OK_SCOPE_BREAK.some((u) => u.code === r.agency),
+          )
+          .reduce((s, r) => ({ lines: s.lines + r.lines, cents: s.cents + r.cents }), {
+            lines: 0,
+            cents: 0,
+          });
+      const np23 = nonProf(2023);
+      const np25 = nonProf(2025);
+      const c23 = entryOf(census, 2023);
+      const beforeRatios = before.map((y) => {
+        const a = entryOf(aspep, y.period.year);
+        return {
+          fy: y.period.year,
+          head: y.headcount,
+          ratio: y.headcount / a.employees,
+          wages: y.wages.total / a.marchPayroll,
+        };
+      });
+      const heldBack = [
+        ...Object.entries(OK_HELD_BACK_FIXED).map(([fy, text]) => ({ fy: Number(fy), text })),
+        ...[...checks.values()]
+          .filter((c) => !c.passes)
+          .map((c) => ({ fy: c.fy, text: heldBackReason(c) })),
+      ].sort((a, b) => a.fy - b.fy);
+      const lastCheck = entryOf(checks, ly);
+      const catCount = new Map<string, number>();
+      for (const p of lastPersons)
+        if (p.juneRegular > 0) {
+          const cat = primaryCategory(p.byAccount);
+          catCount.set(cat, (catCount.get(cat) ?? 0) + 1);
+        }
+      const [ou, osu] = breaks;
+
+      const notes = [
+        `OMES publishes the State's payroll as pay lines: each check's amount by agency, account (the kind of pay) and report month, with the employee's last name and initials and no employee ID, job, pay rate or hire date. This layer sums the lines on the portal and never downloads a name. A person is a last name, first initial and middle initial within an agency, so two employees of one agency with the same name and initials count as one, and someone paid by two agencies counts in each: in June ${ly}, ${f(multi.length)} name keys were paid regular pay by two agencies or more, ${f(multiBig)} of them $2,000 or more by each, which points to different people with one name more often than to one person with two jobs. Namesakes inside one agency are rarer, since each agency is a small part of the State: scaling the pairs seen across agencies by the agencies' sizes puts them at about ${f(withinEstimate)}.`,
+        `The years are fiscal years, July to June, the State's own. OMES files its datasets by calendar year to 2020 and by fiscal year from fiscal 2021; the layer reads the calendar-year datasets' quarterly files by report month (July to December from one year's dataset, January to June from the next), so no year mixes the two. At the switch nothing changes: the fiscal 2021 dataset's first two files hold the same lines as calendar 2020's last two, and the same agencies and accounts run on both sides.`,
+        `The files list fewer university staff from fiscal 2024. In ${monthName(must(ou, "ou").fy, must(ou, "ou").month)} the University of Oklahoma paid regular pay to ${f(must(ou, "ou").after)} people in the files, against ${f(must(ou, "ou").before)} a year earlier; in ${monthName(must(osu, "osu").fy, must(osu, "osu").month)} Oklahoma State University paid ${f(must(osu, "osu").after)}, against ${f(must(osu, "osu").before)}. The lines that went are on the higher-education non-professional pay account (511160), where the two universities had ${f(np23.lines)} lines for ${millions(np23.cents)} in March 2023 and ${f(np25.lines)} for ${millions(np25.cents)} in March 2025: the people no longer listed were paid small monthly amounts, as part-time and student workers are. OMES doesn't say why. Census counts no such drop: its state government employees were ${f(c23.employees)} in March 2023 and ${f(lcl.employees)} in March ${lc.a.year}, while the people the files paid regular pay in March went from ${f(marchPeople(2023))} to ${f(marchPeople(2025))}, ${f(uniDrop)} fewer at the two universities alone. Fiscal ${ly}'s headcount therefore can't be set beside earlier years'.`,
+        `So the layer shows fiscal ${ly} alone. Fiscal ${words(beforeRatios.map((b) => b.fy))} pass every completeness check below, but they come from before the change: on June 30 the files listed ${words(beforeRatios.map((b) => f(b.head)))} people, ${range(beforeRatios.map((b) => b.ratio))} times Census's count for the same March (wages ${range(
+          beforeRatios.map((b) => b.wages),
+          1,
+        )} times its March payroll), against ${f(last.headcount)} in fiscal ${ly}. They are held back so that the drop isn't read as fewer state employees.`,
+        `A year is published only when all of it is there. Every year read is checked agency by agency: an agency with no lines, or under half its usual monthly pay, in a month between its first and last months of the year counts as missing that month, and a year is held back when its missing agency-months come to 1 percent of its pay or more, when an agency is missing from June (the month the headcount is taken), or when a month looks doubled. ${lastCheck.missing.length === 0 ? `No agency-month of fiscal ${ly} is missing.` : `Fiscal ${ly}'s missing agency-months come to ${pct(lastCheck.shortfall / lastCheck.wages, 2)} of its pay.`} ${heldBack.map((h) => h.text).join(" ")}`,
+        `The files don't say what job anyone holds. The pay account stands in for the job: each person is counted under the regular-pay account that paid them the most in the year, as the files name it, for example "Sals-Regular Pay" for state employees, "Sals-H.Ed Teaching Pay" and "Sals-H.Ed Prof.(Non-Teach) Pay" at the universities and colleges, and "Sals-Non-Reg Pay" for non-regular (hourly) staff. On June 30, ${ly}: ${[
+          ...catCount,
+        ]
+          .sort((a, b) => b[1] - a[1])
+          .map(([c, n]) => `${c} ${f(n)}`)
+          .join(", ")}.`,
+        `Census counts the public universities and colleges as part of the state government (${f(lcl.higherEd)} of its ${f(lcl.employees)} Oklahoma state employees in March ${lc.a.year}), and so do OMES's files. Census's survey for March ${ly} isn't out yet, so fiscal ${ly} is set against March ${lc.a.year}: the headcount on June 30 is ${(last.headcount / lc.a.employees).toFixed(2)} times Census's count, below one because June is the universities' and colleges' quiet month (the files paid ${f(marchPeople(2025))} people regular pay in March ${lc.a.year}) and because the files no longer list the university staff above. The year's wages are ${(last.wages.total / lc.a.marchPayroll).toFixed(2)} times Census's March ${lc.a.year} payroll; the files' own March ${lc.a.year} report month pays ${millions(panelMarch(2025))}, ${(panelMarch(2025) / 100 / lc.a.marchPayroll).toFixed(2)} of Census's ${millions(lc.a.marchPayroll * 100)}, so a year of the files' pay comes to fewer than twelve of Census's months.`,
+        `The largest agencies on June 30, ${ly}: ${detail.agencies
+          .slice(0, 4)
+          .map((a) => `${a.name} (${f(a.n)} people, $${f(a.wages / 1e6)} million in wages)`)
+          .join(
+            ", ",
+          )}. Agencies are keyed by their agency number; the files write names in capitals and abbreviated ("UNIV. OF OKLA. HEALTH SCIENCES CENTER"), and the layer shows them as written.`,
+      ];
+
+      const tableNames = (fy: number) =>
+        must(
+          OK_YEARS.find((y) => y.fy === fy),
+          "OK_YEARS.find(…)",
+        )
+          .tables.map((t) => t.file)
+          .join(", ");
+
+      const terms = (fy: number) => `${fy >= 2025 ? OK_NO_LICENSE : OK_LICENSE} ${OK_ROUTE}`;
+      const name =
+        "Oklahoma Office of Management and Enterprise Services, State of Oklahoma Payroll (data.ok.gov)";
+      const sources: Source[] = [
+        {
+          id: OK.pageSourceId,
+          name,
+          dataset:
+            "The State of Oklahoma Payroll datasets on data.ok.gov: one a calendar year for 2010 to 2020 (a CSV file a quarter), then one a fiscal year (a file a quarter for fiscal 2021, a file a month from fiscal 2022), with the description of what they hold",
+          url: OK.page,
+          coversYear: OK_LAST_YEAR,
+          retrieved: o.today,
+          sha256: null,
+          terms: `${OK_LICENSE} ${OK_NO_LICENSE} ${OK_ROUTE}`,
+        },
+        ...raw
+          .filter((r) => r.year.status === "publish")
+          .map((r) => {
+            const fy = r.year.fy;
+            const datasets = [...new Set(r.year.tables.map((t) => t.dataset))];
+            return {
+              id: OK.sourceId(fy),
+              name,
+              dataset: `State of Oklahoma payroll, fiscal ${fy} (July 1, ${fy - 1} to June 30, ${fy}): the report months July ${fy - 1} to June ${fy} of ${r.year.tables.length} files (${tableNames(fy)}), summed by the portal's DataStore by month, agency and account, and by person key, without names`,
+              url: `${OK.portal}/dataset/${datasets.at(-1)}`,
+              coversYear: fy,
+              retrieved: r.panel.entry.retrieved,
+              sha256: null,
+              terms: terms(fy),
+            };
+          }),
+      ];
+
+      for (const r of reconciliation.filter((c) => c.check.startsWith("aspep")))
+        console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
+      for (const n of notes) console.log(`NOTE: ${n}`);
+      return {
+        meta: {
+          placeId: OK.placeId,
+          name: OK.name,
+          kind: "state",
+          publisher: OK.publisher,
+          yearBasis: BASIS,
+          definitions: OK_DEFINITIONS,
+          coverage: OK_COVERAGE,
+          gaps: OK_GAPS,
+          aspepBand: OK_ASPEP_BAND,
+          // No full- or part-time field and no appointment type.
+          fields: { schedule: { kind: "none" }, temporary: false },
+          labels: { job: { one: "pay account", many: "pay accounts" } },
+          notes,
+        },
+        years,
+        receipts: (y) => ({
+          headcount: {
+            sourceId: OK.sourceId(y.period.year),
+            query: `State of Oklahoma Payroll, fiscal ${y.period.year} (${tableNames(y.period.year)}) in data.ok.gov's DataStore: person keys (a salted hash of the name, computed by the portal) and agency numbers with regular-pay lines summing above zero in the June report month, each pair counted once`,
+          },
+          wages: {
+            sourceId: OK.sourceId(y.period.year),
+            query: `The same files, July to June report months: AMOUNT summed on every pay account (config.ts OK_PAY_TYPES), everyone paid in the year`,
+          },
+        }),
+        reconciliation,
+        sources,
+      };
+    },
   });

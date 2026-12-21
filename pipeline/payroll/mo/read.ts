@@ -4,6 +4,7 @@
 // read: the person key is the opaque row identifier the portal computed (config.ts), which stays in
 // memory.
 import { createReadStream } from "node:fs";
+import { exactColumns, type CellOf } from "../lib/rows.ts";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { EMERGENCY_TITLE, NO_AGENCY, NO_TITLE, ROW_COLUMNS } from "./config.ts";
@@ -48,27 +49,19 @@ export async function readMoFile(path: string, year: number): Promise<MoYearFile
     noAgency: 0,
     noTitle: 0,
   };
-  type Index = Record<(typeof ROW_COLUMNS)[number], number>;
-  let idx: Index | null = null;
+  let cell: CellOf<(typeof ROW_COLUMNS)[number]> | null = null;
   let line = 0;
   for await (const r of csvRows(createReadStream(path, { encoding: "utf8" }))) {
     line++;
-    if (idx === null) {
-      const header = r.map((h) => h.trim());
-      for (const c of ROW_COLUMNS)
-        if (!header.includes(c))
-          throw new Error(`${year}: no ${c} column (columns: ${header.join(", ")})`);
-      for (const h of header)
-        if (!(ROW_COLUMNS as readonly string[]).includes(h))
-          throw new Error(`${year}: unexpected column ${h}: the answer must hold no other`);
-      idx = Object.fromEntries(ROW_COLUMNS.map((c) => [c, header.indexOf(c)])) as Index;
+    if (cell === null) {
+      cell = exactColumns(r, ROW_COLUMNS, String(year));
       continue;
     }
     const where = `${year} line ${line}`;
-    const person = text(r[idx.person]);
+    const person = text(cell(r, "person"));
     if (!/^row-[\w.~-]+$/.test(person)) throw new Error(`${where}: no person key`);
-    let agency = text(r[idx.agency]);
-    let title = text(r[idx.title]);
+    let agency = text(cell(r, "agency"));
+    let title = text(cell(r, "title"));
     if (agency === "") {
       out.noAgency++;
       agency = NO_AGENCY;
@@ -77,7 +70,7 @@ export async function readMoFile(path: string, year: number): Promise<MoYearFile
       out.noTitle++;
       title = NO_TITLE;
     }
-    const pay = moCents(r[idx.pay] ?? "", `${where} pay`);
+    const pay = moCents(cell(r, "pay") ?? "", `${where} pay`);
     if (pay < 0) out.negatives++;
     out.totalCents += pay;
     out.rows.push({ person, agency, title, pay });

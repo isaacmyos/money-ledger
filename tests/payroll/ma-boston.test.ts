@@ -20,7 +20,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { capture, itemAt, lastOf } from "../../shared/must.ts";
+import { capture, itemAt, lastOf, must, recordEntry } from "../../shared/must.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
 
@@ -75,7 +75,9 @@ describe("Boston payroll", () => {
       const total = cross.find(
         (r) => r.year === y && r.ours === itemAt(file.years, y - 2011).wages.total,
       );
-      expect(total?.theirs, `${y}`).toBe(Math.round(BOS_FILE_CHECK[y]!.totalCents / 100));
+      expect(total?.theirs, `${y}`).toBe(
+        Math.round(recordEntry(BOS_FILE_CHECK, y).totalCents / 100),
+      );
     }
   });
 
@@ -91,7 +93,7 @@ describe("Boston payroll", () => {
     });
     expect(y.medianWagesPaid).toBe(90_806);
     // The City's published 2025 file, its total column summed, to the cent.
-    expect(BOS_FILE_CHECK[2025]!.totalCents).toBe(245_554_821_885);
+    expect(recordEntry(BOS_FILE_CHECK, 2025).totalCents).toBe(245_554_821_885);
   });
 
   it.runIf(hasRaw(join(RAW, "2025.json")))(
@@ -146,10 +148,13 @@ describe("Boston payroll", () => {
 
   it("puts the Boston Public Schools together as one agency, its schools and offices as divisions", () => {
     const L = file.latest;
-    const bps = L.agencies.find((a) => a.name === "Boston Public Schools")!;
+    const bps = must(
+      L.agencies.find((a) => a.name === "Boston Public Schools"),
+      "L.agencies.find(…)",
+    );
     expect(bps.n).toBe(14_898);
-    expect(bps.divisions!.length).toBeGreaterThan(100);
-    const units = bps.divisions!.map((d) => d.name);
+    expect(must(bps.divisions, "bps.divisions").length).toBeGreaterThan(100);
+    const units = must(bps.divisions, "bps.divisions").map((d) => d.name);
     for (const u of ["Special Education", "Transportation", "Boston Latin", "Curley K-8"])
       expect(units, u).toContain(u);
     for (const a of ["Boston Police Department", "Boston Fire Department", "Boston Public Library"])
@@ -174,8 +179,8 @@ describe("Boston payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS.slice(1));
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).toContain("Boston Public Schools");
     }
@@ -196,7 +201,7 @@ describe("Boston payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(
       expect.arrayContaining(["age", "benefits", "hours", "demographics"]),
@@ -229,7 +234,7 @@ describe("Boston payroll", () => {
     for (const y of YEARS) {
       // The name column appears only inside the window function, never as a returned column.
       const q = rowsQuery(y);
-      const name = capture(/PARTITION BY ("[^"]+")\)/.exec(q)!, 1);
+      const name = capture(must(/PARTITION BY ("[^"]+")\)/.exec(q), "a match"), 1);
       expect(q.split(name).length - 1, `${y}`).toBe(2);
       expect(q).toContain(`(${name} IS NULL) AS unnamed`);
       for (const k of PAY_COLUMNS) expect(q).toContain(`AS ${k}`);

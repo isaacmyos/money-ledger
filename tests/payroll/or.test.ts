@@ -15,7 +15,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 import { readSodaRows } from "../../pipeline/lib/soda.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -96,23 +96,41 @@ describe("Oregon payroll", () => {
         if (schedule === "FULL TIME" && s > 0) for (let i = 0; i < n; i++) rates.push(s);
       };
       for (const g of state)
-        add(Number(g.n), g.full_part_time!, g.classification!, g.annual_salary);
+        add(
+          Number(g.n),
+          must(g.full_part_time, "g.full_part_time"),
+          must(g.classification, "g.classification"),
+          g.annual_salary,
+        );
       const stateRows = rows;
-      for (const g of lottery) add(Number(g.n), g.full_part_time!, g.classification!, g.salary);
+      for (const g of lottery)
+        add(
+          Number(g.n),
+          must(g.full_part_time, "g.full_part_time"),
+          must(g.classification, "g.classification"),
+          g.salary,
+        );
       // The groups add up to the portal's own row count for the year.
-      expect(stateRows).toBe(Number(totals.find((t) => t.fiscal_year === "2026")!.rows));
+      expect(stateRows).toBe(
+        Number(
+          must(
+            totals.find((t) => t.fiscal_year === "2026"),
+            "totals.find(…)",
+          ).rows,
+        ),
+      );
       rates.sort((a, b) => a - b);
       const y = lastOf(file.years);
       expect(people).toBe(y.headcount);
-      expect(rates.length).toBe(y.fullTimeSalary!.count);
+      expect(rates.length).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").count);
       const mid = rates.length / 2;
       const median =
         rates.length % 2
           ? itemAt(rates, (rates.length - 1) / 2)
           : (itemAt(rates, mid - 1) + itemAt(rates, mid)) / 2;
-      expect(Math.round(median)).toBe(y.fullTimeSalary!.median);
+      expect(Math.round(median)).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").median);
       expect(Math.round(rates.reduce((a, b) => a + b, 0) / rates.length)).toBe(
-        y.fullTimeSalary!.average,
+        must(y.fullTimeSalary, "y.fullTimeSalary").average,
       );
     },
     60_000,
@@ -123,8 +141,8 @@ describe("Oregon payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS.slice(0, -1));
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("Oregon Health & Science University");
     }
     // The file has no wages: its annual salaries stand in against Census's March payroll.
@@ -132,8 +150,8 @@ describe("Oregon payroll", () => {
     expect(pay.map((r) => r.year)).toEqual(YEARS.slice(0, -1));
     for (const r of pay) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(OR_SALARY_BAND.min);
-      expect(r.ratio!).toBeLessThanOrEqual(OR_SALARY_BAND.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(OR_SALARY_BAND.min);
+      expect(r.ratio).toBeLessThanOrEqual(OR_SALARY_BAND.max);
       expect(r.note).toContain("annual salaries");
       expect(r.ours).toBeGreaterThan(3_000_000_000);
     }
@@ -151,7 +169,7 @@ describe("Oregon payroll", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     // Oregon's file has no level between agency and classification.
     expect(L.agencies.every((a) => a.divisions === null)).toBe(true);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));
     expect(file.coverage.excludes.join(" ")).toContain("public universities");

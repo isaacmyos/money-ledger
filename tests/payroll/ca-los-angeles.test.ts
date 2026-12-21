@@ -14,7 +14,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { lastOf } from "../../shared/must.ts";
+import { lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0644000.json"), "utf8");
@@ -68,7 +68,10 @@ describe("Los Angeles payroll", () => {
     expect(file.latest.place.averageTenure).toBeNull();
     expect(y.temporary).toBe(0);
     // The portal's own SoQL sum of total pay for 2023 (totals.json) is the same to the dollar.
-    const st = file.reconciliation.find((r) => r.check === "source_total" && r.year === 2023)!;
+    const st = must(
+      file.reconciliation.find((r) => r.check === "source_total" && r.year === 2023),
+      "file.reconciliation.find(…)",
+    );
     expect(st.theirs).toBe(7_050_863_837);
   });
 
@@ -79,8 +82,9 @@ describe("Los Angeles payroll", () => {
       const regular24 = new Map<string, number>();
       for (const r of await rows(2024))
         regular24.set(
-          r.record_nbr!,
-          (regular24.get(r.record_nbr!) ?? 0) + Math.round(Number(r.regular_pay || 0) * 100),
+          must(r.record_nbr, "r.record_nbr"),
+          (regular24.get(must(r.record_nbr, "r.record_nbr")) ?? 0) +
+            Math.round(Number(r.regular_pay || 0) * 100),
         );
       let cents = 0;
       let overtime = 0;
@@ -90,9 +94,15 @@ describe("Los Angeles payroll", () => {
         const t = Math.round(Number(r.total_pay || 0) * 100);
         cents += t;
         overtime += Math.round(Number(r.overtime_pay || 0) * 100);
-        paid.set(r.record_nbr!, (paid.get(r.record_nbr!) ?? 0) + t);
-        if (r.job_status === "ACTIVE" || (regular24.get(r.record_nbr!) ?? 0) > 0)
-          people.add(r.record_nbr!);
+        paid.set(
+          must(r.record_nbr, "r.record_nbr"),
+          (paid.get(must(r.record_nbr, "r.record_nbr")) ?? 0) + t,
+        );
+        if (
+          r.job_status === "ACTIVE" ||
+          (regular24.get(must(r.record_nbr, "r.record_nbr")) ?? 0) > 0
+        )
+          people.add(must(r.record_nbr, "r.record_nbr"));
       }
       const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
@@ -111,8 +121,8 @@ describe("Los Angeles payroll", () => {
     expect(head.map((r) => r.year)).toEqual(YEARS);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).toContain("Water and Power");
     }
@@ -133,7 +143,7 @@ describe("Los Angeles payroll", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     // Los Angeles's file has no level between department and title.
     expect(L.agencies.every((a) => a.divisions === null)).toBe(true);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(
       expect.arrayContaining(["age", "benefits", "hours", "demographics"]),
@@ -168,7 +178,7 @@ describe("Los Angeles payroll", () => {
       expect(s.url).toMatch(
         /^https:\/\/controllerdata\.lacity\.org\/resource\/g9h8-fvhu\.(csv|json)\?/,
       );
-      const q = new URL(s.url).searchParams.get("$query")!;
+      const q = must(new URL(s.url).searchParams.get("$query"), "$query");
       expect(q).not.toMatch(/last_name|first_name|gender|ethnicity/);
     }
     expect(sources.every((s) => s.terms.includes("Creative Commons Attribution 4.0"))).toBe(true);

@@ -15,7 +15,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "25.json"), "utf8");
@@ -75,7 +75,10 @@ describe("Massachusetts payroll", () => {
     async () => {
       const ends = new Map<string, number>();
       for await (const r of csvFileRecords(join(RAW, "cy2025.csv")))
-        ends.set(r.service_end!, (ends.get(r.service_end!) ?? 0) + 1);
+        ends.set(
+          must(r.service_end, "r.service_end"),
+          (ends.get(must(r.service_end, "r.service_end")) ?? 0) + 1,
+        );
       const last = firstOf([...ends].sort((a, b) => b[1] - a[1]))[0];
       expect(last).toBe("20251213");
       const active = new Set<string>();
@@ -88,9 +91,12 @@ describe("Massachusetts payroll", () => {
         const cents = Math.round(Number(r.pay_total_actual) * 100);
         totalCents += cents;
         otCents += Math.round(Number(r.pay_overtime_actual) * 100);
-        paid.set(r.trans_no!, (paid.get(r.trans_no!) ?? 0) + cents);
-        if (r.service_end! < last) continue;
-        active.add(r.trans_no!);
+        paid.set(
+          must(r.trans_no, "r.trans_no"),
+          (paid.get(must(r.trans_no, "r.trans_no")) ?? 0) + cents,
+        );
+        if (must(r.service_end, "r.service_end") < last) continue;
+        active.add(must(r.trans_no, "r.trans_no"));
         const rate = Number(r.annual_rate);
         if (r.position_type === "Full Time Employee" && rate > 0) salaries.push(rate);
       }
@@ -106,8 +112,8 @@ describe("Massachusetts payroll", () => {
       expect([...paid.values()].filter((c) => c > 0).length).toBe(y.peoplePaid);
       expect(Math.round(totalCents / 100)).toBe(y.wages.total);
       expect(Math.round(otCents / 100)).toBe(y.wages.overtime);
-      expect(salaries.length).toBe(y.fullTimeSalary!.count);
-      expect(median).toBe(y.fullTimeSalary!.median);
+      expect(salaries.length).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").count);
+      expect(median).toBe(must(y.fullTimeSalary, "y.fullTimeSalary").median);
     },
     60_000,
   );
@@ -118,8 +124,8 @@ describe("Massachusetts payroll", () => {
     expect(file.aspepBand).toMatchObject({ min: 0.75, max: 0.95 });
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("state government employees");
       expect(r.note).toContain("Massport");
     }
@@ -127,8 +133,8 @@ describe("Massachusetts payroll", () => {
     expect(wages).toHaveLength(head.length);
     for (const r of wages) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThan(11);
-      expect(r.ratio!).toBeLessThan(13.5);
+      expect(r.ratio).toBeGreaterThan(11);
+      expect(r.ratio).toBeLessThan(13.5);
     }
   });
 
@@ -144,7 +150,7 @@ describe("Massachusetts payroll", () => {
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     // The file has no level between department and job title.
     for (const a of L.agencies) expect(a.divisions).toBeNull();
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));
     expect(file.coverage.excludes.join(" ")).toContain("Quasi-governmental");

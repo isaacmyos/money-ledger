@@ -5,6 +5,7 @@
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { LOU_AGENCIES, NO_DEPARTMENT, ROW_FIELDS } from "./config.ts";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { amountCell, checkRowFields, textCell } from "../lib/rows.ts";
 
 /** One row of the file: a person's pay in one department and job title in one calendar year. */
 export interface LouRow {
@@ -27,19 +28,6 @@ export interface LouRow {
   total: number;
 }
 
-const clean = (s: unknown): string | null => {
-  if (s === null || s === undefined) return null;
-  if (typeof s !== "string") throw new Error(`not text: ${JSON.stringify(s)}`);
-  const t = s.replace(/\s+/g, " ").trim();
-  return t === "" ? null : t;
-};
-
-const amount = (v: unknown, where: string): number => {
-  if (v === null || v === undefined) return 0;
-  if (typeof v !== "number" || !Number.isFinite(v)) throw new Error(`${where}: not a number`);
-  return v;
-};
-
 /** The ObjectIds of rows whose name is blank (blank-names.json). */
 export function readBlankNames(path: string): Set<number> {
   const d = readArcgis(path, arcgisRowsAnswer);
@@ -61,27 +49,24 @@ export function readPage(
   for (const [i, f] of d.features.entries()) {
     const a = f.attributes;
     const where = `${path} row ${i}`;
-    for (const k of Object.keys(a))
-      if (/name/i.test(k)) throw new Error(`${where}: a name field (${k})`);
-    for (const k of [...ROW_FIELDS, "person_key"])
-      if (!(k in a)) throw new Error(`${where}: no ${k} field`);
+    checkRowFields(a, [...ROW_FIELDS, "person_key"], where);
     const year = a.CalYear;
     if (typeof year !== "number") throw new Error(`${where}: no calendar year`);
     // The file's Other column is blank on every row; stop if it ever isn't, so it gets read.
     if (a.Other !== null) throw new Error(`${where}: Other is filled (${JSON.stringify(a.Other)})`);
     if (typeof a.YTD_Total !== "number") throw new Error(`${where}: no YTD_Total`);
-    const objectId = amount(a.ObjectId, where);
+    const objectId = amountCell(a.ObjectId, where);
     rows.push({
       objectId,
       person: blank.has(objectId) ? `blank:${objectId}` : String(a.person_key),
       year,
-      department: clean(a.Department),
-      job: clean(a.jobTitle),
-      annualRate: amount(a.Annual_Rate, where),
-      regular: amount(a.Regular_Rate, where),
-      overtime: amount(a.Overtime_Rate, where),
-      incentive: amount(a.Incentive_Allowance, where),
-      total: amount(a.YTD_Total, where),
+      department: textCell(a.Department),
+      job: textCell(a.jobTitle),
+      annualRate: amountCell(a.Annual_Rate, where),
+      regular: amountCell(a.Regular_Rate, where),
+      overtime: amountCell(a.Overtime_Rate, where),
+      incentive: amountCell(a.Incentive_Allowance, where),
+      total: amountCell(a.YTD_Total, where),
     });
   }
   return { rows, more: d.exceededTransferLimit === true };

@@ -21,7 +21,7 @@ import { apportion } from "../../pipeline/payroll/lib/positions.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { entryOf, firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "10.json");
@@ -91,7 +91,12 @@ describe("Delaware workforce file", () => {
     expect(notes).toContain("District and Charter Operations");
     expect(notes).toContain("Census counts no elementary or secondary school staff");
     expect(file.coverage.excludes[0]).toContain("school districts and charter schools");
-    expect(file.latest.agencies.find((a) => a.name === "Education")!.n).toBeLessThan(400);
+    expect(
+      must(
+        file.latest.agencies.find((a) => a.name === "Education"),
+        "file.latest.agencies.find(…)",
+      ).n,
+    ).toBeLessThan(400);
   });
 
   it("labels the count exactly as Maryland's: budgeted full-time-equivalent positions", () => {
@@ -175,9 +180,22 @@ describe("Delaware workforce file", () => {
       ["Correction", 2_641],
       ["Transportation", 1_882],
     ]);
-    const prisons = firstOf(L.agencies.find((a) => a.name === "Correction")!.divisions!);
+    const prisons = firstOf(
+      must(
+        must(
+          L.agencies.find((a) => a.name === "Correction"),
+          "L.agencies.find(…)",
+        ).divisions,
+        "Correction",
+      ),
+    );
     expect(prisons).toMatchObject({ name: "Prisons", n: 1_904 });
-    expect(L.agencies.find((a) => a.name === "Higher Education")!.n).toBe(1_153);
+    expect(
+      must(
+        L.agencies.find((a) => a.name === "Higher Education"),
+        "L.agencies.find(…)",
+      ).n,
+    ).toBe(1_153);
   });
 
   it.runIf(hasRaw(RAW))(
@@ -190,7 +208,9 @@ describe("Delaware workforce file", () => {
       let schools = 0;
       const byDept = new Map<string, number>();
       for (const line of lines.slice(1)) {
-        const cells = line.match(/"((?:[^"]|"")*)"/g)!.map((c) => c.slice(1, -1));
+        const cells = must(line.match(/"((?:[^"]|"")*)"/g), "line.match(…)").map((c) =>
+          c.slice(1, -1),
+        );
         if (cells[col("fiscalyear")] !== "2026") continue;
         const h = Math.round(Number(cells[col("amount")]) * 100);
         const id = itemAt(cells, col("deptid"));
@@ -206,7 +226,10 @@ describe("Delaware workforce file", () => {
       expect(Math.round(total / 100)).toBe(lastOf(file.years).headcount);
       expect(entryOf(byDept, "35") / 100).toBeCloseTo(3_840.4, 2);
       for (const a of file.latest.agencies) {
-        const y = lastOf(file.years).agencies.find((x) => x.id === a.id)!;
+        const y = must(
+          lastOf(file.years).agencies.find((x) => x.id === a.id),
+          "lastOf(file.years).agencies.find(…)",
+        );
         expect(y.n).toBe(a.n);
       }
     },
@@ -221,8 +244,8 @@ describe("Delaware workforce file", () => {
     ]);
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("budgeted full-time-equivalent positions in fiscal");
       expect(r.note).toContain("state government employees");
       expect(r.note).toContain("higher education");

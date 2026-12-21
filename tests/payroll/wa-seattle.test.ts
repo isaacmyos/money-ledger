@@ -18,7 +18,7 @@ import {
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 import { count, countedPositions } from "../../pipeline/payroll/lib/counted.ts";
 import { readSodaRows } from "../../pipeline/lib/soda.ts";
 
@@ -66,7 +66,12 @@ describe("Seattle payroll", () => {
 
   it("passes every check", () => {
     expect(file.reconciliation.map((r) => r.check)).toEqual(["tree_sum", "aspep_headcount"]);
-    expect(file.reconciliation.find((r) => r.check === "tree_sum")!.status).toBe("pass");
+    expect(
+      must(
+        file.reconciliation.find((r) => r.check === "tree_sum"),
+        "file.reconciliation.find(…)",
+      ).status,
+    ).toBe("pass");
     expect(file.reconciliation.every((r) => r.status !== "fail")).toBe(true);
   });
 
@@ -75,8 +80,18 @@ describe("Seattle payroll", () => {
     expect(y.headcount).toBe(14_534);
     expect(file.latest.place.n).toBe(14_534);
     expect(y.agencies[0]).toMatchObject({ name: "Parks and Recreation Department", n: 1_986 });
-    expect(file.latest.agencies.find((a) => a.name === "Seattle City Light")!.n).toBe(1_817);
-    expect(file.latest.agencies.find((a) => a.name === "Seattle Public Utilities")!.n).toBe(1_611);
+    expect(
+      must(
+        file.latest.agencies.find((a) => a.name === "Seattle City Light"),
+        "file.latest.agencies.find(…)",
+      ).n,
+    ).toBe(1_817);
+    expect(
+      must(
+        file.latest.agencies.find((a) => a.name === "Seattle Public Utilities"),
+        "file.latest.agencies.find(…)",
+      ).n,
+    ).toBe(1_611);
     // 41 departments; Economic and Revenue Forecasts (2 people) is folded.
     expect(file.latest.agencies.length).toBe(40);
     expect(file.latest.otherAgencies).toMatchObject({ groups: 1, n: 2 });
@@ -100,8 +115,14 @@ describe("Seattle payroll", () => {
       const byTitle = new Map<string, number>();
       for (const g of groups) {
         expect(Object.keys(g).sort()).toEqual(["department", "job_title", "n"]);
-        byDept.set(g.department!, (byDept.get(g.department!) ?? 0) + Number(g.n));
-        byTitle.set(g.job_title!, (byTitle.get(g.job_title!) ?? 0) + Number(g.n));
+        byDept.set(
+          must(g.department, "g.department"),
+          (byDept.get(must(g.department, "g.department")) ?? 0) + Number(g.n),
+        );
+        byTitle.set(
+          must(g.job_title, "g.job_title"),
+          (byTitle.get(must(g.job_title, "g.job_title")) ?? 0) + Number(g.n),
+        );
       }
       const n = [...byDept.values()].reduce((s, x) => s + x, 0);
       expect(n).toBe(14_534);
@@ -128,8 +149,8 @@ describe("Seattle payroll", () => {
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(13_318);
     expect(r.ratio).toBe(1.0913);
-    expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-    expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+    expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+    expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
     expect(r.note).toContain("March 2025");
     expect(r.note).toContain("city government employees");
     expect(r.note).not.toContain("state government");
@@ -149,7 +170,7 @@ describe("Seattle payroll", () => {
     ];
     expect(groups.length).toBeGreaterThan(500);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
   });
 

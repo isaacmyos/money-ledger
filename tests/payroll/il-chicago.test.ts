@@ -16,7 +16,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
-import { firstOf, lastOf } from "../../shared/must.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
 
@@ -111,11 +111,11 @@ describe("Chicago payroll", () => {
       let otCents = 0;
       for await (const r of csvFileRecords(join(RAW, "py2025.csv"))) {
         expect(Object.keys(r).some((k) => /name|^employee$/i.test(k))).toBe(false);
-        const kind = CHI_PAY_ELEMENTS.get(r.pay_element!);
+        const kind = CHI_PAY_ELEMENTS.get(must(r.pay_element, "r.pay_element"));
         expect(kind, r.pay_element).not.toBeUndefined();
         if (kind === null) continue;
         const cents = Math.round(Number(r.paid) * 100);
-        const id = r.employee_dataset_id!;
+        const id = must(r.employee_dataset_id, "r.employee_dataset_id");
         totalCents += cents;
         if (kind === "overtime") otCents += cents;
         paid.set(id, (paid.get(id) ?? 0) + cents);
@@ -140,8 +140,8 @@ describe("Chicago payroll", () => {
     expect(file.aspepBand).toMatchObject({ min: 0.95, max: 1.1 });
     for (const r of head) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);
-      expect(r.ratio!).toBeLessThanOrEqual(file.aspepBand.max);
+      expect(r.ratio).toBeGreaterThanOrEqual(file.aspepBand.min);
+      expect(r.ratio).toBeLessThanOrEqual(file.aspepBand.max);
       expect(r.note).toContain("city government employees");
       expect(r.note).not.toContain("state government");
     }
@@ -149,8 +149,8 @@ describe("Chicago payroll", () => {
     expect(wages.map((r) => r.year)).toEqual(YEARS);
     for (const r of wages) {
       expect(r.status).toBe("explained");
-      expect(r.ratio!).toBeGreaterThanOrEqual(14.4);
-      expect(r.ratio!).toBeLessThanOrEqual(16.6);
+      expect(r.ratio).toBeGreaterThanOrEqual(14.4);
+      expect(r.ratio).toBeLessThanOrEqual(16.6);
       expect(r.note).toContain("pension");
     }
   });
@@ -166,7 +166,7 @@ describe("Chicago payroll", () => {
     expect(groups.length).toBeGreaterThan(1000);
     for (const g of groups) expect(g.n, g.name).toBeGreaterThanOrEqual(MIN_GROUP);
     for (const a of L.agencies) expect(a.divisions).toBeNull();
-    expect(L.otherJobs!.groups).toBeGreaterThan(0);
+    expect(must(L.otherJobs, "L.otherJobs").groups).toBeGreaterThan(0);
     expect(file.suppression.note).toContain("fewer than 3 people");
     expect(file.gaps.map((g) => g.topic)).toEqual(expect.arrayContaining(["age", "benefits"]));
     expect(file.coverage.excludes.join(" ")).toContain("Chicago Public Schools");
