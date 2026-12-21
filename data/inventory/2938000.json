@@ -22,7 +22,7 @@
       "reachable_from_workspace": true,
       "years": "Portal: FY2011-12 to FY2023-24 line items (proposed, adopted, actuals columns). Adopted books for later years (FY2024-25 onward) not found on the portal.",
       "update_frequency": "Stale since 2023 on the portal",
-      "notes": "Datasets: hqpu-fehi (FY2012-2022 submitted/adopted/actual expenditures), egma-42sk (same, revenue), rgpj-fr97 (FY2023-24 line item, columns year, goal, department, program, activity, division, deptid, expense_category, expenditure_type, fund_name, fund_type, budget_object_code, proposed, adopted, actuals), ygzn-3xmu (FY2023-24 expenditures), rv2u-bdnp (FY2023-24 revenue), y2h3-scv9 and ed7j-5yv9 (FY2019-20). The City's budget pages on www.kcmo.gov returned 403 to the workspace (reachable_from_workspace is false for kcmo.gov), so the newest adopted book (FY2026-27, fiscal year runs May 1 to April 30) could not be located; a builder should use a browser."
+      "notes": "Datasets: hqpu-fehi (FY2012-2022 submitted/adopted/actual expenditures), egma-42sk (same, revenue), rgpj-fr97 (FY2023-24 line item, columns year, goal, department, program, activity, division, deptid, expense_category, expenditure_type, fund_name, fund_type, budget_object_code, proposed, adopted, actuals), ygzn-3xmu (FY2023-24 expenditures), rv2u-bdnp (FY2023-24 revenue), y2h3-scv9 and ed7j-5yv9 (FY2019-20). The City's budget pages on www.kcmo.gov returned 403 to the workspace (reachable_from_workspace is false for kcmo.gov), so the newest adopted book (FY2026-27, fiscal year runs May 1 to April 30) could not be located; a builder should use a browser. Rechecked 2026-12-21: data.kcmo.org has no budget dataset newer than the FY 2023-2024 line-item datasets (April 2023): stopped for this site."
     },
     "budget_proposed": {
       "exists": "unknown",
@@ -55,10 +55,10 @@
         "names_present": false
       },
       "dataset_ids": ["sa4n-bttq", "y5ky-3d6r", "haeg-zymj"],
-      "notes": "KCMO Employee Count Over Time: filled positions by department at five dates. Demographics by department in y5ky-3d6r. No pay or job titles. December 16, 2026: built (data/payroll/2938000.json): filled positions by department on June 7, 2021 and June 15, 2022; the other three counts held back; no pay or job titles.",
+      "notes": "KCMO Employee Count Over Time: filled positions by department at five dates. Demographics by department in y5ky-3d6r. No pay or job titles. December 16, 2026: built (data/payroll/2938000.json): filled positions by department on June 7, 2021 and June 15, 2022; the other three counts held back; no pay or job titles. Rechecked 2026-12-21: rows last updated 2026-03-27; the columns are still June 7 2021, October 15 2021, March 21 2022, June 15 2022 and autumn 2024 (no day): no dated June count after 2022, stopped.",
       "license": "No license stated; public record of Kansas City, Missouri",
       "verdict": "buildable",
-      "checked": "2026-12-15"
+      "checked": "2026-12-21"
     },
     "grants": {
       "exists": "partial",

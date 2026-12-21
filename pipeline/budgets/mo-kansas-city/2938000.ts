@@ -462,6 +462,10 @@ function snapshot(ctx: PlaceContext, e: Edition): BudgetSnapshot {
 const BLOCKED_NOTE =
   "No adopted budget is recorded: the City Council's Adopted Budget books are on www.kcmo.gov, which answered the workspace's request for robots.txt with an Akamai 403 (a bot block), and the budget ordinances are on kansascity.legistar.com, which answered the same way; nothing more was requested from either. No data.kcmo.org dataset names the adopted edition alone. No dates are recorded for the same reason.";
 
+/** On the latest cycle: why nothing after it is recorded (rechecked December 21, 2026). */
+const LATER_YEARS_NOTE =
+  "Later budgets are not recorded. The Office of Management and Budget has posted no line-item budget dataset on data.kcmo.org since the FY 2023-2024 Submitted Budget (April 2023), and the City's budget books are on www.kcmo.gov, which doesn't allow automated collection (checked December 21, 2026).";
+
 function cycle(ctx: PlaceContext, e: Edition): CycleDraft {
   const start = e.fiscalYear - 1;
   return {
@@ -470,7 +474,10 @@ function cycle(ctx: PlaceContext, e: Edition): CycleDraft {
     cadence: "annual",
     events: [],
     snapshots: [snapshot(ctx, e)],
-    notes: [BLOCKED_NOTE],
+    notes:
+      e.fiscalYear === Math.max(...EDITIONS.map((x) => x.fiscalYear))
+        ? [BLOCKED_NOTE, LATER_YEARS_NOTE]
+        : [BLOCKED_NOTE],
   };
 }
 
