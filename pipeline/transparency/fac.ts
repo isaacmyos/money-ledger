@@ -147,21 +147,16 @@ const offline = process.argv.includes("--offline");
 /** One try per request: a failed request still counts against DEMO_KEY's hourly allowance. */
 const FAC_OPTIONS = { headers: { "X-Api-Key": facApiKey() }, attempts: 1 };
 const manifest: Manifest = readManifest(MANIFEST, "transparency");
-// An offline run rebuilds the file as of the cached responses, so a rerun on a later day writes the
-// same file (the overdue test and the retrieved date follow the cache, not the clock).
-const today = offline
-  ? lastOf(
-      manifest.entries
-        .filter((e) => e.url.startsWith(API))
-        .map((e) => e.retrieved)
-        .sort(),
-    )
-  : new Date().toISOString().slice(0, 10);
+const ctx = { repoRoot: ROOT, manifest, today: new Date().toISOString().slice(0, 10), offline };
 
-async function cached(url: string, relPath: string, label: string): Promise<Row[]> {
-  const ctx = { repoRoot: ROOT, manifest, today, offline };
-  const { bytes } = await fetchCached(ctx, url, relPath, label, FAC_OPTIONS);
-  return parseJson(bytes.toString("utf8"), rows, relPath);
+/** The rows of one answer, and the day it was retrieved (kept while its bytes are unchanged). */
+async function cached(
+  url: string,
+  relPath: string,
+  label: string,
+): Promise<{ rows: Row[]; retrieved: string }> {
+  const { bytes, entry } = await fetchCached(ctx, url, relPath, label, FAC_OPTIONS);
+  return { rows: parseJson(bytes.toString("utf8"), rows, relPath), retrieved: entry.retrieved };
 }
 
 const days = (a: string, b: string): number =>
@@ -215,7 +210,7 @@ function summarize(own: Row[], base: Partial<Result>): Result[] {
 async function main(): Promise<void> {
   // Request 1: every audit of a state-type auditee, to confirm each primary government's UEI.
   const url1 = `${API}?audit_year=${YEARS}&entity_type=eq.state&select=${SELECT},auditee_ein,is_public&limit=20000`;
-  const stateRows = await cached(
+  const { rows: stateRows, retrieved: retrieved1 } = await cached(
     url1,
     "data/raw/transparency/fac-general-entity-state-2023-2025.json",
     "FAC general: state-type auditees, audit years 2023-2025",
@@ -226,11 +221,14 @@ async function main(): Promise<void> {
   const terms = ["state of new mexico", ...CITIES.map((c) => c[2])];
   const or = `or=(auditee_uei.in.(${ueis.join(",")}),${terms.map((t) => `auditee_name.ilike.*${t.replace(/ /g, "%20")}*`).join(",")})`;
   const url2 = `${API}?audit_year=${YEARS}&${or}&select=${SELECT}&limit=20000`;
-  const rows = await cached(
+  const { rows, retrieved: retrieved2 } = await cached(
     url2,
     "data/raw/transparency/fac-general-primary-governments-2023-2025.json",
     "FAC general: state UEIs and city name matches, audit years 2023-2025",
   );
+  // The file is as of its answers, not the clock: a rerun on unchanged answers (offline, from the
+  // cache, or fetched again and found the same) writes the same file, overdue flags included.
+  const asOf = lastOf([retrieved1, retrieved2].sort());
 
   const results: Result[] = [];
   const problems: string[] = [];
@@ -269,12 +267,12 @@ async function main(): Promise<void> {
   await writeJsonIfChanged(OUT, {
     note: "Federal Audit Clearinghouse single audits of each primary government, chosen by UEI, FAC entity type and the government's own auditee name. days = fac_accepted_date minus fy_end_date; onTime = accepted by the last day of the ninth month after the fiscal year end. Where an audit was resubmitted, the earliest acceptance FAC serves is used; resubmissionVersion marks an audit whose first version FAC no longer serves, so its first filing date isn't known.",
     source: "https://api.fac.gov/general",
-    retrieved: today,
+    retrieved: asOf,
     entries: results.map((r) => ({
       ...r,
       reportId: undefined,
       nextAuditOverdueNotFiled:
-        r.latest && deadline(`${Number(r.fyEnd.slice(0, 4)) + 1}${r.fyEnd.slice(4)}`) < today,
+        r.latest && deadline(`${Number(r.fyEnd.slice(0, 4)) + 1}${r.fyEnd.slice(4)}`) < asOf,
     })),
     unresolved: problems,
   });
