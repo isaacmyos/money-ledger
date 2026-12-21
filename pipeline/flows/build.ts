@@ -13,6 +13,7 @@ import {
 import type { CategoryRow } from "./api.ts";
 import { FISCAL_YEAR, PERIOD, TOP_AGENCIES, TOP_PROGRAMS } from "./config.ts";
 import { apportionTo, centsToDollars, sumOf } from "./rounding.ts";
+import { itemAt } from "../../shared/must.ts";
 
 export const TERRITORIES: Record<string, string> = {
   PR: "Puerto Rico",
@@ -94,7 +95,7 @@ export function buildNational(
       id: part.id,
       name: part.name,
       kind: part.kind,
-      amount: dollars[i]!,
+      amount: itemAt(dollars, i),
     }));
   }
   return {
@@ -133,9 +134,9 @@ const ranked = (rows: CategoryRow[], top: number, totalCents: number, totalDolla
     rows: sorted.map((row, i) => ({
       code: row.code,
       name: alnDisplayTitle(row.code, row.name),
-      amount: dollars[i]!,
+      amount: itemAt(dollars, i),
     })),
-    other: dollars[sorted.length]!,
+    other: itemAt(dollars, sorted.length),
     total: totalDollars,
   };
 };
@@ -163,7 +164,7 @@ export function buildPlace(
   ];
   const recipientDollars = apportionTo(recipientParts, grantsDollars);
   const rows = Object.fromEntries(
-    RECIPIENT_GROUPS.map((g, i) => [g, recipientDollars[i]!]),
+    RECIPIENT_GROUPS.map((g, i) => [g, itemAt(recipientDollars, i)]),
   ) as Record<RecipientGroup, number>;
 
   const population = input.population?.value ?? null;

@@ -15,6 +15,7 @@ import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
 import { sourceOf } from "../../lib/receipts.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 const FILE =
   "https://archives.obm.ohio.gov/Files/Budget_and_Planning/Operating_Budget/Fiscal_Years_2026-2027/Tax%20Expenditure%20Report%202026-2027.pdf";
@@ -125,8 +126,8 @@ function read(text: string): { items: Item[]; totals: Map<string, string[]>; gra
     const lead = line.trimStart();
     if (/^(Total |GRAND TOTAL)/.test(lead)) {
       if (!v) throw new Error(`A total without figures: ${s}`);
-      const label = v[1]!.trim();
-      const cells = [v[2]!, v[3]!, v[4]!, v[5]!];
+      const label = capture(v, 1).trim();
+      const cells = [capture(v, 2), capture(v, 3), capture(v, 4), capture(v, 5)];
       if (label === "GRAND TOTAL ALL TAXES") grand = cells;
       else if (TAXES.some((t) => t.total === label)) totals.set(label, cells);
       else pendingTotal = { label, cells };
@@ -139,22 +140,22 @@ function read(text: string): { items: Item[]; totals: Map<string, string[]>; gra
       groupOpen = false;
       continue;
     }
-    const m = ITEM.exec(v ? v[1]! : line);
+    const m = ITEM.exec(v ? capture(v, 1) : line);
     if (m) {
       groupOpen = false;
       if (v) {
         if (orphan !== null) throw new Error(`Figures above ${m[1]} with its own figures`);
         items.push({
-          ref: m[1]!,
+          ref: capture(m, 1),
           name: (m[2] ?? "").trim(),
           group,
-          cells: [v[2]!, v[3]!, v[4]!, v[5]!],
+          cells: [capture(v, 2), capture(v, 3), capture(v, 4), capture(v, 5)],
         });
       } else {
         // The figures and the first words sit on the line above the number (2.35).
         if (orphan === null) throw new Error(`Item ${m[1]} without figures`);
         items.push({
-          ref: m[1]!,
+          ref: capture(m, 1),
           name: `${orphan.name} ${(m[2] ?? "").trim()}`.trim(),
           group,
           cells: orphan.cells,
@@ -165,7 +166,10 @@ function read(text: string): { items: Item[]; totals: Map<string, string[]>; gra
     }
     if (v) {
       if (orphan !== null) throw new Error(`Two lines of figures without an item: ${s}`);
-      orphan = { name: v[1]!.trim(), cells: [v[2]!, v[3]!, v[4]!, v[5]!] };
+      orphan = {
+        name: capture(v, 1).trim(),
+        cells: [capture(v, 2), capture(v, 3), capture(v, 4), capture(v, 5)],
+      };
       continue;
     }
     const indent = line.length - lead.length;
@@ -233,7 +237,7 @@ export const ohio: TaxBreaksPlace = {
       }));
       const total = printed.map((c) => cell(c, t.total));
       YEARS.forEach((y, k) => {
-        const cells = rows.map((r) => r.values[k]!);
+        const cells = rows.map((r) => itemAt(r.values, k));
         const lines = cells.filter((c) => typeof c === "number").length;
         checks.push({
           what: `${t.total}, fiscal ${y}`,
@@ -263,7 +267,7 @@ export const ohio: TaxBreaksPlace = {
       checks.push({
         what: `Grand Total All Taxes, fiscal ${y} (the nine taxes' printed totals)`,
         printed: grandCells[k] as number,
-        extracted: sumFigures(grandParts.map((p) => p[k]!)),
+        extracted: sumFigures(grandParts.map((p) => itemAt(p, k))),
         tolerance: 50_000 * (grandParts.length + 1),
         differs: null,
       }),

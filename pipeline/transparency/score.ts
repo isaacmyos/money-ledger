@@ -2,11 +2,11 @@
 // (data/transparency/<fips>.json) and the single audit dates, by the rule in shared/transparency.ts.
 // Usage: npx tsx pipeline/transparency/score.ts
 import { readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { validateFacFile } from "../../schema/transparency-fac.ts";
 import { readEvidenceDir, scoreAll } from "../../shared/transparency.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
+import { isMain } from "../lib/cli.ts";
 
 async function main(): Promise<void> {
   const dir = join(import.meta.dirname, "..", "..", "data", "transparency");
@@ -21,5 +21,4 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
-  await main();
+if (isMain(import.meta)) await main();

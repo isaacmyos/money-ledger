@@ -16,6 +16,8 @@ import { readManifest } from "../../lib/manifest.ts";
 import { fetchYear, passRow, WORKER } from "./fetch.ts";
 import { matcher, normalize, readAliases } from "./match.ts";
 import { targets } from "./targets.ts";
+import { entryOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export const CHECKS = [
   { fips: "50", year: 2025 },
@@ -74,7 +76,7 @@ async function main(): Promise<void> {
       if (why.get(r.report_id) !== "counted") why.set(r.report_id, verdict);
     }
     const counted = [...why].filter(([id, v]) => v === "counted" && general.has(id));
-    const ueis = new Set(counted.map(([id]) => general.get(id)!.auditee_uei));
+    const ueis = new Set(counted.map(([id]) => entryOf(general, id).auditee_uei));
     const tally = new Map<string, number>();
     for (const v of why.values()) tally.set(v, (tally.get(v) ?? 0) + 1);
     console.log(`${t.name}, audit year ${c.year}: ${why.size} reports name "${t.name}" anywhere`);
@@ -86,4 +88,4 @@ async function main(): Promise<void> {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

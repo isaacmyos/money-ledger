@@ -26,6 +26,7 @@ import { itemKey } from "./statetype.ts";
 import { type PublishedExtract, publishedExtractEntry } from "./published.ts";
 import { DC_FISCAL_YEAR_SOURCE, FISCAL_YEAR_SOURCE, STATES } from "./states.ts";
 import { CENSUS_YEARS, LATEST_YEAR } from "./years.ts";
+import { entryOf, firstOf } from "../../shared/must.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const MANIFEST_PATH = join(REPO, "data/raw-manifests/census.json");
@@ -112,7 +113,7 @@ async function main() {
       otherRelease: await loadOtherRelease(options, y, gs00Text, sources),
     };
     for (const s of STATES) {
-      const file = places.get(s.fips)!;
+      const file = entryOf(places, s.fips);
       const people = pop.population.get(s.fips)?.get(y.year);
       if (people !== undefined) file.place.population[String(y.year)] = people;
       for (const scope of SCOPES) {
@@ -130,7 +131,7 @@ async function main() {
   // Missing is never zero: fields a government plainly didn't report (lib/missing.ts).
   const changed: MissingChange[] = [];
   for (const [key, built] of builtBySeries) {
-    const file = places.get(key.split(" ")[0]!)!;
+    const file = entryOf(places, firstOf(key.split(" ")));
     changed.push(...applyMissingRule(built, file.place.population, (y) => `Census's ${y} figures`));
   }
   for (const c of changed) log(`not reported: ${c.year} ${c.placeId} ${c.scope} ${c.path}`);
@@ -173,7 +174,7 @@ async function main() {
     validateMapping(mappingTable(), MAPPING_ID),
   );
   await writeJsonIfChanged(MANIFEST_PATH, sortedManifest(manifest));
-  log(`wrote ${places.size} place files for ${CENSUS_YEARS[0]!.year}-${LATEST_YEAR}`);
+  log(`wrote ${places.size} place files for ${firstOf(CENSUS_YEARS).year}-${LATEST_YEAR}`);
 }
 
 await main();

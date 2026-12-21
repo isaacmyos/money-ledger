@@ -1,6 +1,7 @@
 // Census's state totals (GS00PENSION, the data.census.gov time series): one row per year, state,
 // line and level, in whole dollars or persons, with Census's flag and coefficient of variation.
 import { findEntry, readZip } from "../lib/zip.ts";
+import { itemAt } from "../../shared/must.ts";
 
 export interface BulkCell {
   /** null when Census gives no number (flag N: not available; flag X: not applicable). */
@@ -29,7 +30,7 @@ export function parseBulk(zip: Buffer): Bulk {
     if (line.trim() === "") continue;
     const f = line.split("|");
     if (f.length !== 14) throw new Error(`GS00PENSION row has ${f.length} fields: ${line}`);
-    const field = (i: number) => f[i]!.trim();
+    const field = (i: number) => itemAt(f, i).trim();
     const value = field(10) === "" ? null : Number(field(10));
     if (value !== null && !Number.isSafeInteger(value))
       throw new Error(`GS00PENSION amount is not a whole number: ${line}`);

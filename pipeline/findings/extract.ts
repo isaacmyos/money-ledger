@@ -48,13 +48,6 @@ const HEADER =
 const REF =
   /^\(?\s*(finding\s*(no\.?|number|#)?\s*)?\d{2,4}[-–]\s*[\w.-]+\)?\s*[:.\u2013\u2014-]?\s*/i;
 
-/** The start of the Condition section, or "" when the text has none. */
-export function condition(text: string, max = 300): string {
-  const m = STATEMENT_CELL.exec(text) ?? CONDITION_LINE.exec(text) ?? CONDITION_INLINE.exec(text);
-  if (!m) return "";
-  return squash(text.slice(m.index + m[0].length)).slice(0, max);
-}
-
 /** The opening title the auditor gave the finding, without its reference number. */
 export function title(text: string, max = 220): string {
   const lines = text
@@ -69,17 +62,6 @@ export function title(text: string, max = 220): string {
     if (parts.join(" ").length >= max) break;
   }
   return parts.join(" ").slice(0, max);
-}
-
-const LABEL = /^[A-Z][\w\s/()&,.'’-]{0,70}(:|\t)/;
-
-/** The first paragraph of prose: skips header lines such as "Program Name:\tMedicaid". */
-export function prose(text: string, max = 300): string {
-  const lines = text.split(/\r?\n/).map(squash);
-  const start = lines.findIndex(
-    (l, i) => i > 0 && l.length > 70 && !LABEL.test(l) && !HEADER.test(l) && /[a-z]/.test(l),
-  );
-  return start < 0 ? "" : squash(lines.slice(start).join(" ")).slice(0, max);
 }
 
 const OBSERVED =

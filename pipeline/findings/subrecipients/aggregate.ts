@@ -7,7 +7,7 @@ import type {
   SubrecipientYear,
 } from "../../../schema/subrecipients.ts";
 import type { PassRow, SubFindingRow, SubGeneralRow } from "./fetch.ts";
-import { entry, first, getOrInsert } from "../../../shared/must.ts";
+import { entryOf, firstOf, getOrInsert } from "../../../shared/must.ts";
 import { type How, type Matcher, normalize } from "./match.ts";
 import type { Target } from "./targets.ts";
 
@@ -210,9 +210,11 @@ export function aggregateYear(
       withFindings++;
       allFindings.push(...fs);
       // The subrecipient's largest report in the year names it and gives its federal spending.
-      const g = [...sub.reports.values()].sort(
-        (a, b) => dollars(b.total_amount_expended) - dollars(a.total_amount_expended),
-      )[0]!;
+      const g = firstOf(
+        [...sub.reports.values()].sort(
+          (a, b) => dollars(b.total_amount_expended) - dollars(a.total_amount_expended),
+        ),
+      );
       // Another state's government spends billions under one audit: its size says nothing
       // about the money that came through this place, so it is counted but not listed.
       if (g.is_public === false || g.entity_type === "state" || looksLikePerson(g.auditee_name)) {
@@ -236,14 +238,14 @@ export function aggregateYear(
     );
     const names: PassThroughName[] = [...(spellings.get(t.placeId) ?? [])].map(([key, raw]) => {
       const usedBy = [...subs.values()].filter((s) => s.byKey.has(key));
-      const fs = usedBy.flatMap((s) => touching(entry(s.byKey, key)));
-      const [spelled] = first([...raw].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])));
+      const fs = usedBy.flatMap((s) => touching(entryOf(s.byKey, key)));
+      const [spelled] = firstOf([...raw].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])));
       return {
         name: spelled.trim(),
         key,
         how: hows.get(t.placeId)?.get(key) ?? "normalized",
         subrecipients: usedBy.length,
-        withFindings: usedBy.filter((s) => touching(entry(s.byKey, key)).length > 0).length,
+        withFindings: usedBy.filter((s) => touching(entryOf(s.byKey, key)).length > 0).length,
         counts: countOf(new Map(fs.map((f) => [f.key, f])).values()),
       };
     });

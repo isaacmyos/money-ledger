@@ -13,6 +13,7 @@
 // against them in place.ts, so a misread line stops the run rather than reaching the page.
 import type { TaxBreakCell } from "../../../schema/tax-breaks.ts";
 import { scaledDollars } from "../lib/cells.ts";
+import { capture, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 export const YEARS = 6;
 const MILLION = 1_000_000;
@@ -63,11 +64,11 @@ export function splitLine(raw: string, refCol: number, hasRef: boolean): Line {
   text = text.replace(/\s{2,}IRC 501\(c\)\(\d+\)$/, "");
   let cells: string[] | null = null;
   const m = TAIL.exec(text);
-  if (m && /\S/.test(m[1]!)) {
-    cells = cellsIn(m[2]!, raw);
-    text = m[1]!;
+  if (m && /\S/.test(capture(m, 1))) {
+    cells = cellsIn(capture(m, 2), raw);
+    text = capture(m, 1);
   } else if (m) {
-    cells = cellsIn(m[2]!, raw);
+    cells = cellsIn(capture(m, 2), raw);
     text = "";
   }
   const lead = text.length - text.trimStart().length;
@@ -75,7 +76,7 @@ export function splitLine(raw: string, refCol: number, hasRef: boolean): Line {
   if (body === "") return { ref: "", name: "", nameCol: -1, cells, included };
   if (hasRef && lead <= refCol + 1) {
     const parts = body.split(/\s{2,}/);
-    const ref = parts[0]!;
+    const ref = firstOf(parts);
     const rest = parts.slice(1).join(" ");
     const nameCol = rest === "" ? -1 : text.indexOf(rest, lead + ref.length);
     return { ref, name: rest, nameCol, cells, included };
@@ -100,23 +101,23 @@ export function segments(text: string): Segment[] {
   const out: Segment[] = [];
   let table = 0;
   for (let i = 0; i < end; i++) {
-    const t = /^\s*Table (\d+)(?: \(continued\))?\s*$/.exec(lines[i]!);
+    const t = /^\s*Table (\d+)(?: \(continued\))?\s*$/.exec(itemAt(lines, i));
     if (t) {
       table = Number(t[1]);
       continue;
     }
-    if (table === 0 || !HEADER.test(lines[i]!)) continue;
+    if (table === 0 || !HEADER.test(itemAt(lines, i))) continue;
     const above = (lines[i - 1] ?? "").trim();
     const heading =
       above !== "" &&
-      !TAIL.test(lines[i - 1]!) &&
+      !TAIL.test(itemAt(lines, i - 1)) &&
       !/^(Tax Code|Fiscal |Tax Year |Value of|Methods|Cost of)/.test(above)
         ? above
         : null;
     const body: string[] = [];
     let j = i + 1;
     for (; j < end; j++) {
-      const l = lines[j]!;
+      const l = itemAt(lines, j);
       const s = l.trim();
       if (/^Section$/.test(s)) continue;
       if (
@@ -129,8 +130,8 @@ export function segments(text: string): Segment[] {
       body.push(l);
     }
     // Trailing section headings belong to the next header ("Personal Services").
-    while (body.length > 0 && body.at(-1)!.trim() === "") body.pop();
-    if (HEADER.test(lines[j] ?? "") && body.length > 0 && !TAIL.test(body.at(-1)!)) body.pop();
+    while (body.length > 0 && lastOf(body).trim() === "") body.pop();
+    if (HEADER.test(lines[j] ?? "") && body.length > 0 && !TAIL.test(lastOf(body))) body.pop();
     out.push({ table, heading, lines: body });
     i = j - 1;
   }
@@ -191,7 +192,7 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
   };
   const refOf = (r: string): string => {
     const m = /^(.*?)(\*+)$/.exec(r);
-    return m ? m[1]!.trim() : r;
+    return m ? capture(m, 1).trim() : r;
   };
   const clean = (n: string): string => n.replace(/([a-z])([1-3])$/, "$1 (note $2)");
   const flush = () => {
@@ -332,7 +333,7 @@ export function readTable(table: number, segs: readonly Segment[], hasRef: boole
         } else if (/^[a-z]/.test(l.name)) {
           if (pending !== "") pending = joinText(pending, l.name);
           else if (cur !== null) cur.name = joinText(cur.name, l.name);
-          else if (rows.length > 0) rows.at(-1)!.name = joinText(rows.at(-1)!.name, l.name);
+          else if (rows.length > 0) lastOf(rows).name = joinText(lastOf(rows).name, l.name);
           else throw new Error(where(`stray text: ${l.name}`));
           if (parent !== null && cur !== null && parent.ref === cur.ref) parent.name = cur.name;
         } else {

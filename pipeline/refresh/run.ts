@@ -19,12 +19,13 @@ import { commandLine, type Invocation } from "./plan.ts";
 import { expand, hashFile, readOutput, takeSnapshot } from "./snapshot.ts";
 import { compare, type LayerReport, type TestResult } from "./summary.ts";
 import { folderOf } from "../lib/places.ts";
+import { must } from "../../shared/must.ts";
 
 /**
  * Set for the tests run after a layer's pipeline: its raw-file reconciliation tests run then, and
  * otherwise only with `npm run test:raw` (tests/support/raw-paths.ts reads it).
  */
-export const RAW_TESTS_ENV = "ML_RAW_TESTS";
+const RAW_TESTS_ENV = "ML_RAW_TESTS";
 
 export interface RunOptions {
   root: string;
@@ -176,7 +177,7 @@ const vitestJson = z.looseObject({
 export function testFiles(root: string, layer: Layer, places: readonly string[]): string[] {
   const globs =
     places.length > 0 && layer.placeTests !== undefined
-      ? places.flatMap((id) => layer.placeTests!(id, folderOf(root, id)))
+      ? places.flatMap((id) => must(layer.placeTests, "layer.placeTests")(id, folderOf(root, id)))
       : layer.tests;
   return expand(root, [...globs, ...SHARED_TESTS]);
 }

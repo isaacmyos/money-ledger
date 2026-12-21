@@ -14,6 +14,7 @@ import type { ContractsPlace } from "../lib/place.ts";
 import { TERMS } from "../lib/terms.ts";
 import { sodaMetadata, sodaQuery } from "../../lib/soda.ts";
 import { toCents } from "../../lib/money.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 const HOST = "https://data.austintexas.gov";
 const DATASET = "84ih-p28j";
@@ -48,9 +49,9 @@ export function contractRows(lines: readonly z.output<typeof line>[]): {
   const rows = [...byDoc.values()].map((ls): ContractRow => {
     const limits = new Set(ls.map((l) => l.ma_prch_lmt_am ?? ""));
     if (limits.size !== 1)
-      throw new Error(`Austin ${ls[0]!.doc_id}: vendor lines with different limits`);
+      throw new Error(`Austin ${firstOf(ls).doc_id}: vendor lines with different limits`);
     const vendors = new Set(ls.map((l) => (l.lgl_nm ?? "").trim()));
-    const cents = toCents(ls[0]!.ma_prch_lmt_am);
+    const cents = toCents(firstOf(ls).ma_prch_lmt_am);
     if (vendors.size > 1) {
       shared.count += 1;
       shared.cents += cents;
@@ -60,8 +61,8 @@ export function contractRows(lines: readonly z.output<typeof line>[]): {
       cents,
       count: 1,
       agency: null,
-      vendor: vendors.size === 1 ? [...vendors][0]! : null,
-      method: ls[0]!.rpt_dscr ?? null,
+      vendor: vendors.size === 1 ? firstOf([...vendors]) : null,
+      method: firstOf(ls).rpt_dscr ?? null,
     };
   });
   return { rows, shared };

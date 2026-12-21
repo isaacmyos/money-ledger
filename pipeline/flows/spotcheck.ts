@@ -15,6 +15,7 @@ import { FISCAL_YEAR, FLOWS_DIR, MANIFEST_FILE, RAW_REL_DIR, ROOT } from "./conf
 import type { RecordedContext } from "../lib/fetch/index.ts";
 import { centsToDollars, sumOf } from "./rounding.ts";
 import { checkOnly, writeGenerated } from "../lib/generated.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const DOC = join(ROOT, "docs", "flows-spotchecks.md");
 const START = "<!-- spotcheck:start -->";
@@ -56,9 +57,9 @@ async function main(): Promise<void> {
     stateTerritory.set(type, new Map(rows.map((r) => [r.code, r.cents])));
   }
   for (const s of CHECKED) {
-    const file = files.get(s.id)!;
+    const file = entryOf(files, s.id);
     for (const type of FLOW_TYPES) {
-      const other = stateTerritory.get(type)!.get(s.code);
+      const other = entryOf(stateTerritory, type).get(s.code);
       const otherDollars = other === undefined ? null : centsToDollars(other);
       typeLines.push(
         `| ${file.name} | ${type.replaceAll("_", " ")} | ${usd(file.byType[type])} | ${otherDollars === null ? "no row" : usd(otherDollars)} | ${otherDollars === null ? "n/a" : diff(file.byType[type] - otherDollars)} |`,
@@ -67,7 +68,7 @@ async function main(): Promise<void> {
   }
   const detailLines: string[] = [];
   for (const s of CHECKED) {
-    const file = files.get(s.id)!;
+    const file = entryOf(files, s.id);
     const filters = filtersFor(AWARD_TYPE_CODES.grants, {
       place_of_performance_locations: [{ country: "USA", state: s.code }],
     });

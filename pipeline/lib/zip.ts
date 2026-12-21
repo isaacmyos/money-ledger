@@ -2,6 +2,7 @@
 // files. Nothing is written to disk, so entry names can't escape a folder, and every entry has a
 // size cap so a hostile archive can't exhaust memory.
 import { inflateRawSync } from "node:zlib";
+import { firstOf } from "../../shared/must.ts";
 
 const EOCD = 0x06054b50;
 const CENTRAL = 0x02014b50;
@@ -81,5 +82,5 @@ export function findEntry(entries: ZipEntry[], pattern: RegExp): ZipEntry {
       `Expected one zip entry matching ${pattern}, found ${matches.length}: ${names}`,
     );
   }
-  return matches[0]!;
+  return firstOf(matches);
 }

@@ -4,6 +4,7 @@
 import { agencyName } from "./agencies.ts";
 import type { AwardRow, FacData, FindingRow } from "./fetch.ts";
 import { programTitles } from "./labels.ts";
+import { firstOf } from "../../shared/must.ts";
 
 export interface Program {
   aln: string;
@@ -97,7 +98,7 @@ export function joinAudits(data: FacData, reportIds: string[]): Map<string, Join
   }
   const findingsByReport = new Map<string, JoinedFinding[]>();
   for (const [key, rows] of rowsByFinding) {
-    const first = rows[0]!;
+    const first = firstOf(rows);
     const any = (f: (r: FindingRow) => string): boolean => rows.some((r) => yes(f(r)));
     const [programs, clusters] = programsOf(rows, awards, titleOf);
     const prior = new Set<string>();

@@ -3,6 +3,7 @@
 import { API, cachedGet, cachedPages, readFindingsManifest, reportUrl } from "./fac-api.ts";
 import { allReportIds, placeAudits } from "./places.ts";
 import { z } from "zod";
+import { isMain } from "../lib/cli.ts";
 
 /** A report's general record; the fields read are named, the rest kept as they come. */
 export const generalRow = z.looseObject({
@@ -126,7 +127,7 @@ export async function fetchAll(offline: boolean, upTo = 4): Promise<Partial<FacD
   return out;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta)) {
   const upTo = Number(process.argv.find((a) => /^--steps=\d$/.test(a))?.slice(8) ?? 4);
   const data = await fetchAll(process.argv.includes("--offline"), upTo);
   for (const [k, v] of Object.entries(data)) console.log(k, v?.length);

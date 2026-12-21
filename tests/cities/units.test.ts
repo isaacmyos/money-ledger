@@ -18,6 +18,7 @@ import { selectCities } from "../../pipeline/cities/select.ts";
 import { readSheetRecords } from "../../pipeline/cities/sheet.ts";
 import { parseDirectory, parseUnitItems } from "../../pipeline/cities/units.ts";
 import { fiscalYearEnding } from "../../shared/census-years.ts";
+import { entryOf } from "../../shared/must.ts";
 
 describe("Census directory and item files", () => {
   const pid = (id: string, name: string, place: string, fy: string, yy: string) =>
@@ -86,8 +87,8 @@ describe("Census directory and item files", () => {
       2015,
       new Set(["24202702000000"]),
     );
-    expect(items.get("24202702000000")!.get("T01")).toEqual({ amount: 292458, flag: "R" });
-    expect(items.get("24202702000000")!.get("E62")).toEqual({ amount: 165993, flag: "R" });
+    expect(entryOf(items, "24202702000000").get("T01")).toEqual({ amount: 292458, flag: "R" });
+    expect(entryOf(items, "24202702000000").get("E62")).toEqual({ amount: 165993, flag: "R" });
     expect(() => parseUnitItems("272053193551T01      4006852015R", 2015, new Set())).toThrow();
   });
 
@@ -106,8 +107,8 @@ describe("Census directory and item files", () => {
     ].join("\r\n");
     const items = parseUnitItems(text, 2024, new Set(["272053193551"]));
     expect([...items.keys()]).toEqual(["272053193551"]);
-    expect(items.get("272053193551")!.get("T01")).toEqual({ amount: 400685, flag: "R" });
-    expect(items.get("272053193551")!.get("I89")).toEqual({ amount: 19596, flag: "I" });
+    expect(entryOf(items, "272053193551").get("T01")).toEqual({ amount: 400685, flag: "R" });
+    expect(entryOf(items, "272053193551").get("I89")).toEqual({ amount: 19596, flag: "I" });
     expect(() => parseUnitItems("272053193551T01      40068x2024R", 2024, new Set())).toThrow();
     expect(() => parseUnitItems("272053193551T01      4006852023R", 2024, new Set())).toThrow();
     expect(() =>

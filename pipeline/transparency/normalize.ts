@@ -6,8 +6,7 @@
 // With --write it rewrites data/transparency/<fips>.json and writes the change log to
 // docs/transparency-normalization.md. A second run finds nothing to change.
 import { readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { z } from "zod";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import {
@@ -38,6 +37,7 @@ import {
 import { changeLog } from "./changelog.ts";
 import { geoFileSchema } from "../../schema/geo.ts";
 import { readJson } from "../../shared/read-json.ts";
+import { isMain } from "../lib/cli.ts";
 
 export interface Change {
   fips: string;
@@ -261,5 +261,4 @@ async function main(): Promise<void> {
   console.log("Wrote the evidence files and docs/transparency-normalization.md");
 }
 
-if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
-  await main();
+if (isMain(import.meta)) await main();

@@ -10,7 +10,8 @@ import { z } from "zod";
 import { readManifest, type Manifest } from "../../lib/manifest.ts";
 import { API, cachedGet, PAGE, ROOT } from "../fac-api.ts";
 import { retrievalPatterns, targets } from "./targets.ts";
-import { yearArgs } from "../../lib/cli.ts";
+import { yearArgs, isMain } from "../../lib/cli.ts";
+import { lastOf } from "../../../shared/must.ts";
 
 export const WORKER = "findings-subrecipients";
 export const MANIFEST = join(ROOT, `data/raw-manifests/${WORKER}.json`);
@@ -103,7 +104,7 @@ async function reportPages<S extends z.ZodType<{ report_id: string }>>(
       row,
     );
     if (part.length < PAGE) return [...rows, ...part];
-    const last: string = part.at(-1)!.report_id;
+    const last: string = lastOf(part).report_id;
     const kept = part.filter((r: z.output<S>) => r.report_id !== last);
     if (kept.length === 0) throw new Error(`${label}: one report fills a page`);
     for (const r of kept) rows.push(r);
@@ -180,7 +181,7 @@ export async function fetchYear(year: number, offline: boolean): Promise<YearDat
   return { year, pass, general, findings };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta)) {
   const offline = process.argv.includes("--offline");
   const only = yearArgs(process.argv);
   for (const year of YEARS.filter((y) => only.length === 0 || only.includes(y))) {

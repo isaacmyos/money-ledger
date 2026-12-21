@@ -12,6 +12,7 @@ import { fundedYear, type GroupMember } from "./funded.ts";
 import type { BuiltSystem } from "./systems.ts";
 import { measureWords } from "./state-years.ts";
 import { CENSUS_OF_GOVERNMENTS_YEARS, UNIT_YEARS } from "./sources.ts";
+import { entryOf, must } from "../../shared/must.ts";
 
 type CityYear = CityPensionFile["years"][number];
 
@@ -34,7 +35,7 @@ export function buildCityYears(systems: readonly BuiltSystem[]): CityYear[] {
   );
   const out: CityYear[] = [];
   for (const year of UNIT_YEARS) {
-    const due = systems.filter((b) => expected.get(b)!.has(year));
+    const due = systems.filter((b) => entryOf(expected, b).has(year));
     if (due.length === 0) continue;
     const rows = due.map((b) => ({ b, y: b.system.years.find((x) => x.surveyYear === year) }));
     const missing = rows.filter((r) => r.y === undefined).map((r) => r.b.system);
@@ -72,7 +73,7 @@ export function buildCityYears(systems: readonly BuiltSystem[]): CityYear[] {
     if (complete) {
       for (const r of rows) {
         const blank = [...PENSION_DOLLAR_MEASURES, ...PENSION_COUNT_MEASURES].filter(
-          (m) => r.y![m].kind !== "value",
+          (m) => must(r.y, "r.y")[m].kind !== "value",
         );
         if (blank.length > 0)
           notes.push(

@@ -9,6 +9,7 @@ import {
 } from "../../schema/flows.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { sumOf } from "../../pipeline/flows/rounding.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const DATA = join(import.meta.dirname, "..", "..", "data");
 const read = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -159,7 +160,7 @@ describe("flows plausibility (review B1)", () => {
       value: f.perPerson.total!,
     }));
     const sorted = perResident.map((p) => p.value).sort((a, b) => a - b);
-    const median = (sorted[25]! + sorted[25]!) / 2;
+    const median = (itemAt(sorted, 25) + itemAt(sorted, 25)) / 2;
     for (const p of perResident) {
       if (p.id === "11") {
         expect(states.find((f) => f.placeId === "11")!.notes.join(" ")).toContain("Amtrak");

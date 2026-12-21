@@ -19,6 +19,7 @@ import {
 } from "./auditee.ts";
 import { z } from "zod";
 import { parseJson } from "../../shared/read-json.ts";
+import { entryOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data/raw-manifests/transparency.json");
@@ -149,11 +150,12 @@ const manifest: Manifest = readManifest(MANIFEST, "transparency");
 // An offline run rebuilds the file as of the cached responses, so a rerun on a later day writes the
 // same file (the overdue test and the retrieved date follow the cache, not the clock).
 const today = offline
-  ? manifest.entries
-      .filter((e) => e.url.startsWith(API))
-      .map((e) => e.retrieved)
-      .sort()
-      .at(-1)!
+  ? lastOf(
+      manifest.entries
+        .filter((e) => e.url.startsWith(API))
+        .map((e) => e.retrieved)
+        .sort(),
+    )
   : new Date().toISOString().slice(0, 10);
 
 async function cached(url: string, relPath: string, label: string): Promise<Row[]> {
@@ -188,7 +190,7 @@ function summarize(own: Row[], base: Partial<Result>): Result[] {
   }
   const years = [...byYear.keys()].sort((a, b) => b - a).slice(0, 2);
   return years.map((year, i) => {
-    const r = byYear.get(year)!;
+    const r = entryOf(byYear, year);
     const due = deadline(r.fy_end_date);
     return {
       ...base,

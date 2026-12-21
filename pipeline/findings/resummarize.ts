@@ -11,7 +11,8 @@ import { joinAudits } from "./join.ts";
 import { placeAudits } from "./places.ts";
 import { readSummaries, SUMMARIES_PATH } from "./summaries.ts";
 import { redact, writeRedactions, type RedactionEntry } from "./redact.ts";
-import { scalarText } from "../../shared/must.ts";
+import { entryOf, scalarText } from "../../shared/must.ts";
+import { isMain } from "../lib/cli.ts";
 
 /** Contact and certifying names in a report's FAC header: never to appear in a summary. */
 export function personNames(g: GeneralRow): string[] {
@@ -43,8 +44,8 @@ async function main(): Promise<void> {
   const stats = { total: 0, cut: 0, prefixed: 0, bySource: {} as Record<string, number> };
   for (const p of places)
     for (const id of p.reportIds) {
-      const names = personNames(general.get(id)!);
-      for (const f of joined.get(id)!.findings) {
+      const names = personNames(entryOf(general, id));
+      for (const f of entryOf(joined, id).findings) {
         if (f.text === null) throw new Error(`${f.key}: no finding text`);
         const b = buildSummary(f.text, f, { personNames: names });
         if (wordCount(b.summary) > MAX_WORDS) throw new Error(`${f.key}: too long: ${b.summary}`);
@@ -76,4 +77,4 @@ async function main(): Promise<void> {
   console.log(JSON.stringify(stats));
 }
 
-if (process.argv[1]?.endsWith("resummarize.ts")) await main();
+if (isMain(import.meta)) await main();

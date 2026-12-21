@@ -68,6 +68,7 @@ import { LABELS, NOTES } from "./notes.ts";
 import { cityPopulation, placeRow, statePopulation } from "./population.ts";
 import { buildRecord } from "./record.ts";
 import { stateUnitId, type Unit } from "./units.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE_SCOPES: readonly PublishedScope[] = ["state_government", "state_and_local"];
@@ -183,9 +184,9 @@ async function main() {
   for (const [year, data] of units) {
     for (const s of STATES.filter((x) => x.fips !== DC_FIPS)) {
       const own = data.lines.get(stateUnitId(alphaCode(s.fips)))?.get(TOTAL_LINE.item);
-      const record = files
-        .get(s.fips)!
-        .records.find((r) => r.year === year && r.scope === "state_government")!;
+      const record = entryOf(files, s.fips).records.find(
+        (r) => r.year === year && r.scope === "state_government",
+      )!;
       if (!own) {
         problems.push(`${s.postal} ${year}: no state government row in the unit files`);
         continue;
@@ -198,7 +199,7 @@ async function main() {
 
   // 4. City records from the unit files.
   for (const city of cities) {
-    files.set(city.id, buildCity(city, expected.get(city.id)!, units, population, problems));
+    files.set(city.id, buildCity(city, entryOf(expected, city.id), units, population, problems));
   }
 
   // 5. Every record: functions add up to the totals; note where Census's FTE total differs.
@@ -213,7 +214,7 @@ async function main() {
   }
 
   // 6. Reconcile against Census's per-year published state tables, every line.
-  const tables = await loadPublishedTables(options, sources, (year) => units.get(year)!.zip);
+  const tables = await loadPublishedTables(options, sources, (year) => entryOf(units, year).zip);
   const extract: PublishedTotals = {
     description:
       "The total line of Census's per-year published ASPEP state tables, by state FIPS: 2012 and 2013 from the 'Total - Estimates' files in the downloadable-data zips, 2020 and 2021 from the state and state-and-local workbooks. The tests reconcile data/workforce records against these.",
@@ -298,7 +299,7 @@ function buildCity(
 ): WorkforceFile {
   const records: WorkforceRecord[] = [];
   for (const year of YEARS) {
-    const data = units.get(year)!;
+    const data = entryOf(units, year);
     const unit = data.directory.get(expected.id);
     const items = data.lines.get(expected.id);
     const people = cityPopulation(population, city, year);

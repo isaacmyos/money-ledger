@@ -6,6 +6,7 @@
 // strings and numbers) and nothing more.
 import { columnNumber } from "../lib/xlsx.ts";
 import { readZip, type ZipEntry } from "../lib/zip.ts";
+import { capture } from "../../shared/must.ts";
 
 const decode = (text: string) =>
   text
@@ -18,7 +19,7 @@ const decode = (text: string) =>
     .replace(/&amp;/g, "&");
 
 const runs = (xml: string) =>
-  [...xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((m) => decode(m[1]!)).join("");
+  [...xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((m) => decode(capture(m, 1))).join("");
 
 function text(entries: ZipEntry[], name: string): string {
   const entry = entries.find((e) => e.name === name);
@@ -44,7 +45,7 @@ export function readSheetRecords(bytes: Buffer, sheetName: string): Record<strin
   const entries = readZip(bytes);
   const shared = entries.some((e) => e.name === "xl/sharedStrings.xml")
     ? [...text(entries, "xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) =>
-        runs(m[1]!),
+        runs(capture(m, 1)),
       )
     : [];
   const rows: Map<number, string>[] = [];
@@ -52,10 +53,10 @@ export function readSheetRecords(bytes: Buffer, sheetName: string): Record<strin
     /<row\b[^>]*>([\s\S]*?)<\/row>/g,
   )) {
     const cells = new Map<number, string>();
-    for (const c of row[1]!.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-      const column = /\br="([A-Z]+)\d+"/.exec(c[1]!)?.[1];
+    for (const c of capture(row, 1).matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const column = /\br="([A-Z]+)\d+"/.exec(capture(c, 1))?.[1];
       if (!column) continue;
-      const type = /\bt="(\w+)"/.exec(c[1]!)?.[1];
+      const type = /\bt="(\w+)"/.exec(capture(c, 1))?.[1];
       const raw = /<v>([\s\S]*?)<\/v>/.exec(c[2] ?? "")?.[1];
       const value =
         type === "s" && raw !== undefined

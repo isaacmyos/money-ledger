@@ -3,6 +3,7 @@
 // "Total for" lines, and the report's marks.
 import { describe, expect, it } from "vitest";
 import { readTable, segments, txCell } from "../../pipeline/tax-breaks/tx/layout.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const YEARS = "2025       2026       2027       2028       2029       2030";
 
@@ -70,7 +71,7 @@ describe("Texas layout reader", () => {
       ["151.3595", "Property used in certain large data center projects", null],
     ]);
     // The line printed with no figure or mark is no estimate, not zero.
-    expect(t.rows[3]!.values).toEqual(["na", "na", "na", "na", "na", "na"]);
+    expect(itemAt(t.rows, 3).values).toEqual(["na", "na", "na", "na", "na", "na"]);
     expect(t.subtotals.map((s) => [s.label, s.of])).toEqual([
       ["Total for items taxed by other law", [1, 2]],
       ["Total", [0, 1, 2, 3, 4, 5, 6]],
@@ -91,6 +92,6 @@ describe("Texas layout reader", () => {
       ],
       ["171.602 - Subchapter L", "Tax credit for a clean energy project", "Credits and Refunds"],
     ]);
-    expect(t.subtotals[0]!.values[0]).toBe(13_600_000);
+    expect(firstOf(t.subtotals).values[0]).toBe(13_600_000);
   });
 });

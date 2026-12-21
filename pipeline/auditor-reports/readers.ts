@@ -6,6 +6,7 @@ import type { AuditorReport } from "../../schema/auditor-reports.ts";
 import { parseJson } from "../../shared/read-json.ts";
 import type { ReaderId } from "./offices.ts";
 import { MONTHS } from "../../shared/months.ts";
+import { capture, firstOf } from "../../shared/must.ts";
 
 export type Get = (url: string, file: string) => Promise<string>;
 
@@ -37,7 +38,9 @@ const LOWER = MONTHS.map((m) => m.toLowerCase());
 export function monthYear(s: string): string | null {
   const m = /^([A-Za-z]{3,9})\.? (\d{4})$/.exec(s.trim());
   if (m === null) return null;
-  const i = LOWER.findIndex((x) => x.startsWith(m[1]!.toLowerCase()) && m[1]!.length >= 3);
+  const i = LOWER.findIndex(
+    (x) => x.startsWith(capture(m, 1).toLowerCase()) && capture(m, 1).length >= 3,
+  );
   return i < 0 ? null : `${m[2]}-${String(i + 1).padStart(2, "0")}`;
 }
 
@@ -162,10 +165,10 @@ export function mnFadItem(
 ): { agency: string | null; title: string; date: string } | null {
   const t = text(raw);
   const m = /^(.*), ([A-Z][a-z]+ \d{4})$/.exec(t);
-  const date = m === null ? null : monthYear(m[2]!);
+  const date = m === null ? null : monthYear(capture(m, 2));
   if (m === null || date === null) return null;
-  const colon = m[1]!.indexOf(": ");
-  return { agency: colon > 0 ? m[1]!.slice(0, colon) : null, title: m[1]!, date };
+  const colon = capture(m, 1).indexOf(": ");
+  return { agency: colon > 0 ? capture(m, 1).slice(0, colon) : null, title: capture(m, 1), date };
 }
 
 /** The colon form "Agency: Topic" names the agency; other titles don't. */
@@ -180,7 +183,7 @@ async function minnesota(get: Get): Promise<ReaderResult> {
   const chrono = mnMain(await get(`${MN}/fad/fadchrono.htm`, "mn/fadchrono.htm"));
   const yearPages = [...chrono.matchAll(/<a href="(fdrt[\w]+\.htm)">(\d{4})<\/a>/g)]
     .filter((m) => Number(m[2]) >= SINCE)
-    .map((m) => m[1]!);
+    .map((m) => capture(m, 1));
   if (yearPages.length === 0) throw new Error("Minnesota: no yearly financial audit pages listed");
   for (const page of yearPages) {
     const html = mnMain(await get(`${MN}/fad/${page}`, `mn/${page}`));
@@ -190,7 +193,7 @@ async function minnesota(get: Get): Promise<ReaderResult> {
       const heading = text(/<b>([\s\S]*?)<\/b>/i.exec(block)?.[1] ?? "");
       const isKind = /audit|examination|statement|review|evaluation/i.test(heading);
       for (const a of block.matchAll(/<a\s+href="([^"]+)"\s*>([\s\S]*?)<\/a\s*>/gi)) {
-        const item = mnFadItem(a[2]!);
+        const item = mnFadItem(capture(a, 2));
         if (item === null) continue;
         const agency = item.agency ?? (isKind || heading === "" ? null : heading);
         reports.push({
@@ -198,7 +201,7 @@ async function minnesota(get: Get): Promise<ReaderResult> {
           date: item.date,
           agencies: agency === null ? [] : [agency],
           kind: isKind ? heading.replace(/s$/, "") : "Financial Statement",
-          url: new URL(a[1]!, `${MN}/fad/`).href,
+          url: new URL(capture(a, 1), `${MN}/fad/`).href,
         });
       }
     }
@@ -208,15 +211,15 @@ async function minnesota(get: Get): Promise<ReaderResult> {
   for (const a of ped.matchAll(
     /<a\s+href="([^"]+)"\s+class="[^"]*list-group-item[^"]*"\s*>([^<]*)<small[^>]*>([^<]+)<\/small>\s*<\/a>/gi,
   )) {
-    const date = monthYear(text(a[3]!));
+    const date = monthYear(text(capture(a, 3)));
     if (date === null || Number(date.slice(0, 4)) < SINCE) continue;
-    const title = text(a[2]!);
+    const title = text(capture(a, 2));
     reports.push({
       title,
       date,
       agencies: agencyOf(title),
       kind: "Program evaluation",
-      url: new URL(a[1]!, `${MN}/ped/`).href,
+      url: new URL(capture(a, 1), `${MN}/ped/`).href,
     });
   }
   // Special reviews: one chronological page; the list gives the year only.
@@ -226,13 +229,13 @@ async function minnesota(get: Get): Promise<ReaderResult> {
   )) {
     const year = Number(li[3]);
     if (year < SINCE) continue;
-    const title = text(li[1]!);
+    const title = text(capture(li, 1));
     reports.push({
       title,
       date: String(year),
       agencies: [],
       kind: "Special review",
-      url: new URL(li[2]!, `${MN}/sreview/`).href,
+      url: new URL(capture(li, 2), `${MN}/sreview/`).href,
     });
   }
   return {
@@ -251,16 +254,14 @@ async function texas(get: Get): Promise<ReaderResult> {
   if (start < 0 || end < start) throw new Error("Texas: the recent reports list moved");
   const reports: AuditorReport[] = [];
   for (const li of html.slice(start, end).matchAll(/<li>([\s\S]*?)<\/li>/gi)) {
-    const parts = [...li[1]!.matchAll(/<div class="background-text">([\s\S]*?)<\/div>/gi)];
+    const parts = [...capture(li, 1).matchAll(/<div class="background-text">([\s\S]*?)<\/div>/gi)];
     const title = text(parts[0]?.[1] ?? "");
-    const date = monthYear(
-      text(parts[1]?.[1] ?? "")
-        .split("|")[0]!
-        .trim(),
-    );
-    const pdf = /href="(\/Reports\/Main\/[^"]+\.pdf)"/i.exec(li[1]!)?.[1];
+    const date = monthYear(firstOf(text(parts[1]?.[1] ?? "").split("|")).trim());
+    const pdf = /href="(\/Reports\/Main\/[^"]+\.pdf)"/i.exec(capture(li, 1))?.[1];
     if (title === "" || date === null || pdf === undefined)
-      throw new Error(`Texas: a recent report the reader can't read: ${text(li[1]!).slice(0, 80)}`);
+      throw new Error(
+        `Texas: a recent report the reader can't read: ${text(capture(li, 1)).slice(0, 80)}`,
+      );
     reports.push({
       title,
       date,

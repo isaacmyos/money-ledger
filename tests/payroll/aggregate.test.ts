@@ -14,7 +14,7 @@ import {
 import { assemblePayroll } from "../../pipeline/payroll/lib/assemble.ts";
 import type { EarningsRow, PositionRow } from "../../pipeline/payroll/lib/types.ts";
 import { MIN_GROUP, validatePayrollFile } from "../../schema/payroll.ts";
-import { at } from "../../shared/must.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const NAMES = ["Alice Quarrington", "Bartholomew Zyx", "Cordelia Vantwest"];
 
@@ -157,7 +157,7 @@ describe("suppression", () => {
     expect(d.otherAgencies).toEqual({ groups: 1, n: 1, wages: 120_000, under: MIN_GROUP });
     expect(d.jobs.map((j) => j.name)).toEqual(["Ranger", "Clerk"]);
     expect(d.otherJobs).toMatchObject({ groups: 2, n: 3 });
-    const parks = d.agencies[0]!;
+    const parks = firstOf(d.agencies);
     expect(parks.jobs.map((j) => j.name)).toEqual(["Ranger", "Clerk"]);
     expect(parks.otherJobs).toMatchObject({ groups: 1, n: 2 });
     // Divisions are listed from 10 people: Trails (10) is; Office (4) and Science (2) fold.
@@ -190,8 +190,8 @@ describe("privacy", () => {
   it("never puts a name or a person key in the output", () => {
     const { positions, earnings } = sample();
     // Even if an adapter wrongly passed names as keys, the output holds none of them.
-    const named = positions.map((p, i) => ({ ...p, person: `${at(NAMES, i % 3)}${i}` }));
-    const pays = earnings.map((e, i) => ({ ...e, person: `${at(NAMES, i % 3)}${i}` }));
+    const named = positions.map((p, i) => ({ ...p, person: `${itemAt(NAMES, i % 3)}${i}` }));
+    const pays = earnings.map((e, i) => ({ ...e, person: `${itemAt(NAMES, i % 3)}${i}` }));
     const y = aggregateYear({
       period,
       headcountDate: period.periodEnd,
@@ -201,7 +201,7 @@ describe("privacy", () => {
       detail: true,
     });
     const json = JSON.stringify(y);
-    for (const n of NAMES) expect(json).not.toContain(n.split(" ")[0]!);
+    for (const n of NAMES) expect(json).not.toContain(firstOf(n.split(" ")));
     for (const p of positions) expect(json).not.toContain(`"${p.person}"`);
   });
 
@@ -229,7 +229,7 @@ describe("privacy", () => {
     );
     const valid = validatePayrollFile(file);
     expect(valid.latest.place.n).toBe(17);
-    expect(valid.years[0]!.agencies[0]!.id).toBe(valid.latest.agencies[0]!.id);
+    expect(firstOf(firstOf(valid.years).agencies).id).toBe(firstOf(valid.latest.agencies).id);
     // Rates and hire dates are read off the rows; schedule and appointment type default to published.
     expect(valid.fields).toEqual({
       payRates: true,

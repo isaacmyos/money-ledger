@@ -16,6 +16,7 @@ import {
   type Measure,
 } from "./items.ts";
 import type { UnitItem, UnitSystem } from "./units.ts";
+import { itemAt, lastOf, must } from "../../shared/must.ts";
 
 type SystemYear = PensionSystem["years"][number];
 type Estimated = SystemYear["estimated"][number];
@@ -43,7 +44,7 @@ function measureSum(u: UnitSystem, measure: Measure): { total: number | null; im
   const codes = MEASURES[measure].unitItems?.(u.year, u.type === 0) ?? [];
   const present = codes.map((c) => u.items.get(c)).filter((i) => i?.value != null) as UnitItem[];
   if (present.length === 0) return { total: null, imputed: false };
-  const total = present.reduce((s, i) => s + i.value!, 0);
+  const total = present.reduce((s, i) => s + must(i.value, "i.value"), 0);
   return {
     total: wholeNumber(total, `${u.year} ${u.pid} ${measure}`),
     imputed: present.some(isImputed),
@@ -143,8 +144,8 @@ function flagJumps(years: SystemYear[]): void {
     const low = here * JUMP_FACTOR < before && here * JUMP_FACTOR < after;
     const high = here > before * JUMP_FACTOR && here > after * JUMP_FACTOR;
     if (low || high) {
-      years[i]!.notes.push(
-        `Census's cash and investments figure for this year is ${low ? "less than a fifth" : "more than five times"} of the system's figures in ${years[i - 1]!.surveyYear} and ${years[i + 1]!.surveyYear}; it may be a reporting or keying error. We show it as Census has it.`,
+      itemAt(years, i).notes.push(
+        `Census's cash and investments figure for this year is ${low ? "less than a fifth" : "more than five times"} of the system's figures in ${itemAt(years, i - 1).surveyYear} and ${itemAt(years, i + 1).surveyYear}; it may be a reporting or keying error. We show it as Census has it.`,
       );
     }
   }
@@ -160,7 +161,7 @@ export interface BuiltSystem {
 
 /** A system across the years it appears in (`units` sorted by year, all one PID). */
 export function buildSystem(units: readonly UnitSystem[]): BuiltSystem {
-  const latest = units.at(-1)!;
+  const latest = lastOf(units);
   const built = units.map(systemYear);
   const years = built.map((b) => b.year);
   flagJumps(years);

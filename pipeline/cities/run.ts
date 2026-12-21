@@ -74,6 +74,7 @@ import {
   type UnitItems,
 } from "./units.ts";
 import { fiscalYearEnding } from "../../shared/census-years.ts";
+import { entryOf, firstOf, itemAt } from "../../shared/must.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const log = (line: string) => console.log(`[cities] ${line}`);
@@ -226,8 +227,8 @@ async function main() {
   // The list names the newest year that includes the city; "who runs what" comes from it.
   const unitOf = new Map<string, { year: number; unit: Government }>();
   for (const c of cities) {
-    const year = FINANCE_YEARS.find((y) => unitsOf.get(c.id)!.has(y));
-    if (year !== undefined) unitOf.set(c.id, { year, unit: unitsOf.get(c.id)!.get(year)! });
+    const year = FINANCE_YEARS.find((y) => entryOf(unitsOf, c.id).has(y));
+    if (year !== undefined) unitOf.set(c.id, { year, unit: entryOf(entryOf(unitsOf, c.id), year) });
   }
   const missing = cities.filter((c) => !unitOf.has(c.id));
   if (missing.length > 0) {
@@ -235,7 +236,7 @@ async function main() {
   }
   const items = new Map<number, UnitItems>();
   for (const [year, files] of years) {
-    const wanted = new Set(cities.flatMap((c) => unitsOf.get(c.id)!.get(year)?.id ?? []));
+    const wanted = new Set(cities.flatMap((c) => entryOf(unitsOf, c.id).get(year)?.id ?? []));
     items.set(year, parseUnitItems(files.dataText, year, wanted));
     addSource(
       SOURCE_IDS.units(year),
@@ -246,8 +247,8 @@ async function main() {
   }
   /** A city's items in a survey year, or undefined where Census has no record with items. */
   const itemsOf = (c: CityChoice, year: number) => {
-    const unit = unitsOf.get(c.id)!.get(year);
-    const own = unit && items.get(year)!.get(unit.id);
+    const unit = entryOf(unitsOf, c.id).get(year);
+    const own = unit && entryOf(items, year).get(unit.id);
     return unit && own && own.size > 0 ? { unit, items: own } : undefined;
   };
 
@@ -272,9 +273,9 @@ async function main() {
 
   // 2b. The same government every year: by name, county and population (identity.ts).
   for (const c of cities) {
-    const expected = unitOf.get(c.id)!.unit;
+    const expected = entryOf(unitOf, c.id).unit;
     const gov = COUNTY_LEVEL_GOVERNMENTS.find((g) => g.placeId === c.id);
-    for (const [year, unit] of unitsOf.get(c.id)!) {
+    for (const [year, unit] of entryOf(unitsOf, c.id)) {
       const popYear = Math.min(
         Math.max(unit.population?.year ?? year, POPEST_2010S.firstYear),
         POPEST.vintage,
@@ -312,8 +313,8 @@ async function main() {
 
   // 3. Cities that are also their county's government need an explicit population decision.
   for (const c of cities) {
-    const { year, unit } = unitOf.get(c.id)!;
-    const directory = years.get(year)!.directory;
+    const { year, unit } = entryOf(unitOf, c.id);
+    const directory = entryOf(years, year).directory;
     const countyGovernment = [...directory.values()].some(
       (g) => isCounty(g) && g.countyArea === unit.countyArea,
     );
@@ -364,8 +365,8 @@ async function main() {
   const places: PlaceFile[] = [];
   const entries: CityEntry[] = [];
   for (const c of cities) {
-    const { year, unit } = unitOf.get(c.id)!;
-    const cityItems = items.get(year)!.get(unit.id);
+    const { year, unit } = entryOf(unitOf, c.id);
+    const cityItems = entryOf(items, year).get(unit.id);
     if (!cityItems || cityItems.size === 0) throw new Error(`${c.name}: no items in ${year}`);
     const override = FISCAL_YEAR_END_OVERRIDES[c.id];
     const end = override ?? unit.fiscalYearEnd;
@@ -382,7 +383,7 @@ async function main() {
     const area =
       gov?.population === "counties"
         ? popRows.map((r) => r.name).join(", ")
-        : `${c.name} (${popRows[0]!.name})`;
+        : `${c.name} (${firstOf(popRows).name})`;
     const population: Record<string, number> = {};
     for (let y = POPEST_2010S.firstYear; y <= POPEST.vintage; y++) {
       const rows = y <= POPEST_2010S.lastYear ? areaRows(c, pop2010s) : popRows;
@@ -421,7 +422,7 @@ async function main() {
     }
     const schools = CITY_SCHOOL_SYSTEMS[c.id];
     const schoolNames = (schools?.systems ?? []).map((id) =>
-      titleCase(dependentById.get(id)!.name),
+      titleCase(entryOf(dependentById, id).name),
     );
 
     const records = SERIES_YEARS.map((y) => {
@@ -451,7 +452,7 @@ async function main() {
       if (schoolNames.length > 0) {
         // Census's names for school systems aren't their own ("Boston City Schools"), so the note
         // says what they are and quotes Census's names (QA cities-a P14, cities-b NYC row).
-        const what = schoolKind(schools!.systems.map((id) => dependentById.get(id)!.level));
+        const what = schoolKind(schools!.systems.map((id) => entryOf(dependentById, id).level));
         const listed = listOf(schoolNames.map((n) => `“${n}”`));
         notes.push(
           y === year
@@ -501,7 +502,7 @@ async function main() {
     annotateSeries(
       "city",
       SERIES_YEARS.map((y, i) => ({
-        record: records[i]!,
+        record: itemAt(records, i),
         surveyYear: y,
         items: itemsOf(c, y)?.items ?? new Map(),
       })),
@@ -517,7 +518,7 @@ async function main() {
     // district (M12) don't count: they show the district is another government.
     SERIES_YEARS.forEach((y, i) => {
       const found = itemsOf(c, y);
-      const total = records[i]!.spending.total;
+      const total = itemAt(records, i).spending.total;
       if (!found || total.kind !== "value") return;
       const own = SERVICE_ITEMS.k12_schools.reduce(
         (sum, code) => sum + (found.items.get(code)?.amount ?? 0),
@@ -660,7 +661,7 @@ async function main() {
   for (const y of MUNICIPAL_LEVEL_CHECK.years) {
     const cy = CENSUS_YEARS.find((x) => x.year === y)!;
     const levels = parseStateType(
-      findEntry(years.get(y)!.entries, cy.stateTypeFile).read().toString("latin1"),
+      findEntry(entryOf(years, y).entries, cy.stateTypeFile).read().toString("latin1"),
       y,
       cy.stateCodes,
     );

@@ -19,6 +19,7 @@ import {
   yearOf,
 } from "../../pipeline/contracts/lib/years.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -70,7 +71,7 @@ describe("periods", () => {
   });
 
   it("names organizations only, joining their spellings, and adds up to the dollar", () => {
-    const p = periods[0]!;
+    const p = firstOf(periods);
     expect(p.total).toBe(176);
     expect(p.vendors.rows).toEqual([{ name: "Acme Paving Inc", amount: 126, count: 2, kind: "o" }]);
     expect(p.vendors.notNamed).toBe(50);

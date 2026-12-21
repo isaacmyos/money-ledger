@@ -32,6 +32,7 @@ import {
   WORKER,
 } from "./config.ts";
 import { validateCpi, type CpiFile } from "../../schema/prices.ts";
+import { isMain } from "../lib/cli.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -238,4 +239,4 @@ async function main(): Promise<void> {
   console.log(`CPI-U written: ${months.length} months, ${months[0]?.month} to ${latest}.`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+if (isMain(import.meta)) await main();

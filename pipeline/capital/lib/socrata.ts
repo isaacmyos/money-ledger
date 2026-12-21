@@ -8,6 +8,7 @@ import { sodaMetadata, sodaQuery } from "../../lib/soda.ts";
 import { sourceOf } from "../../lib/receipts.ts";
 import { toCents } from "../../lib/money.ts";
 import { type PlaceContext } from "../../lib/place-layer.ts";
+import { entryOf } from "../../../shared/must.ts";
 
 export interface SodaCapital {
   folder: string;
@@ -105,7 +106,7 @@ export async function sodaCapital(
     // rounded once, so the file's total may differ from the server's by half a dollar a project.
     checks: periods.map((p) => ({
       what: `${p.label}: the lines against the portal's own sum`,
-      printed: server.get(p.label)!,
+      printed: entryOf(server, p.label),
       extracted: p.total,
       tolerance: p.count,
       differs: null,

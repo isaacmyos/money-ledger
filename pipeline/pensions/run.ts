@@ -54,6 +54,7 @@ import { buildSystem, type BuiltSystem } from "./systems.ts";
 import { parseUnitFile, type UnitSystem } from "./units.ts";
 import { cityList } from "../cities/list.ts";
 import { readJson } from "../../shared/read-json.ts";
+import { entryOf, must } from "../../shared/must.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const MANIFEST_PATH = join(REPO, "data/raw-manifests/pensions.json");
@@ -155,7 +156,7 @@ async function main() {
   const published: PublishedSummary = {};
   const revisions = new Map<number, ReturnType<typeof summaryDifferences>>();
   for (const y of [...RECONCILIATION_YEARS, ...REVISED_YEARS]) {
-    const url = SUMMARY_URLS[y]!;
+    const url = must(SUMMARY_URLS[y], `SUMMARY_URLS[${y}]`);
     const f = await get(url, `${y} summary table`);
     const summary: SummaryYear = parseSummary(f.bytes);
     const diffs = summaryDifferences(y, summary, bulk);
@@ -186,7 +187,7 @@ async function main() {
   // Every system across the years it appears in.
   const byPid = new Map<string, UnitSystem[]>();
   for (const y of UNIT_YEARS)
-    for (const u of units.get(y)!) byPid.set(u.pid, [...(byPid.get(u.pid) ?? []), u]);
+    for (const u of entryOf(units, y)) byPid.set(u.pid, [...(byPid.get(u.pid) ?? []), u]);
   const systems = new Map<string, BuiltSystem>(
     [...byPid].map(([pid, us]) => [pid, buildSystem(us)]),
   );
@@ -200,7 +201,7 @@ async function main() {
       const note = duplicateNote(d);
       for (const sys of [d.a, d.b])
         sys.years.find((y) => y.surveyYear === d.year)!.notes.push(note);
-      systems.get(d.b.censusId)!.duplicateOf.set(d.year, d.a.censusId);
+      entryOf(systems, d.b.censusId).duplicateOf.set(d.year, d.a.censusId);
       const key = `${s.fips}|${d.year}`;
       duplicateNotes.set(key, [...(duplicateNotes.get(key) ?? []), note]);
       log(`possible duplicate: ${d.year} ${s.postal} ${d.a.censusId} ${d.b.censusId}`);
@@ -242,7 +243,7 @@ async function main() {
         fundedYear(
           y,
           stateSystems
-            .filter((b) => expected.get(b)!.includes(y))
+            .filter((b) => entryOf(expected, b).includes(y))
             .map((b) =>
               b.system.years.some((x) => x.surveyYear === y)
                 ? { built: b }

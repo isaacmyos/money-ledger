@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { STATES } from "../census/states.ts";
 import { cityList } from "../cities/list.ts";
 import { parseJson } from "../../shared/read-json.ts";
+import { firstOf } from "../../shared/must.ts";
 
 export interface Place {
   id: string;
@@ -90,11 +91,11 @@ export function resolvePlace(places: readonly Place[], text: string): string {
       placeFolder(p) === lower ||
       (p.kind === "state" && p.postal.toLowerCase() === lower),
   );
-  if (exact.length === 1) return exact[0]!.id;
+  if (exact.length === 1) return firstOf(exact).id;
   const named = places.filter(
     (p) => squash(p.name) === squash(t) || squash(p.slug.split("/").pop() ?? "") === squash(t),
   );
-  if (named.length === 1) return named[0]!.id;
+  if (named.length === 1) return firstOf(named).id;
   if (named.length > 1)
     throw new Error(
       `"${text}" could be ${named.map((p) => `${p.slug} (${p.id})`).join(" or ")}: give the slug or the id`,

@@ -12,6 +12,7 @@ import { findEntry, readZip } from "../../pipeline/lib/zip.ts";
 import { cityList } from "../../pipeline/cities/list.ts";
 import { fiscalYearEnding } from "../../shared/census-years.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf } from "../../shared/must.ts";
 
 interface Case {
   city: string;
@@ -375,7 +376,10 @@ const surveyYears = [...new Set(CASES.map((c) => c.surveyYear))];
 describe.runIf(surveyYears.every((y) => unitFiles.has(y)))("the cases' Census side", () => {
   it("equals the raw Individual Unit File", { timeout: 60_000 }, () => {
     for (const year of surveyYears) {
-      const text = findEntry(readZip(unitFiles.get(year)!), new RegExp(`${year}FinEstDAT.*\\.txt$`))
+      const text = findEntry(
+        readZip(entryOf(unitFiles, year)),
+        new RegExp(`${year}FinEstDAT.*\\.txt$`),
+      )
         .read()
         .toString("latin1");
       const amounts = new Map<string, number>();

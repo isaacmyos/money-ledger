@@ -19,6 +19,7 @@ import { SPENDING_FIELDS } from "../cities/mapping.ts";
 import { isLargeChange } from "./anomalies.ts";
 import { FINDINGS, matches } from "./anomaly-findings.ts";
 import { SPENDING_MAPPING } from "./mapping.ts";
+import { itemAt, must } from "../../shared/must.ts";
 
 /** One raw Census item: thousands of dollars, and Census's flag for city items ("I" imputed) or "". */
 export interface RawItem {
@@ -370,7 +371,7 @@ export function passThroughEntityNote(
 
 /** The pass-through entity note for every record from the jump year on, numbers from this scope. */
 function passThroughEntityNotes(series: readonly SeriesEntry[], i: number): string[] {
-  const r = series[i]!.record;
+  const r = itemAt(series, i).record;
   const year = PASS_THROUGH_ENTITY_TAX[r.placeId];
   if (year === undefined || r.fiscalYear < year) return [];
   const at = series.findIndex((e) => e.record.fiscalYear === year);
@@ -384,7 +385,7 @@ function passThroughEntityNotes(series: readonly SeriesEntry[], i: number): stri
   if (c0 === null || c1 === null || i0 === null || i1 === null) return [];
   return [
     passThroughEntityNote(
-      STATE_NAMES_FOR_PTE[r.placeId]!,
+      must(STATE_NAMES_FOR_PTE[r.placeId], `STATE_NAMES_FOR_PTE[${r.placeId}]`),
       { before: before.fiscalYear, after: after.fiscalYear },
       [c0, c1],
       [i0, i1],

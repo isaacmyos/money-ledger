@@ -25,6 +25,7 @@ import {
 import { type RecordedContext, recordedRequest } from "../lib/fetch/index.ts";
 import { join } from "node:path";
 import { dollarsToCents } from "../lib/money.ts";
+import { isMain } from "../lib/cli.ts";
 
 const MANIFEST = join(ROOT, "data", "raw-manifests", "grants-spotcheck.json");
 const CHECKS = [
@@ -160,4 +161,4 @@ async function main(): Promise<void> {
   console.log(lines.join("\n"));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

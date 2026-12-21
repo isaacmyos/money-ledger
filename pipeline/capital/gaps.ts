@@ -7,6 +7,7 @@
 import type { Gap } from "../../schema/gaps.ts";
 import { writeDatasetGaps } from "../lib/gaps-file.ts";
 import { checkOnly } from "../lib/generated.ts";
+import { isMain } from "../lib/cli.ts";
 
 const CHECKED = "2026-12-17";
 
@@ -145,5 +146,4 @@ export const CAPITAL_GAPS: readonly Gap[] = [
   },
 ];
 
-if (import.meta.url === `file://${process.argv[1]}`)
-  await writeDatasetGaps("capital", CAPITAL_GAPS, checkOnly());
+if (isMain(import.meta)) await writeDatasetGaps("capital", CAPITAL_GAPS, checkOnly());

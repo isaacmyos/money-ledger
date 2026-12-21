@@ -18,6 +18,7 @@ import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { type Fetched } from "../../lib/fetch/index.ts";
 import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { sourceOf } from "../../lib/receipts.ts";
+import { firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 const SITE = "https://budget.digital.mass.gov/govbudget/fy27";
 const PAGE = `${SITE}/tax-expenditure-budget/`;
@@ -228,7 +229,7 @@ export const massachusetts: TaxBreaksPlace = {
         if (cat.content.title !== c.taxExpenditureName)
           throw new Error(`${c.taxExpenditureName}: the page is "${cat.content.title}"`);
         const items = cat.content.detailsTable.data.map((d) => d.data);
-        const own = cell(cat.content.summaryTable.data[0]!.fyThisYear, c.taxExpenditureName);
+        const own = cell(firstOf(cat.content.summaryTable.data).fyThisYear, c.taxExpenditureName);
         if (own !== cell(c.fyThisYear, c.taxExpenditureName))
           throw new Error(`${c.taxExpenditureName}: its page and its tax's page differ`);
         const values = items.map((i) =>
@@ -249,12 +250,12 @@ export const massachusetts: TaxBreaksPlace = {
               .replace(/\s+/g, " ")
               .trim(),
             group: c.taxExpenditureName,
-            values: [values[k]!],
+            values: [itemAt(values, k)],
           }),
         );
         printed.push({ label: `${c.taxExpenditureNumber} ${c.taxExpenditureName}`, values: [own] });
       }
-      printed.push({ label: `Total ${t.tax}`, values: [total[4]!] });
+      printed.push({ label: `Total ${t.tax}`, values: [itemAt(total, 4)] });
       tables.push({
         id: t.id,
         tax: t.tax,
@@ -271,7 +272,7 @@ export const massachusetts: TaxBreaksPlace = {
       checks.push({
         what: `Tax Expenditure Budget Summary, Total, fiscal ${FISCAL[k]} (the three taxes' totals)`,
         printed: grand[k] as number,
-        extracted: sumFigures(taxTotals.map((x) => x[k]!)),
+        extracted: sumFigures(taxTotals.map((x) => itemAt(x, k))),
         tolerance: 50_000 * 4,
         differs: null,
       }),
@@ -345,10 +346,7 @@ export const massachusetts: TaxBreaksPlace = {
       ],
     };
     const sources = files.map((f) => {
-      const name = f.entry.path
-        .split("/")
-        .at(-1)!
-        .replace(/\.json$/, "");
+      const name = lastOf(f.entry.path.split("/")).replace(/\.json$/, "");
       return sourceOf(
         `tax-breaks-ma-fy2027-${name}`,
         {

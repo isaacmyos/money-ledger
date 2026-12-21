@@ -31,6 +31,7 @@ import {
 import type { RecordedContext } from "../lib/fetch/index.ts";
 import type { PlaceRef } from "./places.ts";
 import { centsToDollars, sumOf } from "./rounding.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 export const TREND_SOURCE_IDS = {
   states: `usaspending-trend-geography-fy${TREND_FIRST_YEAR}`,
@@ -170,14 +171,14 @@ export async function buildTrend(
   const series = (pick: (yearIndex: number, type: FlowType) => number) => {
     const out = {} as FlowsTrendFile["places"][number]["amounts"];
     for (const type of FLOW_TYPES) out[type] = years.map((_, i) => pick(i, type));
-    out.total = years.map((_, i) => sumOf(FLOW_TYPES.map((type) => out[type][i]!)));
+    out.total = years.map((_, i) => sumOf(FLOW_TYPES.map((type) => itemAt(out[type], i))));
     return out;
   };
 
   const places: FlowsTrendFile["places"] = [];
   const at = years.indexOf(FISCAL_YEAR);
   for (const s of input.states) {
-    const amounts = series((i, type) => perYear[i]!.byState.get(s.id)![type]);
+    const amounts = series((i, type) => entryOf(itemAt(perYear, i).byState, s.id)[type]);
     const own = input.yearFiles.get(s.id);
     for (const type of FLOW_TYPES)
       if (own !== undefined && amounts[type][at] !== own.byType[type])
@@ -191,8 +192,8 @@ export async function buildTrend(
     });
   }
 
-  const first = periodOf(years[0]!).start;
-  const last = periodOf(years.at(-1)!).end;
+  const first = periodOf(firstOf(years)).start;
+  const last = periodOf(lastOf(years)).end;
   for (const city of input.cities) {
     const cents = {} as Record<FlowType, Map<number, number>>;
     for (const type of FLOW_TYPES) {
@@ -207,12 +208,12 @@ export async function buildTrend(
         `trend: ${type} ${city.name} FY${years[0]}-FY${years.at(-1)}, by fiscal year`,
       );
     }
-    const amounts = series((i, type) => centsToDollars(cents[type].get(years[i]!) ?? 0));
+    const amounts = series((i, type) => centsToDollars(cents[type].get(itemAt(years, i)) ?? 0));
     const own = input.yearFiles.get(city.id);
     for (const type of FLOW_TYPES)
       if (
         own !== undefined &&
-        Math.abs(amounts[type][at]! - own.byType[type]) > CITY_TOLERANCE_DOLLARS
+        Math.abs(itemAt(amounts[type], at) - own.byType[type]) > CITY_TOLERANCE_DOLLARS
       )
         throw new Error(
           `${city.name} FY${FISCAL_YEAR} ${type}: over-time ${amounts[type][at]} against the year file's ${own.byType[type]}`,
@@ -227,7 +228,7 @@ export async function buildTrend(
   }
   places.sort((a, b) => a.placeId.localeCompare(b.placeId));
 
-  const stateAsOf = newest(stateCtx.used!, stateCtx);
+  const stateAsOf = newest(must(stateCtx.used, "stateCtx.used"), stateCtx);
   const file = validateFlowsTrendFile({
     schemaVersion: 1,
     years: years.map((year) => ({
@@ -249,9 +250,9 @@ export async function buildTrend(
       name: "USAspending.gov (US Department of the Treasury), Spending by Geography and Spending by Category",
       dataset: `Prime award obligations by state (place of performance) and nationwide by awarding agency, by award type, for each federal fiscal year ${span}. The link opens Award Search; set the same filters (each fiscal year, award type, place of performance) to see the figures. Read through the API (POST ${GEOGRAPHY_URL} and ${CATEGORY_URL}awarding_agency/; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there`,
       url: SEARCH_PAGE,
-      coversYear: years.at(-1)!,
+      coversYear: lastOf(years),
       retrieved: stateAsOf,
-      sha256: familySha(stateCtx.used!, stateCtx),
+      sha256: familySha(must(stateCtx.used, "stateCtx.used"), stateCtx),
       terms: TERMS,
     },
     {
@@ -259,9 +260,9 @@ export async function buildTrend(
       name: "USAspending.gov (US Department of the Treasury), Spending over Time",
       dataset: `Prime award obligations by federal fiscal year for every recipient whose award names the city as its place of performance, by award type, ${span}. The link opens Award Search (time view); set the same filters to see the figures. Read through the API (POST ${OVER_TIME_URL}, grouped by fiscal year; each request body is in data/raw-manifests/flows.json); sha256 is of the sorted list of every response's URL and sha256 there`,
       url: SEARCH_PAGE,
-      coversYear: years.at(-1)!,
-      retrieved: newest(cityCtx.used!, cityCtx),
-      sha256: familySha(cityCtx.used!, cityCtx),
+      coversYear: lastOf(years),
+      retrieved: newest(must(cityCtx.used, "cityCtx.used"), cityCtx),
+      sha256: familySha(must(cityCtx.used, "cityCtx.used"), cityCtx),
       terms: TERMS,
     },
   ];

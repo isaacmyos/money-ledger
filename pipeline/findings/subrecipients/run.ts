@@ -15,7 +15,8 @@ import { aggregateYear, type Unmatched } from "./aggregate.ts";
 import { fetchYear, readSubManifest, WORKER, YEARS } from "./fetch.ts";
 import { matcher, readAliases } from "./match.ts";
 import { targets } from "./targets.ts";
-import { yearArgs } from "../../lib/cli.ts";
+import { yearArgs, isMain } from "../../lib/cli.ts";
+import { entryOf, lastOf } from "../../../shared/must.ts";
 
 const OUT_DIR = join(ROOT, "data/subrecipients");
 const SOURCES = join(ROOT, `data/sources/${WORKER}.json`);
@@ -127,10 +128,7 @@ async function main(): Promise<void> {
   }
   const sources = sourcesFromManifest();
   const sourceIds = sources.map((s) => s.id);
-  const retrieved = sources
-    .map((s) => s.retrieved)
-    .sort()
-    .at(-1)!;
+  const retrieved = lastOf(sources.map((s) => s.retrieved).sort());
   mkdirSync(OUT_DIR, { recursive: true });
   for (const t of all) {
     const file = validateSubrecipientsFile(
@@ -142,7 +140,7 @@ async function main(): Promise<void> {
         state: t.kind === "city" ? t.postal : null,
         sourceIds,
         retrieved,
-        years: years.map((y) => results.get(y)!.byPlace.get(t.placeId) ?? emptyYear(y)),
+        years: years.map((y) => entryOf(results, y).byPlace.get(t.placeId) ?? emptyYear(y)),
       },
       `data/subrecipients/${t.placeId}.json`,
     );
@@ -154,12 +152,12 @@ async function main(): Promise<void> {
     REPORT,
     `${reviewReport(
       years,
-      new Map(years.map((y) => [y, results.get(y)!.unmatched])),
-      new Map(years.map((y) => [y, results.get(y)!.how])),
+      new Map(years.map((y) => [y, entryOf(results, y).unmatched])),
+      new Map(years.map((y) => [y, entryOf(results, y).how])),
     )}\n`,
   );
   for (const y of years) {
-    const r = results.get(y)!;
+    const r = entryOf(results, y);
     const n = [...r.byPlace.values()];
     console.log(
       `${y}: ${n.length} places with subrecipients; ${n.reduce((s, x) => s + x.subrecipients, 0)} subrecipient-place pairs; rows matched ${r.how.normalized} normalized, ${r.how.alias} alias`,
@@ -167,4 +165,4 @@ async function main(): Promise<void> {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

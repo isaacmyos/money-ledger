@@ -6,6 +6,7 @@ import { parseEstimatesFile } from "../../pipeline/workforce/published.ts";
 import { buildRecord } from "../../pipeline/workforce/record.ts";
 import { parseUnitDirectory, parseUnitLines } from "../../pipeline/workforce/units.ts";
 import type { CityEntry } from "../../pipeline/cities/list.ts";
+import { entryOf } from "../../shared/must.ts";
 
 // Huntsville's directory lines (24empid.txt and 16empid.txt).
 const ID_2024 =
@@ -20,7 +21,7 @@ const ST_2024 = "01204500100000   000      3089 X    19278905 R       328 C     
 
 describe("unit directory", () => {
   it("reads names, FIPS codes, population and the new ID", () => {
-    const u = parseUnitDirectory(ID_2024, 2024).get("01204500100000")!;
+    const u = entryOf(parseUnitDirectory(ID_2024, 2024), "01204500100000");
     expect(u).toEqual({
       id: "01204500100000",
       name: "Huntsville",
@@ -30,12 +31,12 @@ describe("unit directory", () => {
       population: { count: 221933, year: 2020 },
       newId: "207520",
     });
-    expect(parseUnitDirectory(ID_2016, 2016).get("01204500100000")!.newId).toBeNull();
+    expect(entryOf(parseUnitDirectory(ID_2016, 2016), "01204500100000").newId).toBeNull();
   });
 
   it("unwraps the 2015 lines Census put in double quotes", () => {
     const quoted = `"${ID_2016.replace("HUNTSVILLE", "HUNTSVILLE, ALABAMA")}"`;
-    expect(parseUnitDirectory(quoted, 2015).get("01204500100000")!.name).toBe(
+    expect(entryOf(parseUnitDirectory(quoted, 2015), "01204500100000").name).toBe(
       "HUNTSVILLE, ALABAMA",
     );
   });
@@ -45,7 +46,7 @@ describe("unit data lines", () => {
   const all = () => true;
 
   it("reads each layout", () => {
-    expect(parseUnitLines(ST_2016, 2016, all).get("01204500100000")!.get("000")).toEqual({
+    expect(entryOf(parseUnitLines(ST_2016, 2016, all), "01204500100000").get("000")).toEqual({
       fullTimeEmployees: 2595,
       fullTimeMarchPayroll: 12548065,
       partTimeEmployees: 289,
@@ -53,17 +54,14 @@ describe("unit data lines", () => {
       fullTimeEquivalent: 2733,
       flags: ["Z", "Z", "Z", "Z"],
     });
-    expect(parseUnitLines(ST_2020, 2020, all).get("01204500100000")!.get("000")).toMatchObject({
+    expect(entryOf(parseUnitLines(ST_2020, 2020, all), "01204500100000").get("000")).toMatchObject({
       fullTimeEmployees: 2784,
       partTimeMarchPayroll: 396952,
       fullTimeEquivalent: null,
     });
-    expect(parseUnitLines(ST_2024, 2024, all).get("01204500100000")!.get("000")!.flags).toEqual([
-      "X",
-      "R",
-      "C",
-      "C",
-    ]);
+    expect(
+      entryOf(entryOf(parseUnitLines(ST_2024, 2024, all), "01204500100000"), "000").flags,
+    ).toEqual(["X", "R", "C", "C"]);
   });
 
   it("fails on a line of the wrong layout or a repeated item", () => {
@@ -81,7 +79,7 @@ describe("published tables", () => {
     // Alabama (alphabetical code 01), state and local (level 1), total line, 2013.
     const line =
       "011              000    259464   954937180     59289    62012320   4100996    283196    318753  1016949500";
-    const lines = parseEstimatesFile(line, 2013).get("state_and_local 01")!.get("000");
+    const lines = entryOf(parseEstimatesFile(line, 2013), "state_and_local 01").get("000");
     expect(lines).toEqual({
       fullTimeEmployees: 259464,
       fullTimeMarchPayroll: 954937180,
@@ -109,7 +107,7 @@ describe("published tables", () => {
       2012,
     );
     expect([...table.keys()]).toEqual(["2024 01"]);
-    expect(table.get("2024 01")!.get("EP0005")!.fullTimeEquivalent).toBe(96871);
+    expect(entryOf(entryOf(table, "2024 01"), "EP0005").fullTimeEquivalent).toBe(96871);
     expect(() =>
       parseBulkTable([header, row("2024", "01", "0400000US01")].join("\n"), "001", 2012),
     ).toThrow(/GOVTYPE/);

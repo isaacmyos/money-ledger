@@ -19,6 +19,7 @@ import { placeAudits, type PlaceAudits } from "./places.ts";
 import { readSummaries } from "./summaries.ts";
 import { z } from "zod";
 import { readJson, readJsonKeepingKeys } from "../../shared/read-json.ts";
+import { entryOf, itemAt } from "../../shared/must.ts";
 
 export const VERIFY_DIR = join(import.meta.dirname, "verification");
 
@@ -39,7 +40,7 @@ function draw<T>(items: T[], n: number, rand: () => number): T[] {
   const a = [...items];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
+    [a[i], a[j]] = [itemAt(a, j), itemAt(a, i)];
   }
   return a.slice(0, n);
 }
@@ -80,7 +81,7 @@ async function rows(): Promise<Row[]> {
     places.flatMap((p) => p.reportIds),
   );
   return places.flatMap((place) =>
-    place.reportIds.flatMap((id) => joined.get(id)!.findings.map((f) => ({ place, f }))),
+    place.reportIds.flatMap((id) => entryOf(joined, id).findings.map((f) => ({ place, f }))),
   );
 }
 
@@ -139,8 +140,9 @@ async function sample(
     stratum,
     summary: summaries[r.f.key] ?? "",
     // A grade carries over only while the summary it graded is unchanged.
-    grade: prior.get(r.f.key)?.summary === summaries[r.f.key] ? prior.get(r.f.key)!.grade : null,
-    note: prior.get(r.f.key)?.summary === summaries[r.f.key] ? prior.get(r.f.key)!.note : "",
+    grade:
+      prior.get(r.f.key)?.summary === summaries[r.f.key] ? entryOf(prior, r.f.key).grade : null,
+    note: prior.get(r.f.key)?.summary === summaries[r.f.key] ? entryOf(prior, r.f.key).note : "",
   }));
   const how = uniform === undefined ? { scale } : { uniform };
   writeFileSync(out, await formatJson({ seed, prng: "mulberry32", ...how, entries }));

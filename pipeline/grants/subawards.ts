@@ -43,6 +43,7 @@ import {
 } from "./config.ts";
 import { type RecordedContext, recordedRequest } from "../lib/fetch/index.ts";
 import { dollarsToCents } from "../lib/money.ts";
+import { entryOf, must } from "../../shared/must.ts";
 
 export const SUBAWARD_YEARS: readonly number[] = Array.from(
   { length: SUBAWARD_LAST_YEAR - SUBAWARD_FIRST_YEAR + 1 },
@@ -91,8 +92,12 @@ export function recipientsOf(listed: readonly Named[], totalCents: number): Gran
       notNamed += r.cents;
       continue;
     }
-    const key = nameKey(r.name!);
-    const g = groups.get(key) ?? { name: r.name!.replace(/\s+/g, " ").trim(), kind, cents: 0 };
+    const key = nameKey(must(r.name, "r.name"));
+    const g = groups.get(key) ?? {
+      name: must(r.name, "r.name").replace(/\s+/g, " ").trim(),
+      kind,
+      cents: 0,
+    };
     g.cents += r.cents;
     groups.set(key, g);
   }
@@ -352,7 +357,7 @@ export async function citySubawards(
     }
   }
   const years: SubawardYear[] = SUBAWARD_YEARS.map((fy) => {
-    const list = byYear.get(fy)!;
+    const list = entryOf(byYear, fy);
     const cents = list.reduce((s, r) => s + r.cents, 0);
     return {
       fiscalYear: fy,

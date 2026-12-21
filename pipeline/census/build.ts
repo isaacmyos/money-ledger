@@ -37,6 +37,7 @@ import { itemKey, type ItemTable } from "./statetype.ts";
 import { publishedKey, type LineValue, type PublishedTable } from "./summary.ts";
 import type { CensusYear } from "./years.ts";
 import { revisionNote, type OtherRelease } from "./revisions.ts";
+import { must } from "../../shared/must.ts";
 
 export interface YearData {
   year: CensusYear;
@@ -309,7 +310,7 @@ export function buildRecord(data: YearData, fips: string, scope: CensusScope): B
     for (const [key, thousands] of parts) target[key] = value(thousands);
     if (residual !== 0) {
       const path = `${pathPrefix}.${remainder}`;
-      const base = record.receipts[path]!;
+      const base = must(record.receipts[path], `record.receipts[${path}]`);
       record.receipts[path] = {
         ...base,
         note: `${base.note ? `${base.note} ` : ""}Also holds $${Math.abs(residual)},000 ${residual > 0 ? "added" : "subtracted"} so the parts add up to Census's published total; Census rounds each item and each total to the thousand separately.`,

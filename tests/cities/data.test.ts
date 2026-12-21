@@ -13,6 +13,7 @@ import { cityList } from "../../pipeline/cities/list.ts";
 import { POPEST_2010S, SERIES_YEARS, SOURCE_IDS } from "../../pipeline/cities/config.ts";
 import { REVENUE_FIELDS, SPENDING_FIELDS } from "../../pipeline/cities/mapping.ts";
 import { fiscalYearEnding } from "../../shared/census-years.ts";
+import { entryOf, firstOf, lastOf } from "../../shared/must.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -22,9 +23,9 @@ const files = new Map<string, PlaceFile>(
   list.cities.map((c) => [c.id, validatePlaceFile(readJson(`data/places/${c.id}.json`), c.id)]),
 );
 const sources = validateSources(readJson("data/sources/cities.json"));
-const file = (id: string) => files.get(id)!;
+const file = (id: string) => entryOf(files, id);
 /** The newest record: the survey year the list names. */
-const record = (id: string) => file(id).records.at(-1)!;
+const record = (id: string) => lastOf(file(id).records);
 /** The survey year a record comes from, by the unit file its totals cite. */
 const surveyYearOf = (r: FinanceRecord) =>
   Number(/^cities-census-aslgf-units-(\d{4})$/.exec(r.receipts["revenue.total"]!.sourceId)![1]);
@@ -52,12 +53,12 @@ describe("the city list", () => {
 
   it("records consolidated governments under their own government, not the balance", () => {
     const byName = new Map(list.cities.map((c) => [c.name, c]));
-    expect(byName.get("Nashville")!.id).toBe("4752004");
-    expect(byName.get("Nashville")!.qualifying.placeId).toBe("4752006");
-    expect(byName.get("Louisville")!.id).toBe("2148003");
-    expect(byName.get("Indianapolis")!.id).toBe("1836000");
-    expect(byName.get("Honolulu")!.financeUnit.name).toBe("HONOLULU CITY AND COUNTY");
-    expect(byName.get("Honolulu")!.population).toMatchObject({
+    expect(entryOf(byName, "Nashville").id).toBe("4752004");
+    expect(entryOf(byName, "Nashville").qualifying.placeId).toBe("4752006");
+    expect(entryOf(byName, "Louisville").id).toBe("2148003");
+    expect(entryOf(byName, "Indianapolis").id).toBe("1836000");
+    expect(entryOf(byName, "Honolulu").financeUnit.name).toBe("HONOLULU CITY AND COUNTY");
+    expect(entryOf(byName, "Honolulu").population).toMatchObject({
       basis: "counties",
       fips: ["15003"],
     });
@@ -250,7 +251,7 @@ describe("figures Census is known to understate (site review I1)", () => {
     };
     for (const r of file("2743000").records.filter((x) => x.understates !== undefined)) {
       expect(r.understates!.map((u) => u.field)).toEqual([housing]);
-      const note = r.understates![0]!.note;
+      const note = firstOf(r.understates!).note;
       const census = r.spending.byFunction.housing_community_development;
       expect(note).toContain(
         census.kind === "value"

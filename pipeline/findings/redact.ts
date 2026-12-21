@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { z } from "zod";
 import { readJsonKeepingKeys } from "../../shared/read-json.ts";
+import { firstOf } from "../../shared/must.ts";
 
 export const REDACTIONS_PATH = join(import.meta.dirname, "redactions.json");
 
@@ -60,7 +61,7 @@ const PATTERNS: Pattern[] = [
     re: new RegExp(String.raw`${NAME_RUN}\s+(?:Consulting|Consultants|Associates)\b`, "g"),
     noun: "vendor",
     keep: (m) =>
-      PUBLIC.test(m) || (GENERIC.test(m.split(/\s+/)[0]!) && m.split(/\s+/).length === 2),
+      PUBLIC.test(m) || (GENERIC.test(firstOf(m.split(/\s+/))) && m.split(/\s+/).length === 2),
   },
   {
     rule: "title-name",

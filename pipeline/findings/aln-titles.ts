@@ -8,11 +8,12 @@
 // without the flows cache.
 //   npx tsx pipeline/findings/aln-titles.ts   (rewrites aln-titles.json from data/raw/flows/)
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
+import { firstOf } from "../../shared/must.ts";
+import { isMain } from "../lib/cli.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 export const ALN_TITLES_PATH = join(import.meta.dirname, "aln-titles.json");
@@ -48,7 +49,7 @@ export function titlesFromFlowsCache(dir: string): Record<string, string> {
   return Object.fromEntries(
     [...counts]
       .sort(([a], [b]) => a.localeCompare(b))
-      .map(([code, byName]) => [code, [...byName].sort((a, b) => b[1] - a[1])[0]![0]]),
+      .map(([code, byName]) => [code, firstOf([...byName].sort((a, b) => b[1] - a[1]))[0]]),
   );
 }
 
@@ -63,5 +64,4 @@ async function main(): Promise<void> {
   console.log(`${Object.keys(titles).length} titles`);
 }
 
-if (process.argv[1] !== undefined && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
-  await main();
+if (isMain(import.meta)) await main();

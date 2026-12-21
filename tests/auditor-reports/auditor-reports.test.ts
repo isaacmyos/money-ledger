@@ -16,6 +16,7 @@ import {
   type Get,
 } from "../../pipeline/auditor-reports/readers.ts";
 import { STATES } from "../../pipeline/census/states.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const FIX = join(import.meta.dirname, "fixtures");
@@ -97,7 +98,9 @@ describe("the readers, on cached copies of each list", () => {
       ),
     ).toBe(false);
     for (let i = 1; i < r.reports.length; i++)
-      expect(r.reports[i]!.date.slice(0, 7) <= r.reports[i - 1]!.date.slice(0, 7)).toBe(true);
+      expect(
+        itemAt(r.reports, i).date.slice(0, 7) <= itemAt(r.reports, i - 1).date.slice(0, 7),
+      ).toBe(true);
   });
 
   it("Texas: the home page's recent reports, with month dates", async () => {

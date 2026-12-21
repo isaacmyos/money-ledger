@@ -2,6 +2,7 @@
 // give), a total appears only where the report states one, and a PDF's reading is checked.
 import { describe, expect, it } from "vitest";
 import { validateTaxBreaksFile } from "../../schema/tax-breaks.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const base = () => ({
   schemaVersion: 1,
@@ -64,13 +65,13 @@ describe("tax breaks schema", () => {
 
   it("keeps marks, never a zero for what the report doesn't give", () => {
     const f = base();
-    f.tables[0]!.rows[1]!.values = ["not a mark"];
+    itemAt(firstOf(f.tables).rows, 1).values = ["not a mark"];
     expect(() => validateTaxBreaksFile(f)).toThrow();
   });
 
   it("needs a value per column", () => {
     const f = base();
-    f.tables[0]!.rows[0]!.values = [1, 2];
+    firstOf(firstOf(f.tables).rows).values = [1, 2];
     expect(() => validateTaxBreaksFile(f)).toThrow(/values, 1 columns/);
   });
 
@@ -90,11 +91,11 @@ describe("tax breaks schema", () => {
 
   it("refuses a check that fails, unless the report's own difference is said", () => {
     const f = base();
-    f.checks[0]!.extracted = 1_459_000_000;
+    firstOf(f.checks).extracted = 1_459_000_000;
     expect(() => validateTaxBreaksFile(f)).toThrow(/printed 1460000000/);
-    f.checks[0]!.differs = "The report's printed total is $1 million more than its lines.";
+    firstOf(f.checks).differs = "The report's printed total is $1 million more than its lines.";
     expect(() => validateTaxBreaksFile(f)).not.toThrow();
-    f.checks[0]!.extracted = 1_460_000_000;
+    firstOf(f.checks).extracted = 1_460_000_000;
     expect(() => validateTaxBreaksFile(f)).toThrow();
   });
 

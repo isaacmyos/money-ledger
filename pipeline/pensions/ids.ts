@@ -5,6 +5,7 @@
 // every government, so a city's nine-digit code finds its pension systems.
 import { fipsFromCensusAlphaCode } from "../census/states.ts";
 import { findEntry, readZip } from "../lib/zip.ts";
+import { capture, firstOf } from "../../shared/must.ts";
 
 /** PID6 -> the nine-digit code of the government that sponsors the system. */
 export type ParentIds = ReadonlyMap<string, string>;
@@ -15,7 +16,7 @@ export function parseIdFile(bytes: Buffer): ParentIds {
     if (line.trim() === "") continue;
     const m = /^\d{3}(\d{6}) (\d{14}) \S/.exec(line);
     if (!m) throw new Error(`Unexpected 2019 pension id row: ${line}`);
-    out.set(m[1]!, m[2]!.slice(0, 9));
+    out.set(capture(m, 1), capture(m, 2).slice(0, 9));
   }
   return out;
 }
@@ -70,5 +71,5 @@ export function findCityGovernment(
     byName.length > 0 ? byName : general.filter((g) => g.placeFips === cityId.slice(2));
   if (matches.length !== 1)
     throw new Error(`${cityId} ${financeName}: ${matches.length} matches in Fin_GID_2016`);
-  return matches[0]!;
+  return firstOf(matches);
 }

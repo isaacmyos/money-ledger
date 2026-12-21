@@ -27,6 +27,7 @@ import { financeRow } from "../../pipeline/local/rows.ts";
 import { parseF33 } from "../../pipeline/local/f33.ts";
 import { localGaps } from "../../pipeline/local/gaps.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf, firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "local", "27.json"), "utf8");
@@ -99,8 +100,8 @@ describe("the F-33 reader", () => {
       2019,
     );
     expect(old[0]).toMatchObject({ state: "27", unitType: "5", gid: "24500100100000" });
-    expect(old[0]!.row[S.enrollment]).toBe(1000);
-    expect(old[0]!.row[S.perPupil]).toBe(15000);
+    expect(firstOf(old).row[S.enrollment]).toBe(1000);
+    expect(firstOf(old).row[S.perPupil]).toBe(15000);
     const cols = [
       "ENROLL",
       "TOTALREV",
@@ -175,10 +176,10 @@ describe("the reconciliation checks", () => {
 describe("the schema", () => {
   it("refuses a row whose parts don't add up, a failed check, and an ISO date in a note", () => {
     const bad = JSON.parse(raw) as LocalFile;
-    bad.units[0]!.f[0]![F.revenue]! += 1;
+    firstOf(firstOf(bad.units).f)[F.revenue]! += 1;
     expect(() => validateLocalFile(bad)).toThrow(/sources sum/);
     const failed = JSON.parse(raw) as LocalFile;
-    failed.checks[0]!.ok = false;
+    firstOf(failed.checks).ok = false;
     expect(() => validateLocalFile(failed)).toThrow(/failed/);
     const iso = JSON.parse(raw) as LocalFile;
     iso.notes.push("Retrieved 2026-12-16.");
@@ -186,7 +187,7 @@ describe("the schema", () => {
   });
   it("refuses totals that aren't the units' own sums", () => {
     const bad = JSON.parse(raw) as LocalFile;
-    bad.totals[0]!.byType.county[T.spending]! += 1;
+    firstOf(bad.totals).byType.county[T.spending]! += 1;
     expect(() => validateLocalFile(bad)).toThrow(/units' sums/);
   });
 });
@@ -267,13 +268,16 @@ describe("Minnesota", () => {
         2022,
       );
       const id = [...dir.values()].find((g) => g.name === "HENNEPIN COUNTY")!.id;
-      const items = parseUnitItems(
-        findEntry(entries, /^2022FinEstDAT.*\.txt$/)
-          .read()
-          .toString("latin1"),
-        2022,
-        new Set([id]),
-      ).get(id)!;
+      const items = entryOf(
+        parseUnitItems(
+          findEntry(entries, /^2022FinEstDAT.*\.txt$/)
+            .read()
+            .toString("latin1"),
+          2022,
+          new Set([id]),
+        ),
+        id,
+      );
       let spending = 0;
       for (const [code, x] of items) if (isGeneralExpenditureItem(code)) spending += x.amount;
       const ours = mn.units.find((u) => u.id === id)!.f.find((r) => r[0] === 2022)!;

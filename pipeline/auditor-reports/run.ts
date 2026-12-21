@@ -12,7 +12,8 @@ import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
 import { OFFICES, type Office } from "./offices.ts";
 import { READERS, type Get } from "./readers.ts";
-import { placeArgs } from "../lib/cli.ts";
+import { placeArgs, isMain } from "../lib/cli.ts";
+import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const WORKER = "auditor-reports";
@@ -55,15 +56,15 @@ const sourceId = (file: string): string =>
     .toLowerCase()}`;
 
 async function build(office: Office, manifest: Manifest, offline: boolean): Promise<Source[]> {
-  const reader = READERS[office.reader!];
+  const reader = READERS[must(office.reader, "office.reader")];
   const used: string[] = [];
   const result = await reader(getter(manifest, offline, used));
   const state = STATES.find((s) => s.fips === office.fips)!;
   const entries = manifest.entries.filter((e) =>
-    used.includes(sourceId(e.path.split(`${WORKER}/`)[1]!)),
+    used.includes(sourceId(itemAt(e.path.split(`${WORKER}/`), 1))),
   );
   const sources: Source[] = entries.map((e) => ({
-    id: sourceId(e.path.split(`${WORKER}/`)[1]!),
+    id: sourceId(itemAt(e.path.split(`${WORKER}/`), 1)),
     name: `${office.office}, report list`,
     dataset: `${e.label} (${e.url})`,
     url: e.url,
@@ -82,16 +83,15 @@ async function build(office: Office, manifest: Manifest, offline: boolean): Prom
       listUrl: result.listUrl,
       covers: result.covers,
       sourceIds: sources.map((s) => s.id).sort(),
-      retrieved: entries
-        .map((e) => e.retrieved)
-        .sort()
-        .at(-1)!,
+      retrieved: lastOf(entries.map((e) => e.retrieved).sort()),
       reports: result.reports,
     },
     `data/${WORKER}/${office.fips}.json`,
   );
   await writeJsonIfChanged(join(OUT_DIR, `${office.fips}.json`), file);
-  console.log(`${state.name}: ${file.reports.length} reports, newest ${file.reports[0]!.date}`);
+  console.log(
+    `${state.name}: ${file.reports.length} reports, newest ${firstOf(file.reports).date}`,
+  );
   return sources;
 }
 
@@ -112,4 +112,4 @@ async function main(): Promise<void> {
     );
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

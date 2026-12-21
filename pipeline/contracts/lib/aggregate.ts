@@ -11,7 +11,7 @@ import {
 } from "../../../schema/contracts.ts";
 import { nameKey } from "../../../shared/names.ts";
 import { classifyName, looksGovernmental } from "../../checkbooks/lib/person.ts";
-import { getOrInsert } from "../../../shared/must.ts";
+import { getOrInsert, itemAt, must } from "../../../shared/must.ts";
 
 /** One row of a source, or one group of rows the publisher's server summed. */
 export interface ContractRow {
@@ -106,7 +106,8 @@ function apportion(cents: readonly number[]): number[] {
   if (diff !== 0 && out.length > 0) {
     // The rounding difference goes to the largest line, where it is smallest in relative terms.
     let at = 0;
-    for (let i = 1; i < cents.length; i++) if (Math.abs(cents[i]!) > Math.abs(cents[at]!)) at = i;
+    for (let i = 1; i < cents.length; i++)
+      if (Math.abs(itemAt(cents, i)) > Math.abs(itemAt(cents, at))) at = i;
     out[at]! += diff;
   }
   return out;
@@ -118,7 +119,7 @@ const byAmount = <T extends { cents: number; name: string }>(a: T, b: T): number
 function agencies(rows: readonly ContractRow[]): ContractGroup[] {
   const groups = [...groupBy(rows, (r) => r.agency).values()].sort(byAmount);
   const amounts = apportion(groups.map((g) => g.cents));
-  return groups.map((g, i) => ({ name: g.name, amount: amounts[i]!, count: g.count }));
+  return groups.map((g, i) => ({ name: g.name, amount: itemAt(amounts, i), count: g.count }));
 }
 
 function methods(rows: readonly ContractRow[]): ContractPeriod["byMethod"] {
@@ -128,8 +129,8 @@ function methods(rows: readonly ContractRow[]): ContractPeriod["byMethod"] {
   const restCents = rest.reduce((s, g) => s + g.cents, 0);
   const amounts = apportion([...shown.map((g) => g.cents), restCents]);
   return {
-    rows: shown.map((g, i) => ({ name: g.name, amount: amounts[i]!, count: g.count })),
-    other: amounts[shown.length]!,
+    rows: shown.map((g, i) => ({ name: g.name, amount: itemAt(amounts, i), count: g.count })),
+    other: itemAt(amounts, shown.length),
     otherCount: rest.reduce((s, g) => s + g.count, 0),
   };
 }
@@ -148,12 +149,12 @@ function vendors(rows: readonly ContractRow[]): ContractPeriod["vendors"] {
   return {
     rows: shown.map((g, i) => ({
       name: g.name,
-      amount: amounts[i]!,
+      amount: itemAt(amounts, i),
       count: g.count,
       kind: vendorKind(g.name)!,
     })),
-    otherNamed: amounts[shown.length]!,
-    notNamed: amounts[shown.length + 1]!,
+    otherNamed: itemAt(amounts, shown.length),
+    notNamed: itemAt(amounts, shown.length + 1),
     notNamedCount: notNamed.reduce((s, r) => s + r.count, 0),
   };
 }
@@ -200,9 +201,9 @@ export function periodsOf(
       bucket.cents += r.cents;
       continue;
     }
-    const list = byYear.get(r.year!) ?? [];
+    const list = byYear.get(must(r.year, "r.year")) ?? [];
     list.push(r);
-    byYear.set(r.year!, list);
+    byYear.set(must(r.year, "r.year"), list);
   }
   const periods = [...byYear.entries()]
     .sort((a, b) => a[0] - b[0])

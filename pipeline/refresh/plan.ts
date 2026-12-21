@@ -4,28 +4,14 @@
 import { GROUPS, LAYERS, layerById, unattended, type Group, type Layer } from "../layers.ts";
 import { folderOf } from "../lib/places.ts";
 import { expand } from "./snapshot.ts";
+import { capture } from "../../shared/must.ts";
 
 export interface Invocation {
   script: string;
   args: readonly string[];
 }
 
-export interface Step {
-  layer: Layer;
-  /** Empty for a layer with nothing to run (manual) or for --check. */
-  invocations: readonly Invocation[];
-  /** The places this step covers; empty for all. */
-  places: readonly string[];
-  /** Why the layer was added: "after census". */
-  reason?: string;
-}
-
 export const GROUP_PREFIX = "group:";
-
-/** Every target the command takes: layer ids, group:<name> and all. */
-export function targetNames(): string[] {
-  return [...LAYERS.map((l) => l.id), ...Object.keys(GROUPS).map((g) => GROUP_PREFIX + g), "all"];
-}
 
 /** The layers a target names. A group means the layers the scheduled workflow may run in it. */
 export function layersOf(target: string): Layer[] {
@@ -86,7 +72,7 @@ export function builtPlaces(root: string, layer: Layer): string[] {
   const ids = layer.outputs.flatMap((o) =>
     expand(root, [o.glob]).flatMap((p) => {
       const m = /\/(\d{2}|\d{7}|us)(?:\.json$|\/)/.exec(p);
-      return m === null ? [] : [m[1]!];
+      return m === null ? [] : [capture(m, 1)];
     }),
   );
   return [...new Set(ids)].sort();

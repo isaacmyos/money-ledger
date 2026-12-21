@@ -15,6 +15,7 @@ import { placeAudits } from "./places.ts";
 import { readSummaries, SUMMARIES_PATH } from "./summaries.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
+import { capture, entryOf, firstOf, itemAt } from "../../shared/must.ts";
 
 const words = (s: string): Set<string> =>
   new Set(
@@ -32,7 +33,7 @@ const jaccard = (a: Set<string>, b: Set<string>): number => {
 };
 
 function programLabel(f: JoinedFinding): string {
-  const first = f.programs[0]!;
+  const first = firstOf(f.programs);
   if (f.programs.length === 1) return `${first.aln} ${first.name}`;
   if (f.clusters.length === 1 && f.programs.length > 3)
     return `${f.clusters[0]} (${f.programs.length} programs)`;
@@ -62,7 +63,7 @@ async function write(dir: string): Promise<void> {
     const reps: { alns: string; w: Set<string>; g: Group; ref: string; year: number }[] = [];
     // Oldest audit first, so a repeat finding can join the prior-year finding it cites.
     for (const id of [...p.reportIds].reverse()) {
-      const audit = joined.get(id)!;
+      const audit = entryOf(joined, id);
       for (const f of audit.findings) {
         if (done[f.key] || f.text === null) continue;
         const alns = `${f.programs.map((x) => x.aln).join(",")}|${f.complianceRequirements}`;
@@ -103,7 +104,10 @@ async function write(dir: string): Promise<void> {
   for (let i = 0; i < groups.length; i += SIZE) {
     const slice = groups.slice(i, i + SIZE);
     const text = slice
-      .map((g, k) => (k === 0 || slice[k - 1]!.place !== g.place ? `## ${g.place}\n` : "") + g.line)
+      .map(
+        (g, k) =>
+          (k === 0 || itemAt(slice, k - 1).place !== g.place ? `## ${g.place}\n` : "") + g.line,
+      )
       .join("\n");
     writeFileSync(
       join(dir, "batches", `${String(i / SIZE + 1).padStart(2, "0")}.txt`),
@@ -127,10 +131,10 @@ async function importSummaries(dir: string): Promise<void> {
       // A line names a group ("G0001") or, to correct one finding, its key ("<reportId>#<ref>").
       const m = /^(G\d{4}|\d{4}-\d{2}-[A-Z]+-\d{10}#\S+)\t(.+)$/.exec(line.trim());
       if (!m) continue;
-      const keys = m[1]!.includes("#") ? [m[1]!] : byId.get(m[1]!);
+      const keys = capture(m, 1).includes("#") ? [capture(m, 1)] : byId.get(capture(m, 1));
       if (!keys) throw new Error(`${file}: unknown group ${m[1]}`);
       for (const k of keys) {
-        summaries[k] = m[2]!.trim();
+        summaries[k] = capture(m, 2).trim();
         added++;
       }
     }

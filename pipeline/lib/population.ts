@@ -1,5 +1,6 @@
 // Census Population Estimates Program: July 1 resident population by state.
 import { csvRecords } from "./csv.ts";
+import { must } from "../../shared/must.ts";
 
 /** state FIPS ("27") -> year -> population */
 export type StatePopulation = Map<string, Map<number, number>>;
@@ -32,7 +33,7 @@ export function parseVintageStateTotals(csv: string): StatePopulation {
     if (row.SUMLEV !== "040") continue;
     for (const [column, text] of Object.entries(row)) {
       const year = /^POPESTIMATE(\d{4})$/.exec(column)?.[1];
-      if (year) put(out, row.STATE!.padStart(2, "0"), Number(year), Number(text));
+      if (year) put(out, must(row.STATE, "row.STATE").padStart(2, "0"), Number(year), Number(text));
     }
   }
   return checked(out);
@@ -50,7 +51,7 @@ export function parseIntercensalStateTotals(csv: string): StatePopulation {
     if (!["1", "2", "3", "4", "5", "6"].includes(row.RACE ?? "")) continue;
     for (const [column, text] of Object.entries(row)) {
       const year = /^POPESTIMATE(\d{4})$/.exec(column)?.[1];
-      if (year) put(out, row.STATE!.padStart(2, "0"), Number(year), Number(text));
+      if (year) put(out, must(row.STATE, "row.STATE").padStart(2, "0"), Number(year), Number(text));
     }
   }
   return checked(out);

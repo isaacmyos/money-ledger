@@ -24,6 +24,7 @@ import {
 } from "../../schema/types.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
 import { parseJsonText } from "../../shared/read-json.ts";
+import { entryOf, firstOf, itemAt } from "../../shared/must.ts";
 
 export const THRESHOLDS = {
   /** A change must exceed this share of the earlier year's value... */
@@ -113,7 +114,7 @@ export function scanPlace(file: PlaceFile): Anomaly[] {
     placeId: file.place.id,
     placeName: file.place.name,
     placeKind: kind,
-    state: kind === "city" ? file.place.slug.split("/")[0]!.toUpperCase() : "",
+    state: kind === "city" ? firstOf(file.place.slug.split("/")).toUpperCase() : "",
   } as const;
   const out: Anomaly[] = [];
   const byScope = new Map<Scope, FinanceRecord[]>();
@@ -139,11 +140,11 @@ export function scanPlace(file: PlaceFile): Anomaly[] {
       }
     }
     for (let i = 1; i < sorted.length; i++) {
-      const prev = sorted[i - 1]!;
-      const cur = sorted[i]!;
+      const prev = itemAt(sorted, i - 1);
+      const cur = itemAt(sorted, i);
       const earlier = new Map(fieldsOf(prev));
       for (const [field, amount] of fieldsOf(cur)) {
-        const before = valueOf(earlier.get(field)!);
+        const before = valueOf(entryOf(earlier, field));
         const after = valueOf(amount);
         if (before === null || after === null || !isLargeChange(before, after, kind)) continue;
         out.push({

@@ -17,6 +17,7 @@ import { searchOnlyText, TRIAGE, TRIAGE_DATE, type ContractsTriage } from "./tri
 import { GAPS_FILE, gapsWithDataset } from "../lib/gaps-file.ts";
 import { checkOnly, writeGenerated } from "../lib/generated.ts";
 import { INVENTORY_DIR, inventoryWithItem } from "../lib/inventory-file.ts";
+import { isMain } from "../lib/cli.ts";
 
 const MARK = `Triage ${TRIAGE_DATE} (pipeline/contracts/triage.ts):`;
 
@@ -120,4 +121,4 @@ async function main(): Promise<void> {
   writeGenerated(GAPS_FILE, await gapsText(readFileSync(GAPS_FILE, "utf8")), check);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

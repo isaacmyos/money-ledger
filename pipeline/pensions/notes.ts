@@ -5,6 +5,7 @@ import { MEASURES } from "./items.ts";
 import type { SummaryDifference } from "./reconcile.ts";
 import { SUMMARY_URLS } from "./sources.ts";
 import { levelWords, measureWords } from "./state-years.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 
 type StateYear = StatePensionFile["years"][number];
 
@@ -25,15 +26,17 @@ export function revisionNotes(
   if (mine.length === 0) return [];
   const gap = (d: SummaryDifference) =>
     Math.abs((d.bulk ?? 0) - d.summary * (MEASURES[d.measure].dollars ? 1000 : 1));
-  const example = [...mine].sort((a, b) => gap(b) - gap(a))[0]!;
-  const file = decodeURIComponent(SUMMARY_URLS[year]!.split("/").pop()!);
+  const example = firstOf([...mine].sort((a, b) => gap(b) - gap(a)));
+  const file = decodeURIComponent(
+    must(SUMMARY_URLS[year], `SUMMARY_URLS[${year}]`).split("/").pop()!,
+  );
   return [
     `Census revised ${mine.length} of these ${year} figures after first publishing them in its summary table (${file}); for example, ${measureWords(example.measure)} of ${levelWords(example.level)}: ${shown(example, example.summary, true)} first, ${shown(example, example.bulk, false)} now. We show the revised figures, from Census's time series, which match its unit file.`,
   ];
 }
 
 export function stateNotes(name: string, years: readonly StateYear[]): string[] {
-  const latest = years.at(-1)!;
+  const latest = lastOf(years);
   const notes: string[] = [
     "Census counts defined-benefit pension systems run by the state or its local governments. Defined-contribution plans (like 401(k) and 457 plans) and retiree health plans are not included.",
     "Census's count of systems rises from 3,972 nationally in 2014 to 6,299 in 2015, then falls to 5,529 in 2017 and 4,394 in 2022. Census's tables don't explain the change, so compare a state's number of systems across those years with care.",

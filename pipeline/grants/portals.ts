@@ -13,7 +13,7 @@ import { RAW_REL_DIR, ROOT } from "./config.ts";
 import { fetchCached, type RecordedContext } from "../lib/fetch/index.ts";
 import type { RawFileEntry } from "../lib/manifest.ts";
 import { recipientsOf } from "./subawards.ts";
-import { scalarText } from "../../shared/must.ts";
+import { lastOf, scalarText } from "../../shared/must.ts";
 
 interface PortalConfig {
   id: string;
@@ -194,7 +194,7 @@ function arcgisUrlOf(p: PortalConfig): string {
 
 const urlOf = (p: PortalConfig) =>
   p.csvFiles !== undefined
-    ? p.csvFiles.at(-1)!.url
+    ? lastOf(p.csvFiles).url
     : p.arcgisLayer === undefined
       ? sodaQueryUrl(p.host, p.dataset, "json", queryOf(p))
       : arcgisUrlOf(p);

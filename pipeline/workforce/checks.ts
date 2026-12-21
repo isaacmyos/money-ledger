@@ -11,6 +11,7 @@ import {
 } from "../../schema/workforce.ts";
 import type { PublishedLine } from "./figures.ts";
 import { PUBLISHED_REVISIONS, UNIT_GAPS, type PublishedRevision } from "./known.ts";
+import { must } from "../../shared/must.ts";
 
 /**
  * Census rounds each function line's payroll to the dollar (it converts reported pay periods to a
@@ -193,7 +194,9 @@ export function bySpendingFunction(
     else if (byFunction.kind !== "value") out[sf] = { kind: byFunction.kind };
     else {
       const lines = parts.map((p) => byFunction.lines[p]);
-      const fte = lines.some((l) => l.fte === null) ? null : lines.reduce((s, l) => s + l.fte!, 0);
+      const fte = lines.some((l) => l.fte === null)
+        ? null
+        : lines.reduce((s, l) => s + must(l.fte, "l.fte"), 0);
       out[sf] = {
         kind: "value",
         ft: lines.reduce((s, l) => s + l.ft, 0),

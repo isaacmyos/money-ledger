@@ -4,6 +4,7 @@
 import { TERMS } from "../lib/terms.ts";
 import { sodaCapital } from "../lib/socrata.ts";
 import type { CapitalPlace } from "../lib/place.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 export const mesa: CapitalPlace = {
   placeId: "0446000",
@@ -26,7 +27,7 @@ export const mesa: CapitalPlace = {
         const y = Number(keys[0]);
         return [
           {
-            key: keys[0]!,
+            key: firstOf(keys),
             year: y,
             label: `Active capital projects, fiscal ${y} (July ${y - 1} to June ${y})`,
             planned: false,

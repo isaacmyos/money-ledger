@@ -3,6 +3,7 @@
 import { alnDisplayTitle } from "../lib/aln.ts";
 import { readAlnTitles } from "./aln-titles.ts";
 import type { Program } from "./join.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 export const COMPLIANCE_REQUIREMENTS: Readonly<Record<string, string>> = {
   A: "Activities allowed or unallowed",
@@ -48,12 +49,12 @@ export function readableName(name: string): string {
       if (/^\([A-Z&]{2,8}\)[,:;]?$/.test(word)) return word;
       // "Parts A and B", "Title I Part A": a letter after these words names a part, not "a".
       if (/^[A-Z]$/.test(bare) && i > 0) {
-        const before = clean.split(" ")[i - 1]!.toLowerCase();
+        const before = itemAt(clean.split(" "), i - 1).toLowerCase();
         if (/^(?:part|parts|title|section|and|or)$/.test(before)) return word;
       }
       const lower = word.toLowerCase();
       // A small word stays capital after a colon: "Ending the HIV Epidemic: A Plan for America".
-      if (i > 0 && SMALL.has(lower) && !clean.split(" ")[i - 1]!.endsWith(":")) return lower;
+      if (i > 0 && SMALL.has(lower) && !itemAt(clean.split(" "), i - 1).endsWith(":")) return lower;
       return lower.replace(/(^|[-/("])([a-z])/g, (_, p: string, c: string) => p + c.toUpperCase());
     })
     .join(" ");
@@ -146,7 +147,7 @@ export function programTitles(
 export function programLabel(programs: Program[], clusters: string[]): string {
   const first = programs[0];
   if (!first) throw new Error("finding without a program");
-  if (clusters.length === 1) return readableName(clusters[0]!);
+  if (clusters.length === 1) return readableName(firstOf(clusters));
   return first.name;
 }
 

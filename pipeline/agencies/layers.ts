@@ -10,6 +10,7 @@ import { validatePlaceFindings, type PlaceFindings } from "../../schema/findings
 import { validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
 import { parseJsonText } from "../../shared/read-json.ts";
+import { must } from "../../shared/must.ts";
 
 export interface LayerName {
   /** The layer's own id: a checkbook row id, a budget line key, a payroll agency id. */
@@ -86,7 +87,7 @@ export function readLayers(data: string, placeId: string): PlaceLayers {
     departmentTables(cycle).forEach((t, i) => {
       for (const l of t.lines) {
         const row = byKey.get(l.key) ?? { id: l.key, name: l.name, years: [] };
-        row.years!.push(`table ${i}`);
+        must(row.years, "row.years").push(`table ${i}`);
         byKey.set(l.key, row);
       }
     });

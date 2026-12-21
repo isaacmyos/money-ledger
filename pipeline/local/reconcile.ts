@@ -21,6 +21,7 @@ import {
 } from "../../schema/local.ts";
 import { DEBT_ITEMS, isGeneralExpenditureItem, isGeneralRevenueItem } from "../cities/mapping.ts";
 import { isFromLocal, isToLocal } from "./rows.ts";
+import { itemAt } from "../../shared/must.ts";
 
 export interface Measures {
   revenue: number;
@@ -42,19 +43,6 @@ export function netMeasures(items: ReadonlyMap<string, number>): Measures {
   return { revenue, spending, debt };
 }
 
-/** General revenue and spending including transfers, and debt: what the totals card shows. */
-export function grossMeasures(items: ReadonlyMap<string, number>): Measures {
-  let revenue = 0;
-  let spending = 0;
-  let debt = 0;
-  for (const [code, amount] of items) {
-    if (DEBT_ITEMS.includes(code)) debt += amount;
-    if (isGeneralRevenueItem(code)) revenue += amount;
-    else if (isGeneralExpenditureItem(code)) spending += amount;
-  }
-  return { revenue, spending, debt };
-}
-
 /** Census's level code in statetypepu for each type (Census of Governments years only). */
 export const TYPE_LEVEL: Readonly<Record<LocalType, string>> = Object.fromEntries(
   LOCAL_TYPES.map((t) => [t, String(Number(CENSUS_TYPE_CODE[t]) + 4)]),
@@ -71,9 +59,9 @@ export function unitNet(t: LocalYearTotals, types: readonly LocalType[] = LOCAL_
   for (const type of types) {
     const v = t.byType[type];
     if (v === undefined) continue;
-    out.revenue += v[T.revenue]! - v[T.fromLocal]!;
-    out.spending += v[T.spending]! - v[T.toLocal]!;
-    out.debt += v[T.debt]!;
+    out.revenue += itemAt(v, T.revenue) - itemAt(v, T.fromLocal);
+    out.spending += itemAt(v, T.spending) - itemAt(v, T.toLocal);
+    out.debt += itemAt(v, T.debt);
   }
   return out;
 }

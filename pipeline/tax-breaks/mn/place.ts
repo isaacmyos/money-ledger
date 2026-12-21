@@ -9,6 +9,7 @@ import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
 import { sourceOf } from "../../lib/receipts.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 const PAGE = "https://www.revenue.state.mn.us/tax-expenditure-reports";
 const LIST = "https://www.revenue.state.mn.us/sites/default/files/2026-11/2026-summary-list.xlsx";
@@ -74,7 +75,7 @@ export const minnesota: TaxBreaksPlace = {
     const title = rows[0]?.cells.get("A") ?? "";
     if (!title.startsWith("2026 Tax Expenditure Summary List"))
       throw new Error(`Unexpected title: ${title}`);
-    const head = rows[1]!.cells;
+    const head = itemAt(rows, 1).cells;
     const want = [
       "Provision",
       "Tax Type",

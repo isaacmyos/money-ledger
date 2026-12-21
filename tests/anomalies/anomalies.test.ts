@@ -27,6 +27,7 @@ import {
 } from "../../pipeline/census/data-notes.ts";
 import type { Amount, FinanceRecord, PlaceFile } from "../../schema/types.ts";
 import { REVENUE_SOURCES, SPENDING_FUNCTIONS } from "../../schema/types.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const places = readPlaceFiles(join(REPO, "data/places"));
@@ -266,9 +267,11 @@ describe("the notes on the records", () => {
     // The note is on each ruled record and on the record after it (QA round, December 2026).
     const next = (key: string): string => {
       const [placeId, scope, year] = key.split("|");
-      const after = file(placeId!)
-        .records.filter((r) => r.scope === scope && r.fiscalYear > Number(year))
-        .sort((a, b) => a.fiscalYear - b.fiscalYear)[0]!;
+      const after = firstOf(
+        file(placeId!)
+          .records.filter((r) => r.scope === scope && r.fiscalYear > Number(year))
+          .sort((a, b) => a.fiscalYear - b.fiscalYear),
+      );
       return `${placeId}|${scope}|${after.fiscalYear}`;
     };
     const ruledKeys = Object.keys(group.cases).map((k) => k.split("|").slice(0, 3).join("|"));

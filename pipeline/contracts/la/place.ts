@@ -16,6 +16,7 @@ import { TERMS } from "../lib/terms.ts";
 import { fetchPlaceFile } from "../../lib/place-layer.ts";
 import { toCents } from "../../lib/money.ts";
 import { type Fetched } from "../../lib/fetch/index.ts";
+import { capture, itemAt } from "../../../shared/must.ts";
 
 const BASE = "https://checkbook.la.gov/Reports";
 /** The fiscal years whose source data adds up to the annual report (fiscal 2020's doesn't). */
@@ -38,9 +39,9 @@ export function reportTotals(
     (p) => p.includes(`${from} through ${to}`) && /^\s*Totals\s/m.test(p),
   );
   if (page < 0) throw new Error(`Annual report ${fy}: no Overview for ${from} through ${to}`);
-  const m = /^\s*Totals\s+([\d,]+)\s+\$([\d,]+(?:\.\d{1,2})?)\s*$/m.exec(pages[page]!);
+  const m = /^\s*Totals\s+([\d,]+)\s+\$([\d,]+(?:\.\d{1,2})?)\s*$/m.exec(itemAt(pages, page));
   if (m === null) throw new Error(`Annual report ${fy}: no Totals line on its Overview`);
-  return { count: Number(m[1]!.replace(/,/g, "")), cents: toCents(m[2]), page: page + 1 };
+  return { count: Number(capture(m, 1).replace(/,/g, "")), cents: toCents(m[2]), page: page + 1 };
 }
 
 const HEADERS = {
@@ -106,7 +107,7 @@ export function savedDate(bytes: Buffer): string {
   const core = readZip(bytes).find((e) => e.name === "docProps/core.xml");
   const m = core && /<dcterms:modified[^>]*>(\d{4}-\d{2}-\d{2})/.exec(core.read().toString("utf8"));
   if (!m) throw new Error("Workbook without a saved date");
-  return m[1]!;
+  return capture(m, 1);
 }
 
 export const louisiana: ContractsPlace = {

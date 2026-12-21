@@ -9,6 +9,7 @@ import { parseThousands } from "../lib/money.ts";
 import { columnNumber, readFirstSheet, type SheetRow } from "../lib/xlsx.ts";
 import type { CensusScope } from "./mapping.ts";
 import { stateByName } from "./states.ts";
+import { itemAt } from "../../shared/must.ts";
 
 export type LineValue = number | "missing";
 
@@ -119,10 +120,10 @@ export function parseGs00(text: string, year: number): PublishedTable {
     if (f[cYear!] !== String(year)) continue;
     const scope = GS00_SCOPE[f[cType!] ?? ""];
     if (!scope) continue;
-    const fips = f[cState!]!;
+    const fips = itemAt(f, cState!);
     const key = publishedKey(fips, scope);
     const map = table.lines.get(key) ?? new Map<string, LineValue>();
-    const agg = f[cAgg!]!;
+    const agg = itemAt(f, cAgg!);
     if (map.has(agg)) throw new Error(`Duplicate GS00 row ${year} ${key} ${agg}`);
     map.set(agg, parseThousands(f[cAmount!]) ?? "missing");
     table.lines.set(key, map);

@@ -16,6 +16,7 @@ import { type ReadTable, readTable, segments, YEARS } from "./layout.ts";
 import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
 import { sourceOf } from "../../lib/receipts.ts";
+import { entryOf, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 const PAGE = "https://comptroller.texas.gov/transparency/reports/tax-exemptions-and-incidence/";
 const FILE =
@@ -124,7 +125,7 @@ function yearChecks(
   unit = 100_000,
 ): TaxBreakCheck[] {
   return printed.map((_, k) => {
-    const cells = parts.map((p) => p[k]!);
+    const cells = parts.map((p) => itemAt(p, k));
     const lines = cells.filter((c) => typeof c === "number").length;
     return {
       what: `${what}, ${FIRST_YEAR + k}`,
@@ -141,7 +142,7 @@ function subtotalChecks(t: ReadTable, title: string): TaxBreakCheck[] {
     .filter((s) => s.of.length > 0)
     .flatMap((s) =>
       yearChecks(`${title}, ${s.label}`, s.values, [
-        ...s.of.map((i) => t.rows[i]!.values),
+        ...s.of.map((i) => itemAt(t.rows, i).values),
         ...s.plus,
       ]),
     );
@@ -153,12 +154,12 @@ function summary(t: ReadTable, label: RegExp): TaxBreakCell[] {
     (r) => label.test(r.name),
   );
   if (hits.length !== 1) throw new Error(`Table ${t.table}: ${hits.length} lines match ${label}`);
-  return hits[0]!.values;
+  return firstOf(hits).values;
 }
 
 const finalTotal = (t: ReadTable): TaxBreakCell[] => {
   const s = t.subtotals.filter((x) => /^Total\b/.test(x.label));
-  return s.at(-1)!.values;
+  return lastOf(s).values;
 };
 
 export const texas: TaxBreaksPlace = {
@@ -192,7 +193,7 @@ export const texas: TaxBreaksPlace = {
           ![1, 3, 4, 5].includes(n),
         ),
       );
-    const t = (n: number) => read.get(n)!;
+    const t = (n: number) => entryOf(read, n);
 
     const checks: TaxBreakCheck[] = [];
     const tables: TaxBreakTable[] = [];
@@ -215,7 +216,7 @@ export const texas: TaxBreaksPlace = {
     const section = (label: RegExp) => {
       const s = t7.filter((x) => label.test(x.label));
       if (s.length !== 1) throw new Error(`Table 7: ${s.length} totals match ${label}`);
-      return s[0]!.values;
+      return firstOf(s).values;
     };
     const pairs: [string, TaxBreakCell[], TaxBreakCell[][]][] = [
       ["Table 1, Exemptions (Table 2's total)", summary(t1, /^Exemptions$/), [finalTotal(t(2))]],
@@ -262,10 +263,10 @@ export const texas: TaxBreaksPlace = {
 
     // The overview's two grand totals, in billions to two decimals.
     const overview = sumFigures([
-      finalTotal(t1)[0]!,
-      summary(t5, /^Total$/)[0]!,
-      finalTotal(t(8))[0]!,
-      finalTotal(t(9))[0]!,
+      firstOf(finalTotal(t1)),
+      firstOf(summary(t5, /^Total$/)),
+      firstOf(finalTotal(t(8))),
+      firstOf(finalTotal(t(9))),
     ]);
     checks.push(
       {
@@ -296,7 +297,7 @@ export const texas: TaxBreaksPlace = {
     if (blankRefs.length !== 2)
       throw new Error(`Expected the report's two blank lines, found ${blankRefs.length}`);
     const marks = [...read.values()].flatMap((r) =>
-      r.marks.map((m) => `${r.rows[m.row]!.ref}${m.mark}`),
+      r.marks.map((m) => `${itemAt(r.rows, m.row).ref}${m.mark}`),
     );
     if (
       marks.join(" ") !==

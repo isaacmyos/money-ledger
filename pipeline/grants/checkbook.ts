@@ -24,6 +24,7 @@ import {
 } from "../../schema/grants.ts";
 import { parseJsonText } from "../../shared/read-json.ts";
 import { ROOT } from "./config.ts";
+import { itemAt } from "../../shared/must.ts";
 
 /** A source code's own name that says the payment is a grant or aid to someone outside. */
 export const GRANT_WORDS =
@@ -185,7 +186,9 @@ export function checkbookFeeder(
     let recipients: CheckbookGrantYear["recipients"] = null;
     let byAgency: CheckbookGrantYear["byAgency"] = null;
     if (r !== undefined) {
-      const kept = r.rows.filter(([c]) => included.has(codeKey(r.codes[c]![0], r.codes[c]![1])));
+      const kept = r.rows.filter(([c]) =>
+        included.has(codeKey(itemAt(r.codes, c)[0], itemAt(r.codes, c)[1])),
+      );
       const rowsTotal = kept.reduce((s, x) => s + x[3], 0);
       // The rows are apportioned over code × agency × payee, the file's codes over codes alone:
       // the two roundings differ by at most a dollar a row.
@@ -249,11 +252,11 @@ function recipientsOf(
   }
   const sorted = [...by.entries()]
     .filter(([, a]) => a > 0)
-    .sort((a, b) => b[1] - a[1] || payees[a[0]]![0].localeCompare(payees[b[0]]![0]));
+    .sort((a, b) => b[1] - a[1] || itemAt(payees, a[0])[0].localeCompare(itemAt(payees, b[0])[0]));
   const top = sorted.slice(0, GRANT_RECIPIENT_ROWS).map(([p, amount]) => ({
-    name: payees[p]![0],
+    name: itemAt(payees, p)[0],
     amount,
-    kind: payees[p]![1],
+    kind: itemAt(payees, p)[1],
   }));
   const topSum = top.reduce((s, x) => s + x.amount, 0);
   return { rows: top, otherNamed: total - topSum - notNamed, notNamed };
@@ -268,9 +271,9 @@ function agenciesOf(
   for (const [, a, , amount] of rows) by.set(a, (by.get(a) ?? 0) + amount);
   const sorted = [...by.entries()]
     .filter(([, x]) => x > 0)
-    .sort((a, b) => b[1] - a[1] || agencies[a[0]]!.localeCompare(agencies[b[0]]!));
+    .sort((a, b) => b[1] - a[1] || itemAt(agencies, a[0]).localeCompare(itemAt(agencies, b[0])));
   const top = sorted
     .slice(0, GRANT_AGENCY_ROWS)
-    .map(([a, amount]) => ({ name: agencies[a]!, amount }));
+    .map(([a, amount]) => ({ name: itemAt(agencies, a), amount }));
   return { rows: top, other: total - top.reduce((s, x) => s + x.amount, 0) };
 }

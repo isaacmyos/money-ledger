@@ -11,7 +11,7 @@ export function must<T>(value: T | null | undefined, what: string): T {
 }
 
 /** Item `index` of `items`, counting from the end when negative, like `Array.prototype.at`. */
-export function at<T>(items: readonly T[], index: number): T {
+export function itemAt<T>(items: readonly T[], index: number): T {
   const item = items.at(index);
   if (item === undefined)
     throw new RangeError(`No item ${index} in a list of ${items.length} (or it is undefined)`);
@@ -19,20 +19,20 @@ export function at<T>(items: readonly T[], index: number): T {
 }
 
 /** The first item of a list that must not be empty. */
-export const first = <T>(items: readonly T[]): T => at(items, 0);
+export const firstOf = <T>(items: readonly T[]): T => itemAt(items, 0);
 
 /** The last item of a list that must not be empty. */
-export const last = <T>(items: readonly T[]): T => at(items, -1);
+export const lastOf = <T>(items: readonly T[]): T => itemAt(items, -1);
 
 /** Capture group `n` (a number or a name) of a match; an error when the group didn't take part. */
-export function group(match: RegExpMatchArray, n: number | string): string {
+export function capture(match: RegExpMatchArray, n: number | string): string {
   const value = typeof n === "number" ? match[n] : match.groups?.[n];
   if (value === undefined) throw new Error(`Group ${n} is missing from the match "${match[0]}"`);
   return value;
 }
 
 /** The entry for `key` in a map that never stores undefined, or an error naming the key. */
-export function entry<K, V>(map: ReadonlyMap<K, V>, key: K): V {
+export function entryOf<K, V>(map: ReadonlyMap<K, V>, key: K): V {
   const value = map.get(key);
   if (value === undefined) throw new Error(`No entry for ${String(key)}`);
   return value;

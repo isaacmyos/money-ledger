@@ -3,6 +3,7 @@
 // Summary levels used here: 040 state, 050 county, 162 incorporated place (including the
 // "balance" of a consolidated city), 170 consolidated city, 172 place within a consolidated city.
 import { csvRecords } from "../lib/csv.ts";
+import { must } from "../../shared/must.ts";
 
 export interface PopRow {
   sumlev: string;
@@ -37,14 +38,14 @@ export function parseSubEst(bytes: Buffer): PopRow[] {
     }
     if (population.size === 0) throw new Error("SUB-EST file has no POPESTIMATE columns");
     rows.push({
-      sumlev: r.SUMLEV!,
-      state: r.STATE!,
-      county: r.COUNTY!,
-      place: r.PLACE!,
-      concit: r.CONCIT!,
-      funcstat: r.FUNCSTAT!,
-      name: r.NAME!,
-      stateName: r.STNAME!,
+      sumlev: must(r.SUMLEV, "r.SUMLEV"),
+      state: must(r.STATE, "r.STATE"),
+      county: must(r.COUNTY, "r.COUNTY"),
+      place: must(r.PLACE, "r.PLACE"),
+      concit: must(r.CONCIT, "r.CONCIT"),
+      funcstat: must(r.FUNCSTAT, "r.FUNCSTAT"),
+      name: must(r.NAME, "r.NAME"),
+      stateName: must(r.STNAME, "r.STNAME"),
       population,
     });
   }

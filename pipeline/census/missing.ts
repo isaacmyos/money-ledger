@@ -4,6 +4,7 @@
 // material amount, or (for debt) when the government is too large to have no debt.
 import type { Amount, FinanceRecord } from "../../schema/types.ts";
 import { missingNote, type AdjacentYear } from "../../shared/missing.ts";
+import { entryOf } from "../../shared/must.ts";
 
 export interface Built {
   record: FinanceRecord;
@@ -92,7 +93,7 @@ export function applyMissingRule(
   // Change only after every field was judged, so a new not_reported never hides the next year's
   // evidence.
   for (const c of changes) {
-    const record = byYear.get(c.year)!;
+    const record = entryOf(byYear, c.year);
     setNotReported(record, c.path);
     const ref = record.receipts[c.path];
     if (ref === undefined) throw new Error(`${c.placeId} ${c.year}: no receipt for ${c.path}`);

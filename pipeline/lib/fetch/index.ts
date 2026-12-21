@@ -6,14 +6,13 @@ export {
   fetchCached,
   hashFile,
   HttpError,
-  modeOf,
   servedFromCache,
   type FetchContext,
   type Fetched,
   type FetchOptions,
 } from "./cache.ts";
-export { fetchModeEnv, fetchModeFrom, type FetchMode } from "./mode.ts";
-export { manifestUrlOf, postJson, requestHash, type FetchRequest } from "./request.ts";
+export { fetchModeEnv } from "./mode.ts";
+export { postJson, type FetchRequest } from "./request.ts";
 export { checkRobots } from "./robots.ts";
 export {
   checkedRedirects,

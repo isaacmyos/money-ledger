@@ -57,6 +57,7 @@ import {
 } from "./recipients.ts";
 import { centsToDollars, sumOf } from "./rounding.ts";
 import { buildTrend } from "./trend.ts";
+import { entryOf, itemAt, lastOf, must } from "../../shared/must.ts";
 
 const CITY_SOURCE_IDS = {
   profiles: "usaspending-recipient-profiles",
@@ -107,7 +108,7 @@ async function pool<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>)
     Array.from({ length: Math.min(size, items.length) }, async () => {
       while (next < items.length) {
         const index = next++;
-        out[index] = await fn(items[index]!);
+        out[index] = await fn(itemAt(items, index));
       }
     }),
   );
@@ -289,9 +290,9 @@ async function main(): Promise<void> {
     const detail = await grantsDetail(ctx, state, grantsCents);
     const recipientCents = {} as TagCents;
     for (const [group, tag] of Object.entries(GOVERNMENT_TAGS)) {
-      recipientCents[group as keyof TagCents] = tagCents.get(tag)!.get(state.stateCode) ?? 0;
+      recipientCents[group as keyof TagCents] = entryOf(tagCents, tag).get(state.stateCode) ?? 0;
     }
-    const governmentCents = tagCents.get(ALL_GOVERNMENT_TAG)!.get(state.stateCode) ?? 0;
+    const governmentCents = entryOf(tagCents, ALL_GOVERNMENT_TAG).get(state.stateCode) ?? 0;
     if (Math.abs(governmentCents - sumOf(Object.values(recipientCents))) > AGENCY_TOLERANCE_CENTS) {
       throw new Error(`${state.name}: government recipient tags overlap or leave a gap`);
     }
@@ -305,13 +306,13 @@ async function main(): Promise<void> {
       grantsCents,
       ...detail,
       recipientCents,
-      publicHigherEducationCents: tagCents.get(PUBLIC_HIGHER_ED_TAG)!.get(state.stateCode) ?? 0,
+      publicHigherEducationCents: entryOf(tagCents, PUBLIC_HIGHER_ED_TAG).get(state.stateCode) ?? 0,
     };
     const file = validateFlowsPlaceFile(
       buildPlace(input, Object.values(SOURCE_IDS), [
         ...NOTES,
         ...(state.id === DC_FIPS ? [DC_NOTE] : []),
-        ...(STATE_NOTES[state.id] ? [STATE_NOTES[state.id]!] : []),
+        ...(STATE_NOTES[state.id] ? [must(STATE_NOTES[state.id], `STATE_NOTES[${state.id}]`)] : []),
       ]),
       state.name,
     );
@@ -471,11 +472,12 @@ async function writeOutputs(
 ): Promise<void> {
   const census = manifest.entries.find((entry) => entry.url === CENSUS_POPULATION_URL)!;
   const retrieved = (prefix: string): string =>
-    manifest.entries
-      .filter((e) => e.url.startsWith(prefix) && !e.label.startsWith("trend"))
-      .map((e) => e.retrieved)
-      .sort()
-      .at(-1)!;
+    lastOf(
+      manifest.entries
+        .filter((e) => e.url.startsWith(prefix) && !e.label.startsWith("trend"))
+        .map((e) => e.retrieved)
+        .sort(),
+    );
   const sources: Source[] = [
     {
       id: SOURCE_IDS.category,

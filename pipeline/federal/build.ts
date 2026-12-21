@@ -16,6 +16,7 @@ import { centsToDollars } from "./money.ts";
 import type { Table1Year, Table9 } from "./parse.ts";
 import { apportionDollars } from "./rounding.ts";
 import type { FunctionsFile, YtdCategory, YtdMonth, YtdYear } from "./types.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const value = (amount: number): Amount => ({ kind: "value", amount });
 
@@ -77,7 +78,7 @@ export function buildYear(input: YearInputs): { record: FinanceRecord; functions
   const revenueCodes: Partial<Record<RevenueSource, string[]>> = {};
   const revenueTotals: Partial<Record<RevenueSource, number>> = {};
   RECEIPT_LINES.forEach((line, index) => {
-    revenueTotals[line.source] = (revenueTotals[line.source] ?? 0) + receiptDollars[index]!;
+    revenueTotals[line.source] = (revenueTotals[line.source] ?? 0) + itemAt(receiptDollars, index);
     (revenueCodes[line.source] ??= []).push(line.code);
   });
   for (const [source, amount] of Object.entries(revenueTotals) as [RevenueSource, number][]) {
@@ -90,7 +91,8 @@ export function buildYear(input: YearInputs): { record: FinanceRecord; functions
   const spendingCodes: Partial<Record<SpendingFunction, string[]>> = {};
   const spendingTotals: Partial<Record<SpendingFunction, number>> = {};
   OUTLAY_LINES.forEach((line, index) => {
-    spendingTotals[line.function] = (spendingTotals[line.function] ?? 0) + outlayDollars[index]!;
+    spendingTotals[line.function] =
+      (spendingTotals[line.function] ?? 0) + itemAt(outlayDollars, index);
     (spendingCodes[line.function] ??= []).push(line.code);
   });
   for (const [fn, amount] of Object.entries(spendingTotals) as [SpendingFunction, number][]) {
@@ -109,7 +111,7 @@ export function buildYear(input: YearInputs): { record: FinanceRecord; functions
   const federalFunctions = Object.fromEntries(
     OUTLAY_LINES.map((line, index): [FederalFunction, Amount] => [
       line.federalFunction,
-      value(outlayDollars[index]!),
+      value(itemAt(outlayDollars, index)),
     ]),
   ) as Record<FederalFunction, Amount>;
   for (const line of OUTLAY_LINES) {
@@ -158,16 +160,16 @@ export function buildYear(input: YearInputs): { record: FinanceRecord; functions
     outlays: table9.outlays.map((line, index) => ({
       code: line.code,
       name: line.name,
-      amount: outlayDollars[index]!,
+      amount: itemAt(outlayDollars, index),
       cents: line.fytdCents,
-      mappedTo: OUTLAY_LINES[index]!.function,
+      mappedTo: itemAt(OUTLAY_LINES, index).function,
     })),
     receipts: table9.receipts.map((line, index) => ({
       code: line.code,
       name: line.name,
-      amount: receiptDollars[index]!,
+      amount: itemAt(receiptDollars, index),
       cents: line.fytdCents,
-      mappedTo: RECEIPT_LINES[index]!.source,
+      mappedTo: itemAt(RECEIPT_LINES, index).source,
     })),
     notes: [
       "Treasury's own function and source lines, unmapped. Outlays are net outlays; the lines add up to Treasury's reported total exactly, in cents.",
@@ -218,7 +220,7 @@ export function ytdCategories(
   return lines.map((line, index) => ({
     code: line.code,
     name: line.name,
-    amount: dollars[index]!,
+    amount: itemAt(dollars, index),
   }));
 }
 
@@ -263,9 +265,9 @@ export function buildYtdYear(
   );
   const monthly: YtdMonth[] = rows.map((row, index) => ({
     month: row.month,
-    receipts: receipts[index]!,
-    outlays: outlays[index]!,
-    balance: receipts[index]! - outlays[index]!,
+    receipts: itemAt(receipts, index),
+    outlays: itemAt(outlays, index),
+    balance: itemAt(receipts, index) - itemAt(outlays, index),
   }));
   const totalReceipts = receipts.reduce((sum, dollars) => sum + dollars, 0);
   const totalOutlays = outlays.reduce((sum, dollars) => sum + dollars, 0);

@@ -13,6 +13,7 @@ import type { ContractsPlace } from "../lib/place.ts";
 import { TERMS } from "../lib/terms.ts";
 import { fetchPlaceFile } from "../../lib/place-layer.ts";
 import { toCents } from "../../lib/money.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 const LAYER =
   "https://services2.arcgis.com/qvkbeam7Wirps6zC/arcgis/rest/services/OCP_Procurement_Contracts/FeatureServer/0";
@@ -76,7 +77,7 @@ export const detroit: ContractsPlace = {
       STATS_URL,
       "Contract rows: count and sum",
     );
-    const t = stats.rows[0]!;
+    const t = firstOf(stats.rows);
     checkTotals(
       "detroit",
       rows,

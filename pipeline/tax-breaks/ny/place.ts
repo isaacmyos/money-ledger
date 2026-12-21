@@ -14,6 +14,7 @@ import { cellOf, sumFigures } from "../lib/cells.ts";
 import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { sourceOf } from "../../lib/receipts.ts";
+import { capture, firstOf, itemAt } from "../../../shared/must.ts";
 
 const BASE = "https://www.tax.ny.gov/data/stats/ter/fiscal-year27/";
 const PUBLISHER = "New York State Department of Taxation and Finance and Division of the Budget";
@@ -77,8 +78,8 @@ const decode = (s: string): string =>
 /** A row's cells, header or data, in order. */
 const cellsOf = (row: string): { th: boolean; text: string }[] =>
   [...row.matchAll(/<(t[hd])\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((m) => ({
-    th: m[1]!.toLowerCase() === "th",
-    text: decode(m[2]!),
+    th: capture(m, 1).toLowerCase() === "th",
+    text: decode(capture(m, 2)),
   }));
 
 function columnOf(head: string, kind: YearKind): TaxBreakColumn {
@@ -105,9 +106,9 @@ function tableOf(html: string, n: number): { caption: string; heads: string[]; r
       ),
     );
   if (table === undefined) throw new Error(`Table ${n} not found`);
-  const caption = decode(/<caption[^>]*>([\s\S]*?)<\/caption>/i.exec(table)![1]!);
+  const caption = decode(capture(/<caption[^>]*>([\s\S]*?)<\/caption>/i.exec(table)!, 1));
   const rows = [...table.matchAll(/<tr\b[\s\S]*?<\/tr>/gi)].map((m) => m[0]);
-  const heads = cellsOf(rows[0]!).map((c) => c.text);
+  const heads = cellsOf(firstOf(rows)).map((c) => c.text);
   return { caption, heads, rows: rows.slice(1) };
 }
 
@@ -160,10 +161,10 @@ function mainTable(
     printed.push({ label, values: parent.row.values });
     parent.row.values.forEach((v, k) => {
       if (typeof v !== "number") return;
-      const parts = parent!.parts.map((x) => x.values[k]!);
+      const parts = parent!.parts.map((x) => itemAt(x.values, k));
       const extracted = sumFigures(parts);
       const tolerance = 100_000 * parts.length;
-      const head = heads[keep[k]!]!;
+      const head = itemAt(heads, itemAt(keep, k));
       checks.push({
         what: `Table ${p.table}, ${parent!.ref}. ${parent!.name}, ${head}`,
         printed: v,
@@ -184,7 +185,7 @@ function mainTable(
       parent = null;
     }
     if (empty && numbered) {
-      parent = { ref: numbered[1]!, name: numbered[2]!, row: null, parts: [] };
+      parent = { ref: capture(numbered, 1), name: capture(numbered, 2), row: null, parts: [] };
       continue;
     }
     if (empty) {
@@ -196,13 +197,14 @@ function mainTable(
     if (cells.length !== heads.length)
       throw new Error(`Table ${p.table} ${label}: ${cells.length} cells`);
     const row: TaxBreakRow = {
-      ref: numbered ? numbered[1]! : `${parent!.ref}${lettered![1]}`,
-      name: numbered ? numbered[2]! : lettered![2]!,
+      ref: numbered ? capture(numbered, 1) : `${parent!.ref}${lettered![1]}`,
+      name: numbered ? capture(numbered, 2) : capture(lettered!, 2),
       group: numbered ? group : parent!.name,
-      values: keep.map((i) => cellOf(cells[i]!.text, MILLION, MARKS)),
+      values: keep.map((i) => cellOf(itemAt(cells, i).text, MILLION, MARKS)),
     };
     out.push(row);
-    if (numbered) parent = { ref: numbered[1]!, name: numbered[2]!, row, parts: [] };
+    if (numbered)
+      parent = { ref: capture(numbered, 1), name: capture(numbered, 2), row, parts: [] };
     else parent!.parts.push(row);
   }
   close();
@@ -211,7 +213,7 @@ function mainTable(
       id: p.page,
       tax: p.tax,
       title: caption,
-      columns: keep.map((i) => columnOf(heads[i]!, p.years)),
+      columns: keep.map((i) => columnOf(itemAt(heads, i), p.years)),
       rows: out,
       printed,
     },
@@ -242,7 +244,7 @@ function crossArticle(
     const numbered = /^(\d+)\.\s+(.+)$/.exec(label);
     const lettered = /^([a-z])\.\s+(.+)$/.exec(label);
     if (numbered && values.every((v) => v.text === "")) {
-      credit = { ref: numbered[1]!, name: numbered[2]!, first: out.length };
+      credit = { ref: capture(numbered, 1), name: capture(numbered, 2), first: out.length };
       part = null;
       continue;
     }
@@ -257,13 +259,13 @@ function crossArticle(
     if (label === "Total") {
       const lines = out.slice(credit.first);
       keep.forEach((_, k) => {
-        const printed = cellsIn[k]!;
+        const printed = itemAt(cellsIn, k);
         if (typeof printed !== "number") return;
-        const parts = lines.map((l) => l.values[k]!);
+        const parts = lines.map((l) => itemAt(l.values, k));
         const extracted = sumFigures(parts);
         // Each line is rounded to $0.1 million, and "*" lines are under it.
         const tolerance = 100_000 * parts.length;
-        const head = heads[keep[k]!]!;
+        const head = itemAt(heads, itemAt(keep, k));
         checks.push({
           what: `Table 8, ${credit!.ref}. ${credit!.name}, total, ${head}`,
           printed,
@@ -287,7 +289,7 @@ function crossArticle(
       id: p.page,
       tax: p.tax,
       title: caption,
-      columns: keep.map((i) => columnOf(heads[i]!, p.years)),
+      columns: keep.map((i) => columnOf(itemAt(heads, i), p.years)),
       rows: out,
       printed: [],
     },

@@ -23,6 +23,7 @@ import { CENSUS_YEARS, LATEST_YEAR } from "../../pipeline/census/years.ts";
 import type { FetchContext } from "../../pipeline/lib/fetch/index.ts";
 import { readManifest } from "../../pipeline/lib/manifest.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -36,7 +37,7 @@ const extract = readJson("data/census/published-lines.json") as PublishedExtract
 const sources = validateSources(readJson("data/sources/census.json"));
 
 function record(fips: string, year: number, scope: CensusScope): FinanceRecord {
-  const r = places.get(fips)!.records.find((x) => x.fiscalYear === year && x.scope === scope);
+  const r = entryOf(places, fips).records.find((x) => x.fiscalYear === year && x.scope === scope);
   if (!r) throw new Error(`No ${scope} record for ${fips} in ${year}`);
   return r;
 }
@@ -56,7 +57,7 @@ describe("Census state place files", () => {
       expect(file.records).toHaveLength(YEARS.length * SCOPES.length);
       for (const y of YEARS) expect(file.place.population[String(y)]).toBeGreaterThan(0);
     }
-    expect(places.get(DC_FIPS)!.place.slug).toBe("dc");
+    expect(entryOf(places, DC_FIPS).place.slug).toBe("dc");
   });
 
   it("have totals equal to Census's published totals, exactly, for every state and year", () => {

@@ -47,6 +47,7 @@ import {
   type UnitItems,
 } from "../../pipeline/cities/units.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -110,11 +111,14 @@ describe.runIf(rawCached)("city records against the raw Census files", () => {
     const estimate = (rows: PopRow[], year: number, keep: (r: PopRow) => boolean) =>
       rows.filter(keep).reduce((s, r) => s + (r.population.get(year) ?? 0), 0);
     for (const { c, file } of files) {
-      const latest = directories.get(c.financeUnit.surveyYear)!.get(c.financeUnit.censusId)!;
+      const latest = entryOf(
+        entryOf(directories, c.financeUnit.surveyYear),
+        c.financeUnit.censusId,
+      );
       const gov = COUNTY_LEVEL_GOVERNMENTS.find((g) => g.placeId === c.id);
       for (const r of file.records) {
         const { survey, id } = provenance(r);
-        const unit = directories.get(survey)!.get(id);
+        const unit = entryOf(directories, survey).get(id);
         const label = `${c.name} ${survey}`;
         expect(unit, label).toBeDefined();
         expect(isCity(unit!), label).toBe(true);
@@ -148,10 +152,10 @@ describe.runIf(rawCached)("city records against the raw Census files", () => {
   });
 
   it("would catch a wrong match: Minneapolis, Kansas is not Minneapolis", () => {
-    const kansas = directories.get(2015)!.get("17207200400000")!;
+    const kansas = entryOf(entryOf(directories, 2015), "17207200400000");
     expect(kansas.name).toBe("MINNEAPOLIS CITY");
     const mpls = list.cities.find((c) => c.id === "2743000")!;
-    const latest = directories.get(2024)!.get(mpls.financeUnit.censusId)!;
+    const latest = entryOf(entryOf(directories, 2024), mpls.financeUnit.censusId);
     const problems = identityProblems({
       city: "Minneapolis",
       placeId: "2743000",
@@ -168,7 +172,7 @@ describe.runIf(rawCached)("city records against the raw Census files", () => {
     for (const { c, file } of files) {
       for (const r of file.records) {
         const { survey, id } = provenance(r);
-        const own = items.get(survey)!.get(id)!;
+        const own = entryOf(entryOf(items, survey), id);
         const label = `${c.name} ${survey}`;
         const sum = (keep: (code: string) => boolean) =>
           [...own].reduce((s, [code, i]) => s + (keep(code) ? i.amount : 0), 0);
@@ -204,26 +208,31 @@ describe.runIf(rawCached)("city records against the raw Census files", () => {
         cy.stateCodes,
       );
       const r = honolulu.records.find((x) => provenance(x).survey === year)!;
-      const own = items.get(year)!.get(provenance(r).id)!;
-      const published = levels.get(
+      const own = entryOf(entryOf(items, year), provenance(r).id);
+      const published = entryOf(
+        levels,
         `${MUNICIPAL_LEVEL_CHECK.state}|${MUNICIPAL_LEVEL_CHECK.level}`,
-      )!;
+      );
       expect(new Map([...own].map(([code, i]) => [code, i.amount]))).toEqual(published);
     }
   });
 
   it("reproduce Census's published Honolulu totals", { timeout: 60_000 }, () => {
     const year = PUBLISHED_CHECK.year;
-    const own = parseUnitItems(itemFile(year), year, new Set([PUBLISHED_CHECK.unitId])).get(
+    const own = entryOf(
+      parseUnitItems(itemFile(year), year, new Set([PUBLISHED_CHECK.unitId])),
       PUBLISHED_CHECK.unitId,
-    )!;
+    );
     const gs00 = verified(PUBLISHED_CHECK.url)!;
-    const lines = parseMunicipalLines(
-      findEntry(readZip(gs00), /^GS00LOCALFIN\.dat$/)
-        .read()
-        .toString("latin1"),
-      year,
-    ).get(PUBLISHED_CHECK.state)!;
+    const lines = entryOf(
+      parseMunicipalLines(
+        findEntry(readZip(gs00), /^GS00LOCALFIN\.dat$/)
+          .read()
+          .toString("latin1"),
+        year,
+      ),
+      PUBLISHED_CHECK.state,
+    );
     const sum = (keep: (code: string) => boolean) =>
       [...own].reduce((s, [code, i]) => s + (keep(code) ? i.amount : 0), 0);
     expect({

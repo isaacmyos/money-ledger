@@ -4,6 +4,7 @@
 // geography and function line (AGG_DESC). Geography rows are the nation (GEO_ID 0100000US) and
 // each state (0400000US<FIPS>); only states are kept.
 import { wholeNumber, type PublishedLine } from "./figures.ts";
+import { itemAt } from "../../shared/must.ts";
 
 /** "<year> <state FIPS>" -> AGG_DESC -> the line. */
 export type BulkTable = Map<string, Map<string, PublishedLine>>;
@@ -41,7 +42,7 @@ export function parseBulkTable(text: string, govType: string, firstYear: number)
   lines.slice(1).forEach((line, index) => {
     const f = line.split("|");
     if (f.length !== header.length) throw new Error(`Bulk table row ${index + 2} is malformed`);
-    const get = (name: (typeof NEEDED)[number]) => f[col[name]]!;
+    const get = (name: (typeof NEEDED)[number]) => itemAt(f, col[name]);
     const year = wholeNumber(get("YEAR"), `row ${index + 2} YEAR`);
     if (year < firstYear || get("GEO_ID") === "0100000US") return;
     if (get("GOVTYPE") !== govType)

@@ -38,6 +38,7 @@ import { refreshLayer, testFiles } from "./run.ts";
 import { receiptFiles, takeSnapshot } from "./snapshot.ts";
 import { renderStatus, runsWords, statusOf } from "./status.ts";
 import { markdown, needsALook, render, type LayerReport } from "./summary.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const ROOT = resolve(import.meta.dirname, "..", "..");
 const LOG_DIR = join(ROOT, ".refresh", "logs");
@@ -216,7 +217,7 @@ function listAll(): string {
   const widths = [22, 10, 24, 8, 11];
   const row = (cells: readonly string[]) =>
     cells
-      .map((c, i) => (i < widths.length ? c.padEnd(widths[i]!) : c))
+      .map((c, i) => (i < widths.length ? c.padEnd(itemAt(widths, i)) : c))
       .join("  ")
       .trimEnd();
   const lines = [row(["Dataset", "Group", "Runs", "Places", "Retrieved", "What"])];

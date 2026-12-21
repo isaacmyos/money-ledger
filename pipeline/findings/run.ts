@@ -28,6 +28,7 @@ import { fetchAll, type FacData } from "./fetch.ts";
 import { joinAudits, type JoinedAudit, type JoinedFinding } from "./join.ts";
 import { agencyLabel, programLabel, requirementNames } from "./labels.ts";
 import { placeAudits } from "./places.ts";
+import { entryOf, firstOf, must } from "../../shared/must.ts";
 
 const OUT_DIR = join(ROOT, "data/findings");
 const SOURCES = join(ROOT, "data/sources/findings.json");
@@ -105,7 +106,7 @@ const monthsCovered = (a: Audit): number => {
 export function periodNote(name: string, audits: Audit[]): string | null {
   const long = audits.filter((a) => monthsCovered(a) > 13);
   if (long.length === 0) return null;
-  const months = monthsCovered(long[0]!);
+  const months = monthsCovered(firstOf(long));
   // One name per audit, the one its heading uses ("fiscal 2024 and 2025"), and the page's month
   // style; the counts are already in the sentence above the note (QA states-b, Montana rows).
   const covers = long
@@ -133,7 +134,7 @@ export function countsOf(findings: Finding[]): AuditCounts {
 }
 
 function shownExcerpt(f: JoinedFinding, names: string[]): string {
-  const r = redactedExcerpt(f.text!, names);
+  const r = redactedExcerpt(must(f.text, "f.text"), names);
   excerptRedactions.push(...r.hits.map((h) => ({ key: f.key, ...h })));
   return r.text;
 }
@@ -173,7 +174,7 @@ async function main(): Promise<void> {
   const rows: FindingsSummary["places"] = [];
   for (const p of places) {
     const audits = p.reportIds.map((id) =>
-      toAudit(joined.get(id)!, summaries, personNames(general.get(id)!)),
+      toAudit(entryOf(joined, id), summaries, personNames(entryOf(general, id))),
     );
     const file: PlaceFindings = validatePlaceFindings(
       {

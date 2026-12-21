@@ -15,6 +15,7 @@ import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
 import { sourceOf } from "../../lib/receipts.ts";
+import { capture, entryOf, itemAt } from "../../../shared/must.ts";
 
 const PAGE = "https://dof.ca.gov/forecasting/revenue-and-taxation/tax-expenditure-reports/";
 const FILE =
@@ -133,7 +134,7 @@ function bodies(text: string): Map<string, string[]> {
       inBody = false;
       continue;
     }
-    out.get(current)!.push(l);
+    entryOf(out, current).push(l);
     if (TABLES.some((t) => s.startsWith(t.total))) {
       inBody = false;
       current = null;
@@ -188,11 +189,11 @@ export const california: TaxBreaksPlace = {
       let total: string[] | null = null;
       for (const l of lines) {
         const m = tail.exec(l);
-        const name = (m ? m[1]! : l).trim().replace(/^\d\s{2,}/, "");
+        const name = (m ? capture(m, 1) : l).trim().replace(/^\d\s{2,}/, "");
         if (m) {
-          const cells = [...m[2]!.matchAll(new RegExp(`(?<=\\s|^)${CELL}(?=\\s|$)`, "g"))].map(
-            (c) => c[0],
-          );
+          const cells = [
+            ...capture(m, 2).matchAll(new RegExp(`(?<=\\s|^)${CELL}(?=\\s|$)`, "g")),
+          ].map((c) => c[0]);
           if (cells.length !== spec.figures)
             throw new Error(`${spec.tax}: ${cells.length} figures in "${l}"`);
           if (name.startsWith(spec.total)) {
@@ -214,12 +215,12 @@ export const california: TaxBreaksPlace = {
       if (total === null) throw new Error(`${spec.total} not found`);
       // Every printed column is checked, kept or not, so a misread line can't hide in either.
       for (let k = 0; k < spec.figures; k++) {
-        const cells = rows.map((r) => cell(r.cells[k]!, spec.tax));
+        const cells = rows.map((r) => cell(itemAt(r.cells, k), spec.tax));
         const year = Math.floor(spec.figures === 10 ? k / 2 : k);
         const which = spec.figures === 10 ? (k % 2 === 0 ? ", State General Fund" : ", local") : "";
         checks.push({
-          what: `${spec.total}${which}, ${columns[year]!.key}`,
-          printed: cell(total[k]!, spec.total) as number,
+          what: `${spec.total}${which}, ${itemAt(columns, year).key}`,
+          printed: cell(itemAt(total, k), spec.total) as number,
           extracted: sumFigures(cells),
           // Each estimate is printed to the nearest million or coarser; half a million per line.
           tolerance: 500_000 * (cells.filter((c) => typeof c === "number").length + 1),
@@ -245,7 +246,7 @@ export const california: TaxBreaksPlace = {
       });
     }
     // The report's text states two of the totals, in billions.
-    const at = (id: string, k: number) => totals.get(id)![k] as number;
+    const at = (id: string, k: number) => entryOf(totals, id)[k] as number;
     checks.push(
       {
         what: "State Revenue Losses: personal income tax expenditures costing over $5 million, 2026-27 ($74.8 billion)",

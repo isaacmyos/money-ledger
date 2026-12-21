@@ -19,6 +19,7 @@ import { MANIFEST_FILE, RAW_REL_DIR, ROOT, TREND_FILE, periodOf } from "./config
 import type { RecordedContext } from "../lib/fetch/index.ts";
 import { centsToDollars } from "./rounding.ts";
 import { checkOnly, writeGenerated } from "../lib/generated.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const CHECKED = [
   { id: "27", code: "MN" },
@@ -44,9 +45,11 @@ async function main(): Promise<void> {
   };
   const trend = validateFlowsTrendFile(JSON.parse(readFileSync(TREND_FILE, "utf8")));
   const years = trend.years.map((y) => y.fiscalYear);
-  const span = { start: periodOf(years[0]!).start, end: periodOf(years.at(-1)!).end };
+  const span = { start: periodOf(firstOf(years)).start, end: periodOf(lastOf(years)).end };
   const status = (i: number) =>
-    trend.years[i]!.status === "complete" ? "" : ` (still being reported, ${trend.years[i]!.asOf})`;
+    itemAt(trend.years, i).status === "complete"
+      ? ""
+      : ` (still being reported, ${itemAt(trend.years, i).asOf})`;
 
   const nationalLines: string[] = [];
   let nationalOff = 0;
@@ -57,7 +60,7 @@ async function main(): Promise<void> {
       `spotcheck trend ${type} nationwide by fiscal year`,
     );
     years.forEach((year, i) => {
-      const ours = trend.national[type][i]!;
+      const ours = itemAt(trend.national[type], i);
       const other = centsToDollars(theirs.get(year) ?? 0);
       if (Math.abs(ours - other) > 1) nationalOff++;
       nationalLines.push(
@@ -81,7 +84,7 @@ async function main(): Promise<void> {
         `spotcheck trend ${type} ${s.code} by fiscal year`,
       );
       years.forEach((year, i) => {
-        const ours = place.amounts[type][i]!;
+        const ours = itemAt(place.amounts[type], i);
         const other = centsToDollars(theirs.get(year) ?? 0);
         if (Math.abs(ours - other) > 1) stateOff++;
         stateLines.push(

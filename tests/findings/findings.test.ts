@@ -19,6 +19,7 @@ import { excerpt } from "../../pipeline/findings/extract.ts";
 import { buildSummary, dangling, isUnsummarized } from "../../pipeline/findings/condition.ts";
 import { redact, REDACTIONS_PATH, type RedactionLog } from "../../pipeline/findings/redact.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data/findings");
@@ -88,14 +89,14 @@ describe("findings dataset", () => {
 
   it("says Hawaii's audit is one department's, with what it covered", () => {
     const hi = places.find((p) => p.placeId === "15")!;
-    expect(hi.audits[0]!.auditee).toMatch(/Department of Accounting and General Services/);
+    expect(firstOf(hi.audits).auditee).toMatch(/Department of Accounting and General Services/);
     expect(hi.note).toMatch(/^Hawaii has no single audit of its whole state government/);
     expect(hi.note).toContain("covered $701 million of federal spending in fiscal 2025");
   });
 
   it("notes that Montana's 2025 audit covers two fiscal years", () => {
     const mt = places.find((p) => p.placeId === "30")!;
-    const latest = mt.audits[0]!;
+    const latest = firstOf(mt.audits);
     expect(latest.auditYear).toBe(2025);
     expect(latest.counts.materialWeaknesses).toBe(78);
     expect(mt.note).toMatch(/two fiscal years/);
@@ -169,7 +170,7 @@ describe("finding summaries", () => {
 
   it("keeps the schema strict about summaryBy", () => {
     const place = structuredClone(places.find((p) => p.placeId === "30")!);
-    const f = place.audits[0]!.findings[0]!;
+    const f = firstOf(firstOf(place.audits).findings);
     expect(() => validatePlaceFindings({ ...place, audits: [] })).not.toThrow();
     f.summaryBy = "ai" as never;
     expect(() => validatePlaceFindings(place)).toThrow(/invalid/i);
@@ -225,8 +226,8 @@ describe("finding summaries", () => {
           .trim();
         const parts = name.toLowerCase().split(" ");
         if (parts.length < 2) continue;
-        const first = parts[0]!;
-        const last = parts[parts.length - 1]!;
+        const first = firstOf(parts);
+        const last = lastOf(parts);
         forms.add(name.toLowerCase());
         forms.add(`${first} ${last}`);
         forms.add(`${first[0]}. ${last}`);
@@ -440,7 +441,9 @@ describe("program names (QA states-b P7, states-c 7 and 29, cities-a M12)", () =
         expect(p.name, place.name).not.toMatch(/^(?:U\.S\. )?Department of/);
     }
     const tx = places.find((p) => p.placeId === "48")!;
-    const tanf = tx.audits.flatMap((a) => a.findings).find((f) => f.programs[0]!.aln === "93.558");
+    const tanf = tx.audits
+      .flatMap((a) => a.findings)
+      .find((f) => firstOf(f.programs).aln === "93.558");
     expect(tanf?.program).toBe("Temporary Assistance for Needy Families");
   });
 
@@ -482,7 +485,7 @@ describe("summaries that point at nothing (QA states-a 11, states-b, cities-a M1
       "Medicaid: 18 had instances of noncompliance: to the errors noted in the table, reports were late.",
       "Medicaid: Auditors noted the following errors: These errors occurred due to a lack of control.",
     ])
-      expect(dangling(bad, bad.startsWith(`${L}: `) ? L : bad.split(":")[0]!), bad).toBe(true);
+      expect(dangling(bad, bad.startsWith(`${L}: `) ? L : firstOf(bad.split(":"))), bad).toBe(true);
     for (const good of [
       "Medicaid: The Department could not provide documentation that reports were reviewed.",
       "Medicaid: Auditors noted the following: four claims had payment errors.",

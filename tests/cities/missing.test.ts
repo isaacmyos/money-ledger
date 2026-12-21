@@ -24,6 +24,7 @@ import {
 } from "../../pipeline/cities/record.ts";
 import type { UnitItem } from "../../pipeline/cities/units.ts";
 import { isMissingNote, missingNote } from "../../shared/missing.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -163,7 +164,7 @@ describe("a survey year without the city", () => {
       responsibilities,
     };
     expect(checkCityFile(validatePlaceFile(file))).toEqual([]);
-    file.records[0]!.revenue.bySource.property_tax = { kind: "value", amount: 0 };
+    firstOf(file.records).revenue.bySource.property_tax = { kind: "value", amount: 0 };
     expect(checkCityFile(file)).toEqual([
       "3918000 Columbus: fiscal 2014: revenue.property_tax is value",
     ]);
@@ -203,7 +204,7 @@ describe("a state series", () => {
       itemless: y === 2021 ? ["revenue.bySource.sales_tax"] : [],
     }));
     expect(applyMissingRule(series, { "2021": 4_000_000 }, label)).toEqual([]);
-    expect(series[0]!.record.revenue.bySource.sales_tax).toEqual(amount(0));
+    expect(firstOf(series).record.revenue.bySource.sales_tax).toEqual(amount(0));
   });
 
   it("marks a material field that disappears", () => {
@@ -213,8 +214,8 @@ describe("a state series", () => {
     }));
     const changes = applyMissingRule(series, { "2023": 4_000_000 }, label);
     expect(changes.map((c) => `${c.year} ${c.path}`)).toEqual(["2023 revenue.bySource.sales_tax"]);
-    expect(series[1]!.record.revenue.bySource.sales_tax).toEqual({ kind: "not_reported" });
-    expect(series[1]!.record.receipts["revenue.bySource.sales_tax"]?.note).toMatch(
+    expect(itemAt(series, 1).record.revenue.bySource.sales_tax).toEqual({ kind: "not_reported" });
+    expect(itemAt(series, 1).record.receipts["revenue.bySource.sales_tax"]?.note).toMatch(
       /^Not reported: .*Census's 2022 figures/,
     );
   });

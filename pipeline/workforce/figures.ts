@@ -43,14 +43,6 @@ export function sumLines(lines: readonly LineFigures[]): LineFigures {
   return out;
 }
 
-export const ZERO_LINE: LineFigures = {
-  fullTimeEmployees: 0,
-  fullTimeMarchPayroll: 0,
-  partTimeEmployees: 0,
-  partTimeMarchPayroll: 0,
-  fullTimeEquivalent: 0,
-};
-
 /** A whole, non-negative number from a fixed-width or delimited field; anything else fails. */
 export function wholeNumber(text: string, where: string): number {
   const t = text.trim();

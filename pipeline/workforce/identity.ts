@@ -9,6 +9,7 @@
 import { POPULATION_TOLERANCE } from "../cities/identity.ts";
 import type { CityEntry } from "../cities/list.ts";
 import type { Unit } from "./units.ts";
+import { firstOf } from "../../shared/must.ts";
 
 export const MUNICIPALITY_TYPE = "2";
 
@@ -28,7 +29,7 @@ export function unitByNewId(directory: ReadonlyMap<string, Unit>, city: CityEntr
   if (found.length !== 1) {
     throw new Error(`${city.name}: ${found.length} ASPEP units have new ID ${newId}`);
   }
-  return found[0]!;
+  return firstOf(found);
 }
 
 export interface IdentityInput {

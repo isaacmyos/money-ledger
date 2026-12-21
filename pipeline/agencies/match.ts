@@ -24,6 +24,7 @@ import { slug as slugOf } from "../../shared/names.ts";
 import { findingRefs } from "./findings.ts";
 import type { LayerName, PlaceLayers } from "./layers.ts";
 import { agencyKey } from "../../shared/agency-key.ts";
+import { firstOf, lastOf, must } from "../../shared/must.ts";
 
 /** Slugs taken by the Payees tab's own pages under /<place>/agencies/. */
 export const RESERVED_SLUGS: ReadonlySet<string> = new Set(["payees", "payee", "data"]);
@@ -113,7 +114,13 @@ export function buildCrosswalk(
       }
       const together =
         layer === "payroll" ||
-        ns.some((a, i) => ns.slice(i + 1).some((b) => a.years!.some((y) => b.years!.includes(y))));
+        ns.some((a, i) =>
+          ns
+            .slice(i + 1)
+            .some((b) =>
+              must(a.years, "a.years").some((y) => must(b.years, "b.years").includes(y)),
+            ),
+        );
       if (together) {
         ambiguous.push({ layer, key: k, names: [...new Set(ns.map((n) => n.name))].sort() });
         for (const n of ns) blocked.add(`${layer} ${n.id}`);
@@ -202,7 +209,7 @@ export function buildCrosswalk(
         (s): s is string => s !== undefined,
       ),
     );
-    return old.size === 1 ? [...old][0]! : null;
+    return old.size === 1 ? firstOf([...old]) : null;
   });
   const keptCount = new Map<string, number>();
   for (const s of kept) if (s !== null) keptCount.set(s, (keptCount.get(s) ?? 0) + 1);
@@ -260,7 +267,8 @@ export function buildCrosswalk(
             (n) =>
               n.layer === layer &&
               !placed.has(`${layer} ${n.id}`) &&
-              (layer !== "checkbook" || layers.checkbook!.recent.has(n.id)),
+              (layer !== "checkbook" ||
+                must(layers.checkbook, "layers.checkbook").recent.has(n.id)),
           )
           .map((n) => n.name),
       ),
@@ -281,8 +289,8 @@ export function buildCrosswalk(
         cb === null
           ? null
           : {
-              firstYear: cb.file.years[0]!.fiscalYear,
-              lastYear: cb.file.years.at(-1)!.fiscalYear,
+              firstYear: firstOf(cb.file.years).fiscalYear,
+              lastYear: lastOf(cb.file.years).fiscalYear,
               names: cb.names.length,
             },
       budget:

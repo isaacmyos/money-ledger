@@ -1,4 +1,4 @@
-import { scalarText } from "../../shared/must.ts";
+import { capture, scalarText } from "../../shared/must.ts";
 // Money read from sources. Census reports thousands of dollars and the site stores whole dollars:
 // every such conversion goes through here, so a missed or doubled factor of 1,000 has one place to
 // hide, and one test. Ledgers and APIs report dollars and cents, read to whole cents here.
@@ -32,7 +32,7 @@ export function parseCents(text: string): number {
   const cleaned = text.trim().replace(/[$,\s]/g, "");
   const m = /^(-)?(\d*)(?:\.(\d*))?$/.exec(cleaned);
   if (!m || (m[2] === "" && (m[3] ?? "") === "")) throw new Error(`Not an amount: "${text}"`);
-  const whole = m[2] === "" ? 0 : Number.parseInt(m[2]!, 10);
+  const whole = m[2] === "" ? 0 : Number.parseInt(capture(m, 2), 10);
   const fraction = (m[3] ?? "").padEnd(3, "0");
   let cents = whole * 100 + Number.parseInt(fraction.slice(0, 2), 10);
   if (Number.parseInt(fraction[2]!, 10) >= 5) cents += 1;

@@ -4,6 +4,7 @@
 // the City and County of Honolulu, so Hawaii's published line is Honolulu's own figure.
 import { LINES } from "../census/mapping.ts";
 import { parseThousands } from "../lib/money.ts";
+import { itemAt } from "../../shared/must.ts";
 
 const MUNICIPAL = "006";
 
@@ -33,10 +34,10 @@ export function parseMunicipalLines(text: string, year: number): MunicipalLines 
     if (f[cYear] !== String(year) || f[cType] !== MUNICIPAL || f[cGeo] !== "02") continue;
     const amount = parseThousands(f[cAmount]);
     if (amount === null) throw new Error(`GS00 ${year} ${f[cState]} ${f[cAgg]}: bad amount`);
-    const byLine = out.get(f[cState]!) ?? new Map<string, number>();
-    if (byLine.has(f[cAgg]!)) throw new Error(`GS00 ${year} ${f[cState]} ${f[cAgg]} twice`);
-    byLine.set(f[cAgg]!, amount);
-    out.set(f[cState]!, byLine);
+    const byLine = out.get(itemAt(f, cState)) ?? new Map<string, number>();
+    if (byLine.has(itemAt(f, cAgg))) throw new Error(`GS00 ${year} ${f[cState]} ${f[cAgg]} twice`);
+    byLine.set(itemAt(f, cAgg), amount);
+    out.set(itemAt(f, cState), byLine);
   }
   return out;
 }

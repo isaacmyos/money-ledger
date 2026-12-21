@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { validatePlaceFindings } from "../../schema/findings.ts";
 import { API, cachedGet, ROOT, readFindingsManifest } from "./fac-api.ts";
 import { z } from "zod";
+import { firstOf } from "../../shared/must.ts";
 
 const PLACES = ["27", "17", "2404000", "3651000", "2743000"];
 
@@ -31,7 +32,7 @@ const files = PLACES.map((id) =>
     id,
   ),
 );
-const ids = files.map((f) => f.audits[0]!.reportId).sort();
+const ids = files.map((f) => firstOf(f.audits).reportId).sort();
 const select =
   "report_id,reference_number,is_material_weakness,is_significant_deficiency,is_repeat_finding,is_questioned_costs";
 const offline = process.argv.includes("--offline");
@@ -57,14 +58,14 @@ console.log(
 );
 console.log("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
 for (const f of files) {
-  const a = f.audits[0]!;
+  const a = firstOf(f.audits);
   const mine = rows.filter((r) => r.report_id === a.reportId);
   const by = new Map<string, z.infer<typeof findingFlags>[]>();
   for (const r of mine) by.set(r.reference_number, [...(by.get(r.reference_number) ?? []), r]);
   const count = (k: keyof z.infer<typeof findingFlags>): number =>
     [...by.values()].filter((rs) => rs.some((r) => r[k] === "Y")).length;
   const gen = general.filter((g) => g.report_id === a.reportId);
-  const apiTotal = gen.length === 1 ? Number(gen[0]!.total_amount_expended ?? NaN) : NaN;
+  const apiTotal = gen.length === 1 ? Number(firstOf(gen).total_amount_expended ?? NaN) : NaN;
   const api = {
     findings: by.size,
     mw: count("is_material_weakness"),

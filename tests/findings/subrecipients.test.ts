@@ -19,6 +19,7 @@ import { placeAudits } from "../../pipeline/findings/places.ts";
 import { retrievalPatterns, targets } from "../../pipeline/findings/subrecipients/targets.ts";
 import type { YearData } from "../../pipeline/findings/subrecipients/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf, firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data/subrecipients");
@@ -131,7 +132,7 @@ describe("pass-through names", () => {
 describe("the aggregation, on a cached sample of FAC rows", () => {
   const ownReports = new Map(placeAudits().map((p) => [p.placeId, new Set(p.reportIds)]));
   const result = aggregateYear(sample, all, matcher(all, readAliases()), { ownReports });
-  const vt = result.byPlace.get("50")!;
+  const vt = entryOf(result.byPlace, "50");
 
   it("counts each subrecipient once and leaves out the state's own agencies", () => {
     const general = new Map(sample.general.map((g) => [g.report_id, g]));
@@ -142,7 +143,7 @@ describe("the aggregation, on a cached sample of FAC rows", () => {
         .filter((r) =>
           /^(vermont|state of vermont|vt |state of vt)/i.test(r.passthrough_name ?? ""),
         )
-        .map((r) => general.get(r.report_id)!)
+        .map((r) => entryOf(general, r.report_id))
         .filter((g) => !(g.entity_type === "state" && g.auditee_state === "VT"))
         .map((g) => g.auditee_uei),
     );
@@ -179,7 +180,7 @@ describe("the aggregation, on a cached sample of FAC rows", () => {
 describe("the schema", () => {
   const base = read("27");
   it("refuses counts that disagree", () => {
-    const y = base.years[0]!;
+    const y = firstOf(base.years);
     expect(() =>
       validateSubrecipientsFile({ ...base, years: [{ ...y, withFindings: y.subrecipients + 1 }] }),
     ).toThrow(/more subrecipients with findings/);
@@ -211,9 +212,9 @@ describe("the committed files", () => {
   });
 
   it("show Minnesota's subrecipients with its agencies' names", () => {
-    const y = read("27").years[0]!;
+    const y = firstOf(read("27").years);
     expect(y.subrecipients).toBeGreaterThan(400);
-    expect(y.byPassThrough[0]!.name).toMatch(/Minnesota Department of/);
+    expect(firstOf(y.byPassThrough).name).toMatch(/Minnesota Department of/);
     expect(y.largest.every((s) => s.entityType !== "state")).toBe(true);
   });
 

@@ -3,6 +3,7 @@
 // accepted only with exactly these values, and the record says so in a note. Anything else that
 // fails to reconcile still fails the run.
 import type { WorkforceFunction } from "../../schema/workforce.ts";
+import { firstOf } from "../../shared/must.ts";
 
 /**
  * A figure Census revised after printing its per-year state table. The records use Census's
@@ -60,7 +61,7 @@ export function revisionNote(
         : `${label(r.line)}, full-time March payroll`;
     return `${what} ${dollars(r.published)} (now ${dollars(r.ours)})`;
   });
-  const year = revisions[0]!.year;
+  const year = firstOf(revisions).year;
   return `Census revised these figures after printing its ${year} state table; the figures here are Census's current ones. The ${year} table printed: ${parts.join("; ")}.`;
 }
 

@@ -15,7 +15,7 @@ import { writeJsonIfChanged } from "../lib/json.ts";
 import { parseJsonText, readJson } from "../../shared/read-json.ts";
 import { layerCount, readLayers } from "./layers.ts";
 import { buildCrosswalk } from "./match.ts";
-import { placeArgs } from "../lib/cli.ts";
+import { placeArgs, isMain } from "../lib/cli.ts";
 
 const ROOT = resolve(import.meta.dirname, "..", "..");
 const DATA = join(ROOT, "data");
@@ -119,7 +119,7 @@ async function main(): Promise<void> {
   writeFileSync(REPORT, report(results));
 }
 
-if (import.meta.url === `file://${process.argv[1]}`)
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

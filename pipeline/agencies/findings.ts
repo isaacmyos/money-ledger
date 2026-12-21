@@ -9,6 +9,7 @@
 // departments too.
 import type { AgencyEntry, AgencyFindingRef } from "../../schema/agencies.ts";
 import type { PlaceLayers } from "./layers.ts";
+import { capture, itemAt, lastOf } from "../../shared/must.ts";
 
 const HEAD = "(?:Department|Dept\\.?|Office|Board|Commission|Agency|Bureau|Authority|Council)";
 const WORD = "[A-Z][A-Za-z’'&.-]*";
@@ -57,20 +58,20 @@ function candidates(text: string, key: (name: string) => string): Candidate[] {
   for (const m of text.matchAll(OF_FORM)) {
     const prefix = text.slice(Math.max(0, m.index - 30), m.index) + (m[1] ?? "");
     const full = m[0].slice((m[1] ?? "").length).split(/\s+/);
-    const tail = m[3]!.split(/\s+/).length;
+    const tail = capture(m, 3).split(/\s+/).length;
     // Longest first: "Human Services Office of Inspector General" tries itself, then shorter runs.
     for (let cut = 0; cut < tail; cut++) {
       const words = full.slice(0, full.length - cut);
-      if (joiner.test(words.at(-1)!)) continue;
+      if (joiner.test(lastOf(words))) continue;
       const phrase = words.join(" ").replace(TRAIL, "");
       out.push({ phrase, key: key(phrase), prefix });
     }
   }
   for (const m of text.matchAll(BEFORE_FORM)) {
-    const words = m[1]!.trim().split(/\s+/);
+    const words = capture(m, 1).trim().split(/\s+/);
     for (let s = 0; s < words.length; s++) {
-      if (joiner.test(words[s]!)) continue;
-      const phrase = [...words.slice(s), m[2]!].join(" ").replace(TRAIL, "");
+      if (joiner.test(itemAt(words, s))) continue;
+      const phrase = [...words.slice(s), capture(m, 2)].join(" ").replace(TRAIL, "");
       const prefix = `${text.slice(Math.max(0, m.index - 30), m.index)}${words.slice(0, s).join(" ")}`;
       out.push({ phrase, key: key(phrase), prefix });
     }

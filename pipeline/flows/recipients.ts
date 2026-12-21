@@ -41,6 +41,7 @@ import type { PlaceRef } from "./places.ts";
 import { apportionTo, sumOf } from "./rounding.ts";
 import { facFileSchema } from "../../schema/transparency-fac.ts";
 import { parseJson } from "../../shared/read-json.ts";
+import { itemAt } from "../../shared/must.ts";
 
 export const FAC_FILE = "data/transparency/fac-single-audit.json";
 
@@ -326,10 +327,9 @@ export async function splitByRecipient(
     RECIPIENT_SPLIT.map((k) => cents[k]),
     totalDollars,
   );
-  const dollars = Object.fromEntries(RECIPIENT_SPLIT.map((k, i) => [k, apportioned[i]!])) as Record<
-    RecipientSplit,
-    number
-  >;
+  const dollars = Object.fromEntries(
+    RECIPIENT_SPLIT.map((k, i) => [k, itemAt(apportioned, i)]),
+  ) as Record<RecipientSplit, number>;
   return {
     dollars,
     cityGovernmentUeis: roots.filter((u) => !excluded.has(u)),

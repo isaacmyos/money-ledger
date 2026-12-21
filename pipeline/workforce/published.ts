@@ -15,6 +15,7 @@ import { fipsFromCensusAlphaCode, STATES } from "../census/states.ts";
 import { readFirstSheet } from "../lib/xlsx.ts";
 import { wholeNumber, type PublishedLine } from "./figures.ts";
 import type { PublishedScope } from "./config.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 /** "<scope> <state FIPS>" -> function code (unit item code or Census label) -> line. */
 export type PublishedTableLines = Map<string, Map<string, PublishedLine>>;
@@ -70,7 +71,7 @@ export function parseWorkbook(bytes: Buffer, scope: PublishedScope): PublishedTa
   const headerAt = rows.findIndex((r) => r.cells.get("A") === "State");
   if (headerAt < 0) throw new Error("Workbook has no header row");
   // A column's header is its text in the block above the "State" row, after the title rows.
-  const block = rows.slice(0, headerAt + 1).filter((r) => r.row > rows[headerAt]!.row - 6);
+  const block = rows.slice(0, headerAt + 1).filter((r) => r.row > itemAt(rows, headerAt).row - 6);
   const columns = new Map<string, string>();
   for (const r of block) {
     for (const [column, text] of r.cells) {
@@ -81,7 +82,7 @@ export function parseWorkbook(bytes: Buffer, scope: PublishedScope): PublishedTa
     Object.entries(HEADERS).map(([field, header]) => {
       const found = [...columns].filter(([, text]) => text === header).map(([c]) => c);
       if (found.length !== 1) throw new Error(`Workbook has ${found.length} "${header}" columns`);
-      return [field, found[0]!];
+      return [field, firstOf(found)];
     }),
   ) as Record<keyof PublishedLine, string>;
 

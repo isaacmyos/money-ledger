@@ -9,6 +9,7 @@ import { parseIdFile } from "../../pipeline/pensions/ids.ts";
 import { buildStateYears } from "../../pipeline/pensions/state-years.ts";
 import { systemYear } from "../../pipeline/pensions/systems.ts";
 import type { UnitItem, UnitSystem } from "../../pipeline/pensions/units.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 function unit(year: number, items: Record<string, number | null>, type = 2): UnitSystem {
   const map = new Map<string, UnitItem>(
@@ -85,7 +86,7 @@ describe("state years", () => {
   const years = buildStateYears(bulk, "46", [2020, 2021], () => "x");
 
   it("show a reported zero after a material figure as not reported, and its total too", () => {
-    const y = years[1]!;
+    const y = itemAt(years, 1);
     expect(y.levels.state.activeMembers).toEqual({ kind: "not_reported" });
     expect(y.levels.state_and_local.activeMembers).toEqual({ kind: "not_reported" });
     expect(y.levels.local.activeMembers).toEqual({ kind: "value", count: 100 });
@@ -93,7 +94,7 @@ describe("state years", () => {
   });
 
   it("show figures Census doesn't give as not reported", () => {
-    expect(years[0]!.levels.local.assets).toEqual({ kind: "not_reported" });
+    expect(firstOf(years).levels.local.assets).toEqual({ kind: "not_reported" });
   });
 });
 
@@ -118,7 +119,7 @@ describe("duplicate listings", () => {
       listing("100002", 340_068, 110_693),
     ]);
     expect(found.map((d) => [d.a.censusId, d.b.censusId])).toEqual([["250759", "251547"]]);
-    expect(duplicateNote(found[0]!)).toContain("may count it twice");
+    expect(duplicateNote(firstOf(found))).toContain("may count it twice");
   });
 });
 

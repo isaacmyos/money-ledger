@@ -29,6 +29,7 @@ import { YEARS } from "../../pipeline/workforce/config.ts";
 import { PUBLISHED_REVISIONS } from "../../pipeline/workforce/known.ts";
 import { reconcileTable } from "../../pipeline/workforce/reconcile.ts";
 import type { PublishedTableLines } from "../../pipeline/workforce/published.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -41,7 +42,7 @@ const files = new Map<string, WorkforceFile>(
 const records = [...files.values()].flatMap((f) => f.records);
 const sources = validateSources(readJson("data/sources/workforce.json"));
 const recordOf = (id: string, scope: WorkforceRecord["scope"], year: number) =>
-  files.get(id)!.records.find((r) => r.scope === scope && r.year === year)!;
+  entryOf(files, id).records.find((r) => r.scope === scope && r.year === year)!;
 
 describe("coverage", () => {
   it("has one file per state and city, and nothing else but the two tables", () => {
@@ -55,14 +56,14 @@ describe("coverage", () => {
     expect(YEARS[0]).toBe(2012);
     expect(YEARS.at(-1)).toBe(2025);
     for (const s of STATES) {
-      const file = files.get(s.fips)!;
+      const file = entryOf(files, s.fips);
       expect(file.place).toEqual({ id: s.fips, kind: "state", name: s.name, stateId: null });
       for (const scope of ["state_government", "state_and_local"] as const) {
         expect(file.records.filter((r) => r.scope === scope).map((r) => r.year)).toEqual(YEARS);
       }
     }
     for (const c of cities) {
-      const file = files.get(c.id)!;
+      const file = entryOf(files, c.id);
       expect(file.place).toEqual({
         id: c.id,
         kind: "city",
@@ -111,7 +112,7 @@ describe("functions add up to the totals", () => {
 
 describe("missing is never zero", () => {
   it("marks DC's state government not applicable, with a note, every year", () => {
-    for (const r of files.get(DC_FIPS)!.records.filter((x) => x.scope === "state_government")) {
+    for (const r of entryOf(files, DC_FIPS).records.filter((x) => x.scope === "state_government")) {
       expect(r.byFunction.kind).toBe("not_applicable");
       expect(Object.values(r.totals).every((q) => q.kind === "not_applicable")).toBe(true);
       expect(Object.values(r.derived).every((q) => q.kind === "not_applicable")).toBe(true);
@@ -178,7 +179,7 @@ describe("derived figures", () => {
   it("uses the same state populations as the finance records (data/places)", () => {
     for (const s of STATES) {
       const place = validatePlaceFile(readJson(`data/places/${s.fips}.json`), s.fips);
-      for (const r of files.get(s.fips)!.records.filter((x) => x.population !== null)) {
+      for (const r of entryOf(files, s.fips).records.filter((x) => x.population !== null)) {
         const theirs = place.place.population[String(r.year)];
         if (theirs !== undefined) expect(r.population!.count, `${s.postal} ${r.year}`).toBe(theirs);
       }
@@ -187,7 +188,8 @@ describe("derived figures", () => {
 
   it("uses the city list's population area", () => {
     for (const c of cities) {
-      for (const r of files.get(c.id)!.records) expect(r.population?.area).toBe(c.population.area);
+      for (const r of entryOf(files, c.id).records)
+        expect(r.population?.area).toBe(c.population.area);
     }
   });
 });
@@ -263,7 +265,7 @@ describe("receipts and tables", () => {
 
   it("name each city's Census unit, the same one every year", () => {
     for (const c of cities) {
-      const units = files.get(c.id)!.records.map((r) => r.censusUnit!);
+      const units = entryOf(files, c.id).records.map((r) => r.censusUnit!);
       expect(new Set(units.map((u) => u.id)).size).toBe(1);
       for (const u of units.filter((x) => x.newId !== null)) {
         expect(u.newId).toBe(c.financeUnit.censusId.slice(6));

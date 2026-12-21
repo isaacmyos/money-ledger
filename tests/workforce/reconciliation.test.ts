@@ -38,6 +38,7 @@ import {
   type UnitLine,
 } from "../../pipeline/workforce/units.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const REPO = join(import.meta.dirname, "../..");
 const readJson = (path: string): unknown => JSON.parse(readFileSync(join(REPO, path), "utf8"));
@@ -90,7 +91,7 @@ describe.runIf(rawCached)("raw files (data/raw/workforce)", () => {
         FIRST_YEAR,
       );
       for (const s of STATES) {
-        for (const r of files.get(s.fips)!.records.filter((x) => x.scope === scope)) {
+        for (const r of entryOf(files, s.fips).records.filter((x) => x.scope === scope)) {
           const rows = table.get(bulkKey(r.year, s.fips));
           const where = `${s.postal} ${scope} ${r.year}`;
           if (r.byFunction.kind !== "value") {
@@ -99,10 +100,10 @@ describe.runIf(rawCached)("raw files (data/raw/workforce)", () => {
             continue;
           }
           problems.push(
-            ...publishedProblems(where, totalsValues(r.totals), rows!.get(TOTAL_LINE.aggDesc)!),
+            ...publishedProblems(where, totalsValues(r.totals), entryOf(rows!, TOTAL_LINE.aggDesc)),
           );
           for (const f of WORKFORCE_FUNCTIONS) {
-            const line = rows!.get(WORKFORCE_FUNCTION_INFO[f].aggDesc)!;
+            const line = entryOf(rows!, WORKFORCE_FUNCTION_INFO[f].aggDesc);
             problems.push(
               ...publishedProblems(`${where} ${f}`, lineValues(r.byFunction.lines[f]), line),
             );
@@ -147,17 +148,17 @@ describe.runIf(rawCached)("raw files (data/raw/workforce)", () => {
       ]);
       const lines = parseUnitLines(zipText(bytes, y.dataFile), y.year, (id) => ids.has(id));
       for (const s of STATES.filter((x) => x.fips !== DC_FIPS)) {
-        const own = lines.get(stateUnitId(alphaCode(s.fips)))!.get(TOTAL_LINE.item)!;
+        const own = entryOf(entryOf(lines, stateUnitId(alphaCode(s.fips))), TOTAL_LINE.item);
         const r = recordOf(s.fips, "state_government", y.year)!;
         problems.push(...stateRowProblems(`${s.postal} ${y.year} state row`, y.year, own, r));
       }
       for (const c of cities) {
         const r = recordOf(c.id, "city_government", y.year)!;
-        const unit = directory.get(r.censusUnit!.id)!;
+        const unit = entryOf(directory, r.censusUnit!.id);
         const where = `${c.name} ${y.year}`;
         expect(unit.name, where).toBe(r.censusUnit!.name);
         expect(unit.fipsState, where).toBe(c.id.slice(0, 2));
-        const items = lines.get(unit.id)!;
+        const items = entryOf(lines, unit.id);
         if (r.byFunction.kind !== "value") throw new Error(`${where} has no lines`);
         problems.push(
           ...publishedProblems(where, totalsValues(r.totals), figures(items.get(TOTAL_LINE.item))),

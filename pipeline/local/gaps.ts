@@ -26,6 +26,7 @@ import type { Gap } from "../../schema/gaps.ts";
 import { STATES } from "../census/states.ts";
 import { writeDatasetGaps } from "../lib/gaps-file.ts";
 import { checkOnly } from "../lib/generated.ts";
+import { isMain } from "../lib/cli.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const CHECKED = "2026-12-16";
@@ -62,5 +63,4 @@ export function localGaps(): Gap[] {
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`)
-  await writeDatasetGaps("local", localGaps(), checkOnly());
+if (isMain(import.meta)) await writeDatasetGaps("local", localGaps(), checkOnly());

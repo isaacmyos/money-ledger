@@ -9,6 +9,7 @@
 // - Reconciliation: the per-year published state tables for 2012 and 2013 (fixed-width estimate
 //   files inside the downloadable-data zips) and 2020 and 2021 (workbooks).
 import { POPEST, POPEST_2010S } from "../cities/config.ts";
+import { must } from "../../shared/must.ts";
 
 export const WORKER = "workforce";
 export const RAW_DIR = "data/raw/workforce";
@@ -83,7 +84,7 @@ export const UNIT_YEARS: readonly UnitYear[] = YEARS.map((year) => {
   const c = year === 2012 ? "c" : "";
   return {
     year,
-    url: unitZipUrls[year]!,
+    url: must(unitZipUrls[year], `unitZipUrls[${year}]`),
     idFile: new RegExp(`^${yy}${c}empid\\.(txt|dat)$`),
     dataFile: new RegExp(`^${yy}${c}empst\\.(txt|dat)$`),
     censusOfGovernments: year % 5 === 2,
@@ -105,8 +106,18 @@ export type PublishedTable =
 
 export const PUBLISHED_TABLES: readonly PublishedTable[] = [
   // "Total - Estimates": every level of government by state, in one fixed-width file.
-  { kind: "estimates", year: 2012, url: unitZipUrls[2012]!, file: /^12emptot\.dat$/ },
-  { kind: "estimates", year: 2013, url: unitZipUrls[2013]!, file: /^13empest\.dat$/ },
+  {
+    kind: "estimates",
+    year: 2012,
+    url: must(unitZipUrls[2012], "unitZipUrls[2012]"),
+    file: /^12emptot\.dat$/,
+  },
+  {
+    kind: "estimates",
+    year: 2013,
+    url: must(unitZipUrls[2013], "unitZipUrls[2013]"),
+    file: /^13empest\.dat$/,
+  },
   {
     kind: "workbook",
     year: 2020,

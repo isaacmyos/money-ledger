@@ -11,6 +11,7 @@ import { fetchPlaceFile } from "../../lib/place-layer.ts";
 import { sourceOf } from "../../lib/receipts.ts";
 import { toCents } from "../../lib/money.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { capture, entryOf, lastOf } from "../../../shared/must.ts";
 
 const PAGE = "https://data.sandiego.gov/datasets/cip-fy-budget/";
 const CSV = "https://seshat.datasd.org/cip_fy_budget/budget_capital_fy_datasd.csv";
@@ -52,10 +53,10 @@ export const sanDiego: CapitalPlace = {
     if (updated === null) throw new Error("No date on the dataset page");
     const month =
       ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(
-        updated[1]!,
+        capture(updated, 1),
       ) + 1;
     if (month === 0) throw new Error(`Not a month: ${updated[1]}`);
-    const asOf = `${updated[3]}-${String(month).padStart(2, "0")}-${updated[2]!.padStart(2, "0")}`;
+    const asOf = `${updated[3]}-${String(month).padStart(2, "0")}-${capture(updated, 2).padStart(2, "0")}`;
     const defs = new Map(
       csvRecords(dict.bytes.toString("utf8")).map((r) => [
         r.field ?? r.Field ?? "",
@@ -104,7 +105,7 @@ export const sanDiego: CapitalPlace = {
             label: `Fiscal year ${y} (July ${y - 1} to June ${y}), adopted`,
             planned: false,
           },
-          byYear.get(y)!,
+          entryOf(byYear, y),
           false,
         ),
       ),
@@ -121,7 +122,7 @@ export const sanDiego: CapitalPlace = {
           publisher: PUBLISHER,
           dataset: `Capital Improvements Program (CIP) Budget by fiscal year (CSV ${CSV} and its data dictionary), adopted rows`,
           url: PAGE,
-          coversYear: years.at(-1)!,
+          coversYear: lastOf(years),
           terms: TERMS.sanDiego,
         },
         csv.entry,

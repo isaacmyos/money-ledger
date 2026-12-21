@@ -70,6 +70,9 @@ import { Crosswalk, displayName } from "./identity.ts";
 import { employeeCheck, netMeasures, yearChecks } from "./reconcile.ts";
 import { financeRow } from "./rows.ts";
 import { placeArgs } from "../lib/cli.ts";
+import { entryOf, firstOf, itemAt, must } from "../../shared/must.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const log = (line: string) => console.log(`[local] ${line}`);
@@ -112,7 +115,8 @@ function shared(which: keyof typeof SHARED, today: string): FetchContext {
   };
 }
 
-const sumRows = (rows: readonly number[][], at: number) => rows.reduce((a, r) => a + r[at]!, 0);
+const sumRows = (rows: readonly number[][], at: number) =>
+  rows.reduce((a, r) => a + itemAt(r, at), 0);
 
 async function main(): Promise<void> {
   const args = process.argv.slice(2);
@@ -165,7 +169,7 @@ async function main(): Promise<void> {
   // New IDs first, newest year first, so names and counties are the latest Census gives.
   for (const year of [...FINANCE_YEARS].reverse()) {
     if (year < 2017) continue;
-    for (const g of dirs.get(year)!) {
+    for (const g of entryOf(dirs, year)) {
       if (drafts.has(g.id)) continue;
       const type = TYPE_OF_DIGIT.get(g.id[2]!);
       if (type === undefined) throw new Error(`${g.id}: unknown type`);
@@ -241,7 +245,7 @@ async function main(): Promise<void> {
             id,
             state: g.fipsState,
             name: displayName(g.name),
-            type: TYPE_OF_DIGIT.get(g.id[2]!)!,
+            type: entryOf(TYPE_OF_DIGIT, g.id[2]!),
             county: g.countyName,
             fyEnd: g.fiscalYearEnd?.month ?? null,
             seen: year,
@@ -261,9 +265,9 @@ async function main(): Promise<void> {
     const items = parseUnitItems(text, year, new Set(ids.keys()));
     const byGov = new Map(dir.map((g) => [g.id, g]));
     for (const [rawId, unitItems] of items) {
-      const id = ids.get(rawId)!;
-      const d = drafts.get(id)!;
-      const g = byGov.get(rawId)!;
+      const id = entryOf(ids, rawId);
+      const d = entryOf(drafts, id);
+      const g = entryOf(byGov, rawId);
       const { row, unmapped: missing } = financeRow(year, g.population?.count ?? 0, unitItems);
       for (const c of missing) unmapped.add(`${c} (${d.name}, ${year})`);
       if (d.f.some((r) => r[F.year] === year)) {
@@ -310,7 +314,7 @@ async function main(): Promise<void> {
       (id) => mine.has(id),
     );
     for (const [oldId, items] of lines) {
-      const u = dir.get(oldId)!;
+      const u = entryOf(dir, oldId);
       const total = items.get(TOTAL_LINE.item);
       if (total === undefined) throw new Error(`${year} ASPEP ${oldId}: no total line`);
       // A line with a supplement or sub code is an agency of its parent government.
@@ -407,9 +411,14 @@ async function main(): Promise<void> {
   }
 
   // 6. Links: the site's own city pages, and special districts' functions.
-  const cityList = JSON.parse(readFileSync(join(REPO, CITY_LIST_PATH), "utf8")) as {
-    cities: { id: string; financeUnit: { censusId: string } }[];
-  };
+  const cityList = readJson(
+    join(REPO, CITY_LIST_PATH),
+    z.looseObject({
+      cities: z.array(
+        z.looseObject({ id: z.string(), financeUnit: z.looseObject({ censusId: z.string() }) }),
+      ),
+    }),
+  );
   for (const c of cityList.cities) {
     const d = drafts.get(c.financeUnit.censusId);
     if (d !== undefined) d.placeId = c.id;
@@ -423,7 +432,7 @@ async function main(): Promise<void> {
   const xlsx = findEntry(readZip(govUnits.bytes), /^Govt_Units_2024_Final\.xlsx$/).read();
   for (const r of readSheetRecords(xlsx, "Special District")) {
     if (!fips.has(r.FIPS_STATE ?? "")) continue;
-    const id = xw.fromSix(r.FIPS_STATE!, "4", r.CENSUS_ID_PID6 ?? "");
+    const id = xw.fromSix(must(r.FIPS_STATE, "r.FIPS_STATE"), "4", r.CENSUS_ID_PID6 ?? "");
     const d = id === undefined ? undefined : drafts.get(id);
     if (d !== undefined && r.FUNCTION_NAME) d.function = functionName(r.FUNCTION_NAME);
   }
@@ -435,7 +444,7 @@ async function main(): Promise<void> {
     const units: LocalUnit[] = unitsOf(s.fips)
       .filter((d) => d.f.length > 0 || d.e.length > 0 || d.s.length > 0)
       .map((d) => {
-        const sort = (rows: number[][]) => rows.sort((a, b) => a[0]! - b[0]!);
+        const sort = (rows: number[][]) => rows.sort((a, b) => firstOf(a) - firstOf(b));
         return {
           id: d.id,
           name: d.name,
@@ -479,7 +488,7 @@ async function main(): Promise<void> {
           ];
         }),
       ) as Record<LocalType, number[]>;
-      const level3 = levelsByYear.get(year)!.get(s.fips)!.get("3")!;
+      const level3 = entryOf(entryOf(entryOf(levelsByYear, year), s.fips), "3");
       return {
         year,
         complete: censusYears.includes(year),
@@ -488,7 +497,7 @@ async function main(): Promise<void> {
       };
     });
     const checks: LocalCheck[] = totals.flatMap((t) =>
-      yearChecks(t, levelsByYear.get(t.year)!.get(s.fips)!),
+      yearChecks(t, entryOf(entryOf(levelsByYear, t.year), s.fips)),
     );
     // Employees against the site's Workforce figures, in complete years.
     const wf = validateWorkforceFile(
@@ -509,7 +518,7 @@ async function main(): Promise<void> {
       if (sl === null || st === null) continue;
       const ours = units.reduce((a, u) => {
         const r = u.e.find((x) => x[0] === year);
-        return a + (r === undefined ? 0 : r[E.fullTime]! + r[E.partTime]!);
+        return a + (r === undefined ? 0 : itemAt(r, E.fullTime) + itemAt(r, E.partTime));
       }, 0);
       checks.push(employeeCheck(year, ours, sl - st));
     }

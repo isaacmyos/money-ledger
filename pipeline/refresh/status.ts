@@ -8,6 +8,7 @@ import { builtPlaces } from "./plan.ts";
 import { expand, takeSnapshot } from "./snapshot.ts";
 import type { Series } from "./series.ts";
 import { folderOf } from "../lib/places.ts";
+import { firstOf, itemAt, must } from "../../shared/must.ts";
 
 export type State = "ok" | "due" | "paused" | "unknown";
 
@@ -74,7 +75,7 @@ export function knobsFor(root: string, layer: Layer, placeId: string): string[] 
         (c) =>
           candidates.length === 1 || readFileSync(join(root, c), "utf8").includes(`"${placeId}"`),
       );
-      file = mine.length === 1 ? mine[0]! : file.replace("{folder}", "<place>");
+      file = mine.length === 1 ? firstOf(mine) : file.replace("{folder}", "<place>");
     }
     return `${k.name} in ${file}`;
   });
@@ -152,7 +153,10 @@ function readStatus(root: string, layer: Layer, today: string): LayerStatus {
         placeId: d.placeId,
         through: `checked ${d.checked}`,
         state: d.checked < limit ? "due" : "ok",
-        says: d.checked < limit ? `last checked over ${layer.checked!.days} days ago` : "",
+        says:
+          d.checked < limit
+            ? `last checked over ${must(layer.checked, "layer.checked").days} days ago`
+            : "",
         change:
           d.checked < limit
             ? [...(layer.knobs ?? []).map((k) => `${k.name} in ${k.file}`), `see ${layer.method}`]
@@ -197,7 +201,7 @@ export function renderStatus(
   const widths = [22, 22, 30, 11];
   const row = (cells: readonly string[]) =>
     cells
-      .map((c, i) => (i < widths.length ? fit(c, widths[i]!).padEnd(widths[i]!) : c))
+      .map((c, i) => (i < widths.length ? fit(c, itemAt(widths, i)).padEnd(itemAt(widths, i)) : c))
       .join("  ")
       .trimEnd();
   const lines = [row(["Dataset", "Runs", "Data through", "Retrieved", "State"])];
@@ -211,13 +215,14 @@ export function renderStatus(
     ).replace(/ \(.*$/, "");
     const throughCell = count > 1 ? `${through} (${count} places)` : through;
     const changes = [...new Set(due.flatMap((p) => p.change))];
-    const shared = due.length > 1 && due.every((p) => p.change.join() === due[0]!.change.join());
+    const shared =
+      due.length > 1 && due.every((p) => p.change.join() === firstOf(due).change.join());
     const basis = s.layer.due?.basis;
     let state: string;
     if (s.layer.paused !== undefined) state = `paused: ${s.layer.paused}`;
     else if (s.problems.length > 0 && s.places.length === 0) state = "unreadable (below)";
     else if (due.length > 0 && (s.national === true || s.places.length === 1))
-      state = `due: ${due[0]!.says}`;
+      state = `due: ${firstOf(due).says}`;
     else if (due.length > 0)
       state = `due for ${due.length} of ${s.places.length}${basis === undefined ? "" : ` (${basis})`}`;
     else if (s.layer.due === undefined && s.layer.checked === undefined)

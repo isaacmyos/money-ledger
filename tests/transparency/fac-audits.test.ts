@@ -18,6 +18,7 @@ import { RESUBMISSIONS } from "../../pipeline/findings/places.ts";
 import { STATES } from "../../pipeline/census/states.ts";
 import { validatePlaceFindings } from "../../schema/findings.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const read = (p: string): unknown => JSON.parse(readFileSync(join(ROOT, p), "utf8"));
@@ -96,12 +97,12 @@ describe("the timeliness file", () => {
       const rows = new Map((read(facRows) as FacRow[]).map((r) => [r.report_id, r]));
       const stateName = new Map(STATES.map((s) => [s.fips, s.name]));
       for (const e of fac.entries) {
-        const r = rows.get(reportOf(e.url))!;
+        const r = entryOf(rows, reportOf(e.url));
         expect(r, e.url).toBeDefined();
         expect(r.auditee_name.trim()).toBe(e.auditeeName);
         if (e.placeKind === "state")
           expect(
-            stateAuditeePattern(stateName.get(e.fips!)!).test(r.auditee_name),
+            stateAuditeePattern(entryOf(stateName, e.fips!)).test(r.auditee_name),
             r.auditee_name,
           ).toBe(true);
         else

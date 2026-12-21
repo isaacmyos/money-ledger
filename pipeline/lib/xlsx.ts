@@ -1,6 +1,7 @@
 // Read the cell text of one worksheet from an .xlsx file, without a spreadsheet dependency.
 // Census tables are plain values (numbers and shared strings), which is all this handles.
 import { readZip, type ZipEntry } from "./zip.ts";
+import { capture } from "../../shared/must.ts";
 
 export interface SheetRow {
   row: number;
@@ -19,7 +20,9 @@ function decodeXml(text: string): string {
 }
 
 function textRuns(xml: string): string {
-  return [...xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)].map((m) => decodeXml(m[1]!)).join("");
+  return [...xml.matchAll(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g)]
+    .map((m) => decodeXml(capture(m, 1)))
+    .join("");
 }
 
 function entryText(entries: ZipEntry[], name: string): string | null {
@@ -45,17 +48,17 @@ export function readFirstSheet(bytes: Buffer): SheetRow[] {
   const entries = readZip(bytes);
   const shared = entryText(entries, "xl/sharedStrings.xml");
   const strings = shared
-    ? [...shared.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => textRuns(m[1]!))
+    ? [...shared.matchAll(/<si>([\s\S]*?)<\/si>/g)].map((m) => textRuns(capture(m, 1)))
     : [];
   const sheet = entryText(entries, firstSheetPath(entries));
   if (!sheet) throw new Error("First sheet is missing");
 
   const rows: SheetRow[] = [];
   for (const rowMatch of sheet.matchAll(/<row\b([^>]*)>([\s\S]*?)<\/row>/g)) {
-    const rowNumber = Number(/\br="(\d+)"/.exec(rowMatch[1]!)?.[1]);
+    const rowNumber = Number(/\br="(\d+)"/.exec(capture(rowMatch, 1))?.[1]);
     const cells = new Map<string, string>();
-    for (const c of rowMatch[2]!.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
-      const attrs = c[1]!;
+    for (const c of capture(rowMatch, 2).matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const attrs = capture(c, 1);
       const inner = c[2] ?? "";
       const column = /\br="([A-Z]+)\d+"/.exec(attrs)?.[1];
       if (!column) continue;

@@ -9,6 +9,7 @@ import { GROUPS, LAYERS, SHARED_OUTPUTS, unattended, type Layer } from "../../pi
 import { folderOf, loadPlaces, placeFolder } from "../../pipeline/lib/places.ts";
 import { orderLayers } from "../../pipeline/refresh/plan.ts";
 import { expand } from "../../pipeline/refresh/snapshot.ts";
+import { capture } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const files = (pattern: string) => globSync(pattern, { cwd: ROOT }).sort();
@@ -228,7 +229,9 @@ describe("the registry", () => {
       (f) => readFileSync(join(ROOT, f), "utf8"),
     );
     const used = [
-      ...new Set(texts.flatMap((t) => [...t.matchAll(/npm run ([\w:-]+)/g)].map((m) => m[1]!))),
+      ...new Set(
+        texts.flatMap((t) => [...t.matchAll(/npm run ([\w:-]+)/g)].map((m) => capture(m, 1))),
+      ),
     ];
     expect(used.filter((s) => !scripts.includes(s) && s !== "$script")).toEqual([]);
   });

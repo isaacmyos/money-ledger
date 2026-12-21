@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { PLACES_DIR } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
+import { firstOf } from "../../shared/must.ts";
 
 export interface PlaceRef {
   id: string;
@@ -35,7 +36,7 @@ export function readPlaces(kind: "state" | "city", dir = PLACES_DIR): PlaceRef[]
     );
     const place = parsed.place;
     if (!place || place.kind !== kind) continue;
-    const stateCode = place.slug.split("/")[0]!.toUpperCase();
+    const stateCode = firstOf(place.slug.split("/")).toUpperCase();
     if (!/^[A-Z]{2}$/.test(stateCode))
       throw new Error(`Cannot read a state code from slug ${place.slug}`);
     out.push({

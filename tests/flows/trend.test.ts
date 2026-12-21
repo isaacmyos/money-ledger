@@ -17,6 +17,7 @@ import { FISCAL_YEAR, TREND_FIRST_YEAR } from "../../pipeline/flows/config.ts";
 import { loadSiteData } from "../../site/load.ts";
 import type { SiteData } from "../../site/pages/data.ts";
 import { flowsTrendCards } from "../../site/pages/flows-trend.ts";
+import { itemAt, lastOf } from "../../shared/must.ts";
 
 const DATA = join(import.meta.dirname, "..", "..", "data");
 const read = (path: string): unknown => JSON.parse(readFileSync(join(DATA, path), "utf8"));
@@ -50,7 +51,7 @@ describe("flows trend file", () => {
     for (const f of yearFiles) {
       const p = trend.places.find((x) => x.placeId === f.placeId)!;
       for (const type of FLOW_TYPES) {
-        const gap = Math.abs(p.amounts[type][at]! - f.byType[type]);
+        const gap = Math.abs(itemAt(p.amounts[type], at) - f.byType[type]);
         expect(gap, `${f.name} ${type}`).toBeLessThanOrEqual(f.placeKind === "state" ? 0 : 1);
       }
     }
@@ -65,8 +66,8 @@ describe("flows trend file", () => {
     const states = trend.places.filter((p) => p.placeKind === "state");
     trend.years.forEach((y, i) => {
       for (const type of ["grants", "contracts"] as const) {
-        const sum = states.reduce((t, p) => t + p.amounts[type][i]!, 0);
-        expect(sum, `${y.fiscalYear} ${type}`).toBeLessThanOrEqual(trend.national[type][i]!);
+        const sum = states.reduce((t, p) => t + itemAt(p.amounts[type], i), 0);
+        expect(sum, `${y.fiscalYear} ${type}`).toBeLessThanOrEqual(itemAt(trend.national[type], i));
       }
     });
   });
@@ -87,7 +88,7 @@ describe("the Federal money tab's years", () => {
     const html = flowsTrendCards({ data, placeId: "27", inName: "Minnesota" });
     expect(html).toContain('id="federal-money-trend"');
     expect(html).toContain("Federal awards each year, after inflation");
-    const open = trend.years.at(-1)!;
+    const open = lastOf(trend.years);
     expect(html).toContain(`${open.fiscalYear} <span class="note-flag">so far</span>`);
     expect(html).toContain(`Federal fiscal ${open.fiscalYear} ended on`);
     // The open year is a table row, never a point on the chart.

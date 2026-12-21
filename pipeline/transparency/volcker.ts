@@ -22,6 +22,7 @@ import { z } from "zod";
 import { parseJsonText, readJsonKeepingKeys } from "../../shared/read-json.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { evidenceSchema, type Evidence } from "../../schema/transparency-evidence.ts";
+import { capture, entryOf, firstOf, itemAt, must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data/raw-manifests/transparency.json");
@@ -74,15 +75,20 @@ function readSheet(file: string, n: number): string[][] {
   const unzip = (p: string) =>
     execFileSync("unzip", ["-p", file, p], { maxBuffer: 256 * 1024 * 1024 }).toString("utf8");
   const shared = [...unzip("xl/sharedStrings.xml").matchAll(/<si>(.*?)<\/si>/gs)].map((m) =>
-    unxml([...m[1]!.matchAll(/<t[^>]*>(.*?)<\/t>/gs)].map((t) => t[1]).join("")),
+    unxml([...capture(m, 1).matchAll(/<t[^>]*>(.*?)<\/t>/gs)].map((t) => t[1]).join("")),
   );
   const rows: string[][] = [];
   for (const r of unzip(`xl/worksheets/sheet${n}.xml`).matchAll(/<row[^>]*>(.*?)<\/row>/gs)) {
     const row: string[] = [];
-    for (const c of r[1]!.matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>(.*?)<\/c>)/gs)) {
-      const col = c[1]!.charCodeAt(0) - 65;
+    for (const c of capture(r, 1).matchAll(/<c r="([A-Z]+)\d+"([^>]*?)(?:\/>|>(.*?)<\/c>)/gs)) {
+      const col = capture(c, 1).charCodeAt(0) - 65;
       const v = /<v>(.*?)<\/v>/s.exec(c[3] ?? "")?.[1];
-      row[col] = v === undefined ? "" : c[2]!.includes('t="s"') ? shared[Number(v)]! : unxml(v);
+      row[col] =
+        v === undefined
+          ? ""
+          : capture(c, 2).includes('t="s"')
+            ? itemAt(shared, Number(v))
+            : unxml(v);
     }
     rows.push(row);
   }
@@ -111,14 +117,14 @@ async function main() {
     if (!INDICATORS[id]) continue;
     const key = `${r[0]}|${id}`;
     if (!credit.has(key)) credit.set(key, new Map());
-    credit.get(key)!.set(Number(r[2]), Number(r[7]));
+    entryOf(credit, key).set(Number(r[2]), Number(r[7]));
   }
   // Category grades sheet: State Name, FY, Category, Grade
   const grades = new Map<string, Map<number, string>>();
   for (const r of readSheet(RAW, 1).slice(1)) {
     if (r[2] !== "Transparency") continue;
-    if (!grades.has(r[0]!)) grades.set(r[0]!, new Map());
-    grades.get(r[0]!)!.set(Number(r[1]), r[3]!);
+    if (!grades.has(firstOf(r))) grades.set(firstOf(r), new Map());
+    entryOf(grades, firstOf(r)).set(Number(r[1]), itemAt(r, 3));
   }
 
   const pending: Record<string, Evidence[]> = {};
@@ -128,7 +134,7 @@ async function main() {
     for (const [idStr, { criterion }] of Object.entries(INDICATORS)) {
       const byYear = credit.get(`${name}|${idStr}`);
       if (!byYear?.has(2019)) continue;
-      const latest = byYear.get(2019)!;
+      const latest = entryOf(byYear, 2019);
       const years = [...byYear.keys()].sort();
       const varies = new Set(byYear.values()).size > 1;
       const grade = grades.get(name)?.get(2019);
@@ -139,7 +145,7 @@ async function main() {
         checked: CHECKED,
         // QA states-a and states-c: one plain sentence, no nested parentheses (fiscal 2015 to 2019).
         note:
-          `In its 2021 report, Preparing for the Storm (fiscal 2015 to 2019), the Volcker Alliance found that the state ${DID[criterion]![latest ? 0 : 1]} in fiscal 2019` +
+          `In its 2021 report, Preparing for the Storm (fiscal 2015 to 2019), the Volcker Alliance found that the state ${must(DID[criterion], `DID[${criterion}]`)[latest ? 0 : 1]} in fiscal 2019` +
           (varies
             ? `; year by year from fiscal 2015 to 2019: ${years.map((y) => (byYear.get(y) ? "yes" : "no")).join(", ")}.`
             : latest

@@ -14,6 +14,7 @@ import type { TaxBreaksBody, TaxBreaksPlace } from "../lib/place.ts";
 import { fetchPlaceFile, type PlaceContext } from "../../lib/place-layer.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
 import { sourceOf } from "../../lib/receipts.ts";
+import { capture, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 const PAGE = "https://www.ncdor.gov/news/reports-and-statistics/biennial-tax-expenditure-report";
 const FILE =
@@ -130,7 +131,7 @@ function items(lines: readonly string[], chapter: string): Item[] {
   const groupWords =
     /^(Exemptions|Exclusions|Deductions|Tax Credits|Credits|Refunds|Caps|Preferential tax rates|Preferential Rates|Discounts|Other|Exemptions and Exclusions)$/;
   while (i < lines.length) {
-    const line = lines[i]!;
+    const line = itemAt(lines, i);
     if (groupWords.test(line.trim()) && /^\S/.test(line)) group = line.trim();
     const start = /^\s{0,6}(\d{1,3})\.\s+(\S.*)$/.exec(line);
     // An item's number and name, then its citation within a few lines.
@@ -139,14 +140,14 @@ function items(lines: readonly string[], chapter: string): Item[] {
       i++;
       continue;
     }
-    const name = [start[2]!, ...lines.slice(i + 1, i + 1 + cite).map((l) => l.trim())]
+    const name = [capture(start, 2), ...lines.slice(i + 1, i + 1 + cite).map((l) => l.trim())]
       .filter((s) => s !== "")
       .join(" ")
       .replace(/\s+/g, " ");
     let j = i + 1 + cite;
     const found: string[] = [];
     while (j < lines.length && found.length < 2) {
-      const l = lines[j]!;
+      const l = itemAt(lines, j);
       if (
         /^\s{0,6}\d{1,3}\.\s+\S/.test(l) &&
         lines.slice(j + 1, j + 6).some((x) => /^\s*Citations?:/.test(x))
@@ -154,9 +155,9 @@ function items(lines: readonly string[], chapter: string): Item[] {
         break;
       const m = /FY2[56]-2[67] Estimate \(in \$millions\):\s*(.*)$/.exec(l);
       if (m) {
-        let v = m[1]!.trim();
+        let v = capture(m, 1).trim();
         // A mark that wraps onto the next line ("no net negative impact; see" / "note").
-        if (/;\s*see$/.test(v)) v = `${v} ${lines[j + 1]!.trim()}`;
+        if (/;\s*see$/.test(v)) v = `${v} ${itemAt(lines, j + 1).trim()}`;
         found.push(v);
       }
       j++;
@@ -164,12 +165,12 @@ function items(lines: readonly string[], chapter: string): Item[] {
     if (found.length !== 2)
       throw new Error(`${chapter} ${start[1]}. ${name}: ${found.length} estimates`);
     out.push({
-      ref: start[1]!,
+      ref: capture(start, 1),
       name,
       group,
       values: [
-        estimate(found[0]!, `${chapter} ${start[1]}`),
-        estimate(found[1]!, `${chapter} ${start[1]}`),
+        estimate(firstOf(found), `${chapter} ${start[1]}`),
+        estimate(itemAt(found, 1), `${chapter} ${start[1]}`),
       ],
     });
     i = j;
@@ -200,11 +201,11 @@ function tableOne(text: string): { rows: SummaryRow[]; totals: SummaryRow } {
   lines.forEach((l, n) => {
     const t = /^\s*Totals\s+(\d+)\s+(\d+)\s+(\d+)\s*$/.exec(l);
     if (t) {
-      const sum = /^\s*([\d,]+\.\d)\s*$/.exec(lines[n - 1]!);
+      const sum = /^\s*([\d,]+\.\d)\s*$/.exec(itemAt(lines, n - 1));
       if (!sum) throw new Error("Table 1's sum isn't above its Totals line");
       totals = {
         count: Number(t[1]),
-        sum: scaledDollars(sum[1]!, MILLION)!,
+        sum: scaledDollars(capture(sum, 1), MILLION)!,
         small: Number(t[2]),
         unavailable: Number(t[3]),
       };
@@ -214,7 +215,7 @@ function tableOne(text: string): { rows: SummaryRow[]; totals: SummaryRow } {
     if (m)
       rows.push({
         count: Number(m[1]),
-        sum: scaledDollars(m[2]!, MILLION)!,
+        sum: scaledDollars(capture(m, 2), MILLION)!,
         small: Number(m[3]),
         unavailable: Number(m[4]),
       });
@@ -251,7 +252,7 @@ export const northCarolina: TaxBreaksPlace = {
       (l) => /^\s*Introduction\s*$/.test(l) && l.startsWith("Introduction"),
     );
     const starts = CHAPTERS.map((c) => headingAt(lines, c.heading, toc));
-    const end = headingAt(lines, END, starts.at(-1)!);
+    const end = headingAt(lines, END, lastOf(starts));
     const summary = tableOne(text);
 
     const columns = [2025, 2026].map((y) => ({
@@ -266,12 +267,12 @@ export const northCarolina: TaxBreaksPlace = {
         lines.slice(starts[n], n + 1 < starts.length ? starts[n + 1]! : end),
         c.tax,
       );
-      const want = summary.rows[n]!;
+      const want = itemAt(summary.rows, n);
       const first = its.map((x) => x.values[0]);
       // Table 1 adds the estimates of $100,000 and over, and counts the rest.
       const counted = its.length - c.leftOut;
       const kept =
-        c.leftOut === 0 ? first : first.filter((_, k) => !its[k]!.name.includes("Bailey"));
+        c.leftOut === 0 ? first : first.filter((_, k) => !itemAt(its, k).name.includes("Bailey"));
       if (kept.length !== counted) throw new Error(`${c.tax}: the left-out provision wasn't found`);
       const at = `Table 1, ${c.tax}`;
       checks.push(
@@ -304,7 +305,9 @@ export const northCarolina: TaxBreaksPlace = {
     checks.push({
       what: "Table 1, Totals, sum of estimates of $100,000 and over, FY2025-26",
       printed: summary.totals.sum,
-      extracted: sumFigures(all.filter((r) => !r.name.includes("Bailey")).map((r) => r.values[0]!)),
+      extracted: sumFigures(
+        all.filter((r) => !r.name.includes("Bailey")).map((r) => firstOf(r.values)),
+      ),
       tolerance: 0,
       differs: null,
     });

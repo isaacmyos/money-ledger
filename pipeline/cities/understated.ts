@@ -5,6 +5,7 @@
 // 2, I1), as it does for a record Census mostly estimated. Census's own numbers are never changed;
 // the record's notes keep the longer explanation (census/data-notes.ts, CASE_NOTES).
 import type { Amount, FinanceRecord, Understatement } from "../../schema/types.ts";
+import { must } from "../../shared/must.ts";
 
 interface AgainstAudit {
   placeId: string;
@@ -112,7 +113,7 @@ export function understatementsFor(record: FinanceRecord): Understatement[] {
     if ("sentences" in k) {
       const sentence = k.sentences[record.fiscalYear];
       if (sentence === undefined) return [];
-      const most = k.censusAtMost[record.fiscalYear]!;
+      const most = must(k.censusAtMost[record.fiscalYear], `k.censusAtMost[${record.fiscalYear}]`);
       if (counted > most)
         throw new Error(
           `${record.placeId} ${record.fiscalYear}: Census's ${k.field} (${counted}) is above ${most}; check ${k.evidence}`,

@@ -2,6 +2,7 @@
 // lists are largest first, and a second figure comes with its label and definition.
 import { describe, expect, it } from "vitest";
 import { validateCapitalFile } from "../../schema/capital.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const project = (name: string, amount: number) => ({
   name,
@@ -67,16 +68,16 @@ describe("capital schema", () => {
 
   it("refuses agencies or projects that don't add to the total", () => {
     const f = base();
-    f.datasets[0]!.periods[0]!.total = 31;
+    firstOf(firstOf(f.datasets).periods).total = 31;
     expect(() => validateCapitalFile(f)).toThrow(/agencies sum to 30/);
     const g = base();
-    g.datasets[0]!.periods[0]!.otherProjects.amount = 9;
+    firstOf(firstOf(g.datasets).periods).otherProjects.amount = 9;
     expect(() => validateCapitalFile(g)).toThrow(/projects sum to 29/);
   });
 
   it("refuses a list that isn't largest first", () => {
     const f = base();
-    const p = f.datasets[0]!.periods[0]!;
+    const p = firstOf(firstOf(f.datasets).periods);
     p.projects = [project("Path", 10), project("Pool", 20)];
     p.otherProjects = { amount: 0, count: 0, second: null };
     expect(() => validateCapitalFile(f)).toThrow(/largest first/);
@@ -84,9 +85,9 @@ describe("capital schema", () => {
 
   it("needs a second column's label and definition together, and its totals", () => {
     const f = base();
-    f.datasets[0]!.secondLabel = "Spent to date";
+    firstOf(f.datasets).secondLabel = "Spent to date";
     expect(() => validateCapitalFile(f)).toThrow(/second column/);
-    f.datasets[0]!.secondDefinition =
+    firstOf(f.datasets).secondDefinition =
       "Accumulated expenditures for the project, as the dataset says.";
     expect(() => validateCapitalFile(f)).toThrow(/second total/);
   });

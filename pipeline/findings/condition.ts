@@ -6,6 +6,7 @@
 // words. Criteria, causes, effects and recommendations are never used.
 import type { Program } from "./join.ts";
 import { readableName, requirementNames } from "./labels.ts";
+import { capture, firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 export const MAX_WORDS = 35;
 
@@ -84,7 +85,11 @@ const HEADER_LINE =
 function afterHeaders(text: string): string {
   const ls = text.split("\n");
   let i = 0;
-  while (i < ls.length && (ls[i] === "" || HEADER_LINE.test(ls[i]!) || ls[i]!.length < 60)) i++;
+  while (
+    i < ls.length &&
+    (ls[i] === "" || HEADER_LINE.test(itemAt(ls, i)) || itemAt(ls, i).length < 60)
+  )
+    i++;
   return ls.slice(i).join("\n");
 }
 
@@ -292,7 +297,7 @@ export function pickStatement(c: Condition, opts: PickOptions = {}): Statement {
   const notCaveat = tiers.map((tier) => (s: string) => !caveat(s) && tier(s));
   let i = -1;
   let how = "lead";
-  const first = usable[0]!;
+  const first = firstOf(usable);
   if (c.source === "Virginia header" && !RULE.test(first)) i = 0;
   else if (c.source !== "first statement" && clean(first) && (neg(first) || problem(first))) i = 0;
   for (const [k, tier] of notCaveat.entries()) {
@@ -301,13 +306,13 @@ export function pickStatement(c: Condition, opts: PickOptions = {}): Statement {
     how = `tier${k + 1}`;
   }
   if (i < 0) [i, how] = [0, "tier7"];
-  const out = [usable[i]!];
+  const out = [itemAt(usable, i)];
   // An item of a list is read with the sentence that introduces it ("OSA ... found:").
   const prev = usable[i - 1];
   if (prev && INTRO.test(prev) && wordCount(prev) <= 25 && clean(prev)) out.unshift(prev);
-  const at = usable.indexOf(out[out.length - 1]!);
+  const at = usable.indexOf(lastOf(out));
   const next = usable[at + 1];
-  if (INTRO.test(out[out.length - 1]!)) {
+  if (INTRO.test(lastOf(out))) {
     if (
       next &&
       wordCount(next) >= 5 &&
@@ -322,13 +327,13 @@ export function pickStatement(c: Condition, opts: PickOptions = {}): Statement {
   } else if (
     next &&
     SAMPLE.test(next) &&
-    !SAMPLE.test(out[0]!) &&
+    !SAMPLE.test(firstOf(out)) &&
     clean(next) &&
-    !ITEM.test(out[0]!)
+    !ITEM.test(firstOf(out))
   )
     out.push(next);
   // Further items the auditor listed: the summary marks that it gives only the first.
-  const lastAt = usable.indexOf(out[out.length - 1]!);
+  const lastAt = usable.indexOf(lastOf(out));
   const listed = out.some((s) => INTRO.test(s) || ITEM.test(s) || /^[A-Za-z][.)]\s/.test(s));
   const more =
     listed &&
@@ -449,7 +454,7 @@ export function acronymName(acr: string, text: string): string | null {
     `([A-Z][\\w&’'.,-]*(?:\\s+[\\w&’'.,-]+){0,11})\\s*\\(["“]?${acr}["”]?\\)`,
   ).exec(text.replace(/\s+/g, " "));
   if (!m) return null;
-  const words = m[1]!.split(" ");
+  const words = capture(m, 1).split(" ");
   const small = new Set(["of", "and", "for", "the", "on", "in", "&", "to"]);
   for (let start = words.length - 1; start >= 0; start--) {
     const phrase = words.slice(start);
@@ -462,7 +467,10 @@ export function acronymName(acr: string, text: string): string | null {
       .filter((w) => !["and", "the", "&"].includes(w.toLowerCase()))
       .map(first)
       .join("");
-    if ((strict.toUpperCase() === acr || loose.toUpperCase() === acr) && /^[A-Z]/.test(phrase[0]!))
+    if (
+      (strict.toUpperCase() === acr || loose.toUpperCase() === acr) &&
+      /^[A-Z]/.test(firstOf(phrase))
+    )
       return phrase.join(" ").replace(/[,.]$/, "");
     if (strict.length > acr.length) break;
   }
@@ -474,7 +482,7 @@ export function aliasName(alias: string, text: string): string | null {
   const m = new RegExp(
     `\\b(${alias}\\s+(?:of|for|on)\\s+[A-Z][^()\\n]{2,70}?)\\s*\\((?:the\\s+)?["“]?${alias}["”]?\\)`,
   ).exec(text.replace(/\s+/g, " "));
-  return m ? m[1]!.trim() : null;
+  return m ? capture(m, 1).trim() : null;
 }
 
 /** Acronyms readers know, or that name a form or a system rather than an agency. */
@@ -539,7 +547,7 @@ function spellOut(s: string, text: string, budget: number): string {
   // The agencies the auditor abbreviated, each at its first mention, as the word budget allows.
   const seen = new Set<string>();
   for (const acr of s.matchAll(/\b([A-Z]{2,7})\b/g)) {
-    const word = acr[1]!;
+    const word = capture(acr, 1);
     if (KNOWN_ACRONYMS.has(word) || seen.has(word)) continue;
     seen.add(word);
     const at = out.search(new RegExp(`\\b${word}\\b`));
@@ -561,9 +569,11 @@ function spellOut(s: string, text: string, budget: number): string {
   }
   if (
     subj &&
-    /^(Department|Division|Office|Agency|Authority|Commission|Board|Bureau|Council)$/.test(subj[1]!)
+    /^(Department|Division|Office|Agency|Authority|Commission|Board|Bureau|Council)$/.test(
+      capture(subj, 1),
+    )
   ) {
-    const name = aliasName(subj[1]!, text);
+    const name = aliasName(capture(subj, 1), text);
     if (name && wordCount(name) <= 9)
       tryReplace(new RegExp(`^(?:The\\s+)?${subj[1]}\\b(?!\\s+(?:of|for|on)\\b)`), `The ${name}`);
   }
@@ -675,7 +685,7 @@ function nameTerms(name: string, aln: string, text: string): string[] {
     `${esc(core.slice(0, 30))}[^()]{0,60}\\(([A-Z][A-Za-z&/-]{1,12})\\)`,
     "i",
   ).exec(text);
-  if (m) terms.push(m[1]!);
+  if (m) terms.push(capture(m, 1));
   for (const word of [
     "Medicaid",
     "SNAP",
@@ -714,18 +724,22 @@ function headOf(name: string): string {
     .replace(/^COVID-19\s*[-–]?\s*/i, "")
     .replace(/\s+-\s+[A-Z]{2}[\w-]*\d[\w-]*$/, "");
   const dash = n.split(/\s+[-–]\s+/);
-  if (dash.length > 1 && wordCount(dash[0]!) <= 6) n = dash[0]!;
+  if (dash.length > 1 && wordCount(firstOf(dash)) <= 6) n = firstOf(dash);
   if (wordCount(n) <= 7) return n;
   const words = n.split(" ");
   const k = words.findIndex((w, i) => i >= 3 && /^(?:to|for|under|in|through|with)$/i.test(w));
   let head = words.slice(0, k > 0 && k <= 7 ? k : 7);
   while (
     head.length > 2 &&
-    /^(?:and|or|of|the|for|to|in|on|with|a|an|[A-Z][a-z]+,)$/.test(head[head.length - 1]!)
+    /^(?:and|or|of|the|for|to|in|on|with|a|an|[A-Z][a-z]+,)$/.test(lastOf(head))
   )
     head = head.slice(0, -1);
   // A cut name doesn't end on half of a pair: "Control Research and State" loses "and State".
-  if (head.length < words.length && head.length > 4 && /^(?:and|or)$/i.test(head[head.length - 2]!))
+  if (
+    head.length < words.length &&
+    head.length > 4 &&
+    /^(?:and|or)$/i.test(itemAt(head, head.length - 2))
+  )
     head = head.slice(0, -2);
   // Nor inside a list: "Activities to Support State, Tribal, Local" stops before the list.
   const comma = head.findIndex((w) => w.endsWith(","));
@@ -737,8 +751,8 @@ export function shortProgram(info: ProgramInfo): string {
   const shorts = [
     ...new Set(info.programs.map((p) => SHORT[p.aln] ?? headOf(readableName(p.name)))),
   ];
-  if (shorts.length === 1) return shorts[0]!;
-  if (info.clusters.length === 1) return headOf(readableName(info.clusters[0]!));
+  if (shorts.length === 1) return firstOf(shorts);
+  if (info.clusters.length === 1) return headOf(readableName(firstOf(info.clusters)));
   if (shorts.length === 2 && wordCount(shorts.join(" and ")) <= 8) return shorts.join(" and ");
   return `${shorts[0]} and other programs`;
 }
@@ -811,7 +825,7 @@ function trimToFit(s: string, budget: number): { text: string; cut: boolean } {
   let n = budget;
   for (let k = budget; k >= Math.ceil(budget * 0.6); k--) {
     if (
-      /[,;]$/.test(words[k - 1]!) ||
+      /[,;]$/.test(itemAt(words, k - 1)) ||
       /^(?:and|but|which|because|including)$/i.test(words[k] ?? "")
     ) {
       n = k;
@@ -903,7 +917,9 @@ function fitSafely(body: string, budget: number): { text: string; cut: boolean }
     );
   if (
     open &&
-    !/\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|all|none|each)\b/i.test(open[1]!)
+    !/\d|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|all|none|each)\b/i.test(
+      capture(open, 1),
+    )
   ) {
     const second = trimToFit(body.slice(open[0].length), budget);
     if (!second.cut || signals(second.text.replace(/…$/, ""))) return second;
@@ -997,14 +1013,17 @@ export function buildSummary(raw: string, info: ProgramInfo, opts: PickOptions =
         .join(" ")
         .toLowerCase();
     const sents =
-      given.length > 1 && INTRO.test(given[0]!) && opening(given[0]!) === opening(given[1]!)
+      given.length > 1 &&
+      INTRO.test(firstOf(given)) &&
+      opening(firstOf(given)) === opening(itemAt(given, 1))
         ? given.slice(1)
         : given;
     const named = sents.some((x) => namesProgram(x, info, raw));
     const prefix = named ? "" : `${label}: `;
     const budget = MAX_WORDS - wordCount(prefix);
     let body = sents.join(" ");
-    if (sents.length > 1 && wordCount(body) > budget && !INTRO.test(sents[0]!)) body = sents[0]!;
+    if (sents.length > 1 && wordCount(body) > budget && !INTRO.test(firstOf(sents)))
+      body = firstOf(sents);
     const fitted = fitSafely(guardAbbreviations(body), budget);
     let text = unguard(fitted.text);
     let cut = fitted.cut;

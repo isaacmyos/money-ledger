@@ -23,7 +23,7 @@ import { THRESHOLDS, type Anomaly, type Cause } from "./anomalies.ts";
 import { DEBT_ITEMS, REVENUE_MAPPING, SPENDING_MAPPING, type CensusScope } from "./mapping.ts";
 import { itemKey, parseStateType } from "./statetype.ts";
 import { CENSUS_YEARS } from "./years.ts";
-import { entry, getOrInsert, group } from "../../shared/must.ts";
+import { capture, entryOf, getOrInsert } from "../../shared/must.ts";
 
 export interface Item {
   /** Thousands of dollars. */
@@ -64,7 +64,7 @@ export function loadItemIndex(repo: string, places: readonly PlaceFile[]): ItemI
       const unit = r.notes.map((n) => /Census government ID (\d+)/.exec(n)).find(Boolean);
       if (!survey || !unit) continue;
       const y = Number(survey[1]);
-      getOrInsert(cityRecords, y, () => new Map()).set(group(unit, 1), {
+      getOrInsert(cityRecords, y, () => new Map()).set(capture(unit, 1), {
         placeId: f.place.id,
         fiscalYear: r.fiscalYear,
       });
@@ -96,7 +96,7 @@ export function loadItemIndex(repo: string, places: readonly PlaceFile[]): ItemI
       .read()
       .toString("latin1");
     for (const [id, items] of parseUnitItems(data, y.year, new Set(wanted.keys()))) {
-      const { placeId, fiscalYear } = entry(wanted, id);
+      const { placeId, fiscalYear } = entryOf(wanted, id);
       index.set(recordKey(placeId, "city_government", fiscalYear), {
         surveyYear: y.year,
         unitId: id,

@@ -19,6 +19,7 @@ import { STATES } from "../../pipeline/census/states.ts";
 import { MEASURES, MEASURE_NAMES } from "../../pipeline/pensions/items.ts";
 import { inSummaryUnits } from "../../pipeline/pensions/reconcile.ts";
 import { RECONCILIATION_YEARS, SURVEY_YEARS, UNIT_YEARS } from "../../pipeline/pensions/sources.ts";
+import { lastOf } from "../../shared/must.ts";
 
 const DATA = join(import.meta.dirname, "..", "..", "data");
 const read = (path: string): unknown => JSON.parse(readFileSync(join(DATA, path), "utf8"));
@@ -110,10 +111,10 @@ describe("state pension files", () => {
   });
 
   it("give the state's share of systems and assets from the published counts", () => {
-    const mn = states.find((f) => f.place.id === "27")!.years.at(-1)!;
+    const mn = lastOf(states.find((f) => f.place.id === "27")!.years);
     expect(mn.administration.stateShareOfSystems).toBeCloseTo(9 / 421, 4);
     expect(mn.administration.stateShareOfAssets).toBeCloseTo(101541152000 / 103807581269, 4);
-    const hi = states.find((f) => f.place.id === "15")!.years.at(-1)!;
+    const hi = lastOf(states.find((f) => f.place.id === "15")!.years);
     expect(hi.administration).toEqual({ stateShareOfSystems: 1, stateShareOfAssets: 1 });
   });
 });

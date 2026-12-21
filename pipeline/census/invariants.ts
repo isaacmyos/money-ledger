@@ -14,6 +14,7 @@ import {
   type FieldMapping,
 } from "./mapping.ts";
 import { isMissingNote } from "../../shared/missing.ts";
+import { must } from "../../shared/must.ts";
 
 function partsProblems(
   label: string,
@@ -28,7 +29,7 @@ function partsProblems(
   const ruled = (key: string, amount: Amount) =>
     amount.kind === "not_reported" && isMissingNote(noteOf(key));
   for (const [key, amount] of parts) {
-    const m = mapping[key]!;
+    const m = must(mapping[key], `mapping[${key}]`);
     const treatment = fieldTreatment(m, scope);
     // Records without a total (DC's state government, or no Census figures) are uniform.
     if (total.kind === "value") {

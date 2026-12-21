@@ -31,7 +31,8 @@ import {
 import { paced, type RecordedContext } from "../lib/fetch/index.ts";
 import { portalsFor, portalSources } from "./portals.ts";
 import { citySubawards, stateSubawards } from "./subawards.ts";
-import { placeArgs } from "../lib/cli.ts";
+import { placeArgs, isMain } from "../lib/cli.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 /** A pause before each live request, to keep the load on USAspending's API light. */
 const API_PAUSE_MS = 250;
@@ -67,11 +68,12 @@ function subawardSource(
   manifest: Manifest,
   urls: ReadonlySet<string>,
 ): Source {
-  const retrieved = manifest.entries
-    .filter((e) => urls.has(e.url))
-    .map((e) => e.retrieved)
-    .sort()
-    .at(-1)!;
+  const retrieved = lastOf(
+    manifest.entries
+      .filter((e) => urls.has(e.url))
+      .map((e) => e.retrieved)
+      .sort(),
+  );
   return {
     id,
     name: "USAspending.gov (US Department of the Treasury), subaward data reported by prime recipients under FFATA",
@@ -101,7 +103,7 @@ async function buildPlace(
   if (sub !== null)
     sources.push(
       subawardSource(
-        sub.sourceIds[0]!,
+        firstOf(sub.sourceIds),
         place.kind === "state"
           ? `state-government primes, to subrecipients in ${place.name}`
           : `the City of ${place.name}'s own prime grants`,
@@ -173,4 +175,4 @@ async function main(): Promise<void> {
   await writeJsonIfChanged(SOURCES_FILE, sorted);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();
