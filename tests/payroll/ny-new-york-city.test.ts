@@ -15,6 +15,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3651000.json"), "utf8");
@@ -28,7 +29,7 @@ describe("New York City payroll", () => {
     expect(file.bins).toEqual({ salary: [...SALARY_BINS], tenure: [...TENURE_BINS] });
     expect(file.latest.year).toBe(2026);
     expect(file.kind).toBe("city");
-    expect(file.years.at(-1)!.headcountDate).toBe("2026-06-30");
+    expect(lastOf(file.years).headcountDate).toBe("2026-06-30");
   });
 
   it("passes every check: wage split, the portal's own sums, agencies add up", () => {
@@ -40,7 +41,7 @@ describe("New York City payroll", () => {
   });
 
   it("has the fiscal 2026 headline figures summed by hand from OPA's rows", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(424_538);
     expect(y.peoplePaid).toBe(473_294);
     expect(y.fullTimeSalary).toEqual({ count: 299_145, average: 94_675, median: 91_791 });
@@ -70,7 +71,7 @@ describe("New York City payroll", () => {
           rates.push(Number(r.base_salary));
       }
       rates.sort((a, b) => a - b);
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(people.size).toBe(y.headcount);
       expect(rates.length).toBe(y.fullTimeSalary!.count);
@@ -145,7 +146,9 @@ describe("New York City payroll", () => {
     // No query returns a name column: names are used only inside the portal's person key.
     for (const s of sources.filter((x) => x.url.includes("%24query="))) {
       const q = new URL(s.url).searchParams.get("$query")!;
-      const returned = q.replace(/^SELECT case\(.*? AS person,/, "SELECT").split(" WHERE ")[0]!;
+      const returned = firstOf(
+        q.replace(/^SELECT case\(.*? AS person,/, "SELECT").split(" WHERE "),
+      );
       expect(returned).not.toMatch(/last_name|first_name|mid_init/);
     }
   });

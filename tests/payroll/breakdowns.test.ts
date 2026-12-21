@@ -15,6 +15,7 @@ import {
   validatePayrollFile,
   type PayrollFile,
 } from "../../schema/payroll.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const period = yearPeriod({ kind: "fiscal", startMonth: 7 }, 2026);
 
@@ -100,7 +101,7 @@ describe("aggregation", () => {
       ["Ramsey", 5, 250_000],
       ["Hennepin", 3, 120_000],
     ]);
-    expect(b.rows[0]!.medianSalary).toBe(52_000);
+    expect(firstOf(b.rows).medianSalary).toBe(52_000);
     // Wake and King have one person each: folded, and two people's wages are never shown.
     expect(b.other).toEqual({ groups: 2, n: 2, wages: null });
     // No county (null or blank): counted apart, and also under 3 people.
@@ -177,10 +178,19 @@ describe("assembly and the schema", () => {
     });
     const bad: [typeof county, RegExp][] = [
       [{ ...county, unknown: null }, /add up/],
-      [{ ...county, rows: [county.rows[0]!, { ...county.rows[1]!, name: "Ramsey" }] }, /unique/],
+      [
+        { ...county, rows: [firstOf(county.rows), { ...itemAt(county.rows, 1), name: "Ramsey" }] },
+        /unique/,
+      ],
       [{ ...county, other: { groups: 2, n: 2, wages: 166_665 } }, /remainder shows wages/],
       [{ ...county, rows: [...county.rows].reverse() }, /largest first/],
-      [{ ...county, rows: [{ ...county.rows[0]!, n: MIN_GROUP - 1 }, county.rows[1]!] }, /./],
+      [
+        {
+          ...county,
+          rows: [{ ...firstOf(county.rows), n: MIN_GROUP - 1 }, itemAt(county.rows, 1)],
+        },
+        /./,
+      ],
     ];
     for (const [c, why] of bad) expect(() => validatePayrollFile(broken(c))).toThrow(why);
   });
@@ -213,11 +223,11 @@ describe("the files built with breakdowns", () => {
     // Fiscal 2026: Ramsey County has the most employees; the original site counted 23,960 there
     // and 1,995 with no county (its own rule for people with two positions; ours puts them in
     // their main position, so the counts differ slightly).
-    expect(b.county!.rows[0]!.name).toBe("Ramsey");
-    expect(Math.abs(b.county!.rows[0]!.n - 23_960)).toBeLessThan(25);
+    expect(firstOf(b.county!.rows).name).toBe("Ramsey");
+    expect(Math.abs(firstOf(b.county!.rows).n - 23_960)).toBeLessThan(25);
     expect(Math.abs(b.county!.unknown!.n - 1_995)).toBeLessThan(25);
-    expect(b.union!.rows[0]!.name).toBe("MN Assoc of Professional Empl");
-    expect(Math.abs(b.union!.rows[0]!.n - 18_910)).toBeLessThan(25);
+    expect(firstOf(b.union!.rows).name).toBe("MN Assoc of Professional Empl");
+    expect(Math.abs(firstOf(b.union!.rows).n - 18_910)).toBeLessThan(25);
     // Out-of-state counties of one person each are folded, never named.
     for (const name of ["Wake", "San Diego", "King"])
       expect(b.county!.rows.some((r) => r.name === name)).toBe(false);

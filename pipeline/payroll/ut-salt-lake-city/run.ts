@@ -43,6 +43,8 @@ import {
   type SlcYearFile,
   type SlcYearRows,
 } from "./read.ts";
+import { entryOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -149,7 +151,7 @@ async function main(): Promise<void> {
       wageSplitCheck(y, SLC.sourceId(yr)),
       sourceTotalCheck(
         y,
-        Math.round(wageCents(files[i]!) / 100),
+        Math.round(wageCents(itemAt(files, i)) / 100),
         SLC.sourceId(yr),
         "the file's net amounts on every pay line counted as wages, as written",
       ),
@@ -163,19 +165,21 @@ async function main(): Promise<void> {
 
   // ---- Notes, measured from the files ----
   const census = censusLines(o.repoRoot);
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
-  const lf = files.at(-1)!;
-  const detail = last.detail!;
+  const lm = entryOf(meta, ly);
+  const lf = lastOf(files);
+  const detail = must(last.detail, "last.detail");
   const head = reconciliation.filter((r) => r.check === "aspep_headcount");
-  const ratios = head.map((r) => r.ratio!);
-  const wageRatios = reconciliation.filter((r) => r.check === "aspep_payroll").map((r) => r.ratio!);
+  const ratios = head.map((r) => must(r.ratio, "r.ratio"));
+  const wageRatios = reconciliation
+    .filter((r) => r.check === "aspep_payroll")
+    .map((r) => must(r.ratio, "r.ratio"));
   const aspepYears = head.map((r) => r.year);
   const yearOf = (yr: number) => years.find((x) => x.period.year === yr)!;
   const without = aspepYears.map((yr) => {
-    const a = aspep.get(yr)!;
-    const c = census.get(yr)!;
+    const a = entryOf(aspep, yr);
+    const c = entryOf(census, yr);
     const y = yearOf(yr);
     return {
       year: yr,
@@ -185,8 +189,8 @@ async function main(): Promise<void> {
     };
   });
   const lastCensus = Math.max(...aspepYears);
-  const lc = census.get(lastCensus)!;
-  const la = aspep.get(lastCensus)!;
+  const lc = entryOf(census, lastCensus);
+  const la = entryOf(aspep, lastCensus);
   const benefits = (file: SlcYearFile) => typeCents(file, BENEFIT_TYPES);
   const reimbursements = (file: SlcYearFile) =>
     typeCents(file, ["BENEFITS|Tuition Reimbursement", "WAGES|Relocation Reimbursement"]);
@@ -327,7 +331,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

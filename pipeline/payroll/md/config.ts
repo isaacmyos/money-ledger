@@ -142,9 +142,6 @@ export const HIGHER_ED = {
     "the University System of Maryland, Morgan State University, St. Mary's College of Maryland and Baltimore City Community College",
 };
 
-/** Census's function lines for higher education (data/workforce/24.json). */
-export const CENSUS_HIGHER_ED = ["higher_education_instruction", "higher_education_other"];
-
 export const MD_LABELS = {
   headcount: {
     one: "budgeted full-time-equivalent position",

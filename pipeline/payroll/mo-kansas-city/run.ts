@@ -31,6 +31,8 @@ import {
 } from "./config.ts";
 import { fetchKansasCity } from "./fetch.ts";
 import { kcCount, kcPositions, readKcColumns, readKcCounts, type KcTable } from "./read.ts";
+import { entryOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -111,7 +113,7 @@ async function main(): Promise<void> {
 
   const reconciliation: PayrollReconciliation[] = [];
   for (const [i, y] of years.entries()) {
-    const c = published[i]!;
+    const c = itemAt(published, i);
     reconciliation.push(
       treeSumCheck(y, KC.countsSourceId),
       publishedCheck(
@@ -147,29 +149,29 @@ async function main(): Promise<void> {
   };
   const noPolice = published.map((c) => {
     const yr = c.year;
-    const all = aspep.get(yr)!.employees;
-    const police = census(lines.get(yr)!, KC_POLICE);
+    const all = entryOf(aspep, yr).employees;
+    const police = census(entryOf(lines, yr), KC_POLICE);
     const ours = sumOf(table, c.as);
     return { yr, c, all, police, ours, ratio: ours / (all - police) };
   });
   const [a, b] = noPolice as [(typeof noPolice)[0], (typeof noPolice)[0]];
-  const last = published.at(-1)!;
+  const last = lastOf(published);
   const ly = last.year;
-  const lc = lines.get(ly)!;
+  const lc = entryOf(lines, ly);
   const pairs = KC_CENSUS_PAIRS.map(
     (p) =>
       `${p.department} ${f(dept(last.as, p.department))} against Census's ${f(census(lc, p.census))} in ${p.words}`,
   );
   const held = KC_COUNTS.filter((c) => c.year === null);
   const autumn = held.find((c) => c.as === "autumn_2024")!;
-  const detail = years.at(-1)!.detail!;
-  const census24 = aspep.get(2024)!.employees;
-  const police24 = census(lines.get(2024)!, KC_POLICE);
+  const detail = lastOf(years).detail!;
+  const census24 = entryOf(aspep, 2024).employees;
+  const police24 = census(entryOf(lines, 2024), KC_POLICE);
 
   const notes = [
     `The City's file is already a count: the Human Resources Department publishes the number of filled positions in each department on a few days since June 2021, with no names, job titles, pay, pay rates or hire dates. So this layer shows how many people the City employs and in which departments; it can't show their jobs or what they are paid. Census's survey below gives the City's March payroll. The file has no job level, so each department's positions are listed under the department itself.`,
-    `Two of the City's counts fall in the same month a year apart, June 7, 2021 (${f(a.ours)}) and June 15, 2022 (${f(b.ours)}), and those are the two years shown. The file's other counts are held back, since a count in another month isn't comparable with June's: ${held.map((c) => `${c.words} (${f(table.total[c.as])})`).join(", ")}. The City gives no day for the autumn 2024 count; it is ${pct(table.total[autumn.as], b.ours)} above June 2022's, against Census's count of the City government rising from ${f(aspep.get(2022)!.employees)} in March 2022 to ${f(census24)} in March 2024 (${f(census24 - police24)} without the police).`,
-    `Against Census's city government count, the file holds ${head.map((r) => `${r.ratio!.toFixed(2)} times as many employees in ${r.year}`).join(" and ")}. Census counts the Kansas City Police Department as part of the City government (${f(a.police)} police officers and other police employees in March ${a.yr}, ${f(b.police)} in March ${b.yr}), and the file leaves KCPD out; without the police, the file's count is ${a.ratio.toFixed(2)} times Census's in ${a.yr} and ${b.ratio.toFixed(2)} times in ${b.yr}. Department by department in ${ly}: ${pairs.join("; ")}.`,
+    `Two of the City's counts fall in the same month a year apart, June 7, 2021 (${f(a.ours)}) and June 15, 2022 (${f(b.ours)}), and those are the two years shown. The file's other counts are held back, since a count in another month isn't comparable with June's: ${held.map((c) => `${c.words} (${f(table.total[c.as])})`).join(", ")}. The City gives no day for the autumn 2024 count; it is ${pct(table.total[autumn.as], b.ours)} above June 2022's, against Census's count of the City government rising from ${f(entryOf(aspep, 2022).employees)} in March 2022 to ${f(census24)} in March 2024 (${f(census24 - police24)} without the police).`,
+    `Against Census's city government count, the file holds ${head.map((r) => `${must(r.ratio, "r.ratio").toFixed(2)} times as many employees in ${r.year}`).join(" and ")}. Census counts the Kansas City Police Department as part of the City government (${f(a.police)} police officers and other police employees in March ${a.yr}, ${f(b.police)} in March ${b.yr}), and the file leaves KCPD out; without the police, the file's count is ${a.ratio.toFixed(2)} times Census's in ${a.yr} and ${b.ratio.toFixed(2)} times in ${b.yr}. Department by department in ${ly}: ${pairs.join("; ")}.`,
     `From June 2021 to June 2022 the count fell ${pct(b.ours, a.ours)}, from ${f(a.ours)} to ${f(b.ours)}; Census's count without the police fell ${pct(b.all - b.police, a.all - a.police)} from March ${a.yr} to March ${b.yr}, from ${f(a.all - a.police)} to ${f(b.all - b.police)}. The Housing department has no count on June 7, 2021 and ${f(dept("oct_2021", "Housing"))} on October 15, 2021, when Neighborhoods & Community Services fell from ${f(dept("jun_2021", "Neighborhoods & Community Services"))} to ${f(dept("oct_2021", "Neighborhoods & Community Services"))}.`,
     `The largest departments on ${last.words}: ${detail.agencies
       .slice(0, 5)
@@ -280,7 +282,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

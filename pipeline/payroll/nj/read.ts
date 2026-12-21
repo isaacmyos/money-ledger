@@ -5,6 +5,7 @@ import { createReadStream } from "node:fs";
 import { csvFileRecords, csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { NJ_DETAIL_OTHER, NJ_MASTER_COLUMNS, NJ_SCHEDULES } from "./config.ts";
+import { capture } from "../../../shared/must.ts";
 
 /** The portal writes a missing value as the text "null". */
 const given = (s: string): string | null => {
@@ -27,7 +28,7 @@ export function njDate(s: string, where: string): string | null {
   if (t === null) return null;
   const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t);
   if (m === null) throw new Error(`${where}: not a date: "${s}"`);
-  return `${m[3]}-${m[1]!.padStart(2, "0")}-${m[2]!.padStart(2, "0")}`;
+  return `${m[3]}-${capture(m, 1).padStart(2, "0")}-${capture(m, 2).padStart(2, "0")}`;
 }
 
 /**

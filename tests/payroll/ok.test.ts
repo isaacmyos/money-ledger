@@ -36,6 +36,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "40.json"), "utf8");
@@ -99,7 +100,7 @@ describe("Oklahoma payroll", () => {
   });
 
   it("has the fiscal 2026 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(64_493);
     expect(y.peoplePaid).toBe(86_217);
     expect(y.wages).toEqual({
@@ -111,9 +112,9 @@ describe("Oklahoma payroll", () => {
     expect(y.medianWagesPaid).toBe(45_200);
     const L = file.latest;
     expect(L.agencies.length).toBe(143);
-    expect(L.agencies[0]!.name).toBe("OKLAHOMA STATE UNIVERSITY");
-    expect(L.agencies[0]!.code).toBe("01000");
-    expect(L.agencies[0]!.n).toBe(6_879);
+    expect(firstOf(L.agencies).name).toBe("OKLAHOMA STATE UNIVERSITY");
+    expect(firstOf(L.agencies).code).toBe("01000");
+    expect(firstOf(L.agencies).n).toBe(6_879);
   });
 
   it.runIf(pages(2026).length > 0)(
@@ -136,15 +137,15 @@ describe("Oklahoma payroll", () => {
           expect(v).toMatch(/^[0-9a-f]{16},\d{1,5}(,-?\d+(\.\d+)?){14}$/);
           const c = v.split(",");
           const cents = c.slice(2).map((x) => Math.round(Number(x) * 100));
-          sum.regular += cents[0]!;
-          sum.overtime += cents[1]!;
-          sum.other += cents[2]!;
-          if (cents[0]! + cents[1]! + cents[2]! > 0) paid++;
-          if (cents[4]! > 0) headcount++;
-          keys.add(`${c[0]}|${agencyCode(c[1]!)}`);
+          sum.regular += firstOf(cents);
+          sum.overtime += itemAt(cents, 1);
+          sum.other += itemAt(cents, 2);
+          if (firstOf(cents) + itemAt(cents, 1) + itemAt(cents, 2) > 0) paid++;
+          if (itemAt(cents, 4) > 0) headcount++;
+          keys.add(`${c[0]}|${agencyCode(itemAt(c, 1))}`);
         }
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(Math.round(sum.regular / 100)).toBe(y.wages.regular);
       expect(Math.round(sum.overtime / 100)).toBe(y.wages.overtime);
       expect(Math.round(sum.other / 100)).toBe(y.wages.other);

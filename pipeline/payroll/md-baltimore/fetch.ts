@@ -16,6 +16,7 @@ import {
   youthUrl,
 } from "./config.ts";
 import { arcgisAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { isMain } from "../../lib/cli.ts";
 
 interface Cached {
   path: string;
@@ -93,7 +94,7 @@ export async function fetchBaltimore(o: PayrollFetchOptions): Promise<BalRaw> {
 }
 
 // npx tsx pipeline/payroll/md-baltimore/fetch.ts: download (or verify) everything; record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(BAL);
   await fetchBaltimore(o);

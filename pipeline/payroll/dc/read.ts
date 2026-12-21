@@ -7,6 +7,7 @@
 import type { PositionRow } from "../lib/types.ts";
 import { GROUP_FIELDS } from "./config.ts";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { capture } from "../../../shared/must.ts";
 
 /** One group of identical rows (no names). */
 export interface DcGroup {
@@ -35,7 +36,7 @@ export function appointmentKind(
 ): "regular" | "term" | "temporary" | "acting" {
   if (a === "Acting") return "acting";
   const m = /^([A-Za-z]+) - (Reg|Term|Temp)$/.exec(a);
-  if (m === null || !(DC_SERVICES as readonly string[]).includes(m[1]!))
+  if (m === null || !(DC_SERVICES as readonly string[]).includes(capture(m, 1)))
     throw new Error(`${where}: unknown appointment "${a}"`);
   return m[2] === "Reg" ? "regular" : m[2] === "Term" ? "term" : "temporary";
 }

@@ -22,6 +22,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0455000.json"), "utf8");
@@ -83,7 +84,7 @@ describe("Phoenix payroll", () => {
   });
 
   it("has the 2025 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(16_478);
     expect(y.wages).toEqual({
       total: 1_388_743_089,
@@ -112,7 +113,7 @@ describe("Phoenix payroll", () => {
       }
       expect(header).toEqual([...PHX_COLUMNS]);
       expect(header!.some((h) => /name/i.test(h))).toBe(false);
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(paid.length).toBe(y.headcount);
       expect(paid.filter((c) => c >= 15_000_000).length).toBe(y.paid150k);

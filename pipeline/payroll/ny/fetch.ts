@@ -3,10 +3,10 @@
 // on the State's server), and SUNY's employees by fall and campus sector (summed on the server).
 // The listing has no names, and no query returns a row of it as written. 1.5 seconds between
 // requests (robots.txt: Crawl-delay 1).
-import { readFileSync } from "node:fs";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { type PayrollFetchOptions, cachePayrollFileWithRetry as cache } from "../lib/fetch.ts";
 import { agenciesUrl, groupsUrl, metaUrl, NY, sunyUrl, totalsUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface Cached {
   path: string;
@@ -20,14 +20,6 @@ export interface NyRaw {
   agencies: Cached;
   sunyMeta: Cached;
   suny: Cached;
-}
-
-/** A SODA JSON answer: an array of rows of strings, or an error object. */
-export function readSoda(path: string): Record<string, string>[] {
-  const d = JSON.parse(readFileSync(path, "utf8")) as unknown;
-  if (!Array.isArray(d))
-    throw new Error(`${path}: not a SODA answer: ${JSON.stringify(d).slice(0, 200)}`);
-  return d as Record<string, string>[];
 }
 
 export async function fetchNewYork(o: PayrollFetchOptions): Promise<NyRaw> {
@@ -76,7 +68,7 @@ export async function fetchNewYork(o: PayrollFetchOptions): Promise<NyRaw> {
 }
 
 // npx tsx pipeline/payroll/ny/fetch.ts: download (or verify) every file, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(NY);
   try {

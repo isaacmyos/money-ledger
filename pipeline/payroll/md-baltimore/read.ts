@@ -9,6 +9,7 @@ import { BAL_COLUMNS, HOURLY_BELOW, ROW_FIELDS } from "./config.ts";
 import { arcgisAnswer, arcgisCount, arcgisLayer, readArcgis } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { dollarsToCents } from "../../lib/money.ts";
+import { firstOf, must } from "../../../shared/must.ts";
 
 /** One group of the statistics answer. */
 export interface BalGroup {
@@ -92,7 +93,7 @@ export function agencyNames(
       counts.set(code, m);
     }
     for (const [code, m] of counts) {
-      const [name, n] = [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]!;
+      const [name, n] = firstOf([...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)));
       const b = best.get(code);
       if (b === undefined || year > b.year || (year === b.year && n > b.n))
         best.set(code, { name, year, n });
@@ -164,7 +165,7 @@ export function readBalYear(
     const code = clean(g.AgencyID);
     const name = names.get(code);
     if (name === undefined) throw new Error(`FY${year}: agency code ${code} has no name`);
-    const rate = g.AnnualSalary!;
+    const rate = must(g.AnnualSalary, "g.AnnualSalary");
     const hourly = rate < HOURLY_BELOW;
     const schedule: Schedule = hourly ? "other" : "full_time";
     const hired = g.HireDate === null ? null : isoDay(g.HireDate);

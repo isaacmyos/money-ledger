@@ -44,6 +44,8 @@ import {
   type IlRow,
 } from "./read.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
 const millions = (cents: number) =>
@@ -165,8 +167,8 @@ async function main(): Promise<void> {
     .filter(([, a]) => a.n >= 1000)
     .map(([, a]) => a.gross / a.rates)
     .sort((a, b) => a - b);
-  const lo = Math.round(multiples[0]!);
-  const hi = Math.round(multiples.at(-1)!);
+  const lo = Math.round(firstOf(multiples));
+  const hi = Math.round(lastOf(multiples));
   if (lo < 18 || hi > 25) throw new Error(`Gross is ${lo} to ${hi} times a period's rate`);
   const repeatRows = [...repeats.values()].reduce((s, x) => s + x.rows, 0);
   const repeatGroups = [...repeats.values()].reduce((s, x) => s + x.groups, 0);
@@ -190,13 +192,13 @@ async function main(): Promise<void> {
   });
   if (y.headcount !== rows.length) throw new Error("Every row is one employee on the roster");
   console.log(
-    `${year}: ${f(rows.length)} rows, ${f(y.headcount)} employees, ${f(y.peoplePaid)} paid, pay to date ${millions(grossCents)}, median $${f(y.medianWagesPaid)}, ${f(domestic.length)} domestic workers (${millions(domesticCents)}), ${f(t.names)} distinct names, ${f(repeatRows)} rows repeating a name in the same title, gross ${multiples[0]!.toFixed(1)} to ${multiples.at(-1)!.toFixed(1)} times the rate, loaded ${t.updated}, ${y.agencies.length} agencies listed`,
+    `${year}: ${f(rows.length)} rows, ${f(y.headcount)} employees, ${f(y.peoplePaid)} paid, pay to date ${millions(grossCents)}, median $${f(y.medianWagesPaid)}, ${f(domestic.length)} domestic workers (${millions(domesticCents)}), ${f(t.names)} distinct names, ${f(repeatRows)} rows repeating a name in the same title, gross ${firstOf(multiples).toFixed(1)} to ${lastOf(multiples).toFixed(1)} times the rate, loaded ${t.updated}, ${y.agencies.length} agencies listed`,
   );
 
   // ---- Census: the latest survey (March 2025), with and without the groups the bands name ----
   const aspep = aspepFigures(o.repoRoot, IL.placeId);
   const cy = Math.max(...aspep.keys());
-  const a = aspep.get(cy)!;
+  const a = entryOf(aspep, cy);
   const c = censusLines(o.repoRoot, cy);
   // The figures quoted in the bands' justifications still hold.
   if (
@@ -279,7 +281,7 @@ async function main(): Promise<void> {
     `${f(domestic.length)} of the ${f(y.headcount)} rows (${pct(domestic.length, y.headcount)} percent) are domestic workers giving in-home care, all in one division of Human Services, with ${millions(domesticCents)} of pay so far in ${year}. Census doesn't count them as state employees (its whole public welfare function had ${f(c.publicWelfare)} in March ${cy}). Without them the roster has ${f(ownRest)} employees, ${pct(ownRest, censusRest)} percent of Census's ${f(censusRest)} state government employees outside higher education and police officers.`,
     `The file doesn't say when its year-to-date gross starts. In the agencies with 1,000 rows or more it is about ${lo} to ${hi} times one period's pay rate, which fits pay since January 1, ${year}; since the State's fiscal year began on July 1, ${year} there have been at most a dozen pay periods. The State rounds every amount in the file to the nearest $100.`,
     `The file has no employee ID, so each of its ${f(y.headcount)} rows is counted as one employee. ${f(repeatRows)} rows (${f(hsRepeats)} of them in Human Services) share a name, agency, division and title with another row, in ${f(repeatGroups)} groups, counted on the State's portal without downloading any name: each is either two people with the same name or one person listed twice, which the file can't tell apart. The roster holds ${f(t.names)} distinct names in all.`,
-    `The Comptroller's ${f(ours.get("COMPTROLLER")!.n)} rows include the circuit courts' official court reporters (${f(reporters)} rows in its court reporting divisions), statewide elected officials and the members of many boards and commissions, as the State's file lists them. The State Police's ${f(ours.get("STATE POLICE")!.n)} rows are its civilian staff: sworn officers are left out of the file.`,
+    `The Comptroller's ${f(entryOf(ours, "COMPTROLLER").n)} rows include the circuit courts' official court reporters (${f(reporters)} rows in its court reporting divisions), statewide elected officials and the members of many boards and commissions, as the State's file lists them. The State Police's ${f(entryOf(ours, "STATE POLICE").n)} rows are its civilian staff: sworn officers are left out of the file.`,
     "Agency, division and title names are written as the State's file writes them, abbreviations included.",
   ];
 
@@ -385,7 +387,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

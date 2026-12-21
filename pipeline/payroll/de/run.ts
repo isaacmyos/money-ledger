@@ -7,11 +7,9 @@
 // districts' and charter schools' positions, which the budget funds through the Department of
 // Education, are left out so the layer keeps to the State government, as Census's does.
 // --offline builds from the cached files only and rewrites nothing when nothing changed.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
-import { validateWorkforceFile, type WorkforceRecord } from "../../../schema/workforce.ts";
+import { type WorkforceRecord } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
 import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
@@ -19,7 +17,6 @@ import { aspepFigures, treeSumCheck } from "../lib/reconcile.ts";
 import type { YearBasis } from "../lib/types.ts";
 import {
   ACT_TERMS,
-  CENSUS_HIGHER_ED,
   DE,
   DE_ACTS,
   DE_ASPEP_BAND,
@@ -44,16 +41,18 @@ import {
   apuCode,
   dePositions,
   deptCode,
-  hundredths,
   latestNames,
   readDeRows,
-  totalOf,
   type DeRow,
 } from "./read.ts";
+import { hundredths, totalOf } from "../lib/positions.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { stateGovernmentRecords, sumLines, HIGHER_EDUCATION } from "../lib/census-lines.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -69,34 +68,9 @@ const words = (iso: string) => {
   return `${MONTHS[m! - 1]} ${d}, ${y}`;
 };
 
-/** Census's state government records by year (data/workforce/10.json). */
-function censusRecords(repoRoot: string): Map<number, WorkforceRecord> {
-  const path = join(repoRoot, "data", "workforce", `${DE.placeId}.json`);
-  const file = validateWorkforceFile(JSON.parse(readFileSync(path, "utf8")), path);
-  return new Map(
-    file.records.filter((r) => r.scope === "state_government").map((r) => [r.year, r]),
-  );
-}
-
-interface Line {
-  ft: number;
-  pt: number;
-}
-function censusLines(r: WorkforceRecord): Record<string, Line> {
-  if (r.byFunction.kind !== "value") throw new Error(`Census ${r.year}: no functions`);
-  return r.byFunction.lines;
-}
 function censusHigherEd(r: WorkforceRecord): { people: number; partTime: number } {
-  const lines = censusLines(r);
-  let people = 0;
-  let partTime = 0;
-  for (const k of CENSUS_HIGHER_ED) {
-    const l = lines[k];
-    if (l === undefined) throw new Error(`Census ${r.year}: no ${k} line`);
-    people += l.ft + l.pt;
-    partTime += l.pt;
-  }
-  return { people, partTime };
+  const h = sumLines(r, HIGHER_EDUCATION);
+  return { people: h.ft + h.pt, partTime: h.pt };
 }
 
 const isSchools = (r: DeRow) => apuCode(r) === SCHOOLS.prefix;
@@ -163,11 +137,11 @@ async function main(): Promise<void> {
   }
   const names = latestNames(state);
   const partial = [...deptYears].filter(([, ys]) => ys.length !== years.length);
-  if (partial.length !== 1 || partial[0]![0] !== "16")
+  if (partial.length !== 1 || firstOf(partial)[0] !== "16")
     throw new Error(
       `departments not in every year: ${partial.map(([c, ys]) => `${c} (${ys.join(", ")})`).join("; ")}`,
     );
-  const hrFirst = Math.min(...partial[0]![1]);
+  const hrFirst = Math.min(...firstOf(partial)[1]);
   const omb = (y: number) => sumWhere(state, y, (x) => apuCode(x) === "1002");
   if (omb(hrFirst) >= omb(hrFirst - 1))
     throw new Error("OMB's positions no longer fall with HR's start");
@@ -200,7 +174,7 @@ async function main(): Promise<void> {
   for (const res of results) reconciliation.push(treeSumCheck(res, DE.positionsSourceId));
   for (const a of DE_ACTS) {
     const y = a.fy;
-    const s = actSection1(raw.acts.get(y)!.path);
+    const s = actSection1(entryOf(raw.acts, y).path);
     const inYear = rows.filter((r) => r.year === y);
     const codes = [...new Set(inYear.map(deptCode))].sort();
     if (codes.length !== s.departments.length)
@@ -209,8 +183,8 @@ async function main(): Promise<void> {
       );
     const diffs: string[] = [];
     codes.forEach((code, i) => {
-      const act = s.departments[i]!;
-      const name = names.department.get(code)!;
+      const act = itemAt(s.departments, i);
+      const name = entryOf(names.department, code);
       const key = name.toUpperCase().split(" ").slice(0, 2).join(" ");
       if (!act.name.includes(key)) throw new Error(`${y}: the act's ${act.name} isn't ${name}`);
       const mine = totalOf(inYear.filter((r) => deptCode(r) === code));
@@ -244,7 +218,7 @@ async function main(): Promise<void> {
 
   // ---- Census ----
   const aspep = aspepFigures(o.repoRoot, DE.placeId);
-  const census = censusRecords(o.repoRoot);
+  const census = stateGovernmentRecords(o.repoRoot, DE.placeId);
   const ratios: { year: number; all: number; outside: number }[] = [];
   for (const res of results) {
     const y = res.period.year;
@@ -254,14 +228,8 @@ async function main(): Promise<void> {
       if (y === DE_LAST_YEAR) continue; // Census's March 2026 survey isn't out yet.
       throw new Error(`no Census survey for March ${y}`);
     }
-    const lines = censusLines(c);
-    if (
-      lines.k12_instruction!.ft +
-        lines.k12_instruction!.pt +
-        lines.k12_other!.ft +
-        lines.k12_other!.pt !==
-      0
-    )
+    const schools = sumLines(c, ["k12_instruction", "k12_other"]);
+    if (schools.ft + schools.pt !== 0)
       throw new Error(`Census ${y} now counts school staff in the state government`);
     const r = ratio4(res.headcount, a.employees);
     const ok = r >= DE_ASPEP_BAND.min && r <= DE_ASPEP_BAND.max;
@@ -281,9 +249,9 @@ async function main(): Promise<void> {
   }
 
   // The figures quoted in the band's justification, the coverage and the notes still hold.
-  const he25 = censusHigherEd(census.get(2025)!);
-  const he16 = censusHigherEd(census.get(2016)!);
-  const he17 = censusHigherEd(census.get(2017)!);
+  const he25 = censusHigherEd(entryOf(census, 2025));
+  const he16 = censusHigherEd(entryOf(census, 2016));
+  const he17 = censusHigherEd(entryOf(census, 2017));
   const college25 = sumWhere(state, 2025, (x) => deptCode(x) === HIGHER_ED.code);
   const outsideLo = Math.min(...ratios.map((x) => x.outside));
   const outsideHi = Math.max(...ratios.map((x) => x.outside));
@@ -292,7 +260,7 @@ async function main(): Promise<void> {
   const posOutside = (y: number) =>
     total(y) - sumWhere(state, y, (x) => deptCode(x) === HIGHER_ED.code);
   const censusOutside = (y: number) =>
-    aspep.get(y)!.employees - censusHigherEd(census.get(y)!).people;
+    entryOf(aspep, y).employees - censusHigherEd(entryOf(census, y)).people;
   const higherEd = readJson(
     raw.higherEd.path,
     z.array(z.object({ apu: z.string(), budgettype: z.string(), amount: z.string() })),
@@ -323,13 +291,13 @@ async function main(): Promise<void> {
     throw new Error("Figures quoted in the band's justification or the coverage have changed");
 
   // ---- Notes, measured from the files ----
-  const last = results.at(-1)!;
-  const detail = last.detail!;
+  const last = lastOf(results);
+  const detail = must(last.detail, "last.detail");
   const rounded = (y: number) => state.filter((r) => r.year === y && hundredths(r.fte) % 100 !== 0);
   const crossYears = cross.map((x) => x.year);
   const off = cross.filter((x) => Math.abs(x.ours - x.theirs) >= 0.1);
   const pt = (y: number) => {
-    const t = census.get(y)!.totals.partTimeEmployees;
+    const t = entryOf(census, y).totals.partTimeEmployees;
     if (t.kind !== "value") throw new Error(`Census ${y}: no part-time count`);
     return t.amount;
   };
@@ -443,7 +411,7 @@ async function main(): Promise<void> {
         DE.actSourceId(a.fy),
         `Laws of Delaware, Volume ${a.volume}, Chapter ${a.chapter}: the Fiscal Year ${a.fy} Operating Budget Act as enacted`,
         "Section 1: authorized positions by department and fund, and the GRAND TOTAL, for the cross-check",
-        raw.acts.get(a.fy)!,
+        entryOf(raw.acts, a.fy),
         a.fy,
         ACT_TERMS,
       ),
@@ -462,7 +430,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

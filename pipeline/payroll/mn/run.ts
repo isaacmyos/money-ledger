@@ -27,6 +27,7 @@ import {
 } from "./config.ts";
 import { fetchMn } from "./fetch.ts";
 import { MN_FACET_COLUMNS, readMnYear, type MnYearRows } from "./read.ts";
+import { entryOf, lastOf } from "../../../shared/must.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 
@@ -68,7 +69,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const fy = y.period.year;
-    const m = rowsMeta.get(fy)!;
+    const m = entryOf(rowsMeta, fy);
     reconciliation.push(
       wageSplitCheck(y, MN.sourceId(fy)),
       sourceTotalCheck(
@@ -113,8 +114,8 @@ async function main(): Promise<void> {
     ...aspepChecks(years, aspepFigures(o.repoRoot, MN.placeId), MN_ASPEP_BAND, WAGE_BAND),
   );
 
-  const last = years.at(-1)!;
-  const branches = rowsMeta.get(last.period.year)!.branches;
+  const last = lastOf(years);
+  const branches = entryOf(rowsMeta, last.period.year).branches;
   const branchText = [...branches]
     .filter(([, n]) => n > 0)
     .sort((a, b) => b[1] - a[1])
@@ -157,7 +158,7 @@ async function main(): Promise<void> {
     },
     years,
     (y) => {
-      const m = rowsMeta.get(y.period.year)!;
+      const m = entryOf(rowsMeta, y.period.year);
       const file = `fiscal-year-${y.period.year}.xlsx`;
       return {
         headcount: {

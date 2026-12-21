@@ -25,6 +25,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4967000.json"), "utf8");
@@ -110,7 +111,7 @@ describe("Salt Lake City payroll", () => {
   });
 
   it("has the fiscal 2026 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(4_770);
     expect(y.peoplePaid).toBe(4_787);
     expect(y.wages).toEqual({
@@ -122,8 +123,8 @@ describe("Salt Lake City payroll", () => {
     expect(y.medianWagesPaid).toBe(76_004);
     const L = file.latest;
     expect(L.agencies.length).toBe(18);
-    expect(L.agencies[0]!.name).toBe("Police");
-    expect(L.agencies[0]!.n).toBe(847);
+    expect(firstOf(L.agencies).name).toBe("Police");
+    expect(firstOf(L.agencies).n).toBe(847);
   });
 
   it.runIf(hasRaw(CSV_2026))(
@@ -135,7 +136,7 @@ describe("Salt Lake City payroll", () => {
         (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) ?? [])
           .map((c) => c.replace(/,$/, ""))
           .map((c) => (c.startsWith('"') ? c.slice(1, -1).replace(/""/g, '"') : c));
-      const header = lines[0]!.split(",");
+      const header = firstOf(lines).split(",");
       const at = (k: string) => header.indexOf(k);
       const regular = new Map<string, number>();
       const paid = new Map<string, number>();
@@ -146,13 +147,13 @@ describe("Salt Lake City payroll", () => {
         const kind = SLC_PAY_TYPES[type];
         expect(kind, type).not.toBeUndefined();
         if (kind === null || kind === undefined) continue;
-        const cents = slcCents(c[at("net_amount")]!, l);
+        const cents = slcCents(itemAt(c, at("net_amount")), l);
         by[kind] += cents;
-        const p = c[at("person")]!;
+        const p = itemAt(c, at("person"));
         paid.set(p, (paid.get(p) ?? 0) + cents);
         if (kind === "regular") regular.set(p, (regular.get(p) ?? 0) + cents);
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(lines.length - 1).toBe(41_236);
       expect(Math.round(by.regular / 100)).toBe(y.wages.regular);
       expect(Math.round(by.overtime / 100)).toBe(y.wages.overtime);

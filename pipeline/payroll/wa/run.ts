@@ -3,11 +3,8 @@
 // 2013", config.ts) and writes data/payroll/53.json and data/sources/payroll/53.json for calendar
 // 2011 to 2013 (2010 held back: `WA_HELD_BACK`). --offline builds from the cached files only and
 // rewrites nothing when nothing changed.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
-import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
 import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
@@ -37,6 +34,9 @@ import {
 } from "./config.ts";
 import { fetchWashington } from "./fetch.ts";
 import { readWaFile, readWaMetadata, readWaTotals, waYearRows, type WaYearRows } from "./read.ts";
+import { entryOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { higherEducationByYear, stateGovernmentRecords, sumLines } from "../lib/census-lines.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -47,31 +47,20 @@ const range = (xs: number[], digits = 2) =>
   `${Math.min(...xs).toFixed(digits)} to ${Math.max(...xs).toFixed(digits)}`;
 
 /** Census's higher-education lines for the state government, by year. */
+/** Higher education's and hospitals' employees and March payroll, by Census survey year. */
 function censusHigherEd(
   repoRoot: string,
 ): Map<number, { employees: number; marchPayroll: number; hospitals: number }> {
-  const path = join(repoRoot, "data", "workforce", `${WA.placeId}.json`);
-  const file = validateWorkforceFile(JSON.parse(readFileSync(path, "utf8")), path);
-  const out = new Map<number, { employees: number; marchPayroll: number; hospitals: number }>();
-  for (const r of file.records) {
-    if (r.scope !== "state_government" || r.byFunction.kind !== "value") continue;
-    const lines = r.byFunction.lines as Record<
-      string,
-      { ft: number; pt: number; ftPay: number; ptPay: number } | undefined
-    >;
-    let employees = 0;
-    let marchPayroll = 0;
-    const hosp = lines.hospitals;
-    if (hosp === undefined) throw new Error(`Census ${r.year}: no hospitals line`);
-    for (const k of ["higher_education_instruction", "higher_education_other"]) {
-      const l = lines[k];
-      if (l === undefined) throw new Error(`Census ${r.year}: no ${k} line`);
-      employees += l.ft + l.pt;
-      marchPayroll += l.ftPay + l.ptPay;
-    }
-    out.set(r.year, { employees, marchPayroll, hospitals: hosp.ft + hosp.pt });
-  }
-  return out;
+  const hospitals = (y: number) => {
+    const h = sumLines(entryOf(stateGovernmentRecords(repoRoot, WA.placeId), y), ["hospitals"]);
+    return h.ft + h.pt;
+  };
+  return new Map(
+    [...higherEducationByYear(repoRoot, WA.placeId)].map(([y, h]) => [
+      y,
+      { ...h, hospitals: hospitals(y) },
+    ]),
+  );
 }
 
 async function main(): Promise<void> {
@@ -99,9 +88,9 @@ async function main(): Promise<void> {
   for (const y of WA.dataYears) all.set(y, waYearRows(file, y));
   const college = (y: number) => {
     const i = (WA.dataYears as readonly number[]).indexOf(y);
-    const rows = file.rows.filter((r) => r.agency === WA_HELD_BACK.agency && r.pay[i]! > 0);
+    const rows = file.rows.filter((r) => r.agency === WA_HELD_BACK.agency && itemAt(r.pay, i) > 0);
     const faculty = rows.filter((r) => /^FACULTY [A-Z]+( SCIENCE)?$/.test(r.title)).length;
-    return { rows: rows.length, cents: rows.reduce((s, r) => s + r.pay[i]!, 0), faculty };
+    return { rows: rows.length, cents: rows.reduce((s, r) => s + itemAt(r.pay, i), 0), faculty };
   };
   const held = college(WA_HELD_BACK.year);
   const after = college(WA_HELD_BACK.year + 1);
@@ -114,7 +103,7 @@ async function main(): Promise<void> {
 
   const years: YearResult[] = [];
   for (const yr of WA_YEARS) {
-    const rows = all.get(yr)!;
+    const rows = entryOf(all, yr);
     const period = yearPeriod(BASIS, yr);
     const res = aggregateYear({
       period,
@@ -134,13 +123,13 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const t = totals.years.get(yr)!;
-    const rows = all.get(yr)!;
+    const t = entryOf(totals.years, yr);
+    const rows = entryOf(all, yr);
     reconciliation.push(
       wageSplitCheck(y, WA.rowsSourceId),
       sourceTotalCheck(
         y,
-        Math.round(file.totalCents.get(yr)! / 100),
+        Math.round(entryOf(file.totalCents, yr) / 100),
         WA.rowsSourceId,
         `the file's Salary${yr} column, as written`,
       ),
@@ -178,18 +167,20 @@ async function main(): Promise<void> {
 
   // ---- Notes, measured from the files ----
   const higherEd = censusHigherEd(o.repoRoot);
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lr = all.get(ly)!;
-  const detail = last.detail!;
+  const lr = entryOf(all, ly);
+  const detail = must(last.detail, "last.detail");
   const head = reconciliation.filter((r) => r.check === "aspep_headcount");
-  const headRatios = head.map((r) => r.ratio!);
-  const wageRatios = reconciliation.filter((r) => r.check === "aspep_payroll").map((r) => r.ratio!);
+  const headRatios = head.map((r) => must(r.ratio, "r.ratio"));
+  const wageRatios = reconciliation
+    .filter((r) => r.check === "aspep_payroll")
+    .map((r) => must(r.ratio, "r.ratio"));
   const aspepYears = head.map((r) => r.year);
   const firstAspep = Math.min(...aspepYears);
   // People counted in the University of Washington under a nursing title (its medical centers).
   const nursing = (yr: number) => {
-    const rows = all.get(yr)!;
+    const rows = entryOf(all, yr);
     const counted = new Set<string>();
     const primary = new Map<string, string>();
     for (const p of rows.positions)
@@ -200,8 +191,8 @@ async function main(): Promise<void> {
   };
   const split = aspepYears.map((yr) => {
     const y = years.find((x) => x.period.year === yr)!;
-    const a = aspep.get(yr)!;
-    const h = higherEd.get(yr)!;
+    const a = entryOf(aspep, yr);
+    const h = entryOf(higherEd, yr);
     const he = y.agencies.filter((g) => g.code !== null && isHigherEd(g.code));
     const heN = he.reduce((s, g) => s + g.n, 0);
     const heW = he.reduce((s, g) => s + g.wages, 0);
@@ -226,7 +217,7 @@ async function main(): Promise<void> {
     `The file gives each person's earnings for the whole calendar year in each agency and job title, and has no active flag or end date, so the headcount is everyone the State paid during the year. The ${ly} file has ${f(lr.rows)} rows with earnings for ${f(lr.people)} people: ${f(lr.multiRow)} people have two rows or more, mostly people who held more than one position or changed title or agency during the year (${f(lr.multiAgency)} were paid by two agencies or more). A person with several rows is counted once, in the agency and title that paid them the most, with all their earnings.`,
     `The file has no employee ID: a person's rows are tied together by name, across all four years of the file. That is done on the State's portal (data.wa.gov), and only an opaque row identifier comes back; no name is read or stored. Two employees with the same name are counted as one. Each year's people equal the portal's own count of distinct names paid that year, and its rows and earnings equal the portal's own count and sum.`,
     `The file gives one figure for each row's year, total earnings, so overtime, premiums and the Department of Transportation's mileage reimbursements can't be told from base pay, and no pay rate, hire date or full- or part-time field. Wages here are those earnings; the median is of what each person was paid in the year, so it includes people who worked only part of it. The State lists no one paid $100 or less in a position, and no student employees of the colleges and universities.`,
-    `The file also has calendar ${WA_HELD_BACK.year}, which is left out: it lacks much of The Evergreen State College, with ${f(held.rows)} rows paid ${millions(held.cents / 100)} in ${WA_HELD_BACK.year}, against ${f(after.rows)} rows and ${millions(after.cents / 100)} in ${WA_HELD_BACK.year + 1} and ${f(after2.rows)} rows and ${millions(after2.cents / 100)} in ${WA_HELD_BACK.year + 2}; its regular faculty most of all (${f(held.faculty)} faculty rows in ${WA_HELD_BACK.year}, ${f(after.faculty)} in ${WA_HELD_BACK.year + 1}). The State doesn't say why, and Census's survey in this site starts in 2012, so the year can't be checked. The rest of ${WA_HELD_BACK.year} looks like the later years: ${f(all.get(WA_HELD_BACK.year)!.people)} people paid ${billions(all.get(WA_HELD_BACK.year)!.totalCents / 100)}.`,
+    `The file also has calendar ${WA_HELD_BACK.year}, which is left out: it lacks much of The Evergreen State College, with ${f(held.rows)} rows paid ${millions(held.cents / 100)} in ${WA_HELD_BACK.year}, against ${f(after.rows)} rows and ${millions(after.cents / 100)} in ${WA_HELD_BACK.year + 1} and ${f(after2.rows)} rows and ${millions(after2.cents / 100)} in ${WA_HELD_BACK.year + 2}; its regular faculty most of all (${f(held.faculty)} faculty rows in ${WA_HELD_BACK.year}, ${f(after.faculty)} in ${WA_HELD_BACK.year + 1}). The State doesn't say why, and Census's survey in this site starts in 2012, so the year can't be checked. The rest of ${WA_HELD_BACK.year} looks like the later years: ${f(entryOf(all, WA_HELD_BACK.year).people)} people paid ${billions(entryOf(all, WA_HELD_BACK.year).totalCents / 100)}.`,
     `The State hasn't published later years as a file. Its State Employee Salary Database on fiscal.wa.gov shows recent years in an interactive report, and sends the data as a file only to people who ask for it by email, so this page stops at ${ly}.`,
     `Agencies follow the State's reorganizations, written as each year's file names them: from October 2011, Enterprise Services and Consolidated Technology Services took over General Administration, Personnel, the Public Printer and Information Services (Enterprise Services: ${f(agencyN(2011, WA_REORGANIZED.enterpriseServices))} people in 2011, ${f(agencyN(2012, WA_REORGANIZED.enterpriseServices))} in 2012); the Health Care Authority took over the Medicaid program from Social and Health Services in July 2011 (${f(agencyN(2011, WA_REORGANIZED.healthCareAuthority))} people in 2011, ${f(agencyN(2012, WA_REORGANIZED.healthCareAuthority))} in 2012); and the Liquor Control Board closed the State's liquor stores in June 2012, after Initiative 1183 (${f(agencyN(2011, WA_REORGANIZED.liquor))} people in 2011, ${f(agencyN(2013, WA_REORGANIZED.liquor))} in 2013).`,
     `Unlike most states' payroll files, Washington's includes the universities and colleges, which run their own payrolls, so it covers nearly the whole state government Census counts: the file's headcount is ${range(headRatios)} times Census's state government count in ${firstAspep} to ${ly}, and its year's earnings ${range(wageRatios, 1)} times Census's one-month March payroll. The counts differ in both directions, and the differences nearly cancel: the file counts everyone paid at any time in the year, people who left and seasonal workers included, while Census counts one March pay period; and the file leaves out the colleges' and universities' student employees and the commodity commissions. By agency the two don't line up exactly. In ${ly} the file's universities and colleges paid ${f(ls.heN)} people, against Census's ${f(ls.heCensus)} in higher education and ${f(ls.hospitals)} in hospitals; the University of Washington's medical centers are part of the University in the file (${f(ls.nurses)} of its people paid in ${ly} hold nursing titles), and the State's psychiatric hospitals are part of Social and Health Services. The file's other agencies paid ${f(ls.restN)} people, against Census's ${f(ls.restCensus)} outside higher education.`,
@@ -329,7 +320,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

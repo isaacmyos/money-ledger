@@ -21,6 +21,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "5182000.json"), "utf8");
@@ -33,7 +34,7 @@ describe("Virginia Beach payroll", () => {
     expect(file.yearBasis).toEqual({ kind: "calendar" });
     expect(file.kind).toBe("city");
     expect(file.bins).toEqual({ salary: [...SALARY_BINS], tenure: [...TENURE_BINS] });
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     // The day the City last updated the table: the roster's date, printed as "last updated".
     expect(y.headcountDate).toBe("2026-12-14");
     expect(y.fullTimeSalary).toBeNull();
@@ -65,7 +66,7 @@ describe("Virginia Beach payroll", () => {
   });
 
   it("has the headline figures", () => {
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     expect(y.headcount).toBe(7_682);
     expect(file.latest.place.n).toBe(7_682);
     expect(file.latest.place.averageTenure).toBe(10.4);
@@ -108,7 +109,7 @@ describe("Virginia Beach payroll", () => {
       }
       expect(rows).toBe(7_709);
       const n = [...byDept.values()].reduce((s, x) => s + x, 0);
-      expect(n).toBe(file.years[0]!.headcount);
+      expect(n).toBe(firstOf(file.years).headcount);
       expect(Math.round((tenure.reduce((s, x) => s + x, 0) / tenure.length) * 10) / 10).toBe(
         file.latest.place.averageTenure,
       );
@@ -125,7 +126,7 @@ describe("Virginia Beach payroll", () => {
   it("reconciles with Census's city government in the documented band", () => {
     const head = file.reconciliation.filter((r) => r.check === "aspep_headcount");
     expect(head).toHaveLength(1);
-    const r = head[0]!;
+    const r = firstOf(head);
     expect(file.aspepBand).toMatchObject({ min: VB_ASPEP_BAND.min, max: VB_ASPEP_BAND.max });
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(19_630);

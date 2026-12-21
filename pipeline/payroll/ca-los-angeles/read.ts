@@ -9,6 +9,7 @@ import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { LA_COLUMNS, LA_EMPLOYMENT_TYPES } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
+import { must } from "../../../shared/must.ts";
 
 const STATUSES = new Set(["ACTIVE", "NOT_ACTIVE", "INACTIVE"]);
 
@@ -208,7 +209,7 @@ export function laYearRows(
         agency: { code: r.code, name },
         division: null,
         job: r.title,
-        schedule: LA_EMPLOYMENT_TYPES[r.type]!,
+        schedule: must(LA_EMPLOYMENT_TYPES[r.type], `LA_EMPLOYMENT_TYPES[${r.type}]`),
         // The file has no appointment type.
         temporary: false,
         // No pay rate or annual salary is published.

@@ -14,6 +14,7 @@ import {
   PHL_SALARY_TYPES,
   PHL_TEMPORARY_TITLE,
 } from "./config.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 const COLUMNS = [
   "person",
@@ -225,7 +226,7 @@ export interface PhlQuarterTotal {
 
 export function readPhlTotals(path: string): PhlQuarterTotal[] {
   const lines = readFileSync(path, "utf8").trim().split(/\r?\n/);
-  const head = lines[0]!.split(",");
+  const head = firstOf(lines).split(",");
   const at = (name: string) => {
     const i = head.indexOf(name);
     if (i < 0) throw new Error(`totals: no ${name} column`);

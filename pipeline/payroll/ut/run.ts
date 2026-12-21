@@ -32,6 +32,8 @@ import {
 } from "./config.ts";
 import { fetchUtah } from "./fetch.ts";
 import { readEntities, readUtFile, utYearRows, type UtYearFile, type UtYearRows } from "./read.ts";
+import { entryOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -144,7 +146,7 @@ async function main(): Promise<void> {
       wageSplitCheck(y, UT.sourceId(yr)),
       sourceTotalCheck(
         y,
-        Math.round(wageCents(files[i]!) / 100),
+        Math.round(wageCents(itemAt(files, i)) / 100),
         UT.sourceId(yr),
         "the file's net amounts on every pay line counted as wages, as written",
       ),
@@ -158,19 +160,21 @@ async function main(): Promise<void> {
 
   // ---- Notes, measured from the files ----
   const census = censusLines(o.repoRoot);
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
-  const lf = files.at(-1)!;
-  const detail = last.detail!;
+  const lm = entryOf(meta, ly);
+  const lf = lastOf(files);
+  const detail = must(last.detail, "last.detail");
   const head = reconciliation.filter((r) => r.check === "aspep_headcount");
-  const ratios = head.map((r) => r.ratio!);
-  const wageRatios = reconciliation.filter((r) => r.check === "aspep_payroll").map((r) => r.ratio!);
+  const ratios = head.map((r) => must(r.ratio, "r.ratio"));
+  const wageRatios = reconciliation
+    .filter((r) => r.check === "aspep_payroll")
+    .map((r) => must(r.ratio, "r.ratio"));
   const aspepYears = head.map((r) => r.year);
   const firstAspep = Math.min(...aspepYears);
   const without = aspepYears.map((yr) => {
-    const a = aspep.get(yr)!;
-    const c = census.get(yr)!;
+    const a = entryOf(aspep, yr);
+    const c = entryOf(census, yr);
     const y = years.find((x) => x.period.year === yr)!;
     return {
       year: yr,
@@ -179,8 +183,8 @@ async function main(): Promise<void> {
       wages: y.wages.total / (a.marchPayroll - c.higherEd.marchPayroll - c.hospitals.marchPayroll),
     };
   });
-  const lc = census.get(ly)!;
-  const la = aspep.get(ly)!;
+  const lc = entryOf(census, ly);
+  const la = entryOf(aspep, ly);
   const hospitalPeople = new Set(
     lf.lines
       .filter((l) => utPayKind(l.category) === "regular" && l.cents > 0)
@@ -306,7 +310,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

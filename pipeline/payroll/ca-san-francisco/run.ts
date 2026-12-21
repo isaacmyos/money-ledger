@@ -29,6 +29,8 @@ import {
 import { fetchSf } from "./fetch.ts";
 import { departmentNames, NO_FAMILY, readSfFile, sfYearRows, type SfYearFile } from "./read.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
+import { entryOf, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 
@@ -102,7 +104,7 @@ async function main(): Promise<void> {
       wageSplitCheck(y, SF.sourceId(yr)),
       sourceTotalCheck(
         y,
-        Math.round(totals.get(yr)!.cents / 100),
+        Math.round(entryOf(totals, yr).cents / 100),
         SF.totalsSourceId,
         "the file's total salary column as the City's portal sums it for the year",
       ),
@@ -113,19 +115,23 @@ async function main(): Promise<void> {
   reconciliation.push(...aspepChecks(years, aspep, SF_ASPEP_BAND, SF_WAGE_BAND, "city government"));
 
   // ---- Notes, measured from the files ----
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
-  const lastFile = files.at(-1)!;
-  const detail = last.detail!;
-  const ratios = reconciliation.filter((r) => r.check === "aspep_headcount").map((r) => r.ratio!);
-  const wageRatios = reconciliation.filter((r) => r.check === "aspep_payroll").map((r) => r.ratio!);
+  const lm = entryOf(meta, ly);
+  const lastFile = lastOf(files);
+  const detail = must(last.detail, "last.detail");
+  const ratios = reconciliation
+    .filter((r) => r.check === "aspep_headcount")
+    .map((r) => must(r.ratio, "r.ratio"));
+  const wageRatios = reconciliation
+    .filter((r) => r.check === "aspep_payroll")
+    .map((r) => must(r.ratio, "r.ratio"));
   // Organization groups: the City's grouping of departments, counted on December 31.
   const groupOf = new Map<string, { code: string; name: string }>();
   for (const r of lastFile.rows) groupOf.set(r.code, { code: r.groupCode, name: r.group });
   const groups = new Map<string, { name: string; n: number; departments: number }>();
   for (const a of last.agencies) {
-    const g = groupOf.get(a.code!)!;
+    const g = entryOf(groupOf, must(a.code, "a.code"));
     const e = groups.get(g.code) ?? { name: g.name, n: 0, departments: 0 };
     e.n += a.n;
     e.departments++;
@@ -143,8 +149,8 @@ async function main(): Promise<void> {
   const renamed = [...names].filter(([code, name]) =>
     prevFile.rows.some((r) => r.code === code && r.department !== name),
   ).length;
-  const census17 = aspep.get(2017)!.marchPayroll;
-  const census18 = aspep.get(2018)!.marchPayroll;
+  const census17 = entryOf(aspep, 2017).marchPayroll;
+  const census18 = entryOf(aspep, 2018).marchPayroll;
   const w17 = years.find((y) => y.period.year === 2017)!.wages.total;
   const w18 = years.find((y) => y.period.year === 2018)!.wages.total;
 
@@ -251,7 +257,9 @@ async function main(): Promise<void> {
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
   for (const n of notes) console.log(`NOTE: ${n}`);
-  console.log(`Census 2017 to ${ly}: ${pct(last.headcount, aspep.get(ly)!.employees)} in ${ly}`);
+  console.log(
+    `Census 2017 to ${ly}: ${pct(last.headcount, entryOf(aspep, ly).employees)} in ${ly}`,
+  );
   await writePayroll(o.repoRoot, SF, file, sources);
   const fails = file.reconciliation.filter((r) => r.status === "fail");
   console.log(
@@ -259,7 +267,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

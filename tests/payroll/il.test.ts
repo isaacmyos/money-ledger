@@ -25,6 +25,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "17.json"), "utf8");
@@ -37,7 +38,7 @@ describe("Illinois payroll", () => {
     expect(file.yearBasis).toEqual({ kind: "calendar" });
     expect(file.kind).toBe("state");
     expect(file.bins).toEqual({ salary: [...SALARY_BINS], tenure: [...TENURE_BINS] });
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     // The moment the State loaded the roster: printed as "last updated".
     expect(y.headcountDate).toBe("2026-12-13");
     expect(y.fullTimeSalary).toBeNull();
@@ -77,7 +78,7 @@ describe("Illinois payroll", () => {
   });
 
   it("has the headline figures", () => {
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     expect(y.headcount).toBe(105_390);
     expect(y.peoplePaid).toBe(105_373);
     expect(y.wages.total).toBe(6_800_566_300);
@@ -109,11 +110,11 @@ describe("Illinois payroll", () => {
           expect(r).toEqual(["agency", "division", "title", "rate", "gross"]);
           continue;
         }
-        byAgency.set(r[0]!, (byAgency.get(r[0]!) ?? 0) + 1);
+        byAgency.set(firstOf(r), (byAgency.get(firstOf(r)) ?? 0) + 1);
         cents += Math.round(Number(r[4]) * 100);
       }
-      expect(n).toBe(file.years[0]!.headcount);
-      expect(cents / 100).toBe(file.years[0]!.wages.total);
+      expect(n).toBe(firstOf(file.years).headcount);
+      expect(cents / 100).toBe(firstOf(file.years).wages.total);
       for (const a of file.latest.agencies) expect(byAgency.get(a.name), a.name).toBe(a.n);
     },
     60_000,
@@ -122,7 +123,7 @@ describe("Illinois payroll", () => {
   it("reconciles with Census's state government in the documented bands", () => {
     const head = file.reconciliation.filter((r) => r.check === "aspep_headcount");
     expect(head).toHaveLength(1);
-    const r = head[0]!;
+    const r = firstOf(head);
     expect(file.aspepBand).toMatchObject({ min: IL_ASPEP_BAND.min, max: IL_ASPEP_BAND.max });
     expect(r.theirs).toBe(162_664);
     expect(r.ratio!).toBeGreaterThanOrEqual(file.aspepBand.min);

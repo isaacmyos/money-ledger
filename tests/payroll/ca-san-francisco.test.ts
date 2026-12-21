@@ -14,6 +14,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0667000.json"), "utf8");
@@ -40,7 +41,7 @@ describe("San Francisco payroll", () => {
   });
 
   it("has the 2025 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(36_150);
     expect(y.peoplePaid).toBe(39_987);
     expect(y.wages).toEqual({
@@ -75,7 +76,7 @@ describe("San Francisco payroll", () => {
         paid.set(r.person!, (paid.get(r.person!) ?? 0) + t);
         if (r.next_paid === "1") people.add(r.person!);
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(Math.round(overtime / 100)).toBe(y.wages.overtime);
       expect(people.size).toBe(y.headcount);
@@ -163,7 +164,7 @@ describe("San Francisco payroll", () => {
       expect(s.url).toMatch(/^https:\/\/data\.sf\.gov\/resource\/88g8-5mnd\.(csv|json)\?/);
       const q = new URL(s.url).searchParams.get("$query")!;
       // The name is used only inside window functions on the portal; the final SELECT never has it.
-      const final = q.split("|>").at(-1)!;
+      const final = lastOf(q.split("|>"));
       expect(final).not.toMatch(/employee_identifier/);
       for (const m of q.matchAll(/employee_identifier/g))
         expect(q.slice(Math.max(0, m.index - 14), m.index)).toMatch(/PARTITION BY $/);

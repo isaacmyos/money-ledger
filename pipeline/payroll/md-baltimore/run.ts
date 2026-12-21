@@ -42,6 +42,8 @@ import {
   readYearCounts,
   type BalYearRows,
 } from "./read.ts";
+import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const NAME = "City of Baltimore, Baltimore City Employee Salaries (Open Baltimore)";
@@ -117,14 +119,14 @@ async function main(): Promise<void> {
   }
 
   // The held-back years' reasons still hold, and the published years don't share them.
-  const published = BAL_PUBLISHED.map((y) => read.get(y)!);
+  const published = BAL_PUBLISHED.map((y) => entryOf(read, y));
   const maxLow = Math.max(...published.map((r) => r.lowPaidLongServing));
-  if (!(read.get(2020)!.lowPaidLongServing > 2 * maxLow))
+  if (!(entryOf(read, 2020).lowPaidLongServing > 2 * maxLow))
     throw new Error("FY2020 no longer stands out for low-paid long-serving rows");
 
   const years: YearResult[] = [];
   for (const year of BAL_PUBLISHED) {
-    const rows = read.get(year)!;
+    const rows = entryOf(read, year);
     const period = yearPeriod(BASIS, year);
     years.push(
       aggregateYear({
@@ -142,7 +144,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const rt = rosterTotals.get(yr)!;
+    const rt = entryOf(rosterTotals, yr);
     reconciliation.push(
       sourceTotalCheck(
         y,
@@ -198,21 +200,21 @@ async function main(): Promise<void> {
     ...aspepChecks(years, aspep, BAL_ASPEP_BAND, BAL_WAGE_BAND, "city government"),
   );
 
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lr = read.get(ly)!;
+  const lr = entryOf(read, ly);
   const a25 = aspep.get(ly);
   const s25 = schools.get(ly);
-  const r20 = read.get(2020)!;
+  const r20 = entryOf(read, 2020);
   const y22 = years.find((y) => y.period.year === 2022)!;
   const y21 = years.find((y) => y.period.year === 2021)!;
   const y23 = years.find((y) => y.period.year === 2023)!;
-  const a22 = aspep.get(2022)!;
-  const s22 = schools.get(2022)!;
+  const a22 = entryOf(aspep, 2022);
+  const s22 = entryOf(schools, 2022);
   const lowOthers = published.map((r) => r.lowPaidLongServing);
   const youthYears = [...youth].filter(([, n]) => n >= 1000).map(([y]) => y);
-  const hourlyBy = BAL_PUBLISHED.filter((y) => read.get(y)!.hourly > 0).map(
-    (y) => `${f(read.get(y)!.hourly)} in fiscal ${y}`,
+  const hourlyBy = BAL_PUBLISHED.filter((y) => entryOf(read, y).hourly > 0).map(
+    (y) => `${f(entryOf(read, y).hourly)} in fiscal ${y}`,
   );
   const offTotal = (r: BalYearRows) => Object.values(r.off).reduce((s, n) => s + n, 0);
   const notes = [
@@ -221,11 +223,11 @@ async function main(): Promise<void> {
       : [
           `In March ${ly} Census counted ${f(a25.employees)} employees in Baltimore's city government, paid ${millions(a25.marchPayroll)} for the month, of whom ${f(s25.employees)} (${Math.round((s25.employees / a25.employees) * 100)} percent) worked in elementary and secondary education: Census treats the Baltimore City Public Schools as part of the city government. The school system employs its own staff on its own payroll, which isn't in the City's file. The ${f(last.headcount)} people on the City's payroll on June 30, ${ly} are ${Math.round((last.headcount / a25.employees) * 100)} percent of Census's whole count and ${Math.round((last.headcount / (a25.employees - s25.employees)) * 100)} percent of its count without the schools; the year's gross pay, ${millions(last.wages.total)}, is ${(last.wages.total / (a25.marchPayroll - s25.marchPayroll)).toFixed(1)} times Census's March payroll without the schools. Across the years shown, the file's count is ${range(nonSchoolHead)} of Census's count without the schools, and its gross pay ${range(nonSchoolWage, 1)} times Census's March payroll without them; the schools are ${Math.round(Math.min(...schoolShare) * 100)} to ${Math.round(Math.max(...schoolShare) * 100)} percent of Census's count.`,
         ]),
-    `The City says the file holds "employees who were employed on June 30". In some years it also has rows for people paid during the year who had left (job title "NA" or an annual salary of 0), for election judges (agency names ending in "_ELJ") and, in fiscal 2024, rows with the agency code "N/A". To count the same people every year, only rows with an agency code, a job title and a pay rate are counted, and the others' pay is left out of wages. Rows left out: ${BAL_PUBLISHED.map((y) => `${f(offTotal(read.get(y)!))} of ${f(read.get(y)!.rows)} in fiscal ${y}`).join(", ")}.`,
+    `The City says the file holds "employees who were employed on June 30". In some years it also has rows for people paid during the year who had left (job title "NA" or an annual salary of 0), for election judges (agency names ending in "_ELJ") and, in fiscal 2024, rows with the agency code "N/A". To count the same people every year, only rows with an agency code, a job title and a pay rate are counted, and the others' pay is left out of wages. Rows left out: ${BAL_PUBLISHED.map((y) => `${f(offTotal(entryOf(read, y)))} of ${f(entryOf(read, y).rows)} in fiscal ${y}`).join(", ")}.`,
     `Through fiscal 2019, some people on the June 30 roster have no gross pay at all (${BAL_PUBLISHED.filter(
-      (y) => read.get(y)!.noGross > 0,
+      (y) => entryOf(read, y).noGross > 0,
     )
-      .map((y) => `${f(read.get(y)!.noGross)} in fiscal ${y}`)
+      .map((y) => `${f(entryOf(read, y).noGross)} in fiscal ${y}`)
       .join(
         ", ",
       )}): most were hired in the year's last three months or have a hire date after June 30, or hold seasonal titles such as Recreation Arts Instructor and Community Aide. They are counted as employees with no wages; from fiscal 2021 on the file gives everyone on the roster a gross pay figure, zero for a few.`,
@@ -339,14 +341,11 @@ async function main(): Promise<void> {
         id: BAL.sourceId(r.year),
         name: NAME,
         dataset: `Fiscal ${r.year}: employees counted by agency, job title, hire date, annual salary and gross pay, without names (statistics query in ${r.pages.length} pages of up to ${f(BAL.pageSize)} groups)`,
-        url: r.pages[0]!.entry.url,
+        url: firstOf(r.pages).entry.url,
         coversYear: r.year,
-        retrieved: r.pages
-          .map((p) => p.entry.retrieved)
-          .sort()
-          .at(-1)!,
+        retrieved: lastOf(r.pages.map((p) => p.entry.retrieved).sort()),
         // The first page's hash; every page's is in data/raw-manifests/payroll/2404000.json.
-        sha256: r.pages[0]!.entry.sha256,
+        sha256: firstOf(r.pages).entry.sha256,
         terms: BAL_TERMS,
       })),
   ];
@@ -365,7 +364,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

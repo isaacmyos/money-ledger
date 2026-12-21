@@ -5,6 +5,7 @@
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { datasetOf, rowsUrl, totalsUrl, VT, VT_YEARS } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface VtRaw {
   years: {
@@ -40,7 +41,7 @@ export async function fetchVermont(o: PayrollFetchOptions): Promise<VtRaw> {
 }
 
 // npx tsx pipeline/payroll/vt/fetch.ts: download (or verify) every year, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(VT);
   await fetchVermont(o);

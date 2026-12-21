@@ -17,6 +17,7 @@ import {
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "2938000.json");
@@ -115,8 +116,8 @@ describe("Kansas City workforce file", () => {
       ["Public Works", 358],
     ]);
     // Housing has no count on June 7, 2021.
-    expect(file.years[0]!.agencies.some((a) => a.name === "Housing")).toBe(false);
-    expect(file.years[1]!.agencies.find((a) => a.name === "Housing")?.n).toBe(29);
+    expect(firstOf(file.years).agencies.some((a) => a.name === "Housing")).toBe(false);
+    expect(itemAt(file.years, 1).agencies.find((a) => a.name === "Housing")?.n).toBe(29);
   });
 
   it.runIf(hasRaw(RAW, COLUMNS))(
@@ -135,7 +136,7 @@ describe("Kansas City workforce file", () => {
           continue;
         }
         n += k;
-        byDept.set(cells[0]!, k);
+        byDept.set(firstOf(cells), k);
       }
       expect(n).toBe(4_022);
       expect(total).toBe(4_022);

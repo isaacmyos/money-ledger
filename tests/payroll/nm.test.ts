@@ -18,6 +18,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "35.json"), "utf8");
@@ -89,10 +90,10 @@ describe("New Mexico payroll", () => {
   });
 
   it("has the fiscal 2026 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(24_578);
-    expect(file.latest.agencies[0]!.name).toBe("Department of Health");
-    expect(file.latest.agencies[0]!.n).toBe(2_765);
+    expect(firstOf(file.latest.agencies).name).toBe("Department of Health");
+    expect(firstOf(file.latest.agencies).n).toBe(2_765);
     const salaries = file.reconciliation.find(
       (r) => r.check === "published_crosscheck" && r.year === 2026 && r.ours > 1e9,
     )!;
@@ -121,7 +122,7 @@ describe("New Mexico payroll", () => {
       }
       expect(header).toEqual([...NM_COLUMNS]);
       expect(header!.some((h) => /name/i.test(h) && h !== "Name Kind")).toBe(false);
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(filled).toBe(y.headcount);
       expect(vacant).toBe(5_773);
       expect(health).toBe(file.latest.agencies.find((a) => a.name === "Department of Health")!.n);

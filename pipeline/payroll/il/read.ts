@@ -8,6 +8,7 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { NO_TITLE, ROW_COLUMNS } from "./config.ts";
 import { readSodaRows } from "../../lib/soda.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 /** One row of the roster, as read. Amounts in cents. */
 export interface IlRow {
@@ -92,7 +93,7 @@ export interface IlTotals {
 const one = (path: string): Record<string, string> => {
   const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length !== 1) throw new Error(`${path}: not one row`);
-  return json[0]!;
+  return firstOf(json);
 };
 
 const count = (r: Record<string, string>, k: string, where: string): number => {

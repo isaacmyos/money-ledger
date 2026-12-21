@@ -10,6 +10,7 @@ import { ROW_COLUMNS, WA } from "./config.ts";
 import { readSodaRows } from "../../lib/soda.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
+import { entryOf, firstOf, itemAt } from "../../../shared/must.ts";
 
 /** One row of the file, as read: one person's earnings in one agency and title. Pay in cents. */
 export interface WaRow {
@@ -66,7 +67,7 @@ export async function readWaFile(path: string): Promise<WaFile> {
     if (agencyName === "" || title === "") throw new Error(`${where}: no agency name or title`);
     const pay = WA.dataYears.map((y) => {
       const c = waCents(r[idx![`salary${y}`]] ?? "", `${where} ${y}`);
-      out.totalCents.set(y, out.totalCents.get(y)! + c);
+      out.totalCents.set(y, entryOf(out.totalCents, y) + c);
       return c;
     });
     if (pay.some((c) => c < 0)) out.negatives++;
@@ -90,7 +91,7 @@ export interface WaTotals {
 export function readWaTotals(path: string): WaTotals {
   const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length !== 1) throw new Error("totals answer not one row");
-  const r = json[0]!;
+  const r = firstOf(json);
   const num = (k: string) => {
     const v = r[k];
     if (v === undefined || !/^-?\d+(\.\d+)?$/.test(v)) throw new Error(`totals ${k} is "${v}"`);
@@ -184,7 +185,7 @@ export function waYearRows(file: WaFile, year: number): WaYearRows {
   let rows = 0;
   let totalCents = 0;
   for (const row of file.rows) {
-    const pay = row.pay[i]!;
+    const pay = itemAt(row.pay, i);
     if (pay === 0) continue;
     rows++;
     totalCents += pay;

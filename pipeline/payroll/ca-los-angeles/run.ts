@@ -31,6 +31,8 @@ import {
 import { fetchLa } from "./fetch.ts";
 import { followingOf, laYearRows, readLaDepartments, readLaFile, type LaYearFile } from "./read.ts";
 import { readSodaRows } from "../../lib/soda.ts";
+import { entryOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 
@@ -96,9 +98,9 @@ async function main(): Promise<void> {
   const years: YearResult[] = [];
   const meta = new Map<number, { byStatus: number; byNextYear: number; noTitle: number }>();
   for (let y: number = LA.firstYear; y <= LA.lastYear; y++) {
-    const file = files.get(y)!;
+    const file = entryOf(files, y);
     const period = yearPeriod(BASIS, y);
-    const rows = laYearRows(file, followingOf(files.get(y + 1)!), departments);
+    const rows = laYearRows(file, followingOf(entryOf(files, y + 1)), departments);
     const res = aggregateYear({
       period,
       headcountDate: period.periodEnd,
@@ -123,7 +125,7 @@ async function main(): Promise<void> {
       wageSplitCheck(y, LA.sourceId(yr)),
       sourceTotalCheck(
         y,
-        Math.round(totals.get(yr)!.cents / 100),
+        Math.round(entryOf(totals, yr).cents / 100),
         LA.totalsSourceId,
         "the file's total pay column as the City's portal sums it for the year",
       ),
@@ -134,35 +136,38 @@ async function main(): Promise<void> {
   reconciliation.push(...aspepChecks(years, aspep, LA_ASPEP_BAND, LA_WAGE_BAND, "city government"));
 
   // ---- Notes, measured from the files ----
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
+  const lm = entryOf(meta, ly);
   const dept = (code: string) => last.agencies.find((a) => a.code === code);
   const proprietary = ["98", "4", "42"].map((c) => dept(c)!);
   const propN = proprietary.reduce((s, a) => s + a.n, 0);
   const propWages = proprietary.reduce((s, a) => s + a.wages, 0);
-  const missing = vanished(files.get(LA.linkYear - 1)!, files.get(LA.linkYear)!);
+  const missing = vanished(entryOf(files, LA.linkYear - 1), entryOf(files, LA.linkYear));
   const usual = [];
   for (let y = LA.firstYear + 1; y < LA.linkYear; y++)
-    usual.push(vanished(files.get(y - 1)!, files.get(y)!).gone);
+    usual.push(vanished(entryOf(files, y - 1), entryOf(files, y)).gone);
   const dwp = (y: number) => byDept.find((d) => d.year === y && d.code === "98")!;
   const naRows = (y: number) =>
     byDept.filter((d) => d.year === y).reduce((s, d) => s + d.naRows, 0);
   const only = (y: number) => {
     const seen = new Set([
-      ...files.get(y - 1)!.rows.map((r) => r.person),
-      ...files.get(y + 1)!.rows.map((r) => r.person),
+      ...entryOf(files, y - 1).rows.map((r) => r.person),
+      ...entryOf(files, y + 1).rows.map((r) => r.person),
     ]);
     const pay = new Map<string, number>();
-    for (const r of files.get(y)!.rows)
+    for (const r of entryOf(files, y).rows)
       if (!seen.has(r.person)) pay.set(r.person, (pay.get(r.person) ?? 0) + r.total);
     const v = [...pay.values()].sort((a, b) => a - b);
-    return { n: v.length, median: v.length === 0 ? 0 : v[Math.floor((v.length - 1) / 2)]! / 100 };
+    return {
+      n: v.length,
+      median: v.length === 0 ? 0 : itemAt(v, Math.floor((v.length - 1) / 2)) / 100,
+    };
   };
   const o18 = only(2018);
   const close = years
     .filter((y) => y.period.year >= 2021 && aspep.has(y.period.year))
-    .map((y) => Math.abs(y.peoplePaid / aspep.get(y.period.year)!.employees - 1));
+    .map((y) => Math.abs(y.peoplePaid / entryOf(aspep, y.period.year).employees - 1));
   // LA_ASPEP_BAND's justification says Census's count is within 1 percent of the people paid.
   if (close.length !== 3 || Math.max(...close) > 0.01)
     throw new Error(`Census against people paid, 2021 on: ${close.join(", ")}; revise the band`);
@@ -272,7 +277,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

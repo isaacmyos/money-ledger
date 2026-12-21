@@ -9,6 +9,7 @@ import { earningsFromPayLines } from "../lib/aggregate.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { KEY_COLUMNS } from "./fetch.ts";
 import { COMP_EARNED, NO_TITLE, POOLS, UT, UT_CAT1, UT_COLUMNS, utPayKind } from "./config.ts";
+import { itemAt, must } from "../../../shared/must.ts";
 
 /** One pay line, as read. */
 export interface UtLine {
@@ -76,7 +77,7 @@ export async function readUtFile(path: string, year: number): Promise<UtYearFile
     n++;
     const where = `${year} line ${n}`;
     if (cells.length !== Object.keys(at).length) throw new Error(`${where}: ${cells.length} cells`);
-    const get = (k: string) => cells[at![k]!]!;
+    const get = (k: string) => itemAt(cells, must(at![k], `at![${k}]`));
     if (get("entity_name") !== UT.entityName) throw new Error(`${where}: ${get("entity_name")}`);
     if (get("fiscal_year") !== String(year))
       throw new Error(`${where}: year ${get("fiscal_year")}`);

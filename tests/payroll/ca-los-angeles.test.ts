@@ -14,6 +14,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0644000.json"), "utf8");
@@ -53,7 +54,7 @@ describe("Los Angeles payroll", () => {
   });
 
   it("has the 2023 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(59_323);
     expect(y.peoplePaid).toBe(63_275);
     expect(y.wages).toEqual({
@@ -93,7 +94,7 @@ describe("Los Angeles payroll", () => {
         if (r.job_status === "ACTIVE" || (regular24.get(r.record_nbr!) ?? 0) > 0)
           people.add(r.record_nbr!);
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(Math.round(overtime / 100)).toBe(y.wages.overtime);
       expect(people.size).toBe(y.headcount);

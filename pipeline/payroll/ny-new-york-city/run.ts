@@ -30,6 +30,8 @@ import {
 import { fetchNyc } from "./fetch.ts";
 import { readNycAgencies, readNycYear, type NycYearRows } from "./read.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
+import { entryOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 
@@ -90,7 +92,7 @@ async function main(): Promise<void> {
       wageSplitCheck(y, NYC.sourceId(fy)),
       sourceTotalCheck(
         y,
-        Math.round(totals.get(fy)!.cents / 100),
+        Math.round(entryOf(totals, fy).cents / 100),
         NYC.totalsSourceId,
         `regular gross paid, total overtime paid and total other pay as the City's portal sums them for the year`,
       ),
@@ -107,8 +109,8 @@ async function main(): Promise<void> {
     ),
   );
 
-  const last = years.at(-1)!;
-  const lm = meta.get(last.period.year)!;
+  const last = lastOf(years);
+  const lm = entryOf(meta, last.period.year);
   const basisRows = (b: string) => (lm.byBasis.get(b) ?? 0).toLocaleString("en-US");
   const poll = last.agencies.find((a) => a.code === "300");
   const notes = [
@@ -212,7 +214,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

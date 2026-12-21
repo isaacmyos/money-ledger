@@ -14,6 +14,7 @@ import { baseAgencyName, offRoster } from "../../pipeline/payroll/md-baltimore/r
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, "data", "raw", "payroll", "baltimore");
@@ -27,7 +28,7 @@ describe("Baltimore payroll", () => {
     expect(BAL_PUBLISHED).toEqual(YEARS);
     expect([...BAL_HELD_BACK.keys()]).toEqual([2020]);
     expect(file.yearBasis).toEqual({ kind: "fiscal", startMonth: 7 });
-    expect(file.years.at(-1)!.headcountDate).toBe("2025-06-30");
+    expect(lastOf(file.years).headcountDate).toBe("2025-06-30");
     expect(file.kind).toBe("city");
   });
 
@@ -125,9 +126,9 @@ describe("Baltimore payroll", () => {
       const mid = salaries.length / 2;
       const median =
         salaries.length % 2 === 1
-          ? salaries[Math.floor(mid)]!
-          : (salaries[mid - 1]! + salaries[mid]!) / 2;
-      const y = file.years.at(-1)!;
+          ? itemAt(salaries, Math.floor(mid))
+          : (itemAt(salaries, mid - 1) + itemAt(salaries, mid)) / 2;
+      const y = lastOf(file.years);
       expect(rows).toBe(13_298);
       expect(people).toBe(y.headcount);
       expect(y.headcount).toBe(13_272);

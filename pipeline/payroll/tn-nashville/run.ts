@@ -35,6 +35,8 @@ import {
 import { fetchNashville, readCount } from "./fetch.ts";
 import { readAllRows, toShared, type NshRow } from "./read.ts";
 import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
+import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const NAME =
@@ -122,7 +124,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const t = totals.get(yr)!;
+    const t = entryOf(totals, yr);
     const cents = (x: number) => Math.round(x * 100) / 100;
     reconciliation.push(
       wageSplitCheck(y, NSH.rowsSourceId),
@@ -152,7 +154,7 @@ async function main(): Promise<void> {
       publishedCheck(
         yr,
         y.peoplePaid,
-        people.get(yr)!,
+        entryOf(people, yr),
         0,
         "People paid against Metro's count of distinct employee names in the year, on its server",
         NSH.namesSourceId,
@@ -186,7 +188,7 @@ async function main(): Promise<void> {
       ks.reduce((s, k) => s + L[k as keyof typeof L].ftPay + L[k as keyof typeof L].ptPay, 0);
     const restHead = y.headcount / (a.employees - emp(NOT_IN_FILE));
     const restWage = y.wages.total / (a.marchPayroll - pay(NOT_IN_FILE));
-    const s = mnps.get(yr)!;
+    const s = entryOf(mnps, yr);
     // Schools against Census's elementary and secondary education; the rest against the rest.
     const school = s.wages / pay(K12);
     const dept = (y.wages.total - s.wages) / (a.marchPayroll - pay(NOT_IN_FILE) - pay(K12));
@@ -212,12 +214,12 @@ async function main(): Promise<void> {
     ...aspepChecks(years, aspep, NSH_ASPEP_BAND, NSH_WAGE_BAND, "city government"),
   );
 
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
   const a25 = aspep.get(ly);
-  const s25 = mnps.get(ly)!;
+  const s25 = entryOf(mnps, ly);
   const multi = (yr: number) => {
-    const rows = byYear.get(yr)!;
+    const rows = entryOf(byYear, yr);
     const n = new Set(rows.map((r: NshRow) => r.person)).size;
     return rows.length - n;
   };
@@ -295,12 +297,9 @@ async function main(): Promise<void> {
       id: NSH.rowsSourceId,
       name: NAME,
       dataset: `Every row of the table, fiscal ${NSH.firstYear} to ${NSH.lastYear}, without names, in ${raw.pages.length} pages of ${f(NSH.pageSize)} rows by OBJECTID (resultOffset 0 to ${f((raw.pages.length - 1) * NSH.pageSize)}; this is the first page's address), with a person key computed on Metro's server: the lowest OBJECTID among the rows with the same name. data/raw-manifests/payroll/4752004.json lists each page's SHA-256.`,
-      url: raw.pages[0]!.entry.url,
+      url: firstOf(raw.pages).entry.url,
       coversYear: NSH.lastYear,
-      retrieved: raw.pages
-        .map((p) => p.entry.retrieved)
-        .sort()
-        .at(-1)!,
+      retrieved: lastOf(raw.pages.map((p) => p.entry.retrieved).sort()),
       sha256: null,
       terms: NSH_TERMS,
     },
@@ -318,10 +317,10 @@ async function main(): Promise<void> {
       id: NSH.namesSourceId,
       name: NAME,
       dataset: `The number of distinct employee names in each fiscal year, counted on Metro's server (returnDistinctValues with returnCountOnly, one query a year, ${NSH.firstYear} to ${NSH.lastYear}; this is the last year's address): a count only, no name`,
-      url: raw.people.at(-1)!.entry.url,
+      url: lastOf(raw.people).entry.url,
       coversYear: NSH.lastYear,
-      retrieved: raw.people.at(-1)!.entry.retrieved,
-      sha256: raw.people.at(-1)!.entry.sha256,
+      retrieved: lastOf(raw.people).entry.retrieved,
+      sha256: lastOf(raw.people).entry.sha256,
       terms: NSH_TERMS,
     },
   ];
@@ -336,7 +335,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

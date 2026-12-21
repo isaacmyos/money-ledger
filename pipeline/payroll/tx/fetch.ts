@@ -4,6 +4,7 @@
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { TX, TX_REPORTS, reportPath, reportUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface Cached {
   path: string;
@@ -28,7 +29,7 @@ export async function fetchTexas(o: PayrollFetchOptions): Promise<Map<number, Ca
 }
 
 // npx tsx pipeline/payroll/tx/fetch.ts: download (or verify) the files, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(TX);
   await fetchTexas(o);

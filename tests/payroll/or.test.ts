@@ -15,6 +15,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "41.json"), "utf8");
@@ -29,7 +30,7 @@ describe("Oregon payroll", () => {
     expect(file.latest.year).toBe(2026);
     expect(file.kind).toBe("state");
     expect(file.yearBasis).toEqual({ kind: "fiscal", startMonth: 7 });
-    expect(file.years.at(-1)!.headcountDate).toBe("2026-06-30");
+    expect(lastOf(file.years).headcountDate).toBe("2026-06-30");
     // The years held back, and why, are in the notes.
     expect(file.notes[0]).toContain("Fiscal 2015 to 2021 are in the State's file but not here");
     expect(file.notes[0]).toContain("2 governors in fiscal 2023");
@@ -66,12 +67,12 @@ describe("Oregon payroll", () => {
   });
 
   it("has the fiscal 2026 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(49_040);
     expect(y.fullTimeSalary).toEqual({ count: 48_040, average: 99_921, median: 92_964 });
     expect(y.schedule).toEqual({ fullTime: 48_040, partTime: 995, other: 5 });
-    expect(file.latest.agencies[0]!.name).toBe("HUMAN SERVICES, DEPARTMENT OF");
-    expect(file.latest.agencies[0]!.n).toBe(12_013);
+    expect(firstOf(file.latest.agencies).name).toBe("HUMAN SERVICES, DEPARTMENT OF");
+    expect(firstOf(file.latest.agencies).n).toBe(12_013);
   });
 
   it.runIf(hasRaw(join(RAW, "fy2026.json")))(
@@ -100,12 +101,14 @@ describe("Oregon payroll", () => {
       // The groups add up to the portal's own row count for the year.
       expect(stateRows).toBe(Number(totals.find((t) => t.fiscal_year === "2026")!.rows));
       rates.sort((a, b) => a - b);
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(people).toBe(y.headcount);
       expect(rates.length).toBe(y.fullTimeSalary!.count);
       const mid = rates.length / 2;
       const median =
-        rates.length % 2 ? rates[(rates.length - 1) / 2]! : (rates[mid - 1]! + rates[mid]!) / 2;
+        rates.length % 2
+          ? itemAt(rates, (rates.length - 1) / 2)
+          : (itemAt(rates, mid - 1) + itemAt(rates, mid)) / 2;
       expect(Math.round(median)).toBe(y.fullTimeSalary!.median);
       expect(Math.round(rates.reduce((a, b) => a + b, 0) / rates.length)).toBe(
         y.fullTimeSalary!.average,

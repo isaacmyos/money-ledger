@@ -26,6 +26,7 @@ import {
 import { arcgisAnswer, type ArcgisAnswer, refuseArcgisError } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { scalarText } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface Cached {
   path: string;
@@ -191,7 +192,7 @@ export async function fetchCharlotte(o: PayrollFetchOptions): Promise<CltRaw> {
 }
 
 // npx tsx pipeline/payroll/nc-charlotte/fetch.ts: download (or verify) every file, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(CLT);
   try {

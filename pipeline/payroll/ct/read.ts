@@ -7,6 +7,7 @@ import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
 import { CT_AGENCY_ALIASES, CT_CLASSES } from "./config.ts";
+import { capture, entryOf, firstOf } from "../../../shared/must.ts";
 
 async function* records<C extends string>(
   path: string,
@@ -55,7 +56,7 @@ class People {
     if (!this.parent.has(x)) this.parent.set(x, x);
     // Point every record on the path straight at the root.
     for (let y = x; y !== root;) {
-      const next: string = this.parent.get(y)!;
+      const next: string = entryOf(this.parent, y);
       this.parent.set(y, root);
       y = next;
     }
@@ -125,7 +126,7 @@ export async function readCtPay(path: string, year: number): Promise<CtPay> {
   for (const rec of seen) personOf.set(rec, people.find(rec));
   // Gross pay a little above the three columns: the rest is counted as other pay (config.ts).
   const earnings: EarningsRow[] = raw.map((r) => ({
-    person: personOf.get(r.rec)!,
+    person: entryOf(personOf, r.rec),
     regular: r.regular / 100,
     overtime: r.overtime / 100,
     other: (r.gross - r.regular - r.overtime) / 100,
@@ -165,7 +166,7 @@ export async function readCtAgencyNames(paths: readonly string[]): Promise<Map<s
     }
     // Later files overwrite earlier ones; within a file, the name on the most rows.
     for (const [code, m] of count)
-      names.set(code, [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]![0]);
+      names.set(code, firstOf([...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)))[0]);
   }
   return names;
 }
@@ -179,7 +180,7 @@ const agencyCode = (s: string) => {
 export function isoDate(s: string): string | null {
   const m = /^(\d{4}-\d{2}-\d{2})/.exec(s.trim());
   if (m === null) return null;
-  return Number.isNaN(Date.parse(`${m[1]}T00:00:00Z`)) ? null : m[1]!;
+  return Number.isNaN(Date.parse(`${m[1]}T00:00:00Z`)) ? null : capture(m, 1);
 }
 
 export interface CtDecember {

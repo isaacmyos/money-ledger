@@ -132,9 +132,6 @@ export const SCHOOLS = { prefix: "9502", apu: "District and Charter Operations" 
 /** The department the budget lists Delaware Technical Community College under. */
 export const HIGHER_ED = { code: "90", college: "Delaware Technical Community College" } as const;
 
-/** Census's function lines for higher education (data/workforce/10.json). */
-export const CENSUS_HIGHER_ED = ["higher_education_instruction", "higher_education_other"];
-
 export const DE_LABELS = {
   headcount: {
     one: "budgeted full-time-equivalent position",

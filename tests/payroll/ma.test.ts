@@ -15,6 +15,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "25.json"), "utf8");
@@ -51,13 +52,13 @@ describe("Massachusetts payroll", () => {
   });
 
   it("has the latest year's headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(113_101);
     expect(y.peoplePaid).toBe(134_700);
     expect(y.fullTimeSalary?.median).toBe(92_086);
     expect(y.wages.total).toBe(10_885_746_355);
     expect(y.wages.overtime).toBe(650_417_116);
-    expect(y.agencies[0]!.name).toBe("UNIVERSITY OF MASSACHUSETTS SYSTEM");
+    expect(firstOf(y.agencies).name).toBe("UNIVERSITY OF MASSACHUSETTS SYSTEM");
     expect(y.agencies.find((a) => a.name.includes("Transportation Authority"))?.n).toBe(8_053);
   });
 
@@ -75,7 +76,7 @@ describe("Massachusetts payroll", () => {
       const ends = new Map<string, number>();
       for await (const r of csvFileRecords(join(RAW, "cy2025.csv")))
         ends.set(r.service_end!, (ends.get(r.service_end!) ?? 0) + 1);
-      const last = [...ends].sort((a, b) => b[1] - a[1])[0]![0];
+      const last = firstOf([...ends].sort((a, b) => b[1] - a[1]))[0];
       expect(last).toBe("20251213");
       const active = new Set<string>();
       const paid = new Map<string, number>();
@@ -96,9 +97,11 @@ describe("Massachusetts payroll", () => {
       salaries.sort((a, b) => a - b);
       const h = salaries.length >> 1;
       const median = Math.round(
-        salaries.length % 2 === 1 ? salaries[h]! : (salaries[h - 1]! + salaries[h]!) / 2,
+        salaries.length % 2 === 1
+          ? itemAt(salaries, h)
+          : (itemAt(salaries, h - 1) + itemAt(salaries, h)) / 2,
       );
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(active.size).toBe(y.headcount);
       expect([...paid.values()].filter((c) => c > 0).length).toBe(y.peoplePaid);
       expect(Math.round(totalCents / 100)).toBe(y.wages.total);

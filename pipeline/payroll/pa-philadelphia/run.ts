@@ -37,6 +37,8 @@ import {
   readPhlYear,
   type PhlYearRows,
 } from "./read.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const QUARTER_START = ["January", "April", "July", "October"];
@@ -111,14 +113,14 @@ async function main(): Promise<void> {
   );
 
   // ---------- Notes, from the figures ----------
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
+  const lm = entryOf(meta, ly);
   const yearCents = (y: number) => portal(y).reduce((s, q) => s + quarterCents(q), 0);
   const notes: string[] = [];
 
-  const first = quarters[0]!;
-  const end = quarters.at(-1)!;
+  const first = firstOf(quarters);
+  const end = lastOf(quarters);
   notes.push(
     `The City's file gives each employee's pay quarter by quarter; a year here is its four quarters added up. The file starts in the ${ORDINAL[first.quarter - 1]} quarter of ${first.year} (${QUARTER_START[first.quarter - 1]} to ${QUARTER_END[first.quarter - 1]}) and runs to the ${ORDINAL[end.quarter - 1]} quarter of ${end.year} (${QUARTER_START[end.quarter - 1]} to ${QUARTER_END[end.quarter - 1]}), so ${first.year} and ${end.year}, which it holds only in part, are not shown.`,
   );
@@ -130,7 +132,7 @@ async function main(): Promise<void> {
     const a = aspep.get(h);
     const ratio = a === undefined ? null : yearCents(h) / 100 / a.marchPayroll;
     notes.push(
-      `${h} is not shown: its first two quarters hold too little pay. With as many rows as the quarters around them (${f(hq[0]!.rows)} and ${f(hq[1]!.rows)}), the first quarter of ${h} holds ${millions(base(hq, 1))} of base pay and the second ${millions(base(hq, 2))}, against ${millions(base(ref, 1))} and ${millions(base(ref, 2))} in ${h - 1} and ${millions(base(hq, 3))} in the third quarter of ${h}, and the base pay of the largest departments, from Police and Fire to the courts, falls the same way. The City doesn't say why. The year's pay comes to ${millions(yearCents(h))}, against ${millions(yearCents(h - 1))} in ${h - 1} and ${millions(yearCents(h + 1))} in ${h + 1}${ratio === null ? "" : `, or ${ratio.toFixed(1)} times Census's one-month March ${h} payroll`}.`,
+      `${h} is not shown: its first two quarters hold too little pay. With as many rows as the quarters around them (${f(firstOf(hq).rows)} and ${f(itemAt(hq, 1).rows)}), the first quarter of ${h} holds ${millions(base(hq, 1))} of base pay and the second ${millions(base(hq, 2))}, against ${millions(base(ref, 1))} and ${millions(base(ref, 2))} in ${h - 1} and ${millions(base(hq, 3))} in the third quarter of ${h}, and the base pay of the largest departments, from Police and Fire to the courts, falls the same way. The City doesn't say why. The year's pay comes to ${millions(yearCents(h))}, against ${millions(yearCents(h - 1))} in ${h - 1} and ${millions(yearCents(h + 1))} in ${h + 1}${ratio === null ? "" : `, or ${ratio.toFixed(1)} times Census's one-month March ${h} payroll`}.`,
     );
   }
 
@@ -142,13 +144,15 @@ async function main(): Promise<void> {
 
   const salaried = lm.bySalaryType.get("Salaried") ?? 0;
   const hourly = lm.bySalaryType.get("Non-Salaried") ?? 0;
-  const guards = last.detail!.jobs.filter((j) => PHL_PART_TIME_TITLES.has(j.name));
+  const guards = must(last.detail, "last.detail").jobs.filter((j) =>
+    PHL_PART_TIME_TITLES.has(j.name),
+  );
   notes.push(
     `The file has no full- or part-time field, so its salary type stands in: salaried positions are full-time and positions paid by the hour (the City leaves their base salary blank) are "other". School crossing guards are salaried, at about $15,000 a year for a few hours each school day, so they are counted as part-time${guards.length > 0 ? ` (${f(guards.reduce((s, g) => s + g.n, 0))} in the fourth quarter of ${ly})` : ""}. In the fourth quarter of ${ly}, ${f(salaried)} salaried and ${f(hourly)} hourly employees were paid base pay; ${f(lm.lastQuarterUnpaid)} more had a row but no base pay (people who had left and were paid out, or were on unpaid leave) and are not counted. Temporary employees are those whose title says seasonal or temporary.`,
   );
 
   const agencyIn = (y: YearResult, code: string) => y.agencies.find((a) => a.code === code);
-  const prev = years.at(-2)!;
+  const prev = itemAt(years, -2);
   const streets = [agencyIn(prev, "12"), agencyIn(last, "12")];
   const sanitation = agencyIn(last, "82");
   notes.push(
@@ -246,7 +250,7 @@ async function main(): Promise<void> {
   ];
   // The page source keeps its first retrieval date: reruns don't rewrite it.
   const page = knownSources(o.repoRoot, PHL).find((s) => s.id === PHL.pageSourceId);
-  if (page !== undefined) sources[0] = { ...sources[0]!, retrieved: page.retrieved };
+  if (page !== undefined) sources[0] = { ...firstOf(sources), retrieved: page.retrieved };
 
   for (const r of file.reconciliation.filter((c) => c.check.startsWith("aspep")))
     console.log(`${r.check} ${r.year}: ${r.ratio} (${usd(r.ours)} / ${usd(r.theirs)})`);
@@ -258,7 +262,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

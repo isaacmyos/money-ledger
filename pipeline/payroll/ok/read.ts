@@ -5,6 +5,7 @@ import { OK_CATEGORIES, okPayKind } from "./config.ts";
 import { PERSON_COLUMNS, records } from "./fetch.ts";
 import { z } from "zod";
 import { parseCents } from "../../lib/money.ts";
+import { firstOf, itemAt } from "../../../shared/must.ts";
 
 /** The agency number as five digits: the files write "01000", "1000" or "\"01000\"". */
 export function agencyCode(raw: string | null): string {
@@ -95,16 +96,16 @@ export interface PersonRow {
 export function parsePersonRow(v: string): PersonRow {
   const c = v.split(",");
   if (c.length !== PERSON_COLUMNS.length) throw new Error(`Person row with ${c.length} fields`);
-  if (!/^[0-9a-f]{16}$/.test(c[0]!)) throw new Error("Person key isn't a 16-digit hash");
+  if (!/^[0-9a-f]{16}$/.test(firstOf(c))) throw new Error("Person key isn't a 16-digit hash");
   const n = c.slice(2).map((x) => cents(x));
   return {
-    key: c[0]!,
-    agency: agencyCode(c[1]!),
-    regular: n[0]!,
-    overtime: n[1]!,
-    other: n[2]!,
-    notPay: n[3]!,
-    juneRegular: n[4]!,
+    key: firstOf(c),
+    agency: agencyCode(itemAt(c, 1)),
+    regular: firstOf(n),
+    overtime: itemAt(n, 1),
+    other: itemAt(n, 2),
+    notPay: itemAt(n, 3),
+    juneRegular: itemAt(n, 4),
     byAccount: n.slice(5),
   };
 }
@@ -127,8 +128,9 @@ export async function readPersons(paths: readonly string[]): Promise<PersonRow[]
 /** The account a person's regular pay mostly came from: the stand-in for the job level. */
 export function primaryCategory(byAccount: readonly number[]): string {
   let best = 0;
-  for (let i = 1; i < byAccount.length; i++) if (byAccount[i]! > byAccount[best]!) best = i;
-  return OK_CATEGORIES[best]!.name;
+  for (let i = 1; i < byAccount.length; i++)
+    if (itemAt(byAccount, i) > itemAt(byAccount, best)) best = i;
+  return itemAt(OK_CATEGORIES, best).name;
 }
 
 /**

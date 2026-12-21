@@ -36,6 +36,8 @@ import {
   type RateForm,
 } from "./read.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const usd = (cents: number) =>
@@ -78,7 +80,9 @@ export function agencyList(path: string): {
       if (k === "" || k === "-" || name === "") continue;
       seen.set(k, [...(seen.get(k) ?? []), name]);
     }
-    return new Map([...seen].filter(([, v]) => new Set(v).size === 1).map(([k, v]) => [k, v[0]!]));
+    return new Map(
+      [...seen].filter(([, v]) => new Set(v).size === 1).map(([k, v]) => [k, firstOf(v)]),
+    );
   };
   return { byAcronym: pick("ACRONYM"), byBudgetCode: pick("BUDGETCODE") };
 }
@@ -189,10 +193,7 @@ async function main(): Promise<void> {
   };
   same("DESCRSHORT", raw.byAgency.path, (g) => g.agency);
   same("GVT_TYPE_OF_APPT", raw.byAppointment.path, (g) => g.appointment);
-  const latestHire = groups
-    .map((g) => g.hired)
-    .sort()
-    .at(-1)!;
+  const latestHire = lastOf(groups.map((g) => g.hired).sort());
   if (latestHire > updated) throw new Error(`A hire date (${latestHire}) after the list's update`);
 
   const kinds = { regular: 0, term: 0, temporary: 0, acting: 0 };
@@ -233,7 +234,7 @@ async function main(): Promise<void> {
   // Census: the latest survey (March 2025), the District's one government.
   const census = censusDistrict(o.repoRoot);
   const cy = Math.max(...census.keys());
-  const c = census.get(cy)!;
+  const c = entryOf(census, cy);
   const own = c.employees - c.transit - c.water;
   const dcps = sum(groups, (g) => g.agency === "DCPS");
   const dcpsRegular = sum(
@@ -292,7 +293,7 @@ async function main(): Promise<void> {
   ];
 
   const notes = [
-    `DCHR's list is one roster that it updates each quarter; its search tool says it was last updated ${words(updated)}, and this table, which the item says holds the same information, was read on ${words(raw.groups[0]!.file.entry.retrieved)}. The table gives no date of its own, and its latest hire date is ${words(latestHire)}, the end of the District's fiscal 2026. The table keeps no earlier lists, so the site has one count and no series from year to year; DCHR's older quarterly lists, through ${words("2021-12-31")}, are posted only as PDF documents, which the site doesn't read.`,
+    `DCHR's list is one roster that it updates each quarter; its search tool says it was last updated ${words(updated)}, and this table, which the item says holds the same information, was read on ${words(firstOf(raw.groups).file.entry.retrieved)}. The table gives no date of its own, and its latest hire date is ${words(latestHire)}, the end of the District's fiscal 2026. The table keeps no earlier lists, so the site has one count and no series from year to year; DCHR's older quarterly lists, through ${words("2021-12-31")}, are posted only as PDF documents, which the site doesn't read.`,
     `In March ${cy} Census counted ${f(c.employees)} employees of the District government, ${f(c.transit)} of them in transit and ${f(c.water)} in water supply and sewerage: Census counts the Washington Metropolitan Area Transit Authority and DC Water in the District's government, and neither is among the table's agencies. Without them Census counted ${f(own)}; the table's ${f(y.headcount)} employees are ${pct(y.headcount, c.employees)} percent of Census's whole count and ${pct(y.headcount, own)} percent of it without them.`,
     `DC Public Schools is in the table: ${f(dcps)} employees (${f(dcpsRegular)} in regular appointments), against Census's ${f(c.k12)} in elementary and secondary education in March ${cy}. The University of the District of Columbia has ${f(udc)}, most of them adjunct faculty and student workers in temporary appointments, against Census's ${f(c.higherEd)} in higher education.`,
     `${f(kinds.temporary)} employees hold temporary appointments and ${f(kinds.term)} term appointments; both count as temporary here. The temporary ones are mostly substitute teachers, summer-school and afterschool staff, adjunct faculty, student workers, seasonal recreation staff and election workers, ${f(tempHourly)} of them paid by the hour or the course. ${f(kinds.acting)} acting appointments count as regular.`,
@@ -372,12 +373,9 @@ async function main(): Promise<void> {
       id: DC.groupsSourceId,
       name: NAME,
       dataset: `Every row of the table counted on the District's server by ${GROUP_FIELDS.join(", ")} (outStatistics; no name requested or returned), one agency at a time and, where an answer reached the service's ${f(DC.maxRecords)}-record limit, one span of hire dates at a time: ${f(raw.groups.length)} answers (this is the first one's address). data/raw-manifests/payroll/11.json lists each answer's SHA-256.`,
-      url: raw.groups[0]!.file.entry.url,
+      url: firstOf(raw.groups).file.entry.url,
       coversYear: year,
-      retrieved: raw.groups
-        .map((g) => g.file.entry.retrieved)
-        .sort()
-        .at(-1)!,
+      retrieved: lastOf(raw.groups.map((g) => g.file.entry.retrieved).sort()),
       sha256: null,
       terms: DC_TERMS,
     },
@@ -411,11 +409,11 @@ async function main(): Promise<void> {
   await writePayroll(o.repoRoot, DC, file, sources);
   const fails = file.reconciliation.filter((x) => x.status === "fail");
   console.log(
-    `Wrote data/payroll/${DC.placeId}.json: ${file.years.length} year, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles (${file.latest.otherJobs?.groups ?? 0} folded, ${file.latest.otherJobs?.n ?? 0} people); median yearly rate ${file.years[0]!.fullTimeSalary?.median}; average tenure ${file.latest.place.averageTenure}; ${file.reconciliation.length} checks, ${fails.length} failed`,
+    `Wrote data/payroll/${DC.placeId}.json: ${file.years.length} year, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles (${file.latest.otherJobs?.groups ?? 0} folded, ${file.latest.otherJobs?.n ?? 0} people); median yearly rate ${firstOf(file.years).fullTimeSalary?.median}; average tenure ${file.latest.place.averageTenure}; ${file.reconciliation.length} checks, ${fails.length} failed`,
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

@@ -53,7 +53,8 @@ import {
   type PersonRow,
 } from "./read.ts";
 import { MONTHS } from "../../../shared/months.ts";
-import { getOrInsert } from "../../../shared/must.ts";
+import { entryOf, firstOf, getOrInsert, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 /** The fiscal year's months, July first. */
@@ -78,7 +79,11 @@ export const DOUBLED = 1.6;
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   const n = s.length;
-  return n === 0 ? 0 : n % 2 ? s[(n - 1) / 2]! : (s[n / 2 - 1]! + s[n / 2]!) / 2;
+  return n === 0
+    ? 0
+    : n % 2
+      ? itemAt(s, (n - 1) / 2)
+      : (itemAt(s, n / 2 - 1) + itemAt(s, n / 2)) / 2;
 };
 
 export interface Completeness {
@@ -116,14 +121,14 @@ export function completeness(fy: number, rows: readonly PanelRow[]): Completenes
   for (const [agency, a] of byAgency) {
     const present = a.months.flatMap((v, i) => (v > 0 ? [i] : []));
     if (present.length === 0) continue;
-    const first = present[0]!;
-    const last = present.at(-1)!;
+    const first = firstOf(present);
+    const last = lastOf(present);
     const typical = median(a.months.slice(first, last + 1));
     if (typical < CHECK_FLOOR) continue;
     for (let i = first; i <= last; i++)
-      if (a.months[i]! < MISSING_SHARE * typical) {
-        missing.push({ month: i, agency, name: a.name, cents: a.months[i]!, typical });
-        shortfall += typical - a.months[i]!;
+      if (itemAt(a.months, i) < MISSING_SHARE * typical) {
+        missing.push({ month: i, agency, name: a.name, cents: itemAt(a.months, i), typical });
+        shortfall += typical - itemAt(a.months, i);
       }
     if (last === 10) juneMissing.push({ agency, name: a.name });
   }
@@ -231,7 +236,7 @@ function censusFor(
   if (own !== undefined) return { a: own, own: true };
   const before = [...aspep.keys()].filter((y) => y < fy);
   if (before.length === 0) return undefined;
-  return { a: aspep.get(Math.max(...before))!, own: false };
+  return { a: entryOf(aspep, Math.max(...before)), own: false };
 }
 
 /**
@@ -331,7 +336,7 @@ async function main(): Promise<void> {
     const rows = await readPersons(r.persons.map((p) => p.path));
     persons.set(fy, rows);
     const period = yearPeriod(BASIS, fy);
-    const { positions, earnings } = okYearRows(rows, agencyNames(panels.get(fy)!));
+    const { positions, earnings } = okYearRows(rows, agencyNames(entryOf(panels, fy)));
     const y = aggregateYear({
       period,
       headcountDate: period.periodEnd,
@@ -343,7 +348,7 @@ async function main(): Promise<void> {
     });
     built.push(y);
     // The person list must add up to the panel, account kind by kind.
-    const t = panelTotals(panels.get(fy)!);
+    const t = panelTotals(entryOf(panels, fy));
     const sum = (k: "regular" | "overtime" | "other" | "notPay") =>
       rows.reduce((s, p) => s + p[k], 0);
     for (const k of ["regular", "overtime", "other", "notPay"] as const)
@@ -358,7 +363,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const fy = y.period.year;
-    const t = panelTotals(panels.get(fy)!);
+    const t = panelTotals(entryOf(panels, fy));
     reconciliation.push(
       wageSplitCheck(y, OK.sourceId(fy)),
       sourceTotalCheck(
@@ -375,10 +380,10 @@ async function main(): Promise<void> {
 
   // ---- Notes, measured from the files ----
   const census = censusLines(o.repoRoot);
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lastPersons = persons.get(ly)!;
-  const detail = last.detail!;
+  const lastPersons = entryOf(persons, ly);
+  const detail = must(last.detail, "last.detail");
   // Name keys paid regular pay in June by two agencies or more, and those paid $2,000 or more by
   // each (two full monthly salaries: more likely two people than one).
   const juneAgencies = new Map<string, number[]>();
@@ -397,10 +402,9 @@ async function main(): Promise<void> {
   const withinEstimate = Math.round((multiBig * share) / (1 - share));
 
   const lc = censusFor(aspep, ly)!;
-  const lcl = census.get(lc.a.year)!;
+  const lcl = entryOf(census, lc.a.year);
   const panelMarch = (fy: number) =>
-    panels
-      .get(fy)!
+    entryOf(panels, fy)
       .filter((r) => r.month === 8 && okPayKind(r.account))
       .reduce((s, r) => s + r.cents, 0);
   const marchPeople = (fy: number) =>
@@ -409,8 +413,7 @@ async function main(): Promise<void> {
   const uniDrop = uniMarch(2023) - uniMarch(2025);
   // The universities' lines and pay on the higher-education non-professional account in March.
   const nonProf = (fy: number) =>
-    panels
-      .get(fy)!
+    entryOf(panels, fy)
       .filter(
         (r) =>
           r.month === 8 &&
@@ -423,9 +426,9 @@ async function main(): Promise<void> {
       });
   const np23 = nonProf(2023);
   const np25 = nonProf(2025);
-  const c23 = census.get(2023)!;
+  const c23 = entryOf(census, 2023);
   const beforeRatios = before.map((y) => {
-    const a = aspep.get(y.period.year)!;
+    const a = entryOf(aspep, y.period.year);
     return {
       fy: y.period.year,
       head: y.headcount,
@@ -439,7 +442,7 @@ async function main(): Promise<void> {
       .filter((c) => !c.passes)
       .map((c) => ({ fy: c.fy, text: heldBackReason(c) })),
   ].sort((a, b) => a.fy - b.fy);
-  const lastCheck = checks.get(ly)!;
+  const lastCheck = entryOf(checks, ly);
   const catCount = new Map<string, number>();
   for (const p of lastPersons)
     if (p.juneRegular > 0) {
@@ -550,7 +553,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

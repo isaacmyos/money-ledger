@@ -5,6 +5,7 @@
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { BOS, BOS_YEARS, rowsUrl, totalsUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface BosRaw {
   years: { year: number; path: string; entry: RawFileEntry }[];
@@ -42,7 +43,7 @@ export async function fetchBoston(o: PayrollFetchOptions): Promise<BosRaw> {
 }
 
 // npx tsx pipeline/payroll/ma-boston/fetch.ts: download (or verify) every year, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(BOS);
   await fetchBoston(o);

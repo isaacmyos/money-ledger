@@ -6,11 +6,9 @@
 // schedule or appointment type, all declared absent. Fiscal 2017 to 2019 (no non-budgeted
 // positions), 2026 (a working budget) and 2027 (the year under way) are held back with a note.
 // --offline builds from the cached files only and rewrites nothing when nothing changed.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
-import { validateWorkforceFile, type WorkforceRecord } from "../../../schema/workforce.ts";
+import { type WorkforceRecord } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
 import { assemblePayroll, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
@@ -18,7 +16,6 @@ import { aspepFigures, treeSumCheck } from "../lib/reconcile.ts";
 import type { YearBasis } from "../lib/types.ts";
 import {
   BOOK_ONLY,
-  CENSUS_HIGHER_ED,
   DBM_TERMS,
   HIGHER_ED,
   MD,
@@ -40,19 +37,21 @@ import {
 import { fetchMaryland } from "./fetch.ts";
 import {
   bookText,
-  hundredths,
   latestNames,
   mdPositions,
   readMdRows,
   readPositionSummary,
-  totalOf,
   type BookSummary,
   type MdRow,
 } from "./read.ts";
+import { hundredths, totalOf } from "../lib/positions.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, lastOf, must } from "../../../shared/must.ts";
+import { stateGovernmentRecords, sumLines, HIGHER_EDUCATION } from "../lib/census-lines.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -66,31 +65,9 @@ const words = (iso: string) => {
   return `${MONTHS[m! - 1]} ${d}, ${y}`;
 };
 
-/** Census's state government records by year (data/workforce/24.json). */
-function censusRecords(repoRoot: string): Map<number, WorkforceRecord> {
-  const path = join(repoRoot, "data", "workforce", `${MD.placeId}.json`);
-  const file = validateWorkforceFile(JSON.parse(readFileSync(path, "utf8")), path);
-  return new Map(
-    file.records.filter((r) => r.scope === "state_government").map((r) => [r.year, r]),
-  );
-}
-
-interface Line {
-  ft: number;
-  pt: number;
-}
 function censusHigherEd(r: WorkforceRecord): { people: number; partTime: number } {
-  if (r.byFunction.kind !== "value") throw new Error(`Census ${r.year}: no functions`);
-  const lines = r.byFunction.lines as Record<string, Line>;
-  let people = 0;
-  let partTime = 0;
-  for (const k of CENSUS_HIGHER_ED) {
-    const l = lines[k];
-    if (l === undefined) throw new Error(`Census ${r.year}: no ${k} line`);
-    people += l.ft + l.pt;
-    partTime += l.pt;
-  }
-  return { people, partTime };
+  const h = sumLines(r, HIGHER_EDUCATION);
+  return { people: h.ft + h.pt, partTime: h.pt };
 }
 
 /** Full-time equivalents in `year` of the rows whose organization code starts with a prefix. */
@@ -186,7 +163,7 @@ async function main(): Promise<void> {
   // ---- Cross-check: the budget books' authorized positions for each actual year ----
   const books = new Map<number, BookSummary>();
   for (const b of MD_BOOKS) {
-    const s = readPositionSummary(bookText(raw.books.get(b.book)!.path));
+    const s = readPositionSummary(bookText(entryOf(raw.books, b.book).path));
     if (s.years[0] !== b.actual || s.years[2] !== b.book)
       throw new Error(`the fiscal ${b.book} book's summary is headed ${s.years.join(", ")}`);
     books.set(b.book, s);
@@ -197,7 +174,7 @@ async function main(): Promise<void> {
     const y = res.period.year;
     reconciliation.push(treeSumCheck(res, MD.positionsSourceId));
     const b = MD_BOOKS.find((x) => x.actual === y)!;
-    const s = books.get(b.book)!;
+    const s = entryOf(books, b.book);
     const only = BOOK_ONLY[y] ?? [];
     for (const x of only) {
       if (bookLine(s, x.book).auth[0] !== x.positions)
@@ -232,7 +209,7 @@ async function main(): Promise<void> {
 
   // ---- Census ----
   const aspep = aspepFigures(o.repoRoot, MD.placeId);
-  const census = censusRecords(o.repoRoot);
+  const census = stateGovernmentRecords(o.repoRoot, MD.placeId);
   const ratios: { year: number; all: number; outside: number }[] = [];
   for (const res of results) {
     const y = res.period.year;
@@ -261,8 +238,8 @@ async function main(): Promise<void> {
   }
 
   // The figures quoted in the band's justification and the coverage still hold.
-  const last = results.at(-1)!;
-  const c25 = census.get(MD_LAST_YEAR)!;
+  const last = lastOf(results);
+  const c25 = entryOf(census, MD_LAST_YEAR);
   const he25 = censusHigherEd(c25);
   const heOurs25 = Math.round(
     sumWhere(rows, MD_LAST_YEAR, (x) => HIGHER_ED.codes.includes(x.agencyCode)),
@@ -270,13 +247,13 @@ async function main(): Promise<void> {
   const outsideLo = Math.min(...ratios.map((x) => x.outside));
   const outsideHi = Math.max(...ratios.map((x) => x.outside));
   const pt = (y: number) => {
-    const t = census.get(y)!.totals.partTimeEmployees;
+    const t = entryOf(census, y).totals.partTimeEmployees;
     if (t.kind !== "value") throw new Error(`Census ${y}: no part-time count`);
     return t.amount;
   };
   const r21 = ratios.find((x) => x.year === 2021)!.all;
   const r22 = ratios.find((x) => x.year === 2022)!.all;
-  const contr25 = books.get(2027)!.total.contr[0];
+  const contr25 = entryOf(books, 2027).total.contr[0];
   if (
     he25.people !== 57_111 ||
     he25.partTime !== 28_250 ||
@@ -286,7 +263,8 @@ async function main(): Promise<void> {
     r21.toFixed(2) !== "0.82" ||
     r22.toFixed(2) !== "0.78" ||
     pt(2022) - pt(2021) !== 8_011 ||
-    censusHigherEd(census.get(2022)!).partTime - censusHigherEd(census.get(2021)!).partTime !==
+    censusHigherEd(entryOf(census, 2022)).partTime -
+      censusHigherEd(entryOf(census, 2021)).partTime !==
       7_447 ||
     contr25 !== 10_557
   )
@@ -296,7 +274,7 @@ async function main(): Promise<void> {
   const total = (y: number) => totalOf(rows.filter((r) => r.year === y));
   const nb = (y: number, prefix: string) => sumWhere(rows, y, byPrefix(prefix));
   const [mdta, stadium, health] = NON_BUDGETED.map((n) => n.prefix);
-  const b27 = books.get(2027)!;
+  const b27 = entryOf(books, 2027);
   // Fiscal 2026: the file against the January 2026 books' working appropriation.
   const retire26 = nb(2026, RETIREMENT.prefix) - bookLine(b27, RETIREMENT.book).auth[1];
   const budgeted26 = r2(total(2026) - sumWhere(rows, 2026, nonBudgeted) - retire26);
@@ -318,14 +296,14 @@ async function main(): Promise<void> {
     throw new Error("Fiscal 2027 now equals the allowance: the note needs rewording");
   // Local health departments' non-budgeted positions, and the cut the January 2026 books record.
   const lhCut = /^LOCAL HEALTH NON-BUDGETED\s+([\d,.]+)\s.*\(([\d,.]+)\)\s+([\d,.]+)\s*$/m.exec(
-    bookText(raw.books.get(2026)!.path),
+    bookText(entryOf(raw.books, 2026).path),
   );
   if (lhCut === null) throw new Error("no local health line in the fiscal 2026 book");
   const [lhFrom, lhAbolished, lhTo] = lhCut.slice(1).map((s) => s.replace(/,/g, ""));
   if (lhFrom !== "3568.53" || lhAbolished !== "949.47" || lhTo !== "2619.06")
     throw new Error("the fiscal 2026 book's local health figures have changed");
   const rounded = (y: number) => rows.filter((r) => r.year === y && hundredths(r.fte) % 100 !== 0);
-  const detail = last.detail!;
+  const detail = must(last.detail, "last.detail");
   const jump = total(MD_FIRST_YEAR) - total(MD_FIRST_YEAR - 1);
   const added = NON_BUDGETED.reduce((s, n) => s + nb(MD_FIRST_YEAR, n.prefix), 0);
 
@@ -438,7 +416,7 @@ async function main(): Promise<void> {
         MD.highlightsSourceId(b.book),
         `Maryland Department of Budget and Management, Maryland State Budget Highlights, fiscal ${b.book}`,
         `Appendix II, "Position Summary: Full-Time Equivalent Positions": authorized and contractual positions by agency for fiscal ${b.actual} (actual) to ${b.book} (allowance), for the cross-check${b.book === 2026 ? "; and Personnel Detail Table 1's local health non-budgeted positions" : ""}`,
-        raw.books.get(b.book)!,
+        entryOf(raw.books, b.book),
         b.actual,
         DBM_TERMS,
       ),
@@ -457,7 +435,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

@@ -14,6 +14,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4835000.json"), "utf8");
@@ -44,7 +45,7 @@ describe("Houston payroll", () => {
   });
 
   it("has the 2023 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(21_463);
     expect(y.peoplePaid).toBe(24_690);
     expect(y.wages).toEqual({
@@ -78,7 +79,7 @@ describe("Houston payroll", () => {
         const open = end === "" || Number(end.slice(-4)) > 2023 || end === "12/31/2023";
         if (r.Status === "Active" && open && r["Pay Grade"]!.trim() !== "03") held.add(r.Hash1!);
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(Math.round(gross / 100)).toBe(y.wages.total);
       expect(Math.round(overtime / 100)).toBe(y.wages.overtime);
       expect(held.size).toBe(y.headcount);

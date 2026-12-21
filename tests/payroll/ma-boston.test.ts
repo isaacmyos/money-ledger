@@ -20,6 +20,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { capture, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "2507000.json"), "utf8");
@@ -66,13 +67,15 @@ describe("Boston payroll", () => {
     const cross = file.reconciliation.filter((r) => r.check === "published_crosscheck");
     expect(cross.length).toBe(30);
     for (const y of YEARS) {
-      const total = cross.find((r) => r.year === y && r.ours === file.years[y - 2011]!.wages.total);
+      const total = cross.find(
+        (r) => r.year === y && r.ours === itemAt(file.years, y - 2011).wages.total,
+      );
       expect(total?.theirs, `${y}`).toBe(Math.round(BOS_FILE_CHECK[y]!.totalCents / 100));
     }
   });
 
   it("has the 2025 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(24_845);
     expect(y.peoplePaid).toBe(25_327);
     expect(y.wages).toEqual({
@@ -111,7 +114,7 @@ describe("Boston payroll", () => {
           (regular.get(key) ?? 0) + bosCents(r.regular, where) + bosCents(r.injured, where),
         );
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(Math.round(overtime / 100)).toBe(y.wages.overtime);
       expect([...regular.values()].filter((v) => v > 0).length).toBe(y.headcount);
@@ -205,7 +208,7 @@ describe("Boston payroll", () => {
     for (const y of YEARS) {
       // The name column appears only inside the window function, never as a returned column.
       const q = rowsQuery(y);
-      const name = /PARTITION BY ("[^"]+")\)/.exec(q)![1]!;
+      const name = capture(/PARTITION BY ("[^"]+")\)/.exec(q)!, 1);
       expect(q.split(name).length - 1, `${y}`).toBe(2);
       expect(q).toContain(`(${name} IS NULL) AS unnamed`);
       for (const k of PAY_COLUMNS) expect(q).toContain(`AS ${k}`);

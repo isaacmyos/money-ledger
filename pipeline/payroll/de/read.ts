@@ -16,6 +16,8 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { FUNDS, ROW_COLUMNS } from "./config.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
+import { entryOf } from "../../../shared/must.ts";
+import { wholePositions } from "../lib/positions.ts";
 
 export interface DeRow {
   year: number;
@@ -81,70 +83,9 @@ export async function readDeRows(path: string): Promise<DeRow[]> {
   return out;
 }
 
-/** Full-time equivalents in hundredths, exactly (the file has at most two decimals). */
-export const hundredths = (fte: number) => Math.round(fte * 100);
-
-/** Rows' published total, in full-time equivalents to two decimals. */
-export const totalOf = (rows: readonly DeRow[]) =>
-  rows.reduce((s, r) => s + hundredths(r.fte), 0) / 100;
-
-/**
- * Whole numbers for parts with exact figures (in hundredths), by largest remainders: each part
- * gets the whole part of its figure, and the units left to reach `target` go to the parts with the
- * largest fractions (ties by key). Every part ends within one of its own figure, as long as the
- * target lies between the sums of the parts rounded down and rounded up.
- */
-export function apportion(
-  parts: readonly { key: string; h: number }[],
-  target: number,
-): Map<string, number> {
-  const out = new Map<string, number>();
-  let given = 0;
-  for (const p of parts) {
-    const whole = Math.floor(p.h / 100);
-    out.set(p.key, (out.get(p.key) ?? 0) + whole);
-    given += whole;
-  }
-  if (out.size !== parts.length) throw new Error("apportion: a key is repeated");
-  const byFraction = parts
-    .filter((p) => p.h % 100 > 0)
-    .sort((a, b) => (b.h % 100) - (a.h % 100) || (a.key < b.key ? -1 : 1));
-  const left = target - given;
-  if (left < 0 || left > byFraction.length)
-    throw new Error(`cannot round ${parts.length} parts to ${target}`);
-  for (const p of byFraction.slice(0, left)) out.set(p.key, out.get(p.key)! + 1);
-  return out;
-}
-
-/** Hundredths of a full-time equivalent, summed by a key. */
-function sums(rows: readonly DeRow[], key: (r: DeRow) => string): { key: string; h: number }[] {
-  const m = new Map<string, number>();
-  for (const r of rows) m.set(key(r), (m.get(key(r)) ?? 0) + hundredths(r.fte));
-  return [...m].map(([k, h]) => ({ key: k, h }));
-}
-
-/**
- * Whole positions per department and appropriation unit for one year's rows: the year's total,
- * rounded, is shared out among the departments by largest remainders, and each department's among
- * its units, so the year equals the total rounded and every department and unit is within one
- * position of its own total. Keyed by the unit's four-digit code.
- */
-export function wholeUnits(rows: readonly DeRow[]): Map<string, number> {
-  const total = rows.reduce((s, r) => s + hundredths(r.fte), 0);
-  const departments = apportion(sums(rows, deptCode), Math.round(total / 100));
-  const out = new Map<string, number>();
-  for (const [dept, n] of departments) {
-    const units = apportion(
-      sums(
-        rows.filter((r) => deptCode(r) === dept),
-        apuCode,
-      ),
-      n,
-    );
-    for (const [k, v] of units) out.set(k, v);
-  }
-  return out;
-}
+/** Whole positions per department and appropriation unit (keyed by the unit's four-digit code) for one year's rows. */
+export const wholeUnits = (rows: readonly DeRow[]): Map<string, number> =>
+  wholePositions(rows, deptCode, apuCode);
 
 /** The names each department and unit code takes, from the latest year that lists it. */
 export function latestNames(rows: readonly DeRow[]): {
@@ -181,8 +122,8 @@ export function dePositions(
       out.push({
         person: `${year}:${k++}`,
         active: true,
-        agency: { code, name: names.department.get(code)! },
-        division: names.unit.get(unitKey)!,
+        agency: { code, name: entryOf(names.department, code) },
+        division: entryOf(names.unit, unitKey),
         job: "budgeted position",
         // No full- or part-time field: declared `none` in run.ts, so the pages leave it out.
         schedule: "other",

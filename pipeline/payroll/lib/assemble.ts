@@ -28,6 +28,7 @@ import { parseJsonText } from "../../../shared/read-json.ts";
 import { uniqueIds, type YearDetail, type YearResult } from "./aggregate.ts";
 import type { YearBasis } from "./types.ts";
 import type { PayrollPlace } from "./fetch.ts";
+import { firstOf, itemAt, lastOf } from "../../../shared/must.ts";
 
 /** The suppression rule in words, naming the file's own levels ("Job categories, divisions..."). */
 export function suppressionNote(
@@ -43,12 +44,13 @@ export function suppressionNote(
     "agencies",
   ];
   const named =
-    levels.length === 1 ? levels[0]! : `${levels.slice(0, -1).join(", ")} and ${levels.at(-1)!}`;
+    levels.length === 1
+      ? firstOf(levels)
+      : `${levels.slice(0, -1).join(", ")} and ${lastOf(levels)}`;
   // A file that counts positions, not people (labels.headcount), says so.
   const unit = labels.headcount?.many ?? "people";
   return `${named.charAt(0).toUpperCase()}${named.slice(1)} with fewer than ${MIN_GROUP} ${unit} are never listed by name: they are counted together as "Other". No employee's name or ID is stored or shown; every figure is a total, an average or a count${unit === "people" ? " of people" : ""}.`;
 }
-export const SUPPRESSION_NOTE = suppressionNote();
 
 export interface PlaceMeta {
   placeId: string;
@@ -131,7 +133,7 @@ export function yearRecord(
   const ids = y.agencies.map((a, i) => {
     const latest = idForKey.get(a.key);
     if (latest !== undefined) return latest;
-    let id = own[i]!;
+    let id = itemAt(own, i);
     for (let k = 2; taken.has(id); k++) id = `${own[i]}-${k}`;
     taken.add(id);
     return id;
@@ -153,7 +155,7 @@ export function yearRecord(
     schedule: y.schedule,
     temporary: y.temporary,
     agencies: y.agencies.map((a, i) => ({
-      id: ids[i]!,
+      id: itemAt(ids, i),
       name: a.name,
       n: a.n,
       wages: a.wages,

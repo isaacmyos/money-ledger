@@ -36,6 +36,8 @@ import { fetchLasVegas, readCount } from "./fetch.ts";
 import { readAllRows, toShared, yearOf, type LvRow } from "./read.ts";
 import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
 import { dollarsToCents } from "../../lib/money.ts";
+import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Las Vegas, Employee Compensation";
@@ -118,7 +120,7 @@ async function main(): Promise<void> {
     }
   >();
   for (const year of LV_YEARS) {
-    const rows = byYear.get(year)!;
+    const rows = entryOf(byYear, year);
     const base = new Map<string, number>();
     for (const r of rows) base.set(r.person, (base.get(r.person) ?? 0) + r.base);
     const shared = toShared(rows, (p) => (base.get(p) ?? 0) > 0);
@@ -158,7 +160,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const t = totals.get(yr)!;
+    const t = entryOf(totals, yr);
     const other = t.Longevity_Pay + t.Other + t.Seperation_Pay + t.Annual_Buybacks;
     reconciliation.push(
       wageSplitCheck(y, LV.rowsSourceId),
@@ -195,8 +197,8 @@ async function main(): Promise<void> {
       ),
       publishedCheck(
         yr,
-        new Set(byYear.get(yr)!.map((r) => r.person)).size,
-        names.get(yr)!,
+        new Set(entryOf(byYear, yr).map((r) => r.person)).size,
+        entryOf(names, yr),
         0,
         "People in the year against the City's count of distinct employee names in it, on its server",
         LV.namesSourceId,
@@ -225,7 +227,7 @@ async function main(): Promise<void> {
     const ft = r.totals.fullTimeEmployees;
     const pt = r.totals.partTimeEmployees;
     if (ft.kind !== "value" || pt.kind !== "value") throw new Error(`${yr}: no full/part split`);
-    const e = extra.get(yr)!;
+    const e = entryOf(extra, yr);
     ranges.head.push(y.headcount / a.employees);
     ranges.wage.push(y.wages.total / a.marchPayroll);
     ranges.pt.push(e.hourly / pt.amount);
@@ -247,18 +249,20 @@ async function main(): Promise<void> {
     throw new Error(`Other pay / March: ${ranges.otherPay.join(",")}`);
   reconciliation.push(...aspepChecks(years, aspep, LV_ASPEP_BAND, LV_WAGE_BAND, "city government"));
 
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
   const a25 = aspep.get(ly);
-  const e25 = extra.get(ly)!;
-  const multis = LV_YEARS.map((y) => extra.get(y)!.multi);
+  const e25 = entryOf(extra, ly);
+  const multis = LV_YEARS.map((y) => entryOf(extra, y).multi);
   const lr = wf.records.find((x) => x.year === ly && x.scope === "city_government");
   const policeCensus =
     lr?.byFunction.kind === "value"
       ? lr.byFunction.lines.police_officers.ft + lr.byFunction.lines.police_officers.pt
       : 0;
   // The City Marshals (DPS - City Marshals) are the file's police; Census's count should match.
-  const marshals = byYear.get(ly)!.filter((r) => r.organization === "DPS - City Marshals").length;
+  const marshals = entryOf(byYear, ly).filter(
+    (r) => r.organization === "DPS - City Marshals",
+  ).length;
   if (Math.abs(marshals - policeCensus) > 25)
     throw new Error(`City Marshals ${marshals} against Census's police officers ${policeCensus}`);
   const notes = [
@@ -333,12 +337,9 @@ async function main(): Promise<void> {
       id: LV.rowsSourceId,
       name: NAME,
       dataset: `Every row of the table, the years ending December 31, ${LV.firstYear} to December 31, ${LV.lastYear}, without names, in ${raw.pages.length} pages of ${f(LV.pageSize)} rows by ObjectId (resultOffset 0 to ${f((raw.pages.length - 1) * LV.pageSize)}; this is the first page's address), with a person key computed on the City's server: the lowest ObjectId among the year's rows with the same name. data/raw-manifests/payroll/3240000.json lists each page's SHA-256.`,
-      url: raw.pages[0]!.entry.url,
+      url: firstOf(raw.pages).entry.url,
       coversYear: LV.lastYear,
-      retrieved: raw.pages
-        .map((p) => p.entry.retrieved)
-        .sort()
-        .at(-1)!,
+      retrieved: lastOf(raw.pages.map((p) => p.entry.retrieved).sort()),
       sha256: null,
       terms: LV_TERMS,
     },
@@ -356,10 +357,10 @@ async function main(): Promise<void> {
       id: LV.namesSourceId,
       name: NAME,
       dataset: `The number of distinct employee names in each year, counted on the City's server (returnDistinctValues with returnCountOnly, one query a year, ${LV.firstYear} to ${LV.lastYear}; this is the last year's address): a count only, no name`,
-      url: raw.people.at(-1)!.entry.url,
+      url: lastOf(raw.people).entry.url,
       coversYear: LV.lastYear,
-      retrieved: raw.people.at(-1)!.entry.retrieved,
-      sha256: raw.people.at(-1)!.entry.sha256,
+      retrieved: lastOf(raw.people).entry.retrieved,
+      sha256: lastOf(raw.people).entry.sha256,
       terms: LV_TERMS,
     },
   ];
@@ -374,7 +375,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

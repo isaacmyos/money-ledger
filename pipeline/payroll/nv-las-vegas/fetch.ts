@@ -6,6 +6,7 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { countUrl, layerUrl, LV, LV_YEARS, peopleUrl, rowsUrl, totalsUrl } from "./config.ts";
 import { arcgisAnswer, arcgisCount, readArcgis } from "../../lib/arcgis.ts";
+import { isMain } from "../../lib/cli.ts";
 
 interface Cached {
   path: string;
@@ -93,7 +94,7 @@ export async function fetchLasVegas(o: PayrollFetchOptions): Promise<LvRaw> {
 }
 
 // npx tsx pipeline/payroll/nv-las-vegas/fetch.ts: download (or verify) every file, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(LV);
   try {

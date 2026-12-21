@@ -12,6 +12,7 @@ import {
   rowsUrl,
   totalsUrl,
 } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 interface Cached {
   path: string;
@@ -72,7 +73,7 @@ export async function fetchOr(o: PayrollFetchOptions): Promise<OrRaw> {
 }
 
 // npx tsx pipeline/payroll/or/fetch.ts: download (or verify) every file, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(OR);
   await fetchOr(o);

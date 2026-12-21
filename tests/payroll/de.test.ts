@@ -16,10 +16,12 @@ import {
   rowsQuery,
   totalsQuery,
 } from "../../pipeline/payroll/de/config.ts";
-import { apportion, wholeUnits, type DeRow } from "../../pipeline/payroll/de/read.ts";
+import { wholeUnits, type DeRow } from "../../pipeline/payroll/de/read.ts";
+import { apportion } from "../../pipeline/payroll/lib/positions.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf, firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "10.json");
@@ -84,7 +86,7 @@ describe("Delaware workforce file", () => {
     expect(file.years.map((y) => y.year)).toEqual(YEARS);
     expect(file.yearBasis).toEqual({ kind: "fiscal", startMonth: 7 });
     expect(file.kind).toBe("state");
-    expect(file.years.at(-1)!.label).toBe("fiscal 2026 (July 2025 to June 2026)");
+    expect(lastOf(file.years).label).toBe("fiscal 2026 (July 2025 to June 2026)");
     const notes = file.notes.join(" ");
     expect(notes).toContain("District and Charter Operations");
     expect(notes).toContain("Census counts no elementary or secondary school staff");
@@ -158,7 +160,7 @@ describe("Delaware workforce file", () => {
       expect(r.status).toBe("pass");
       expect(r.note).toContain("Section 1 of the Fiscal Year");
     }
-    expect(cross[2]!.note).toContain("Safety and Homeland Security");
+    expect(itemAt(cross, 2).note).toContain("Safety and Homeland Security");
     expect(file.reconciliation.some((r) => r.check === "aspep_payroll")).toBe(false);
   });
 
@@ -173,7 +175,7 @@ describe("Delaware workforce file", () => {
       ["Correction", 2_641],
       ["Transportation", 1_882],
     ]);
-    const prisons = L.agencies.find((a) => a.name === "Correction")!.divisions![0]!;
+    const prisons = firstOf(L.agencies.find((a) => a.name === "Correction")!.divisions!);
     expect(prisons).toMatchObject({ name: "Prisons", n: 1_904 });
     expect(L.agencies.find((a) => a.name === "Higher Education")!.n).toBe(1_153);
   });
@@ -191,7 +193,7 @@ describe("Delaware workforce file", () => {
         const cells = line.match(/"((?:[^"]|"")*)"/g)!.map((c) => c.slice(1, -1));
         if (cells[col("fiscalyear")] !== "2026") continue;
         const h = Math.round(Number(cells[col("amount")]) * 100);
-        const id = cells[col("deptid")]!;
+        const id = itemAt(cells, col("deptid"));
         if (id.startsWith(SCHOOLS.prefix)) {
           schools += h;
           continue;
@@ -201,10 +203,10 @@ describe("Delaware workforce file", () => {
       }
       expect(total).toBe(1_878_880);
       expect(schools).toBe(1_668_610);
-      expect(Math.round(total / 100)).toBe(file.years.at(-1)!.headcount);
-      expect(byDept.get("35")! / 100).toBeCloseTo(3_840.4, 2);
+      expect(Math.round(total / 100)).toBe(lastOf(file.years).headcount);
+      expect(entryOf(byDept, "35") / 100).toBeCloseTo(3_840.4, 2);
       for (const a of file.latest.agencies) {
-        const y = file.years.at(-1)!.agencies.find((x) => x.id === a.id)!;
+        const y = lastOf(file.years).agencies.find((x) => x.id === a.id)!;
         expect(y.n).toBe(a.n);
       }
     },

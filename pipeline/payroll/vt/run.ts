@@ -2,11 +2,8 @@
 // Reads the Department of Human Resources' Total Compensation and Expenses datasets (config.ts) for
 // fiscal 2015 to 2026 and writes data/payroll/50.json and data/sources/payroll/50.json. --offline
 // builds from the cached files only and rewrites nothing when nothing changed.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
-import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
 import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
@@ -43,38 +40,15 @@ import {
   type VtYearFile,
   type VtYearRows,
 } from "./read.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { higherEducationByYear } from "../lib/census-lines.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
 const millions = (n: number) => `$${(n / 1e6).toFixed(1)} million`;
 const range = (xs: number[], digits = 2) =>
   `${Math.min(...xs).toFixed(digits)} to ${Math.max(...xs).toFixed(digits)}`;
-
-/** Census's higher-education lines for the state government, by year. */
-export function censusHigherEd(
-  repoRoot: string,
-): Map<number, { employees: number; marchPayroll: number }> {
-  const path = join(repoRoot, "data", "workforce", `${VT.placeId}.json`);
-  const file = validateWorkforceFile(JSON.parse(readFileSync(path, "utf8")), path);
-  const out = new Map<number, { employees: number; marchPayroll: number }>();
-  for (const r of file.records) {
-    if (r.scope !== "state_government" || r.byFunction.kind !== "value") continue;
-    const lines = r.byFunction.lines as Record<
-      string,
-      { ft: number; pt: number; ftPay: number; ptPay: number } | undefined
-    >;
-    let employees = 0;
-    let marchPayroll = 0;
-    for (const k of ["higher_education_instruction", "higher_education_other"]) {
-      const l = lines[k];
-      if (l === undefined) throw new Error(`Census ${r.year}: no ${k} line`);
-      employees += l.ft + l.pt;
-      marchPayroll += l.ftPay + l.ptPay;
-    }
-    out.set(r.year, { employees, marchPayroll });
-  }
-  return out;
-}
 
 async function main(): Promise<void> {
   const o = payrollRunOptions(VT);
@@ -126,9 +100,9 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const [i, y] of years.entries()) {
     const yr = y.period.year;
-    const file = files[i]!;
-    const t = totals.get(yr)!;
-    const m = meta.get(yr)!;
+    const file = itemAt(files, i);
+    const t = entryOf(totals, yr);
+    const m = entryOf(meta, yr);
     reconciliation.push(
       wageSplitCheck(y, VT.sourceId(yr)),
       sourceTotalCheck(
@@ -162,21 +136,23 @@ async function main(): Promise<void> {
   );
 
   // ---- Notes, measured from the files ----
-  const higherEd = censusHigherEd(o.repoRoot);
-  const last = years.at(-1)!;
+  const higherEd = higherEducationByYear(o.repoRoot, VT.placeId);
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
-  const lt = totals.get(ly)!;
-  const detail = last.detail!;
+  const lm = entryOf(meta, ly);
+  const lt = entryOf(totals, ly);
+  const detail = must(last.detail, "last.detail");
   const head = reconciliation.filter((r) => r.check === "aspep_headcount");
-  const wageRatios = reconciliation.filter((r) => r.check === "aspep_payroll").map((r) => r.ratio!);
-  const ratios = head.map((r) => r.ratio!);
+  const wageRatios = reconciliation
+    .filter((r) => r.check === "aspep_payroll")
+    .map((r) => must(r.ratio, "r.ratio"));
+  const ratios = head.map((r) => must(r.ratio, "r.ratio"));
   const aspepYears = head.map((r) => r.year);
   const firstAspep = Math.min(...aspepYears);
   const lastAspepYear = Math.max(...aspepYears);
   const noHigher = aspepYears.map((yr) => {
-    const a = aspep.get(yr)!;
-    const h = higherEd.get(yr)!;
+    const a = entryOf(aspep, yr);
+    const h = entryOf(higherEd, yr);
     const y = years.find((x) => x.period.year === yr)!;
     return {
       year: yr,
@@ -184,8 +160,8 @@ async function main(): Promise<void> {
       wages: y.wages.total / (a.marchPayroll - h.marchPayroll),
     };
   });
-  const lastHigher = higherEd.get(lastAspepYear)!;
-  const lastAspep = aspep.get(lastAspepYear)!;
+  const lastHigher = entryOf(higherEd, lastAspepYear);
+  const lastAspep = entryOf(aspep, lastAspepYear);
   const allNotPaid = [...meta.values()].map((x) => x.notPaid);
   const by = (y: number) => years.find((x) => x.period.year === y)!;
   const fileOf = (y: number) => files.find((x) => x.year === y)!;
@@ -207,7 +183,7 @@ async function main(): Promise<void> {
     const counts = new Map<number, number>();
     for (const r of fileOf(y).rows)
       if (r.other >= 100_000) counts.set(r.other, (counts.get(r.other) ?? 0) + 1);
-    const [amount, n] = [...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]!;
+    const [amount, n] = firstOf([...counts].sort((a, b) => b[1] - a[1] || a[0] - b[0]));
     return `$${f(amount / 100)} on ${f(n)} records in fiscal ${y}`;
   };
   const allUnbalanced = files.reduce((s, x) => s + x.unbalanced, 0);
@@ -326,7 +302,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

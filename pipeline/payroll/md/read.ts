@@ -14,6 +14,8 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { ROW_COLUMNS } from "./config.ts";
 import { pdfLayoutText } from "../../lib/pdf.ts";
+import { capture, entryOf, firstOf, itemAt } from "../../../shared/must.ts";
+import { wholePositions } from "../lib/positions.ts";
 
 export interface MdRow {
   year: number;
@@ -77,73 +79,13 @@ export async function readMdRows(path: string): Promise<MdRow[]> {
   return out;
 }
 
-/** Full-time equivalents in hundredths, exactly (the file has at most two decimals). */
-export const hundredths = (fte: number) => Math.round(fte * 100);
-
-/** A year's published total, from its rows, in full-time equivalents to two decimals. */
-export const totalOf = (rows: readonly MdRow[]) =>
-  rows.reduce((s, r) => s + hundredths(r.fte), 0) / 100;
-
-/**
- * Whole numbers for parts with exact figures (in hundredths), by largest remainders: each part
- * gets the whole part of its figure, and the units left to reach `target` go to the parts with the
- * largest fractions (ties by key). Every part ends within one of its own figure, as long as the
- * target lies between the sums of the parts rounded down and rounded up.
- */
-export function apportion(
-  parts: readonly { key: string; h: number }[],
-  target: number,
-): Map<string, number> {
-  const out = new Map<string, number>();
-  let given = 0;
-  for (const p of parts) {
-    const whole = Math.floor(p.h / 100);
-    out.set(p.key, (out.get(p.key) ?? 0) + whole);
-    given += whole;
-  }
-  if (out.size !== parts.length) throw new Error("apportion: a key is repeated");
-  const byFraction = parts
-    .filter((p) => p.h % 100 > 0)
-    .sort((a, b) => (b.h % 100) - (a.h % 100) || (a.key < b.key ? -1 : 1));
-  const left = target - given;
-  if (left < 0 || left > byFraction.length)
-    throw new Error(`cannot round ${parts.length} parts to ${target}`);
-  for (const p of byFraction.slice(0, left)) out.set(p.key, out.get(p.key)! + 1);
-  return out;
-}
-
-/** Hundredths of a full-time equivalent, summed by a key. */
-function sums(rows: readonly MdRow[], key: (r: MdRow) => string): { key: string; h: number }[] {
-  const m = new Map<string, number>();
-  for (const r of rows) m.set(key(r), (m.get(key(r)) ?? 0) + hundredths(r.fte));
-  return [...m].map(([k, h]) => ({ key: k, h }));
-}
-
-/**
- * Whole positions per agency and budget unit for one year's rows: the year's total, rounded, is
- * shared out among the agencies by largest remainders, and each agency's among its units, so the
- * year equals the State's total rounded and every agency and unit is within one position of its
- * own total. Keyed by "agency_unit" code.
- */
-export function wholeUnits(rows: readonly MdRow[]): Map<string, number> {
-  const total = rows.reduce((s, r) => s + hundredths(r.fte), 0);
-  const agencies = apportion(
-    sums(rows, (r) => r.agencyCode),
-    Math.round(total / 100),
+/** Whole positions per agency and budget unit (keyed by "agency_unit" code) for one year's rows. */
+export const wholeUnits = (rows: readonly MdRow[]): Map<string, number> =>
+  wholePositions(
+    rows,
+    (r) => r.agencyCode,
+    (r) => `${r.agencyCode}_${r.unitCode}`,
   );
-  const out = new Map<string, number>();
-  for (const [agency, n] of agencies) {
-    const units = apportion(
-      sums(
-        rows.filter((r) => r.agencyCode === agency),
-        (r) => `${r.agencyCode}_${r.unitCode}`,
-      ),
-      n,
-    );
-    for (const [k, v] of units) out.set(k, v);
-  }
-  return out;
-}
 
 /** The names each agency and unit code takes, from the latest year that lists it. */
 export function latestNames(rows: readonly MdRow[]): {
@@ -173,13 +115,13 @@ export function mdPositions(
   const out: PositionRow[] = [];
   let k = 0;
   for (const [unitKey, n] of [...whole].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
-    const agencyCode = unitKey.split("_")[0]!;
+    const agencyCode = firstOf(unitKey.split("_"));
     for (let i = 0; i < n; i++)
       out.push({
         person: `${year}:${k++}`,
         active: true,
-        agency: { code: agencyCode, name: names.agency.get(agencyCode)! },
-        division: names.unit.get(unitKey)!,
+        agency: { code: agencyCode, name: entryOf(names.agency, agencyCode) },
+        division: entryOf(names.unit, unitKey),
         job: "budgeted position",
         // No full- or part-time field: declared `none` in run.ts, so the pages leave it out.
         schedule: "other",
@@ -235,16 +177,16 @@ export function readPositionSummary(text: string): BookSummary {
   let years: [number, number, number] | null = null;
   const out: BookLine[] = [];
   for (let i = start; i < lines.length; i++) {
-    const l = lines[i]!;
+    const l = itemAt(lines, i);
     const y = /^\s*(20\d\d)\s+(20\d\d)\s+(20\d\d)\s*$/.exec(l);
     if (y !== null && years === null) years = [Number(y[1]), Number(y[2]), Number(y[3])];
     const m = LINE.exec(l);
     if (m === null) continue;
     const v = m.slice(2).map(num);
     const line: BookLine = {
-      name: m[1]!.trim(),
-      auth: [v[0]!, v[2]!, v[4]!],
-      contr: [v[1]!, v[3]!, v[5]!],
+      name: capture(m, 1).trim(),
+      auth: [firstOf(v), itemAt(v, 2), itemAt(v, 4)],
+      contr: [itemAt(v, 1), itemAt(v, 3), itemAt(v, 5)],
     };
     if (line.name === "Total") {
       if (years === null) throw new Error("the Position Summary has no years");

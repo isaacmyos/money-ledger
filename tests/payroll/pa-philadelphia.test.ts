@@ -16,6 +16,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4260000.json"), "utf8");
@@ -38,7 +39,7 @@ describe("Philadelphia payroll", () => {
     expect(file.yearBasis).toEqual({ kind: "calendar" });
     expect(file.latest.year).toBe(2025);
     expect(file.kind).toBe("city");
-    expect(file.years.at(-1)!.headcountDate).toBe("2025-12-31");
+    expect(lastOf(file.years).headcountDate).toBe("2025-12-31");
     expect(file.notes.join(" ")).toContain("2023 is not shown");
   });
 
@@ -51,7 +52,7 @@ describe("Philadelphia payroll", () => {
   });
 
   it("has the 2025 headline figures summed by hand from the City's rows", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(31_716);
     expect(y.peoplePaid).toBe(36_093);
     expect(y.fullTimeSalary).toEqual({ count: 29_621, average: 76_212, median: 74_060 });
@@ -82,7 +83,7 @@ describe("Philadelphia payroll", () => {
           rates.push(Number(r.base_salary));
       }
       rates.sort((a, b) => a - b);
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(people.size).toBe(y.headcount);
       expect(rates.length).toBe(y.fullTimeSalary!.count);
@@ -158,7 +159,9 @@ describe("Philadelphia payroll", () => {
       expect(s.url).toMatch(/^https:\/\/phl\.carto\.com\/api\/v2\/sql\?format=csv&q=/);
       // Names and the City's person number are used only inside the portal's person key.
       const q = new URL(s.url).searchParams.get("q")!;
-      const returned = q.replace(/^SELECT CASE .*? END AS person,/, "SELECT").split(" FROM ")[0]!;
+      const returned = firstOf(
+        q.replace(/^SELECT CASE .*? END AS person,/, "SELECT").split(" FROM "),
+      );
       expect(returned).not.toMatch(/last_name|first_name|public_id|SELECT \*|, \*/);
     }
   });

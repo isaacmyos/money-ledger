@@ -18,6 +18,8 @@ import { inventoryFileSchema } from "../../schema/inventory.ts";
 import { readJson } from "../../shared/read-json.ts";
 import { writeDatasetGaps } from "../lib/gaps-file.ts";
 import { checkOnly } from "../lib/generated.ts";
+import { firstOf } from "../../shared/must.ts";
+import { isMain } from "../lib/cli.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const INVENTORY = join(ROOT, "data", "inventory");
@@ -492,7 +494,7 @@ export function payrollDrift(): string[] {
   const triage = new Map<string, string>();
   for (const line of readFileSync(TRIAGE, "utf8").split("\n")) {
     const cells = /^\| (\d+) \|/.test(line) ? line.split(" | ") : null;
-    if (cells !== null) triage.set(cells[0]!.slice(2), (cells[5] ?? "").trim());
+    if (cells !== null) triage.set(firstOf(cells).slice(2), (cells[5] ?? "").trim());
   }
   const ids = readdirSync(INVENTORY)
     .filter((n) => /^\d+\.json$/.test(n))
@@ -539,4 +541,4 @@ async function main(): Promise<void> {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (isMain(import.meta)) await main();

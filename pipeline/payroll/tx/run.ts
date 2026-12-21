@@ -37,6 +37,8 @@ import {
   txPositions,
   type TableRow,
 } from "./read.ts";
+import { capture, entryOf, firstOf, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 9 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -70,7 +72,7 @@ async function main(): Promise<void> {
   const tables = new Map<number, TableRow[]>();
   const overviews = new Map<number, string>();
   for (const r of TX_REPORTS) {
-    const path = raw.get(r.year)!.path;
+    const path = entryOf(raw, r.year).path;
     const text = overviewText(path);
     // The report is the one its number says: its title names the year.
     if (!text.replace(/\s+/g, " ").includes(`Fiscal Year ${r.year}`))
@@ -83,7 +85,7 @@ async function main(): Promise<void> {
   const results: YearResult[] = [];
   for (const r of TX_REPORTS) {
     const y = r.year;
-    const rows = tables.get(y)!;
+    const rows = entryOf(tables, y);
     const period = yearPeriod(BASIS, y);
     const res = aggregateYear({
       period,
@@ -107,10 +109,10 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const res of results) {
     const y = res.period.year;
-    const rows = tables.get(y)!;
+    const rows = entryOf(tables, y);
     const r = TX_REPORTS.find((x) => x.year === y)!;
     reconciliation.push(treeSumCheck(res, TX.reportSourceId(y)));
-    const flat = overviews.get(y)!;
+    const flat = entryOf(overviews, y);
     const ag = tableTotal(rows, "agencies");
     const he = tableTotal(rows, "higher");
     const ours = sum(agencyRows(rows));
@@ -152,13 +154,13 @@ async function main(): Promise<void> {
   }
 
   // The figures quoted in the band's justification and the coverage still hold.
-  const c25 = census.get(TX_LAST_YEAR)!;
-  const o25 = overviews.get(TX_LAST_YEAR)!;
-  const full25 = pdfText(raw.get(TX_LAST_YEAR)!.path);
+  const c25 = entryOf(census, TX_LAST_YEAR);
+  const o25 = entryOf(overviews, TX_LAST_YEAR);
+  const full25 = pdfText(entryOf(raw, TX_LAST_YEAR).path);
   const fteLo = Math.min(...fteRatios.map((x) => x.r));
   const fteHi = Math.max(...fteRatios.map((x) => x.r));
   if (
-    aspep.get(TX_LAST_YEAR)!.employees !== 396_161 ||
+    entryOf(aspep, TX_LAST_YEAR).employees !== 396_161 ||
     censusValue(c25, "partTimeEmployees") !== 94_759 ||
     censusValue(c25, "fullTimeEquivalent") !== 338_023 ||
     fteLo.toFixed(2) !== "1.03" ||
@@ -175,7 +177,7 @@ async function main(): Promise<void> {
       .includes(
         "transferred the Texas Division of Emergency Management programs from the Department of Public Safety to the Texas A&M University System, effective September 1, 2019",
       ) ||
-    !pdfText(raw.get(2021)!.path)
+    !pdfText(entryOf(raw, 2021).path)
       .replace(/\uf0a7/g, " ")
       .replace(/\s+/g, " ")
       .includes(
@@ -185,28 +187,28 @@ async function main(): Promise<void> {
     throw new Error("Figures quoted in the band's justification or the coverage have changed");
 
   // ---- Notes, measured from the files ----
-  const last = results.at(-1)!;
-  const rows25 = tables.get(TX_LAST_YEAR)!;
+  const last = lastOf(results);
+  const rows25 = entryOf(tables, TX_LAST_YEAR);
   const he25 = tableTotal(rows25, "higher");
   const ag25 = tableTotal(rows25, "agencies");
-  const detail = last.detail!;
+  const detail = must(last.detail, "last.detail");
   const restated = TX_REPORTS.slice(0, -1).map((r) => {
-    const next = overviews.get(r.year + 1)!;
-    const own = sum(agencyRows(tables.get(r.year)!));
+    const next = entryOf(overviews, r.year + 1);
+    const own = sum(agencyRows(entryOf(tables, r.year)));
     return { year: r.year, own, next };
   });
   // Where the next report's overview restates the year's total, how far it moved.
   const moves = restated.flatMap(({ year, own, next }) => {
     const m = [...next.matchAll(/\b(\d{3},\d{3}\.\d)\b/g)]
-      .map((x) => Math.round(Number(x[1]!.replace(/,/g, "")) * 10))
+      .map((x) => Math.round(Number(capture(x, 1).replace(/,/g, "")) * 10))
       .filter((v) => v !== own && Math.abs(v - own) <= 200);
-    return m.length === 1 ? [{ year, by: m[0]! - own }] : [];
+    return m.length === 1 ? [{ year, by: firstOf(m) - own }] : [];
   });
   const maxMove = Math.max(...moves.map((m) => Math.abs(m.by)));
   const smallest = detail.otherAgencies;
 
   const notes = [
-    `The State Auditor's Office publishes no payroll or salary file for Texas: its yearly reports on full-time equivalent state employees give each state agency's and higher education institution's full-time equivalents and nothing more. So this layer shows how much employment, in full-time equivalents, each agency and institution reported from fiscal ${TX_REPORTS[0]!.year} to ${TX_LAST_YEAR}; it can't show people, job titles or pay. Census's survey below gives the State government's employees and March payroll.`,
+    `The State Auditor's Office publishes no payroll or salary file for Texas: its yearly reports on full-time equivalent state employees give each state agency's and higher education institution's full-time equivalents and nothing more. So this layer shows how much employment, in full-time equivalents, each agency and institution reported from fiscal ${firstOf(TX_REPORTS).year} to ${TX_LAST_YEAR}; it can't show people, job titles or pay. Census's survey below gives the State government's employees and March payroll.`,
     `What the count is: the hours each agency or institution paid in a quarter, divided by a full-time employee's work hours in the quarter (40 hours a week), averaged over the fiscal year's four quarters (September to August), as agencies and institutions report them to the State Auditor's FTE System, which holds them unaudited. In fiscal ${TX_LAST_YEAR}, higher education institutions reported ${t1(he25)} and state agencies ${t1(ag25)}, ${t1(he25 + ag25)} in all. Two people who each work 20 hours a week count as one.`,
     `Each year is shown as its own report first gave it. Agencies may correct earlier quarters later; where the next year's report restates the total, it differs by ${t1(maxMove)} full-time equivalents or less (${moves.map((m) => `fiscal ${m.year} ${m.by > 0 ? "+" : "−"}${t1(Math.abs(m.by))}`).join(", ")}).`,
     `Figures are full-time equivalents to one decimal. The site rounds them to whole numbers by largest remainders: the year's total, rounded, is shared among the agencies and institutions, so the year equals the State Auditor's own total rounded (${f(last.headcount)} for ${t1(he25 + ag25)} in fiscal ${TX_LAST_YEAR}) and each is within one of its own figure.${smallest === null ? "" : ` ${smallest.groups} with fewer than 3 (in fiscal ${TX_LAST_YEAR}) are counted together, not named.`}`,
@@ -244,7 +246,7 @@ async function main(): Promise<void> {
     results,
     (y) => {
       const r = TX_REPORTS.find((x) => x.year === y.period.year)!;
-      const rows = tables.get(r.year)!;
+      const rows = entryOf(tables, r.year);
       return {
         headcount: {
           sourceId: TX.reportSourceId(r.year),
@@ -260,7 +262,7 @@ async function main(): Promise<void> {
   );
 
   const sources: Source[] = TX_REPORTS.map((r) => {
-    const c = raw.get(r.year)!;
+    const c = entryOf(raw, r.year);
     return {
       id: TX.reportSourceId(r.year),
       name: `Texas State Auditor's Office, ${r.title} (report ${r.report})`,
@@ -289,7 +291,7 @@ function pdfText(path: string): string {
   return overviewText(path, 9999);
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

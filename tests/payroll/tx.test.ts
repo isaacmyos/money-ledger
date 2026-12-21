@@ -13,6 +13,7 @@ import { apportion, cleanName, overviewText, tenthsOf } from "../../pipeline/pay
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { capture, entryOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "48.json");
@@ -64,7 +65,7 @@ describe("Texas workforce file", () => {
     expect(file.years.map((y) => y.year)).toEqual(YEARS);
     expect(file.yearBasis).toEqual({ kind: "fiscal", startMonth: 9 });
     expect(file.kind).toBe("state");
-    expect(file.years.at(-1)!.label).toBe("fiscal 2025 (September 2024 to August 2025)");
+    expect(lastOf(file.years).label).toBe("fiscal 2025 (September 2024 to August 2025)");
     expect(file.notes.join(" ")).toContain("Fiscal 2011 to 2014");
   });
 
@@ -129,7 +130,7 @@ describe("Texas workforce file", () => {
       expect(r.status).toBe("pass");
       expect(r.sourceId).toBe(TX.reportSourceId(r.year));
     }
-    expect(cross.at(-1)!.note).toContain(
+    expect(lastOf(cross).note).toContain(
       "151,436.2 at state agencies, 219,430.4 at higher education",
     );
     expect(file.reconciliation.some((r) => r.check === "aspep_payroll")).toBe(false);
@@ -165,7 +166,7 @@ describe("Texas workforce file", () => {
           "m",
         ).exec(text);
         if (m === null) throw new Error(`no line for ${name}`);
-        return Number(m[1]!.replace(/,/g, ""));
+        return Number(capture(m, 1).replace(/,/g, ""));
       };
       const byName = new Map(file.latest.agencies.map((a) => [a.name, a.n]));
       for (const [name, fte] of [
@@ -177,10 +178,10 @@ describe("Texas workforce file", () => {
         ["Optometry Board", 5.5],
       ] as const) {
         expect(line(name), name).toBe(fte);
-        expect(Math.abs(byName.get(name)! - fte), name).toBeLessThan(1);
+        expect(Math.abs(entryOf(byName, name) - fte), name).toBeLessThan(1);
       }
       // The two tables' totals add up to the headline.
-      expect(Math.round(151_436.2 + 219_430.4)).toBe(file.years.at(-1)!.headcount);
+      expect(Math.round(151_436.2 + 219_430.4)).toBe(lastOf(file.years).headcount);
     },
     60_000,
   );

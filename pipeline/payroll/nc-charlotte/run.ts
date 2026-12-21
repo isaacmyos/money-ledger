@@ -30,6 +30,8 @@ import {
 } from "./config.ts";
 import { fetchCharlotte, readCount, readCounts } from "./fetch.ts";
 import { cltPositions, readCltGroups, type CltGroup } from "./read.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
@@ -67,7 +69,7 @@ function censusFor(
   if (own !== undefined) return { a: own, own: true };
   const before = [...aspep.keys()].filter((y) => y < year);
   if (before.length === 0) throw new Error(`No Census survey for ${year} or before`);
-  return { a: aspep.get(Math.max(...before))!, own: false };
+  return { a: entryOf(aspep, Math.max(...before)), own: false };
 }
 
 const sum = (gs: readonly CltGroup[], pred: (g: CltGroup) => boolean = () => true) =>
@@ -84,13 +86,13 @@ async function main(): Promise<void> {
   for (const y of CLT_YEARS)
     if (!byQuarter.has(`${y}|${CLT.quarter}`)) throw new Error(`No fourth quarter in ${y}`);
   const quarters = [...byQuarter.keys()].sort();
-  const firstQuarter = quarters[0]!;
+  const firstQuarter = firstOf(quarters);
   // Only the third and fourth quarters are in every year from 2020 (2020 has no first or second),
   // and the third-quarter snapshot of 2022 is short of hundreds of Police employees.
   for (const q of [1, 2])
     if (CLT_YEARS.every((y) => byQuarter.has(`${y}|${q}`)))
       throw new Error(`Quarter ${q} is now in every year read: reconsider the quarter`);
-  const latestKey = quarters.at(-1)!;
+  const latestKey = lastOf(quarters);
   if (latestKey !== `${CLT_YEARS.at(-1)}|${CLT.quarter}`)
     throw new Error(`A later snapshot than the last year read: ${latestKey}`);
 
@@ -150,7 +152,7 @@ async function main(): Promise<void> {
     const server = [...byUnit].filter(([k]) => k.startsWith(`${y}|${CLT.quarter}|`));
     if (
       ours.size !== server.length ||
-      server.some(([k, n]) => ours.get(k.split("|")[2]!) !== n) ||
+      server.some(([k, n]) => ours.get(itemAt(k.split("|"), 2)) !== n) ||
       sum(gs) !== byQuarter.get(`${y}|${CLT.quarter}`)
     )
       throw new Error(`${y}: rows by department differ from the server's counts`);
@@ -159,14 +161,17 @@ async function main(): Promise<void> {
 
   // Elected officials: the Mayor and Council members are listed in 2020's snapshot only.
   const elected = (g: CltGroup) => g.unit === "M&CC" && /^(Mayor|Council Member)$/.test(g.title);
-  const elected2020 = sum(groupsOf.get(2020)!, elected);
-  if (elected2020 !== 12 || published.some((y) => y !== 2020 && sum(groupsOf.get(y)!, elected) > 0))
+  const elected2020 = sum(entryOf(groupsOf, 2020), elected);
+  if (
+    elected2020 !== 12 ||
+    published.some((y) => y !== 2020 && sum(entryOf(groupsOf, y), elected) > 0)
+  )
     throw new Error("The Mayor and Council members are no longer in 2020's snapshot alone");
-  const mcc2026 = sum(groupsOf.get(2026)!, (g) => g.unit === "M&CC");
+  const mcc2026 = sum(entryOf(groupsOf, 2026), (g) => g.unit === "M&CC");
 
   // Rehired retirees and trainees (appointment coding from 2025).
   const retiree = (g: CltGroup) => g.title.startsWith("Rehired Retiree");
-  const last = groupsOf.get(2026)!;
+  const last = entryOf(groupsOf, 2026);
   const retirees = sum(last, retiree);
   const retireesBlank = sum(last, (g) => retiree(g) && g.appointment === "" && g.rate === null);
   const blank = sum(last, (g) => g.appointment === "");
@@ -175,15 +180,15 @@ async function main(): Promise<void> {
     throw new Error("Rows with no appointment or rate are no longer the rehired retirees alone");
   for (const y of published.filter((x) => x < 2025))
     if (
-      sum(groupsOf.get(y)!, retiree) > 0 ||
-      sum(groupsOf.get(y)!, (g) => g.appointment === "") > 0
+      sum(entryOf(groupsOf, y), retiree) > 0 ||
+      sum(entryOf(groupsOf, y), (g) => g.appointment === "") > 0
     )
       throw new Error(`${y}: rehired retirees or blank appointments before 2025`);
   const trainee = (t: string) => (g: CltGroup) => g.title === t;
   const tempIn = (y: number, t: string) =>
-    sum(groupsOf.get(y)!, (g) => trainee(t)(g) && g.appointment === "T");
+    sum(entryOf(groupsOf, y), (g) => trainee(t)(g) && g.appointment === "T");
   const regIn = (y: number, t: string) =>
-    sum(groupsOf.get(y)!, (g) => trainee(t)(g) && g.appointment === "R");
+    sum(entryOf(groupsOf, y), (g) => trainee(t)(g) && g.appointment === "R");
   const police26 = tempIn(2026, "Police Trainee");
   const fire26 = tempIn(2026, "Fire Fighter Trainee");
   const police24 = regIn(2024, "Police Trainee");
@@ -194,8 +199,8 @@ async function main(): Promise<void> {
   const nameNotes: string[] = [];
   let maxRepeats = 0;
   for (const y of published) {
-    const rows = sum(groupsOf.get(y)!);
-    const names = readCount(raw.names.get(y)!.path);
+    const rows = sum(entryOf(groupsOf, y));
+    const names = readCount(entryOf(raw.names, y).path);
     if (names > rows || rows - names > 20)
       throw new Error(`${y}: ${names} different names among ${rows} rows`);
     maxRepeats = Math.max(maxRepeats, rows - names);
@@ -205,7 +210,7 @@ async function main(): Promise<void> {
   // Aggregate each year.
   const results = new Map<number, YearResult>();
   for (const y of CLT_YEARS) {
-    const gs = groupsOf.get(y)!;
+    const gs = entryOf(groupsOf, y);
     const period = yearPeriod(CLT_BASIS, y);
     results.set(
       y,
@@ -222,30 +227,30 @@ async function main(): Promise<void> {
       }),
     );
   }
-  const years = published.map((y) => results.get(y)!);
+  const years = published.map((y) => entryOf(results, y));
   for (const y of years) {
-    const gs = groupsOf.get(y.period.year)!;
+    const gs = entryOf(groupsOf, y.period.year);
     if (y.headcount !== sum(gs)) throw new Error(`${y.period.year}: headcount`);
     console.log(
       `${y.period.year}: ${f(y.headcount)} employees (${f(y.schedule.fullTime)} full-time, ${f(y.schedule.partTime)} part-time, ${f(y.temporary)} temporary), median full-time rate ${f(y.fullTimeSalary?.median ?? 0)}, ${y.agencies.length} departments listed`,
     );
   }
-  const held = results.get(2025)!;
+  const held = entryOf(results, 2025);
   console.log(`2025 (held back): ${f(held.headcount)} employees`);
 
   // Census: each year against its own March; 2026 against March 2025, the latest survey.
   const aspep = aspepFigures(o.repoRoot, CLT.placeId);
   const lines = censusLines(o.repoRoot);
   const Q = CLT_ASPEP_BAND.quoted;
-  const q24 = aspep.get(Q.year)!;
-  const l24 = lines.get(Q.year)!;
+  const q24 = entryOf(aspep, Q.year);
+  const l24 = entryOf(lines, Q.year);
   if (
     q24.employees !== Q.census ||
     l24.parks !== Q.parks ||
     l24.parksPartTime !== Q.parksPartTime ||
     l24.police !== Q.censusPolice ||
-    results.get(Q.year)!.headcount !== Q.table ||
-    sum(groupsOf.get(Q.year)!, (g) => g.unit === "POL") !== Q.tablePolice ||
+    entryOf(results, Q.year).headcount !== Q.table ||
+    sum(entryOf(groupsOf, Q.year), (g) => g.unit === "POL") !== Q.tablePolice ||
     pct(Q.table, Q.census - Q.parks) !== 92
   )
     throw new Error("Census's figures quoted in the band's justification have changed");
@@ -260,7 +265,7 @@ async function main(): Promise<void> {
     const { a, own } = censusFor(aspep, y.period.year);
     const r = ratio4(y.headcount, a.employees);
     const ok = r >= CLT_ASPEP_BAND.min && r <= CLT_ASPEP_BAND.max;
-    const l = lines.get(a.year)!;
+    const l = entryOf(lines, a.year);
     const when = own
       ? `March ${a.year}`
       : `March ${a.year}, Census's latest survey (March ${y.period.year} isn't out yet)`;
@@ -277,13 +282,13 @@ async function main(): Promise<void> {
     ratioWords.push(`${r.toFixed(2)} in ${y.period.year}`);
   }
 
-  const L = results.get(CLT_YEARS.at(-1)!)!;
+  const L = entryOf(results, CLT_YEARS.at(-1)!);
   const lastCensus = censusFor(aspep, L.period.year);
-  const ll = lines.get(lastCensus.a.year)!;
+  const ll = entryOf(lines, lastCensus.a.year);
   const notes = [
     `The City's salary table holds a snapshot of its employees for each quarter, labeled with the year and quarter: ${f(tableRows)} rows in all, from the first quarter of ${firstQuarter.split("|")[0]} to the fourth quarter of ${CLT_YEARS.at(-1)}. The City doesn't say on what day a snapshot is drawn. The site reads one a year, the fourth quarter's. Only the third and fourth quarters are in every year from 2020 to ${CLT_YEARS.at(-1)} (the table has only the first two quarters of 2019 and nothing from the third quarter of 2019 to the second of 2020); the fourth is the latest, and the third-quarter snapshot of 2022 lists ${f(pol22.q3)} Police employees against ${f(pol22.q2)} in the second and ${f(pol22.q4)} in the fourth.`,
     `The table's year is the calendar year. The City's budgets raised its minimum yearly pay for full-time employees to ${minimumNotes.join("; to ")}.`,
-    CLT_HELD_BACK[2025]!,
+    must(CLT_HELD_BACK[2025], "CLT_HELD_BACK[2025]"),
     `The table has no employee key, so each row counts as one employee. The City's server counts the different names in each snapshot (a count; no name is downloaded): ${nameNotes.join(", ")}, so at most ${f(maxRepeats)} rows in a year repeat a name, whether namesakes or someone listed twice.`,
     `From 2025 the table lists rehired retirees under titles of their own, Rehired Retiree and Rehired Retiree Sworn: ${f(retirees)} in the ${L.period.year} count, each with an annual rate of zero and no regular or temporary mark. They are counted as employees, without a rate, and not as temporary. Earlier snapshots have no such titles, and the City doesn't say whether rehired retirees were listed under other titles before.`,
     `From 2025 the table marks police and firefighter trainees temporary (${f(police26)} Police Trainees and ${f(fire26)} Fire Fighter Trainees in ${L.period.year}); before, they were marked regular (${f(police24)} Police Trainees in 2024). Temporary counts before and after 2025 therefore don't compare.`,
@@ -340,10 +345,7 @@ async function main(): Promise<void> {
 
   const NAME = "City of Charlotte, City of Charlotte Salary Data";
   const latestRetrieved = (xs: { entry: { retrieved: string } }[]) =>
-    xs
-      .map((x) => x.entry.retrieved)
-      .sort()
-      .at(-1)!;
+    lastOf(xs.map((x) => x.entry.retrieved).sort());
   const sources: Source[] = [
     {
       id: CLT.itemSourceId,
@@ -362,7 +364,7 @@ async function main(): Promise<void> {
       dataset: `Each year's fourth-quarter snapshot, 2020 to ${L.period.year}, counted on the City's server (outStatistics) by ${GROUP_FIELDS.join(", ")}, one department and year at a time, without names: ${f(raw.groups.length)} answers (${f(raw.splits)} split by annual rate where an answer could be cut short; this is the ${L.period.year} Police answer's address). data/raw-manifests/payroll/3712000.json lists each answer's SHA-256.`,
       url:
         raw.groups.find((g) => g.year === L.period.year && g.unit === "POL")?.file.entry.url ??
-        raw.groups[0]!.file.entry.url,
+        firstOf(raw.groups).file.entry.url,
       coversYear: L.period.year,
       retrieved: latestRetrieved(raw.groups.map((g) => g.file)),
       sha256: null,
@@ -400,7 +402,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

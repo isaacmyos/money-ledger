@@ -22,6 +22,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4752004.json"), "utf8");
@@ -72,7 +73,7 @@ describe("Nashville payroll", () => {
   });
 
   it("has the latest year's headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(27_236);
     expect(y.peoplePaid).toBe(27_615);
     expect(y.medianWagesPaid).toBe(58_208);
@@ -80,8 +81,8 @@ describe("Nashville payroll", () => {
     expect(y.wages.regular).toBe(1_485_722_952);
     expect(y.wages.overtime).toBe(54_845_779);
     expect(y.wages.other).toBe(56_252_692);
-    expect(y.agencies[0]!.name).toBe("Metro Nashville Public Schools");
-    expect(y.agencies[0]!.n).toBe(12_923);
+    expect(firstOf(y.agencies).name).toBe("Metro Nashville Public Schools");
+    expect(firstOf(y.agencies).n).toBe(12_923);
   });
 
   it("reads bonuses as written and places business units in agencies", () => {
@@ -127,7 +128,7 @@ describe("Nashville payroll", () => {
           regular.set(key, (regular.get(key) ?? 0) + Number(a.Regular_Pay ?? 0));
         }
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect([...regular.values()].filter((v) => v > 0).length).toBe(y.headcount);
       expect([...paid.values()].filter((c) => c > 0).length).toBe(y.peoplePaid);
       expect(Math.abs(Math.round(totalCents / 100) - y.wages.total)).toBeLessThanOrEqual(1);

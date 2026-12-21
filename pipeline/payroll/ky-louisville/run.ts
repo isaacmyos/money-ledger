@@ -37,6 +37,8 @@ import { fetchLouisville, readCount } from "./fetch.ts";
 import { readAllRows, readBlankNames, toShared, unlabeled, type LouRow } from "./read.ts";
 import { arcgisNumberRows, readArcgis } from "../../lib/arcgis.ts";
 import { dollarsToCents } from "../../lib/money.ts";
+import { entryOf, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME =
@@ -69,7 +71,7 @@ export function fullYearShare(rows: readonly LouRow[]): number {
     .filter((r) => r.annualRate >= 30_000)
     .map((r) => r.regular / r.annualRate)
     .sort((a, b) => a - b);
-  return xs[Math.floor(xs.length * 0.8)]!;
+  return itemAt(xs, Math.floor(xs.length * 0.8));
 }
 
 /** Census functions in Louisville Metro whose employees have payrolls of their own. */
@@ -100,9 +102,9 @@ async function main(): Promise<void> {
     `Regular pay / annual rate, 80th percentile: ${[...shares].map(([y, s]) => `${y} ${s.toFixed(3)}`).join(", ")}`,
   );
   for (const y of LOU_YEARS)
-    if (shares.get(y)! < 0.965 || shares.get(y)! > 1.015)
+    if (entryOf(shares, y) < 0.965 || entryOf(shares, y) > 1.015)
       throw new Error(`${y}: regular pay is ${shares.get(y)} of the annual rate`);
-  if (LOU_HELD_BACK.has(2026) && shares.get(2026)! > 0.96)
+  if (LOU_HELD_BACK.has(2026) && entryOf(shares, 2026) > 0.96)
     throw new Error(`2026 now looks whole (${shares.get(2026)}): look again at LOU_HELD_BACK`);
 
   const years: YearResult[] = [];
@@ -157,9 +159,9 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const t = totals.get(yr)!;
-    const e = extra.get(yr)!;
-    const blanks = [...blank].filter((id) => byYear.get(yr)!.some((r) => r.objectId === id));
+    const t = entryOf(totals, yr);
+    const e = entryOf(extra, yr);
+    const blanks = [...blank].filter((id) => entryOf(byYear, yr).some((r) => r.objectId === id));
     reconciliation.push(
       wageSplitCheck(y, LOU.rowsSourceId),
       sourceTotalCheck(
@@ -196,7 +198,7 @@ async function main(): Promise<void> {
       publishedCheck(
         yr,
         e.people,
-        names.get(yr)! + blanks.length,
+        entryOf(names, yr) + blanks.length,
         0,
         blanks.length === 0
           ? "People in the file (rows tied together by name on Metro's server) against Metro's count of distinct employee names in the year, on its server"
@@ -239,7 +241,7 @@ async function main(): Promise<void> {
     ranges.restHead.push(y.headcount / (a.employees - emp(NOT_IN_FILE)));
     ranges.restWage.push(y.wages.total / (a.marchPayroll - pay(NOT_IN_FILE)));
     console.log(
-      `${yr} ASPEP: headcount ${(y.headcount / a.employees).toFixed(4)} (less TARC, water, airport ${ranges.restHead.at(-1)!.toFixed(4)}), wages ${(y.wages.total / a.marchPayroll).toFixed(4)} (less those ${ranges.restWage.at(-1)!.toFixed(4)}); not in file ${f(emp(NOT_IN_FILE))} people, ${((pay(NOT_IN_FILE) / a.marchPayroll) * 100).toFixed(1)}% of March pay; Census parks ${censusParks.get(yr)}, file parks ${extra.get(yr)!.parks}`,
+      `${yr} ASPEP: headcount ${(y.headcount / a.employees).toFixed(4)} (less TARC, water, airport ${lastOf(ranges.restHead).toFixed(4)}), wages ${(y.wages.total / a.marchPayroll).toFixed(4)} (less those ${lastOf(ranges.restWage).toFixed(4)}); not in file ${f(emp(NOT_IN_FILE))} people, ${((pay(NOT_IN_FILE) / a.marchPayroll) * 100).toFixed(1)}% of March pay; Census parks ${censusParks.get(yr)}, file parks ${entryOf(extra, yr).parks}`,
     );
   }
   // The bands' justifications quote these figures; stop if they stop holding.
@@ -253,10 +255,10 @@ async function main(): Promise<void> {
     throw new Error(`Wages less: ${ranges.restWage.join(",")}`);
   if (censusParks.get(2023) !== 1015 || censusParks.get(2024) !== 357)
     throw new Error(`Census parks: ${[...censusParks].join(",")}`);
-  const parks = [2023, 2024, 2025].map((yr) => extra.get(yr)!.parks);
+  const parks = [2023, 2024, 2025].map((yr) => entryOf(extra, yr).parks);
   if (!within(parks, 508, 591)) throw new Error(`File parks: ${parks.join(",")}`);
-  const inc = (yr: number) => extra.get(yr)!.incentive;
-  const unl = (yr: number) => extra.get(yr)!.unlabeled;
+  const inc = (yr: number) => entryOf(extra, yr).incentive;
+  const unl = (yr: number) => entryOf(extra, yr).unlabeled;
   const others = LOU_YEARS.filter((yr) => yr !== 2022);
   if (
     Math.round(inc(2022) / 1e5) !== 225 ||
@@ -271,10 +273,10 @@ async function main(): Promise<void> {
     ...aspepChecks(years, aspep, LOU_ASPEP_BAND, LOU_WAGE_BAND, "city government"),
   );
 
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
   const a25 = aspep.get(ly);
-  const e25 = extra.get(ly)!;
+  const e25 = entryOf(extra, ly);
   const lmpd = last.agencies.find((a) => a.code === "LMPD")!;
   const police2022 =
     (byYear.get(2022) ?? [])
@@ -360,12 +362,9 @@ async function main(): Promise<void> {
       id: LOU.rowsSourceId,
       name: NAME,
       dataset: `Every row of the table, calendar ${LOU.firstYear} to ${LOU.lastYear}, without names, in ${raw.pages.length} pages of ${f(LOU.pageSize)} rows by ObjectId (resultOffset 0 to ${f((raw.pages.length - 1) * LOU.pageSize)}; this is the first page's address), with a person key computed on Metro's server: the lowest ObjectId among the rows with the same name. data/raw-manifests/payroll/2148003.json lists each page's SHA-256.`,
-      url: raw.pages[0]!.entry.url,
+      url: firstOf(raw.pages).entry.url,
       coversYear: LOU.lastYear,
-      retrieved: raw.pages
-        .map((p) => p.entry.retrieved)
-        .sort()
-        .at(-1)!,
+      retrieved: lastOf(raw.pages.map((p) => p.entry.retrieved).sort()),
       sha256: null,
       terms: LOU_TERMS,
     },
@@ -383,10 +382,10 @@ async function main(): Promise<void> {
       id: LOU.namesSourceId,
       name: NAME,
       dataset: `The number of distinct employee names in each calendar year, counted on Metro's server (returnDistinctValues with returnCountOnly, one query a year, ${LOU.firstYear} to ${LOU.lastYear}; this is the last year's address): a count only, no name`,
-      url: raw.people.at(-1)!.entry.url,
+      url: lastOf(raw.people).entry.url,
       coversYear: LOU.lastYear,
-      retrieved: raw.people.at(-1)!.entry.retrieved,
-      sha256: raw.people.at(-1)!.entry.sha256,
+      retrieved: lastOf(raw.people).entry.retrieved,
+      sha256: lastOf(raw.people).entry.sha256,
       terms: LOU_TERMS,
     },
     {
@@ -412,7 +411,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

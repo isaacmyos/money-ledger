@@ -2,11 +2,8 @@
 // Reads the Office of Administration's State Employee Pay datasets (config.ts) for calendar 2007 to
 // 2025 and writes data/payroll/29.json and data/sources/payroll/29.json. --offline builds from the
 // cached files only and rewrites nothing when nothing changed.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { PayrollReconciliation } from "../../../schema/payroll.ts";
 import type { Source } from "../../../schema/types.ts";
-import { validateWorkforceFile } from "../../../schema/workforce.ts";
 import { aggregateYear, yearPeriod, type YearResult } from "../lib/aggregate.ts";
 import { assemblePayroll, keepPageSource, writePayroll } from "../lib/assemble.ts";
 import { payrollRunOptions, writeManifest } from "../lib/fetch.ts";
@@ -41,6 +38,9 @@ import {
   type MoYearFile,
   type MoYearRows,
 } from "./read.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { higherEducationByYear } from "../lib/census-lines.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -48,32 +48,6 @@ const millions = (n: number) => `$${f(n / 1e6)} million`;
 const usd = (n: number) => `$${f(n)}`;
 const range = (xs: number[], digits = 2) =>
   `${Math.min(...xs).toFixed(digits)} to ${Math.max(...xs).toFixed(digits)}`;
-
-/** Census's higher-education lines for the state government, by year. */
-export function censusHigherEd(
-  repoRoot: string,
-): Map<number, { employees: number; marchPayroll: number }> {
-  const path = join(repoRoot, "data", "workforce", `${MO.placeId}.json`);
-  const file = validateWorkforceFile(JSON.parse(readFileSync(path, "utf8")), path);
-  const out = new Map<number, { employees: number; marchPayroll: number }>();
-  for (const r of file.records) {
-    if (r.scope !== "state_government" || r.byFunction.kind !== "value") continue;
-    const lines = r.byFunction.lines as Record<
-      string,
-      { ft: number; pt: number; ftPay: number; ptPay: number } | undefined
-    >;
-    let employees = 0;
-    let marchPayroll = 0;
-    for (const k of ["higher_education_instruction", "higher_education_other"]) {
-      const l = lines[k];
-      if (l === undefined) throw new Error(`Census ${r.year}: no ${k} line`);
-      employees += l.ft + l.pt;
-      marchPayroll += l.ftPay + l.ptPay;
-    }
-    out.set(r.year, { employees, marchPayroll });
-  }
-  return out;
-}
 
 async function main(): Promise<void> {
   const o = payrollRunOptions(MO);
@@ -120,9 +94,9 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const [i, y] of years.entries()) {
     const yr = y.period.year;
-    const file = files[i]!;
-    const t = totals.get(yr)!;
-    const m = meta.get(yr)!;
+    const file = itemAt(files, i);
+    const t = entryOf(totals, yr);
+    const m = entryOf(meta, yr);
     reconciliation.push(
       wageSplitCheck(y, MO.sourceId(yr)),
       sourceTotalCheck(
@@ -156,20 +130,22 @@ async function main(): Promise<void> {
   );
 
   // ---- Notes, measured from the files ----
-  const higherEd = censusHigherEd(o.repoRoot);
-  const last = years.at(-1)!;
+  const higherEd = higherEducationByYear(o.repoRoot, MO.placeId);
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
-  const lt = totals.get(ly)!;
-  const detail = last.detail!;
+  const lm = entryOf(meta, ly);
+  const lt = entryOf(totals, ly);
+  const detail = must(last.detail, "last.detail");
   const head = reconciliation.filter((r) => r.check === "aspep_headcount");
-  const wageRatios = reconciliation.filter((r) => r.check === "aspep_payroll").map((r) => r.ratio!);
-  const ratios = head.map((r) => r.ratio!);
+  const wageRatios = reconciliation
+    .filter((r) => r.check === "aspep_payroll")
+    .map((r) => must(r.ratio, "r.ratio"));
+  const ratios = head.map((r) => must(r.ratio, "r.ratio"));
   const aspepYears = head.map((r) => r.year);
   const firstAspep = Math.min(...aspepYears);
   const noHigher = aspepYears.map((yr) => {
-    const a = aspep.get(yr)!;
-    const h = higherEd.get(yr)!;
+    const a = entryOf(aspep, yr);
+    const h = entryOf(higherEd, yr);
     const y = years.find((x) => x.period.year === yr)!;
     return {
       year: yr,
@@ -177,8 +153,8 @@ async function main(): Promise<void> {
       wages: y.wages.total / (a.marchPayroll - h.marchPayroll),
     };
   });
-  const lastHigher = higherEd.get(ly)!;
-  const lastAspep = aspep.get(ly)!;
+  const lastHigher = entryOf(higherEd, ly);
+  const lastAspep = entryOf(aspep, ly);
   const allNotPaid = [...meta.values()].map((m) => m.notPaid);
   const protectedRows = [...totals.values()].map((t) => t.protected);
   const negatives = files.map((x) => x.negatives);
@@ -186,9 +162,9 @@ async function main(): Promise<void> {
   const by = (y: number) => years.find((x) => x.period.year === y)!;
   const agencyN = (y: number, name: string) => by(y).agencies.find((a) => a.name === name)?.n ?? 0;
   const rowsOf = (y: number) => files.find((x) => x.year === y)!.rows.length;
-  const emergency = (y: number) => meta.get(y)!.emergency;
-  const quiet = [...meta.entries()].sort((a, b) => a[1].emergency - b[1].emergency)[0]!;
-  const busiest = [...meta.entries()].sort((a, b) => b[1].emergency - a[1].emergency)[0]!;
+  const emergency = (y: number) => entryOf(meta, y).emergency;
+  const quiet = firstOf([...meta.entries()].sort((a, b) => a[1].emergency - b[1].emergency));
+  const busiest = firstOf([...meta.entries()].sort((a, b) => b[1].emergency - a[1].emergency));
 
   const notes = [
     `The file gives each person's gross pay for the whole year in each agency and title, and has no active flag or end date, so the headcount is everyone who held a position during the year: everyone whose rows net to more than zero. Of the ${f(lm.people)} people in the ${ly} file, ${f(last.headcount)} were; ${f(lm.notPaid)} ${lm.notPaid === 1 ? "person" : "people"} had only corrections that net to zero or less (${range(allNotPaid, 0)} a year). Negative rows are corrections of earlier pay and are counted as written (${range(negatives, 0)} rows a year); they are in the year's wages either way.`,
@@ -289,7 +265,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

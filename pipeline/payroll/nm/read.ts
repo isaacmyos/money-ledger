@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { csvFileRecords } from "../../checkbooks/lib/csv-stream.ts";
 import type { PositionRow } from "../lib/types.ts";
 import { NM_BRANCH_COLUMNS, NM_COLUMNS } from "./config.ts";
+import { capture, firstOf, itemAt, must } from "../../../shared/must.ts";
 
 export interface NmYearRows {
   /** Filled positions, one person each. */
@@ -61,9 +62,9 @@ export function nmDate(s: string, where: string): string {
   let m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t);
   if (m) return `${m[3]}-${m[1]}-${m[2]}`;
   m = /^([A-Za-z]{3}) (\d{1,2}), (\d{4})$/.exec(t);
-  const month = m ? MONTHS[m[1]!.toLowerCase()] : undefined;
+  const month = m ? MONTHS[capture(m, 1).toLowerCase()] : undefined;
   if (m && month !== undefined)
-    return `${m[3]}-${String(month).padStart(2, "0")}-${m[2]!.padStart(2, "0")}`;
+    return `${m[3]}-${String(month).padStart(2, "0")}-${capture(m, 2).padStart(2, "0")}`;
   throw new Error(`${where}: not a date: "${s}"`);
 }
 
@@ -118,8 +119,8 @@ export async function readNmYear(path: string, fy: number): Promise<NmYearRows> 
     }
     out.rows++;
     const where = `FY${fy} row ${r.Row}`;
-    const status = r.Status!.trim();
-    const kind = r["Name Kind"]!.trim();
+    const status = must(r.Status, "r.Status").trim();
+    const kind = must(r["Name Kind"], 'r["Name Kind"]').trim();
     if (status === "Vacant") {
       if (kind !== "vacant") throw new Error(`${where}: vacant, but the name kind is ${kind}`);
       out.vacant++;
@@ -132,16 +133,18 @@ export async function readNmYear(path: string, fy: number): Promise<NmYearRows> 
     out.filled++;
     if (kind === "classified") out.classified++;
     else out.named++;
-    const agency = clean(r.Organization!);
-    const job = clean(r.Position!);
+    const agency = clean(must(r.Organization, "r.Organization"));
+    const job = clean(must(r.Position, "r.Position"));
     if (agency === "") throw new Error(`${where}: no organization`);
     if (job === "") out.noTitle++;
-    const amount = nmAmount(r["Annual Salary"]!, where);
+    const amount = nmAmount(must(r["Annual Salary"], 'r["Annual Salary"]'), where);
     if (amount <= 0n) out.noSalary++;
     salary += amount;
     if (amount < 30_000n * SCALE) out.under30k++;
     const hired =
-      r["Position Hire Date"]!.trim() === "" ? null : nmDate(r["Position Hire Date"]!, where);
+      must(r["Position Hire Date"], 'r["Position Hire Date"]').trim() === ""
+        ? null
+        : nmDate(must(r["Position Hire Date"], 'r["Position Hire Date"]'), where);
     if (hired === null) out.noHireDate++;
     else {
       if (hired >= start && hired <= end) out.hiredInYear++;
@@ -190,7 +193,9 @@ export function readNmBranches(path: string, fy: number): Map<string, NmBranchRo
     .replace(/^\uFEFF/, "")
     .trim()
     .split(/\r?\n/);
-  const header = lines[0]!.split(",").map((h) => h.trim());
+  const header = firstOf(lines)
+    .split(",")
+    .map((h) => h.trim());
   for (const c of NM_BRANCH_COLUMNS)
     if (!header.includes(c)) throw new Error(`FY${fy} branches: no ${c} column`);
   const at = (c: string) => header.indexOf(c);
@@ -202,7 +207,7 @@ export function readNmBranches(path: string, fy: number): Map<string, NmBranchRo
       if (!Number.isFinite(v)) throw new Error(`FY${fy} branches: ${c} "${cells[at(c)]}"`);
       return v;
     };
-    const branch = cells[at("Branch")]!.trim();
+    const branch = itemAt(cells, at("Branch")).trim();
     out.set(branch, {
       branch,
       positions: num("# of Positions"),

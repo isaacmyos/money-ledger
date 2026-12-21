@@ -8,6 +8,7 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { EMERGENCY_TITLE, NO_AGENCY, NO_TITLE, ROW_COLUMNS } from "./config.ts";
 import { readSodaRows } from "../../lib/soda.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 /** One row of the file, as read. Pay in cents. */
 export interface MoRow {
@@ -102,7 +103,7 @@ export function readMoTotals(path: string, year: number): MoTotals {
   const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length !== 1)
     throw new Error(`${year}: totals answer not one row`);
-  const r = json[0]!;
+  const r = firstOf(json);
   const num = (k: string) => {
     const v = r[k];
     if (v === undefined || !/^-?\d+(\.\d+)?$/.test(v))
@@ -168,7 +169,7 @@ export function moYearRows(file: MoYearFile): MoYearRows {
     rows.sort((a, b) => b.pay - a.pay);
     const held = rows.reduce((s, r) => s + r.pay, 0) > 0;
     if (!held) out.notPaid++;
-    if (held && rows[0]!.title === EMERGENCY_TITLE) {
+    if (held && firstOf(rows).title === EMERGENCY_TITLE) {
       out.emergency++;
       out.emergencyCents += rows
         .filter((r) => r.title === EMERGENCY_TITLE)

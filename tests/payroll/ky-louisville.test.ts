@@ -26,6 +26,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "2148003.json"), "utf8");
@@ -79,15 +80,15 @@ describe("Louisville payroll", () => {
   });
 
   it("has the latest year's headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(6_998);
     expect(y.peoplePaid).toBe(7_028);
     expect(y.wages.total).toBe(457_190_474);
     expect(y.wages.regular).toBe(377_988_516);
     expect(y.wages.overtime).toBe(59_154_023);
     expect(y.wages.other).toBe(20_047_935);
-    expect(y.agencies[0]!.name).toBe("Louisville Metro Police Department");
-    expect(y.agencies[0]!.n).toBe(1_558);
+    expect(firstOf(y.agencies).name).toBe("Louisville Metro Police Department");
+    expect(firstOf(y.agencies).n).toBe(1_558);
   });
 
   it("maps every department and splits pay so the parts equal the file's total", () => {
@@ -141,7 +142,7 @@ describe("Louisville payroll", () => {
           regular.set(key, (regular.get(key) ?? 0) + Number(a.Regular_Rate ?? 0));
         }
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect([...regular.values()].filter((v) => v > 0).length).toBe(y.headcount);
       expect([...paid.values()].filter((c) => c > 0).length).toBe(y.peoplePaid);
       expect(Math.abs(Math.round(totalCents / 100) - y.wages.total)).toBeLessThanOrEqual(1);

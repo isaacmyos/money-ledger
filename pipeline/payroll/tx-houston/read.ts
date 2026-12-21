@@ -7,6 +7,7 @@
 import { createReadStream } from "node:fs";
 import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
+import { capture, must } from "../../../shared/must.ts";
 
 /** The columns read. Not Hash2, Birth Year, Gender, Race or FLSA Status. */
 export const HOU_COLUMNS = [
@@ -51,7 +52,7 @@ export function jobCategory(code: string): string {
   if (t === "") return "Job category not given";
   const m = /^[A-H]: (.+)$/.exec(t);
   if (!m) throw new Error(`EEO job category "${code}"`);
-  return m[1]!;
+  return capture(m, 1);
 }
 
 /** A pay figure in dollars, as written; blank is 0. Reports whether it was written rounded (1.37E+03). */
@@ -218,7 +219,7 @@ export function houstonYearRows(
     if (held) active.add(r.person);
     else if (open) seasonal.add(r.person);
     else if (r.status === "Inactive" && r.openAtYearEnd) inactive.add(r.person);
-    const t = HOU_EMPLOYMENT_TYPES[r.type]!;
+    const t = must(HOU_EMPLOYMENT_TYPES[r.type], `HOU_EMPLOYMENT_TYPES[${r.type}]`);
     out.positions.push({
       person: r.person,
       active: held,

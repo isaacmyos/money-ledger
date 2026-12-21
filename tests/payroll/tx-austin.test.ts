@@ -16,6 +16,7 @@ import {
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "4805000.json");
@@ -92,9 +93,9 @@ describe("Austin workforce file", () => {
   });
 
   it("has the fiscal 2024 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(14_407);
-    expect(file.years[0]!.headcount).toBe(10_911);
+    expect(firstOf(file.years).headcount).toBe(10_911);
     const L = file.latest;
     expect(L.agencies.length).toBe(34);
     expect(L.agencies.slice(0, 4).map((a) => [a.name, a.n])).toEqual([
@@ -118,9 +119,9 @@ describe("Austin workforce file", () => {
         if (cells[0] !== "2024") continue;
         const k = Number(cells[5]);
         n += k;
-        byDept.set(cells[1]!, (byDept.get(cells[1]!) ?? 0) + k);
+        byDept.set(itemAt(cells, 1), (byDept.get(itemAt(cells, 1)) ?? 0) + k);
       }
-      expect(n).toBe(file.years.at(-1)!.headcount);
+      expect(n).toBe(lastOf(file.years).headcount);
       for (const a of file.latest.agencies) expect(byDept.get(a.name), a.name).toBe(a.n);
     },
     60_000,

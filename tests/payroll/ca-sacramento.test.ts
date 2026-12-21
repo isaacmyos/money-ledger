@@ -21,6 +21,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0664000.json"), "utf8");
@@ -71,7 +72,7 @@ describe("Sacramento payroll", () => {
   });
 
   it("has the latest year's headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(5_727);
     expect(y.peoplePaid).toBe(5_775);
     expect(y.medianWagesPaid).toBe(76_092);
@@ -121,7 +122,7 @@ describe("Sacramento payroll", () => {
           if (kind === "regular") regular.set(key, (regular.get(key) ?? 0) + c);
         }
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect([...regular.values()].filter((v) => v > 0).length).toBe(y.headcount);
       expect([...paid.values()].filter((c) => c > 0).length).toBe(y.peoplePaid);
       expect(Math.round(kinds.regular / 100)).toBe(y.wages.regular);

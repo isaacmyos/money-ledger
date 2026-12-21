@@ -32,6 +32,8 @@ import {
 } from "./config.ts";
 import { fetchPhoenix } from "./fetch.ts";
 import { phxYearRows, readPhoenixFile, type PhxYearFile } from "./read.ts";
+import { entryOf, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Phoenix, Employee Compensation";
@@ -56,7 +58,11 @@ const seasonalPeople = (file: PhxYearFile) => seasonalRows(file).length;
 const median = (v: number[]) => {
   const s = [...v].sort((a, b) => a - b);
   const n = s.length;
-  return n === 0 ? 0 : n % 2 === 1 ? s[(n - 1) / 2]! : (s[n / 2 - 1]! + s[n / 2]!) / 2;
+  return n === 0
+    ? 0
+    : n % 2 === 1
+      ? itemAt(s, (n - 1) / 2)
+      : (itemAt(s, n / 2 - 1) + itemAt(s, n / 2)) / 2;
 };
 
 /**
@@ -104,7 +110,7 @@ async function main(): Promise<void> {
 
   const years: YearResult[] = [];
   for (let y: number = PHX.firstYear; y <= PHX.lastYear; y++) {
-    const file = files.get(y)!;
+    const file = entryOf(files, y);
     const period = yearPeriod(BASIS, y);
     const rows = phxYearRows(file);
     const res = aggregateYear({
@@ -133,7 +139,7 @@ async function main(): Promise<void> {
       wageSplitCheck(y, PHX.sourceId(yr)),
       sourceTotalCheck(
         y,
-        Math.round(files.get(yr)!.totalCents / 100),
+        Math.round(entryOf(files, yr).totalCents / 100),
         PHX.sourceId(yr),
         "the file's Compensation column for the year, as written",
       ),
@@ -172,23 +178,23 @@ async function main(): Promise<void> {
     Math.round((Math.max(...steps) - 1) * 100) !== 44
   )
     throw new Error(`Census's step per employee by function: ${steps.join(", ")}`);
-  const ratio = (y: YearResult) => y.wages.total / aspep.get(y.period.year)!.marchPayroll;
+  const ratio = (y: YearResult) => y.wages.total / entryOf(aspep, y.period.year).marchPayroll;
   const later = years.filter((y) => y.period.year >= 2017).map(ratio);
-  const y16 = years[0]!;
-  const y17 = years[1]!;
+  const y16 = firstOf(years);
+  const y17 = itemAt(years, 1);
   const growth = y17.wages.total / y16.wages.total - 1;
-  const censusGrowth = aspep.get(2017)!.marchPayroll / aspep.get(2016)!.marchPayroll - 1;
+  const censusGrowth = entryOf(aspep, 2017).marchPayroll / entryOf(aspep, 2016).marchPayroll - 1;
   if (Math.round(growth * 100) !== 5) throw new Error(`2016 to 2017 wages: ${growth}`);
   if (Math.min(...later) < 9.25 || Math.max(...later) >= 9.85)
     throw new Error(`Wages against Census's March from 2017: ${later.join(", ")}; revise the band`);
   if (Math.abs(ratio(y16) - 12) > 0.05) throw new Error(`2016 wage ratio ${ratio(y16)}`);
-  const seasonal = years.map((y) => seasonalPeople(files.get(y.period.year)!));
+  const seasonal = years.map((y) => seasonalPeople(entryOf(files, y.period.year)));
   if (Math.min(...seasonal) < 1_350 || Math.max(...seasonal) > 2_050)
     throw new Error(`People in benefits categories 998 and 999: ${seasonal.join(", ")}`);
 
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lf = files.get(ly)!;
+  const lf = entryOf(files, ly);
   const titled = (t: string) => lf.rows.filter((r) => r.cents > 0 && r.title === t).length;
   const managers = titled("City Manager (NC)");
   const chiefs = titled("Police Chief (NC)");
@@ -197,13 +203,13 @@ async function main(): Promise<void> {
     throw new Error(
       `${ly}: ${managers} City Managers, ${chiefs} Police Chiefs, ${council} Council Members`,
     );
-  const shared = years.map((y) => files.get(y.period.year)!.sharedNameRows);
+  const shared = years.map((y) => entryOf(files, y.period.year).sharedNameRows);
   const nonPositive = years.map((y) => {
-    const file = files.get(y.period.year)!;
+    const file = entryOf(files, y.period.year);
     return file.zeroRows + file.negativeRows;
   });
-  const empty = years.filter((y) => files.get(y.period.year)!.emptyRows > 0);
-  const court = files.get(2019)!.rows.filter((r) => r.department === "City Court").length;
+  const empty = years.filter((y) => entryOf(files, y.period.year).emptyRows > 0);
+  const court = entryOf(files, 2019).rows.filter((r) => r.department === "City Court").length;
 
   const notes = [
     `Each year's file lists everyone the City paid during the calendar year, one row per employee, with no hire date, end date or active flag, so the site counts the people who held a position at any time in the year, not those on the payroll on December 31. The ${ly} file, for example, lists ${word(managers)} City Managers, ${word(chiefs)} Police Chiefs and ${word(council)} Council Members for eight Council seats.`,
@@ -265,7 +271,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

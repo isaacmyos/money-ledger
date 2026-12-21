@@ -3,7 +3,6 @@
 // on the City's server), the City's own count of current employees, and the turnover file's
 // metadata and monthly employee counts. The roster has no name column; no query returns one.
 // 1.5 seconds between requests (robots.txt: Crawl-delay 1).
-import { readFileSync } from "node:fs";
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { type PayrollFetchOptions, cachePayrollFileWithRetry as cache } from "../lib/fetch.ts";
 import {
@@ -15,6 +14,7 @@ import {
   totalsUrl,
   turnoverUrl,
 } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface Cached {
   path: string;
@@ -29,14 +29,6 @@ export interface MesaRaw {
   count: Cached;
   turnoverMeta: Cached;
   turnover: Cached;
-}
-
-/** A SODA JSON answer: an array of rows of strings, or an error object. */
-export function readSoda(path: string): Record<string, string>[] {
-  const d = JSON.parse(readFileSync(path, "utf8")) as unknown;
-  if (!Array.isArray(d))
-    throw new Error(`${path}: not a SODA answer: ${JSON.stringify(d).slice(0, 200)}`);
-  return d as Record<string, string>[];
 }
 
 export async function fetchMesa(o: PayrollFetchOptions): Promise<MesaRaw> {
@@ -91,7 +83,7 @@ export async function fetchMesa(o: PayrollFetchOptions): Promise<MesaRaw> {
 }
 
 // npx tsx pipeline/payroll/az-mesa/fetch.ts: download (or verify) every file, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(MESA);
   try {

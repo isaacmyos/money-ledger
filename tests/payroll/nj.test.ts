@@ -15,6 +15,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "34.json"), "utf8");
@@ -43,7 +44,7 @@ describe("New Jersey payroll", () => {
   });
 
   it("has the latest year's headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(65_560);
     expect(y.peoplePaid).toBe(77_265);
     expect(y.fullTimeSalary?.median).toBe(84_017);
@@ -76,9 +77,11 @@ describe("New Jersey payroll", () => {
       salaries.sort((a, b) => a - b);
       const h = salaries.length >> 1;
       const median = Math.round(
-        salaries.length % 2 === 1 ? salaries[h]! : (salaries[h - 1]! + salaries[h]!) / 2,
+        salaries.length % 2 === 1
+          ? itemAt(salaries, h)
+          : (itemAt(salaries, h - 1) + itemAt(salaries, h)) / 2,
       );
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(headcount).toBe(y.headcount);
       expect(peoplePaid).toBe(y.peoplePaid);
       expect(Math.round(totalCents / 100)).toBe(y.wages.total);

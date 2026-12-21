@@ -16,6 +16,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "09.json"), "utf8");
@@ -44,7 +45,7 @@ describe("Connecticut payroll", () => {
   });
 
   it("has the latest year's headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(62_908);
     expect(y.peoplePaid).toBe(77_410);
     expect(y.fullTimeSalary?.median).toBe(81_998);
@@ -58,7 +59,7 @@ describe("Connecticut payroll", () => {
       // People: records joined by the portal's person key.
       const parent = new Map<string, string>();
       const root = (x: string): string => {
-        while (parent.has(x) && parent.get(x) !== x) x = parent.get(x)!;
+        while (parent.has(x) && parent.get(x) !== x) x = entryOf(parent, x);
         return x;
       };
       const gross = new Map<string, number>();
@@ -108,9 +109,11 @@ describe("Connecticut payroll", () => {
       salaries.sort((a, b) => a - b);
       const h = salaries.length >> 1;
       const median = Math.round(
-        salaries.length % 2 === 1 ? salaries[h]! : (salaries[h - 1]! + salaries[h]!) / 2,
+        salaries.length % 2 === 1
+          ? itemAt(salaries, h)
+          : (itemAt(salaries, h - 1) + itemAt(salaries, h)) / 2,
       );
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(people.size).toBe(y.headcount);
       expect([...paid.values()].filter((g) => g > 0).length).toBe(y.peoplePaid);
       expect(Math.round(totalCents / 100)).toBe(y.wages.total);

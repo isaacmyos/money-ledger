@@ -20,6 +20,7 @@ import {
 } from "./config.ts";
 import { z } from "zod";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface Cached {
   path: string;
@@ -174,7 +175,7 @@ export async function fetchMemphis(o: PayrollFetchOptions): Promise<MemRaw> {
 
 // npx tsx pipeline/payroll/tn-memphis/fetch.ts: download (or verify) every file, and record the
 // manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(MEM);
   try {

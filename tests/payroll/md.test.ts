@@ -14,10 +14,12 @@ import {
   rowsQuery,
   totalsQuery,
 } from "../../pipeline/payroll/md/config.ts";
-import { apportion, wholeUnits, type MdRow } from "../../pipeline/payroll/md/read.ts";
+import { wholeUnits, type MdRow } from "../../pipeline/payroll/md/read.ts";
+import { apportion } from "../../pipeline/payroll/lib/positions.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { entryOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "24.json");
@@ -86,7 +88,7 @@ describe("Maryland workforce file", () => {
     expect(file.years.map((y) => y.year)).toEqual([2020, 2021, 2022, 2023, 2024, 2025]);
     expect(file.yearBasis).toEqual({ kind: "fiscal", startMonth: 7 });
     expect(file.kind).toBe("state");
-    expect(file.years.at(-1)!.label).toBe("fiscal 2025 (July 2024 to June 2025)");
+    expect(lastOf(file.years).label).toBe("fiscal 2025 (July 2024 to June 2025)");
     const notes = file.notes.join(" ");
     expect(notes).toContain("Held back: fiscal 2017 to 2019");
     expect(notes).toContain("fiscal 2026, a working budget");
@@ -152,7 +154,7 @@ describe("Maryland workforce file", () => {
       expect(r.status).toBe("pass");
       expect(r.note).toContain("against the Department of Budget and Management's figure");
     }
-    expect(cross[2]!.note).toContain("Accountability and Implementation Board");
+    expect(itemAt(cross, 2).note).toContain("Accountability and Implementation Board");
     expect(file.reconciliation.some((r) => r.check === "aspep_payroll")).toBe(false);
   });
 
@@ -192,17 +194,17 @@ describe("Maryland workforce file", () => {
         if (cells[col("fiscal_year")] !== "2025") continue;
         const h = Math.round(Number(cells[col("count")]) * 100);
         total += h;
-        const a = cells[col("agency_code")]!;
+        const a = itemAt(cells, col("agency_code"));
         byAgency.set(a, (byAgency.get(a) ?? 0) + h);
       }
       expect(total).toBe(9_075_915);
-      expect(Math.round(total / 100)).toBe(file.years.at(-1)!.headcount);
+      expect(Math.round(total / 100)).toBe(lastOf(file.years).headcount);
       // Every agency listed is within one position of its own total.
       for (const a of file.latest.agencies) {
-        const y = file.years.at(-1)!.agencies.find((x) => x.id === a.id)!;
+        const y = lastOf(file.years).agencies.find((x) => x.id === a.id)!;
         expect(y.n).toBe(a.n);
       }
-      const usm = byAgency.get("R30")! / 100;
+      const usm = entryOf(byAgency, "R30") / 100;
       expect(usm).toBeCloseTo(26_682.27, 2);
       expect(Math.abs(usm - 26_682)).toBeLessThan(1);
     },

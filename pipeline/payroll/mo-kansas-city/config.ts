@@ -176,8 +176,6 @@ export const KC_ASPEP_BAND = {
     "Census files the Kansas City Police Department inside the City government (its police officers and other police employees are about 30 percent of Census's count), while the City's file leaves KCPD out: in the City's words its counts include \"all departments except KCPD\". Without Census's police lines the file's count is within 3 percent of Census's. Census also counts the City's few part-time employees in one March pay period; the file leaves seasonal employees out and is taken in June, three months later.",
 };
 
-export const KC_ATTRIBUTION = "City of Kansas City, Missouri - data.kcmo.org; Human Resources";
-
 /** The disclaimer the portal's terms ask derivative applications to show, word for word. */
 export const KC_DISCLAIMER =
   "This site provides applications using data that has been modified for use from its original source, www.data.kcmo.gov, the official open data website of the City of Kansas City. The City of Kansas City makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.";

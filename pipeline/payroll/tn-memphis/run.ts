@@ -29,6 +29,8 @@ import { memPositions, readMemGroups, type MemGroup } from "./read.ts";
 import { arcgisItem, arcgisLayer } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const usd = (n: number) =>
@@ -112,7 +114,7 @@ function census(repoRoot: string): Map<number, CensusYear> {
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   const m = s.length >> 1;
-  return s.length % 2 === 1 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+  return s.length % 2 === 1 ? itemAt(s, m) : (itemAt(s, m - 1) + itemAt(s, m)) / 2;
 };
 
 async function main(): Promise<void> {
@@ -151,7 +153,8 @@ async function main(): Promise<void> {
     if (
       ours.size !== server.size ||
       [...server].some(
-        ([k, s]) => ours.get(k)?.n !== s.n || Math.abs(ours.get(k)!.salaries - s.salaries) > 0.5,
+        ([k, s]) =>
+          ours.get(k)?.n !== s.n || Math.abs(entryOf(ours, k).salaries - s.salaries) > 0.5,
       )
     )
       throw new Error(`Rows or salaries by ${what} differ from the server's`);
@@ -179,9 +182,9 @@ async function main(): Promise<void> {
   const partTime = groups.filter((g) => g.category === "Part-Time");
   const nRegular = regular.reduce((s, g) => s + g.n, 0);
   const nPartTime = partTime.reduce((s, g) => s + g.n, 0);
-  const salaries = regular.reduce((s, g) => s + g.n * g.salary!, 0);
-  const rates = partTime.flatMap((g) => Array<number>(g.n).fill(g.rate!));
-  const minSalary = Math.min(...regular.map((g) => g.salary!));
+  const salaries = regular.reduce((s, g) => s + g.n * must(g.salary, "g.salary"), 0);
+  const rates = partTime.flatMap((g) => Array<number>(g.n).fill(must(g.rate, "g.rate")));
+  const minSalary = Math.min(...regular.map((g) => must(g.salary, "g.salary")));
   const maxRate = Math.max(...rates);
   // Names on two rows: at most two rows each (the counts of names and rows agree with that).
   if (count - names !== repeated.all)
@@ -208,7 +211,7 @@ async function main(): Promise<void> {
   // Census: the latest survey (March 2025), with and without the utility and transit.
   const C = census(o.repoRoot);
   const cy = Math.max(...C.keys());
-  const c = C.get(cy)!;
+  const c = entryOf(C, cy);
   const rest = c.employees - c.utilities.all - c.transit.all;
   const shares = [...C.values()]
     .filter((x) => x.year >= 2014)
@@ -247,12 +250,12 @@ async function main(): Promise<void> {
     },
   ];
 
-  const police = byDivision.get("Police Services")!.n;
-  const fire = byDivision.get("Fire Services")!.n;
-  const parks = byDivision.get("Memphis Parks")!.n;
-  const solid = byDivision.get("Solid Waste")!.n;
+  const police = entryOf(byDivision, "Police Services").n;
+  const fire = entryOf(byDivision, "Fire Services").n;
+  const parks = entryOf(byDivision, "Memphis Parks").n;
+  const solid = entryOf(byDivision, "Solid Waste").n;
   const notes = [
-    `The City's table is one roster: its snippet says "Data is as of January 2025", the City loaded it on ${words(edited)}, and its data dictionary says it is exported from the City's Oracle Fusion system and updated once a year. The table keeps no earlier rosters, so the site has one count and no series from year to year; it was read on ${words(raw.groups[0]!.file.entry.retrieved)}.`,
+    `The City's table is one roster: its snippet says "Data is as of January 2025", the City loaded it on ${words(edited)}, and its data dictionary says it is exported from the City's Oracle Fusion system and updated once a year. The table keeps no earlier rosters, so the site has one count and no series from year to year; it was read on ${words(firstOf(raw.groups).file.entry.retrieved)}.`,
     `In March ${cy} Census counted ${f(c.employees)} employees of Memphis's city government, ${f(c.utilities.all)} of them in electric power, gas supply and water supply and ${f(c.transit.all)} in transit: Census counts Memphis Light, Gas and Water and the Memphis Area Transit Authority in the city government, and neither is among the table's divisions. Without them Census counted ${f(rest)}; the table's ${f(y.headcount)} employees are ${pct(y.headcount, c.employees)} percent of Census's whole count and ${pct(y.headcount, rest)} percent of it without them. By kind, the table's ${f(nRegular)} regular employees are ${pct(nRegular, restFt)} percent of Census's ${f(restFt)} full-time employees without the utility and transit, and its ${f(nPartTime)} part-time employees ${pct(nPartTime, restPt)} percent of Census's ${f(restPt)} part-time.`,
     `The largest divisions match Census's functions closely: Police Services has ${f(police)} employees against Census's ${f(c.police)} in police protection, Fire Services ${f(fire)} against ${f(c.fire)} in fire protection, Memphis Parks ${f(parks)} against ${f(c.parks)} in parks and recreation, and Solid Waste ${f(solid)} against ${f(c.solidWaste)} in solid waste management.`,
     `The regular employees' annual salaries add up to ${millions(salaries)}; a twelfth of that is ${pct(salaries / 12, restFtPay)} percent of Census's ${millions(restFtPay)} full-time payroll for March ${cy} without the utility and transit. A salary is a yearly rate, not what was paid: overtime and other pay aren't in it, and the table has no wages paid.`,
@@ -330,12 +333,9 @@ async function main(): Promise<void> {
       id: MEM.groupsSourceId,
       name: NAME,
       dataset: `Every row of the table counted on the City's server by ${GROUP_FIELDS.join(", ")} (outStatistics; no name requested or returned), one division at a time: ${f(raw.groups.length)} answers (this is the first one's address). data/raw-manifests/payroll/4748000.json lists each answer's SHA-256.`,
-      url: raw.groups[0]!.file.entry.url,
+      url: firstOf(raw.groups).file.entry.url,
       coversYear: year,
-      retrieved: raw.groups
-        .map((g) => g.file.entry.retrieved)
-        .sort()
-        .at(-1)!,
+      retrieved: lastOf(raw.groups.map((g) => g.file.entry.retrieved).sort()),
       sha256: null,
       terms: MEM_TERMS,
     },
@@ -358,11 +358,11 @@ async function main(): Promise<void> {
   await writePayroll(o.repoRoot, MEM, file, sources);
   const fails = file.reconciliation.filter((x) => x.status === "fail");
   console.log(
-    `Wrote data/payroll/${MEM.placeId}.json: ${file.years.length} year, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles (${file.latest.otherJobs?.groups ?? 0} folded, ${file.latest.otherJobs?.n ?? 0} people); median full-time salary ${file.years[0]!.fullTimeSalary?.median}; ${file.reconciliation.length} checks, ${fails.length} failed`,
+    `Wrote data/payroll/${MEM.placeId}.json: ${file.years.length} year, ${file.latest.agencies.length} agencies, ${file.latest.jobs.length} job titles (${file.latest.otherJobs?.groups ?? 0} folded, ${file.latest.otherJobs?.n ?? 0} people); median full-time salary ${firstOf(file.years).fullTimeSalary?.median}; ${file.reconciliation.length} checks, ${fails.length} failed`,
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

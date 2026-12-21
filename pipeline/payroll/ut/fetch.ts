@@ -15,6 +15,7 @@ import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { entitiesUrl, fileUrl, UT, UT_COLUMNS, UT_YEARS } from "./config.ts";
 import { curl, textTransform } from "../../lib/fetch/index.ts";
 import { scalarText } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** The key every pay line carries that names the person, and the columns put in its place. */
 export const NAME_KEY = "employee_name";
@@ -180,7 +181,7 @@ export async function fetchUtah(
 
 // npx tsx pipeline/payroll/ut/fetch.ts [years...]: download (or verify) the years, and record the
 // manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(UT);
   const asked = process.argv

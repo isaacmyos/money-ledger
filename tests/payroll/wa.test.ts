@@ -16,6 +16,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "53.json"), "utf8");
@@ -69,7 +70,7 @@ describe("Washington payroll", () => {
   });
 
   it("has the 2013 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(154_210);
     expect(y.peoplePaid).toBe(154_210);
     expect(y.wages.total).toBe(6_905_606_289);
@@ -78,8 +79,8 @@ describe("Washington payroll", () => {
     expect(y.paid150k).toBe(1_990);
     const L = file.latest;
     expect(L.agencies.length).toBe(127);
-    expect(L.agencies[0]!.name).toBe("University of Washington");
-    expect(L.agencies[0]!.n).toBe(43_980);
+    expect(firstOf(L.agencies).name).toBe("University of Washington");
+    expect(firstOf(L.agencies).n).toBe(43_980);
   });
 
   it.runIf(hasRaw(join(RAW, "rows.csv")))(
@@ -93,14 +94,14 @@ describe("Washington payroll", () => {
       const paid = new Map<string, number>();
       for (const line of lines.slice(1)) {
         const cells = line.match(/"((?:[^"]|"")*)"/g)!.map((c) => c.slice(1, -1));
-        const person = cells[0]!;
-        const c = waCents(cells[7]!, line);
+        const person = firstOf(cells);
+        const c = waCents(itemAt(cells, 7), line);
         if (c === 0) continue;
         rows++;
         cents += c;
         paid.set(person, (paid.get(person) ?? 0) + c);
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(lines.length - 1).toBe(339_763);
       expect(rows).toBe(170_924);
       expect(Math.round(cents / 100)).toBe(y.wages.total);

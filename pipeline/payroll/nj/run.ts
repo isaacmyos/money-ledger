@@ -21,6 +21,7 @@ import type { YearBasis } from "../lib/types.ts";
 import { NJ, NJ_ASPEP_BAND, NJ_COVERAGE, NJ_DEFINITIONS, NJ_GAPS, NJ_WAGE_BAND } from "./config.ts";
 import { fetchNj, type NjRawYear } from "./fetch.ts";
 import { readNjFollowing, readNjTotals, readNjYear, type NjTotals } from "./read.ts";
+import { entryOf, lastOf } from "../../../shared/must.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const TERMS =
@@ -47,8 +48,8 @@ async function main(): Promise<void> {
   const years: YearResult[] = [];
   const meta = new Map<number, YearMeta>();
   for (let y: number = NJ.firstYear; y <= NJ.lastYear; y++) {
-    const r = rawBy.get(y)!;
-    const next = await readNjFollowing(rawBy.get(y + 1)!.master.path, y + 1);
+    const r = entryOf(rawBy, y);
+    const next = await readNjFollowing(entryOf(rawBy, y + 1).master.path, y + 1);
     const period = yearPeriod(BASIS, y);
     const latest = y === NJ.lastYear;
     const rows = await readNjYear(
@@ -94,7 +95,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const m = meta.get(yr)!;
+    const m = entryOf(meta, yr);
     reconciliation.push(
       wageSplitCheck(y, NJ.sourceId(yr)),
       sourceTotalCheck(
@@ -132,8 +133,8 @@ async function main(): Promise<void> {
   }
   reconciliation.push(...aspepChecks(years, aspep, NJ_ASPEP_BAND, NJ_WAGE_BAND));
 
-  const last = years.at(-1)!;
-  const lm = meta.get(last.period.year)!;
+  const last = lastOf(years);
+  const lm = entryOf(meta, last.period.year);
   const notes = [
     censusNote(o.repoRoot, last),
     `The file has no flag for who was still employed on December 31, so the count is of people paid in the year who were also paid regular pay the next year, matched by their payroll number. Of the ${last.peoplePaid.toLocaleString("en-US")} people paid in ${last.period.year}, ${last.headcount.toLocaleString("en-US")} were paid regular pay again from January to September ${last.period.year + 1}; the rest left during ${last.period.year}, or were paid only a final check or a payout afterwards.`,

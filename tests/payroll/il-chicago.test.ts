@@ -16,6 +16,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "1714000.json"), "utf8");
@@ -55,7 +56,7 @@ describe("Chicago payroll", () => {
   });
 
   it("has the latest year's headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(32_156);
     expect(y.peoplePaid).toBe(37_466);
     expect(y.medianWagesPaid).toBe(120_437);
@@ -63,8 +64,8 @@ describe("Chicago payroll", () => {
     expect(y.wages.regular).toBe(3_368_130_590);
     expect(y.wages.overtime).toBe(521_421_807);
     expect(y.wages.other).toBe(503_413_569);
-    expect(y.agencies[0]!.name).toBe("Chicago Police Department");
-    expect(y.agencies[0]!.n).toBe(12_384);
+    expect(firstOf(y.agencies).name).toBe("Chicago Police Department");
+    expect(firstOf(y.agencies).n).toBe(12_384);
   });
 
   it("maps every pay element, leaving out only reimbursements", () => {
@@ -121,7 +122,7 @@ describe("Chicago payroll", () => {
         }
       }
       const active = new Set([...last].filter(([, c]) => c > 0).map(([k]) => k.split("\t")[0]));
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(active.size).toBe(y.headcount);
       expect([...paid.values()].filter((c) => c > 0).length).toBe(y.peoplePaid);
       expect(Math.abs(Math.round(totalCents / 100) - y.wages.total)).toBeLessThanOrEqual(1);

@@ -125,22 +125,6 @@ export const NO_TITLE = "Title not given";
 export const EMERGENCY_TITLE = "EMERGENCY MGMNT WORKER";
 
 /**
- * Agencies the file names differently over the years, as the State reorganized. Kept as written:
- * each year shows the agencies as that year's file names them.
- * - National Guard: first listed in 2023 (586 rows); until 2022 the Office of the Adjutant General's
- *   staff were under Public Safety, whose rows fall by about as many in 2023 (7,379 to 6,760).
- * - Economic Development and Higher Education and Workforce Development: the State's workforce
- *   programs moved from Economic Development to the renamed Department of Higher Education and
- *   Workforce Development in 2019, so Economic Development's rows fall from 860 in 2019 to 296 in 2020 and Higher Education's rise
- *   from 79 in 2018 to 434 in 2019.
- */
-export const MO_RENAMED = [
-  "NATIONAL GUARD",
-  "ECONOMIC DEVELOPMENT",
-  "HIGHER EDUCATION AND WORKFORCE DEV",
-];
-
-/**
  * What the file includes and leaves out: the Office of Administration's description and the
  * agencies the file itself lists, with Census's account of the state government for what it lacks.
  */

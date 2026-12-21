@@ -9,6 +9,7 @@ import { MA_POSITION_TYPES } from "./config.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
+import { capture, entryOf } from "../../../shared/must.ts";
 
 const COLUMNS = [
   "trans_no",
@@ -33,7 +34,7 @@ export const TITLE_NOT_GIVEN = "Title not given";
 export function splitDepartment(s: string): { name: string; code: string | null } {
   const t = s.trim().replace(/\s+/g, " ");
   const m = /^(.*?)\s*\(([A-Z0-9]{2,4})\)$/.exec(t);
-  return m === null ? { name: t, code: null } : { name: m[1]!, code: m[2]! };
+  return m === null ? { name: t, code: null } : { name: capture(m, 1), code: capture(m, 2) };
 }
 
 /**
@@ -60,7 +61,7 @@ export function readMaDepartments(path: string): Map<string, string> {
     const { name } = splitDepartment(r.department_division);
     if (name === "" || /^-\d+$/.test(name)) continue;
     const y = Number(r.last_year);
-    if (y > (latest.get(code) ?? 0) || (y === latest.get(code) && name > nameOf.get(code)!)) {
+    if (y > (latest.get(code) ?? 0) || (y === latest.get(code) && name > entryOf(nameOf, code))) {
       latest.set(code, y);
       nameOf.set(code, name);
     }
@@ -160,7 +161,7 @@ export async function readMaYear(
       out.noCode++;
       const named = splitDepartment(r.get("department_if_no_code"));
       code = named.code !== null && departments.has(named.code) ? named.code : null;
-      agencyName = code === null ? DEPARTMENT_NOT_GIVEN : departments.get(code)!;
+      agencyName = code === null ? DEPARTMENT_NOT_GIVEN : entryOf(departments, code);
     } else {
       const known = departments.get(code);
       if (known === undefined) throw new Error(`${where}: department code ${code} has no name`);

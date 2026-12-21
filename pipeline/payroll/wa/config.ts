@@ -70,8 +70,6 @@ export const WA = {
   pageSourceId: "payroll-wa-page",
 } as const;
 
-export type WaYear = (typeof WA.dataYears)[number];
-
 export const WA_YEARS: readonly number[] = Array.from(
   { length: WA.lastYear - WA.firstYear + 1 },
   (_, i) => WA.firstYear + i,

@@ -40,7 +40,7 @@ import type {
 } from "./types.ts";
 import { MONTHS } from "../../../shared/months.ts";
 import { dollarsToCents } from "../../lib/money.ts";
-import { getOrInsert } from "../../../shared/must.ts";
+import { entryOf, firstOf, getOrInsert, itemAt, must } from "../../../shared/must.ts";
 
 // ---------- Years ----------
 
@@ -129,12 +129,12 @@ export function personEarnings(
       seen.set(r.person, new Set([sig]));
       continue;
     }
-    if (dedupe === "identical-repeats" && seen.get(r.person)!.has(sig)) {
+    if (dedupe === "identical-repeats" && entryOf(seen, r.person).has(sig)) {
       repeats++;
       continue;
     }
     if (dedupe === "identical-repeats") merged++;
-    seen.get(r.person)!.add(sig);
+    entryOf(seen, r.person).add(sig);
     {
       pay.set(r.person, {
         regular: prev.regular + next.regular,
@@ -186,7 +186,9 @@ export function earningsFromPayLines(
 const median = (sorted: readonly number[]): number => {
   const n = sorted.length;
   if (n === 0) return 0;
-  return n % 2 === 1 ? sorted[(n - 1) / 2]! : (sorted[n / 2 - 1]! + sorted[n / 2]!) / 2;
+  return n % 2 === 1
+    ? itemAt(sorted, (n - 1) / 2)
+    : (itemAt(sorted, n / 2 - 1) + itemAt(sorted, n / 2)) / 2;
 };
 
 export function salaryStats(rates: readonly number[]): SalaryStats | null {
@@ -312,15 +314,17 @@ const SCHEDULE_RANK: Record<Schedule, number> = { full_time: 0, part_time: 1, ot
 
 /** The position a person is counted in (see the header). */
 export function primaryPosition(positions: readonly PositionRow[]): PositionRow {
-  return [...positions]
-    .map((p, i) => ({ p, i }))
-    .sort(
-      (a, b) =>
-        (b.p.fte ?? 0) - (a.p.fte ?? 0) ||
-        SCHEDULE_RANK[a.p.schedule] - SCHEDULE_RANK[b.p.schedule] ||
-        (b.p.annualRate ?? 0) - (a.p.annualRate ?? 0) ||
-        a.i - b.i,
-    )[0]!.p;
+  return firstOf(
+    [...positions]
+      .map((p, i) => ({ p, i }))
+      .sort(
+        (a, b) =>
+          (b.p.fte ?? 0) - (a.p.fte ?? 0) ||
+          SCHEDULE_RANK[a.p.schedule] - SCHEDULE_RANK[b.p.schedule] ||
+          (b.p.annualRate ?? 0) - (a.p.annualRate ?? 0) ||
+          a.i - b.i,
+      ),
+  ).p;
 }
 
 const DAY = 86_400_000;
@@ -435,7 +439,7 @@ export function aggregateYear(input: YearInput): YearResult {
     p.division === null
       ? null
       : getOrInsert(a.divisions, p.division, () => ({
-          acc: new Acc(p.division!),
+          acc: new Acc(must(p.division, "p.division")),
           jobs: new Map(),
         }));
   const jobOf = (p: PositionRow) =>
@@ -571,11 +575,11 @@ export function aggregateYear(input: YearInput): YearResult {
   const leavesOf = (m: Map<string, { acc: Acc }>) => {
     const s = split(m.values());
     const ids = uniqueIds(s.kept.map((x) => x.acc.name));
-    return { list: s.kept.map((x, i) => x.acc.leaf(ids[i]!)), folded: s.folded };
+    return { list: s.kept.map((x, i) => x.acc.leaf(itemAt(ids, i))), folded: s.folded };
   };
   const agencyNames = new Map([...agencies.values()].map((a) => [a.key, a.acc.name]));
   const keptIds = uniqueIds(agencySplit.kept.map((x) => x.acc.name));
-  const agencyIds = new Map(agencySplit.kept.map((a, i) => [a.key, keptIds[i]!]));
+  const agencyIds = new Map(agencySplit.kept.map((a, i) => [a.key, itemAt(keptIds, i)]));
   const detailAgencies = agencySplit.kept.map((a) => {
     const j = leavesOf(a.jobs);
     // Divisions only when the agency has more than one, and at least one big enough to list.
@@ -587,12 +591,12 @@ export function aggregateYear(input: YearInput): YearResult {
       const ids = uniqueIds(s.kept.map((x) => x.acc.name));
       divisions = s.kept.map((d, i) => {
         const dj = leavesOf(d.jobs);
-        return { ...d.acc.group(ids[i]!), jobs: dj.list, otherJobs: dj.folded };
+        return { ...d.acc.group(itemAt(ids, i)), jobs: dj.list, otherJobs: dj.folded };
       });
       otherDivisions = s.folded;
     }
     return {
-      ...a.acc.group(agencyIds.get(a.key)!),
+      ...a.acc.group(entryOf(agencyIds, a.key)),
       key: a.key,
       code: a.code,
       divisions,
@@ -608,9 +612,9 @@ export function aggregateYear(input: YearInput): YearResult {
       .filter(([k, n]) => n >= MIN_GROUP && agencyIds.has(k))
       .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
       .slice(0, 8)
-      .map(([k, n]) => ({ id: agencyIds.get(k)!, name: agencyNames.get(k)!, n }));
+      .map(([k, n]) => ({ id: entryOf(agencyIds, k), name: entryOf(agencyNames, k), n }));
     return {
-      ...x.acc.group(jobIds[i]!),
+      ...x.acc.group(itemAt(jobIds, i)),
       agencies: listed,
       agencyCount: x.agencies.size,
       otherAgencies: x.acc.n - listed.reduce((s, a) => s + a.n, 0),

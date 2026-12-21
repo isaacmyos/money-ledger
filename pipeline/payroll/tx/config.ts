@@ -1,3 +1,4 @@
+import { lastOf } from "../../../shared/must.ts";
 // Texas's Workforce layer: the State Auditor's Office's yearly reports on full-time equivalent (FTE)
 // state employees, one PDF a fiscal year (September to August), read for their two appendix tables
 // of each state agency's and each higher education institution's annual average FTEs.
@@ -94,9 +95,7 @@ export const TX_REPORTS: readonly { year: number; report: string; title: string 
 
 export const reportUrl = (report: string) => `${TX.host}/Reports/Main/${report}.pdf`;
 export const reportPath = (report: string) => `data/raw/payroll/tx/${report}.pdf`;
-
-export const TX_FIRST_YEAR = TX_REPORTS[0]!.year;
-export const TX_LAST_YEAR = TX_REPORTS.at(-1)!.year;
+export const TX_LAST_YEAR = lastOf(TX_REPORTS).year;
 
 /**
  * Names the reports spell two ways for one body in different years, where one spelling is a slip

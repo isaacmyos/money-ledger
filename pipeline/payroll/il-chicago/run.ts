@@ -45,6 +45,8 @@ import {
   readRosterSchedules,
   type ChiYearRows,
 } from "./read.ts";
+import { entryOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Chicago, Employee Payroll Data (FMPS Payroll Costing)";
@@ -107,7 +109,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const k = kindTotals(totals.get(yr)!.cents);
+    const k = kindTotals(entryOf(totals, yr).cents);
     reconciliation.push(
       wageSplitCheck(y, CHI.sourceId(yr)),
       sourceTotalCheck(
@@ -166,11 +168,11 @@ async function main(): Promise<void> {
     ...aspepChecks(years, aspep, CHI_ASPEP_BAND, CHI_WAGE_BAND, "city government"),
   );
 
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
+  const lm = entryOf(meta, ly);
   const portalEl = (y: number, ...els: string[]) =>
-    els.reduce((s, e) => s + (totals.get(y)!.cents.get(e) ?? 0), 0) / 100;
+    els.reduce((s, e) => s + (entryOf(totals, y).cents.get(e) ?? 0), 0) / 100;
   const retro = (y: number) =>
     portalEl(y, "RETRO PAY PEN", "RETRO PAY NO PEN", "PR YR RETRO PEN", "CBA LUMP SUM");
   const finance = last.agencies.find((a) => a.code === "D99");
@@ -312,7 +314,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

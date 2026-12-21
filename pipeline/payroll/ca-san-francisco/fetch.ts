@@ -4,6 +4,7 @@
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { rowsUrl, SF, totalsUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface SfRaw {
   years: { year: number; path: string; entry: RawFileEntry }[];
@@ -34,7 +35,7 @@ export async function fetchSf(o: PayrollFetchOptions): Promise<SfRaw> {
 }
 
 // npx tsx pipeline/payroll/ca-san-francisco/fetch.ts: download (or verify) every year, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(SF);
   await fetchSf(o);

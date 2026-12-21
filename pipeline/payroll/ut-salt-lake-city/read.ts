@@ -10,6 +10,7 @@ import { earningsFromPayLines } from "../lib/aggregate.ts";
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { KEY_COLUMNS } from "./fetch.ts";
 import { OLD_WAGES, payTypeKey, SLC, SLC_COLUMNS, slcPayKind } from "./config.ts";
+import { entryOf, firstOf, itemAt, must } from "../../../shared/must.ts";
 
 /** One pay line, as read. */
 export interface SlcLine {
@@ -79,7 +80,7 @@ export async function readSlcFile(path: string, year: number): Promise<SlcYearFi
     n++;
     const where = `${year} line ${n}`;
     if (cells.length !== Object.keys(at).length) throw new Error(`${where}: ${cells.length} cells`);
-    const get = (k: string) => cells[at![k]!]!;
+    const get = (k: string) => itemAt(cells, must(at![k], `at![${k}]`));
     if (get("entity_name") !== SLC.entityName) throw new Error(`${where}: ${get("entity_name")}`);
     if (get("fiscal_year") !== String(year))
       throw new Error(`${where}: year ${get("fiscal_year")}`);
@@ -125,11 +126,11 @@ export async function readSlcFile(path: string, year: number): Promise<SlcYearFi
   }
   const canonical = new Map<string, string>();
   for (const [k, m] of spellings) {
-    const best = [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]![0];
+    const best = firstOf([...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])))[0];
     canonical.set(k, best);
     if (m.size > 1) out.caseMerged++;
   }
-  for (const l of out.lines) l.title = canonical.get(l.title.toLowerCase())!;
+  for (const l of out.lines) l.title = entryOf(canonical, l.title.toLowerCase());
   return out;
 }
 

@@ -22,6 +22,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "49.json"), "utf8");
@@ -108,7 +109,7 @@ describe("Utah payroll", () => {
   });
 
   it("has the fiscal 2025 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(29_383);
     expect(y.peoplePaid).toBe(30_024);
     expect(y.wages).toEqual({
@@ -120,8 +121,8 @@ describe("Utah payroll", () => {
     expect(y.medianWagesPaid).toBe(56_576);
     const L = file.latest;
     expect(L.agencies.length).toBe(39);
-    expect(L.agencies[0]!.name).toBe("Dept of Health and Human Services");
-    expect(L.agencies[0]!.n).toBe(6_955);
+    expect(firstOf(L.agencies).name).toBe("Dept of Health and Human Services");
+    expect(firstOf(L.agencies).n).toBe(6_955);
     // The State's benefit and leave pools pay no one regular pay.
     expect(L.agencies.map((a) => a.name)).not.toContain("Termination Pools");
   });
@@ -137,23 +138,23 @@ describe("Utah payroll", () => {
         (l.match(/("([^"]|"")*"|[^,]*)(,|$)/g) ?? [])
           .map((c) => c.replace(/,$/, ""))
           .map((c) => (c.startsWith('"') ? c.slice(1, -1).replace(/""/g, '"') : c));
-      const header = lines[0]!.split(",");
+      const header = firstOf(lines).split(",");
       const at = (k: string) => header.indexOf(k);
       const regular = new Map<string, number>();
       const paid = new Map<string, number>();
       const by = { regular: 0, overtime: 0, other: 0 };
       for (const l of lines.slice(1)) {
         const c = cellsOf(l);
-        const kind = UT_PAY_TYPES[c[at("cat3")]!];
+        const kind = UT_PAY_TYPES[itemAt(c, at("cat3"))];
         expect(kind, c[at("cat3")]).not.toBeUndefined();
         if (kind === null || kind === undefined) continue;
-        const cents = utCents(c[at("net_amount")]!, l);
+        const cents = utCents(itemAt(c, at("net_amount")), l);
         by[kind] += cents;
-        const p = c[at("person")]!;
+        const p = itemAt(c, at("person"));
         paid.set(p, (paid.get(p) ?? 0) + cents);
         if (kind === "regular") regular.set(p, (regular.get(p) ?? 0) + cents);
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(lines.length - 1).toBe(232_321);
       expect(Math.round(by.regular / 100)).toBe(y.wages.regular);
       expect(Math.round(by.overtime / 100)).toBe(y.wages.overtime);

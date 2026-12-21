@@ -5,6 +5,7 @@
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { CT, decemberUrl, payUrl, totalsUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface CtRawYear {
   year: number;
@@ -48,7 +49,7 @@ export async function fetchCt(o: PayrollFetchOptions): Promise<CtRaw> {
 }
 
 // npx tsx pipeline/payroll/ct/fetch.ts: download (or verify) every year, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(CT);
   await fetchCt(o);

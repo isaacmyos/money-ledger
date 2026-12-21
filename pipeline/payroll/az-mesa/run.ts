@@ -21,19 +21,16 @@ import {
   MESA_TERMS,
   mesaDefinitions,
 } from "./config.ts";
-import { fetchMesa, readSoda } from "./fetch.ts";
-import {
-  count,
-  mesaPositions,
-  PART_TIME_TITLE,
-  readDepartments,
-  readGroups,
-  SEASONAL_TITLE,
-} from "./read.ts";
+import { fetchMesa } from "./fetch.ts";
+import { PART_TIME_TITLE, readDepartments, SEASONAL_TITLE } from "./read.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { count, countedPositions, readCountedGroups } from "../lib/counted.ts";
+import { readSodaRows } from "../../lib/soda.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
@@ -144,14 +141,14 @@ async function main(): Promise<void> {
   // No refresh frequency is stated; if one appears, the cadence below should use it.
   if (meta.customFields?.Frequency !== undefined) throw new Error("A refresh frequency is stated");
 
-  const totals = readSoda(raw.totals.path)[0]!;
+  const totals = firstOf(readSodaRows(raw.totals.path));
   const rowsN = count(totals.n, "totals n");
   if (count(totals.with_department, "with_department") !== rowsN)
     throw new Error("Rows without a department");
   if (count(totals.with_title, "with_title") !== rowsN) throw new Error("Rows without a job title");
   if (count(totals.municipalities, "municipalities") !== 1 || totals.place !== "City of Mesa")
     throw new Error("The roster now lists another municipality");
-  const groups = readGroups(raw.groups.path);
+  const groups = readCountedGroups(raw.groups.path);
   const grouped = groups.reduce((s, g) => s + g.n, 0);
   if (grouped !== rowsN) throw new Error(`${grouped} rows in groups, the roster has ${rowsN}`);
   if (new Set(groups.map((g) => g.department)).size !== count(totals.departments, "departments"))
@@ -172,7 +169,10 @@ async function main(): Promise<void> {
       .reduce((s, d) => s + d.n, 0);
 
   // The City's own count of current employees.
-  const cityCount = count(readSoda(raw.count.path)[0]?.count_control_id, "Current Employee Count");
+  const cityCount = count(
+    readSodaRows(raw.count.path)[0]?.count_control_id,
+    "Current Employee Count",
+  );
 
   // Job titles marked part-time, seasonal or non-benefited in their own words (notes only).
   const marked = (re: RegExp) =>
@@ -198,13 +198,13 @@ async function main(): Promise<void> {
   const tMeta = readMeta(raw.turnoverMeta.path);
   if (tMeta.customFields?.Frequency?.Publishing !== "Monthly")
     throw new Error("The turnover file is no longer monthly");
-  const turnover = readSoda(raw.turnover.path).map((r, i) => ({
+  const turnover = readSodaRows(raw.turnover.path).map((r, i) => ({
     date: (r.month_end_date ?? "").slice(0, 10),
     city: count(r.city_employees, `turnover ${i}`),
     police: count(r.police_employees, `turnover ${i}`),
     fire: count(r.fire_employees, `turnover ${i}`),
   }));
-  const tLast = turnover.filter((t) => t.date <= updated).at(-1)!;
+  const tLast = lastOf(turnover.filter((t) => t.date <= updated));
   const tMarch25 = turnover.find((t) => t.date === "2025-03-31");
   if (tMarch25 === undefined) throw new Error("No turnover count for March 2025");
 
@@ -214,7 +214,7 @@ async function main(): Promise<void> {
     // The day the City last updated the view (its metadata's dataUpdatedAt), which the pages
     // print as the roster's date ("last updated"). Not the year's last day, which hasn't come yet.
     headcountDate: updated,
-    positions: mesaPositions(groups),
+    positions: countedPositions(groups),
     // No pay in the roster: no earnings rows.
     earnings: [],
     dedupe: "sum",
@@ -227,7 +227,7 @@ async function main(): Promise<void> {
   // Census: the latest survey (March 2025).
   const aspep = aspepFigures(o.repoRoot, MESA.placeId);
   const cy = Math.max(...aspep.keys());
-  const a = aspep.get(cy)!;
+  const a = entryOf(aspep, cy);
   const rec = censusRecord(o.repoRoot, cy);
   const lines = rec.byFunction.kind === "value" ? rec.byFunction.lines : null;
   const census = (fns: string[], part?: "pt") =>
@@ -303,8 +303,8 @@ async function main(): Promise<void> {
     `Every figure was counted on the City's server, by department and job title. The list has no names or employee numbers; it has a row for each current employee, and its ${f(rowsN)} rows equal the City's own count of current employees.`,
     `The list has no pay rates, wages, hours, hire dates, full- or part-time field or appointment type, so no pay, years of service or schedule figure is shown. Job titles carry some of this in their own words: ${f(ptOrSeasonal)} employees (${f(ptOrSeasonalParks)} of them in Parks, Recreation and Community Facilities) have titles marked part-time or seasonal, such as "RECREATION ASST - PT-NB" or "LIFEGUARD - SEASONAL-NB", and ${f(nonBenefited)} have titles marked non-benefited (NB). A title isn't an appointment type, so these aren't shown as part-time or temporary counts.`,
     `${f(sworn(null))} employees are sworn: ${f(sworn("Police"))} in Police and ${f(sworn("Mesa Fire & Medical"))} in Mesa Fire and Medical.`,
-    `The City's Human Resources Department also publishes a monthly count of its employees (Employee Turnover): ${f(tLast.city)} on ${words(tLast.date)}, ${f(tLast.police)} of them in Police and ${f(tLast.fire)} in Fire and Medical, against ${f(server.get("Police")!)} and ${f(server.get("Mesa Fire & Medical")!)} in this list. That count is ${f(y.headcount - tLast.city)} below the list's, and the list's employees outside titles marked non-benefited number ${f(y.headcount - nonBenefited)}, so the monthly count appears to leave non-benefited employees out; the City doesn't say.`,
-    `Census's March ${cy} survey counted ${f(a.employees)} employees of Mesa's city government (${f(censusFt)} full-time and ${f(censusPt)} part-time); without the titles marked part-time or seasonal the list has ${f(withoutMarked)}. Department by department: ${pairs.map((p) => `${p.label} ${f(p.ours)} against Census's ${f(p.theirs)} in ${p.census}`).join("; ")}. Census classes employees by function rather than department, and the City's Public Safety Support department (${f(server.get("Public Safety Support")!)} employees, with crime scene, forensic and emergency communications titles) sits outside Police, so these are close comparisons, not identities.`,
+    `The City's Human Resources Department also publishes a monthly count of its employees (Employee Turnover): ${f(tLast.city)} on ${words(tLast.date)}, ${f(tLast.police)} of them in Police and ${f(tLast.fire)} in Fire and Medical, against ${f(entryOf(server, "Police"))} and ${f(entryOf(server, "Mesa Fire & Medical"))} in this list. That count is ${f(y.headcount - tLast.city)} below the list's, and the list's employees outside titles marked non-benefited number ${f(y.headcount - nonBenefited)}, so the monthly count appears to leave non-benefited employees out; the City doesn't say.`,
+    `Census's March ${cy} survey counted ${f(a.employees)} employees of Mesa's city government (${f(censusFt)} full-time and ${f(censusPt)} part-time); without the titles marked part-time or seasonal the list has ${f(withoutMarked)}. Department by department: ${pairs.map((p) => `${p.label} ${f(p.ours)} against Census's ${f(p.theirs)} in ${p.census}`).join("; ")}. Census classes employees by function rather than department, and the City's Public Safety Support department (${f(entryOf(server, "Public Safety Support"))} employees, with crime scene, forensic and emergency communications titles) sits outside Police, so these are close comparisons, not identities.`,
   ];
 
   const updatedWords = words(updated);
@@ -403,7 +403,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

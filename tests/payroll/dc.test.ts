@@ -23,6 +23,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "11.json"), "utf8");
@@ -35,7 +36,7 @@ describe("District of Columbia payroll", () => {
     expect(file.yearBasis).toEqual({ kind: "calendar" });
     expect(file.kind).toBe("state");
     expect(file.bins).toEqual({ salary: [...SALARY_BINS], tenure: [...TENURE_BINS] });
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     // DCHR's own "Last Updated 10/01/2026": the roster's date.
     expect(y.headcountDate).toBe("2026-10-01");
     expect(y.wages).toEqual({ total: 0, regular: 0, overtime: 0, other: 0 });
@@ -70,7 +71,7 @@ describe("District of Columbia payroll", () => {
   });
 
   it("has the headline figures", () => {
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     expect(y.headcount).toBe(62_201);
     expect(file.latest.place.n).toBe(62_201);
     expect(y.fullTimeSalary).toEqual({ count: 53_056, average: 99_351, median: 97_187 });
@@ -131,7 +132,7 @@ describe("District of Columbia payroll", () => {
         }
       }
       expect(rows).toBe(62_201);
-      expect(rows).toBe(file.years[0]!.headcount);
+      expect(rows).toBe(firstOf(file.years).headcount);
       expect(Math.round((tenure.reduce((s, x) => s + x, 0) / tenure.length) * 10) / 10).toBe(
         file.latest.place.averageTenure,
       );
@@ -148,7 +149,7 @@ describe("District of Columbia payroll", () => {
   it("reconciles with Census's District government in the documented band", () => {
     const head = file.reconciliation.filter((r) => r.check === "aspep_headcount");
     expect(head).toHaveLength(1);
-    const r = head[0]!;
+    const r = firstOf(head);
     expect(file.aspepBand).toMatchObject({ min: DC_ASPEP_BAND.min, max: DC_ASPEP_BAND.max });
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(53_627);

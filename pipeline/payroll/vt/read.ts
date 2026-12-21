@@ -8,6 +8,7 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
 import { isTemporaryType, ROW_COLUMNS, VT_OTHER_TYPES, VT_PERMANENT, vtOrg } from "./config.ts";
 import { readSodaRows } from "../../lib/soda.ts";
+import { firstOf, itemAt } from "../../../shared/must.ts";
 
 /** One row of the file, as read. Amounts in cents. */
 export interface VtRow {
@@ -128,7 +129,7 @@ export function readVtTotals(path: string, year: number): VtTotals {
   const json = readSodaRows(path);
   if (!Array.isArray(json) || json.length !== 1)
     throw new Error(`fiscal ${year}: totals answer not one row`);
-  const r = json[0]!;
+  const r = firstOf(json);
   const num = (k: string) => {
     const v = r[k];
     if (v === undefined || !/^-?\d+(\.\d+)?$/.test(v))
@@ -205,9 +206,9 @@ export function vtYearRows(file: VtYearFile): VtYearRows {
           Number(vtSchedule(a.r.jobType) !== "full_time") -
             Number(vtSchedule(b.r.jobType) !== "full_time") || a.i - b.i,
       );
-    if (held && ranked[0]!.r.jobType === "") out.noJobTypeCounted++;
+    if (held && firstOf(ranked).r.jobType === "") out.noJobTypeCounted++;
     for (const [i, r] of rows.entries()) {
-      const org = orgs[i]!;
+      const org = itemAt(orgs, i);
       out.positions.push({
         person,
         active: held,

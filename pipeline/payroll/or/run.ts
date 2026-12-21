@@ -35,6 +35,8 @@ import {
   readOrYear,
   type OrYearRows,
 } from "./read.ts";
+import { entryOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export const OR_BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 
@@ -120,7 +122,7 @@ async function main(): Promise<void> {
   for (const y of years) {
     const a = aspep.get(y.period.year);
     if (a === undefined) continue;
-    const salaries = Math.round(meta.get(y.period.year)!.salaryCents / 100);
+    const salaries = Math.round(entryOf(meta, y.period.year).salaryCents / 100);
     reconciliation.push(salaryAspepCheck(y.period.year, salaries, a));
   }
 
@@ -128,16 +130,16 @@ async function main(): Promise<void> {
   const agencyRows = readOrAgencyRows(raw.agencies.path);
   const offices = readOrOffices(raw.offices.path);
   const office = (fy: number, c: string) => offices.get(fy)?.get(c) ?? 0;
-  const rowsOf = (fy: number) => totals.get(fy)!.rows;
+  const rowsOf = (fy: number) => entryOf(totals, fy).rows;
   const odot = (fy: number) => agencyRows.get(fy)?.get(OR_ODOT) ?? 0;
   const heldBack = Object.keys(OR_HELD_BACK).map(Number);
   const firstHeld = Math.min(...heldBack);
   const lastHeld = Math.max(...heldBack);
   const jump = rowsOf(OR.firstYear) / rowsOf(lastHeld) - 1;
-  const census = (y: number) => aspep.get(y)!.employees;
+  const census = (y: number) => entryOf(aspep, y).employees;
 
-  const last = years.at(-1)!;
-  const lm = meta.get(last.period.year)!;
+  const last = lastOf(years);
+  const lm = entryOf(meta, last.period.year);
   const notes = [
     `Fiscal ${firstHeld} to ${lastHeld} are in the State's file but not here. Through fiscal ${lastHeld} the file is one day's roster: each statewide office has one holder, even in fiscal 2015, when the governorship changed hands in February, and in fiscal 2019, when a new secretary of state was appointed in March. From fiscal ${OR.firstYear} it lists everyone who held a position during the year: ${office(2023, "GOVERNOR")} governors in fiscal 2023, ${office(2025, "ATTORNEY GENERAL")} attorneys general and ${office(2025, "SECRETARY OF STATE")} secretaries of state in fiscal 2025, and ${office(2025, "REPRESENTATIVE") + office(2025, "SENATOR")} representatives and senators for 90 seats in fiscal 2025. The file's rows rose ${Math.round(jump * 100)} percent from fiscal ${lastHeld} to ${OR.firstYear} (${num(rowsOf(lastHeld))} to ${num(rowsOf(OR.firstYear))}) in nearly every agency, while Census's count of the state's employees went from ${num(census(lastHeld))} to ${num(census(OR.firstYear))}; the Department of Administrative Services doesn't explain the change, so only the years counted the new way are shown. Fiscal 2017 also lacks most of the Department of Transportation (${num(odot(2017))} rows, against ${num(odot(2016))} in fiscal 2016 and ${num(odot(2018))} in fiscal 2018).`,
     `The Oregon Lottery publishes its employees in a file of its own, which is added here (${num(lm.lotteryRows)} rows in fiscal ${last.period.year}). Its board's commissioners, who draw no salary, are counted as "other" in the schedule.`,
@@ -264,7 +266,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

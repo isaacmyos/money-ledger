@@ -24,6 +24,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3712000.json"), "utf8");
@@ -73,7 +74,7 @@ describe("Charlotte payroll", () => {
   });
 
   it("has the headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(8_648);
     expect(file.latest.place.n).toBe(8_648);
     expect(y.fullTimeSalary).toEqual({ count: 8_433, average: 90_013, median: 83_598 });
@@ -131,14 +132,15 @@ describe("Charlotte payroll", () => {
             for (let k = 0; k < n; k++) ft.push(a.Annual_Rt as number);
         }
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(rows).toBe(y.headcount);
       expect(part).toBe(y.schedule.partTime);
       expect(temp).toBe(y.temporary);
       ft.sort((a, b) => a - b);
       expect(ft.length).toBe(y.fullTimeSalary!.count);
       const mid = ft.length / 2;
-      const median = ft.length % 2 ? ft[Math.floor(mid)]! : (ft[mid - 1]! + ft[mid]!) / 2;
+      const median =
+        ft.length % 2 ? itemAt(ft, Math.floor(mid)) : (itemAt(ft, mid - 1) + itemAt(ft, mid)) / 2;
       expect(Math.round(median)).toBe(y.fullTimeSalary!.median);
       for (const a of file.latest.agencies) expect(byUnit.get(a.code!), a.name).toBe(a.n);
       // The server's own count by department.
@@ -166,7 +168,7 @@ describe("Charlotte payroll", () => {
     }
     expect(head.map((r) => r.ratio)).toEqual([0.8406, 0.8642, 0.8585, 0.8506, 0.8466, 0.8739]);
     // 2026 is set against March 2025, Census's latest survey.
-    const last = head.at(-1)!;
+    const last = lastOf(head);
     expect(last.theirs).toBe(9_896);
     expect(last.note).toContain("March 2025, Census's latest survey");
     expect(file.aspepBand.justification).toContain("parks and recreation");

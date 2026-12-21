@@ -20,6 +20,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "29.json"), "utf8");
@@ -73,7 +74,7 @@ describe("Missouri payroll", () => {
   });
 
   it("has the 2025 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(63_716);
     expect(y.peoplePaid).toBe(63_716);
     expect(y.wages.total).toBe(2_918_769_711);
@@ -82,8 +83,8 @@ describe("Missouri payroll", () => {
     expect(y.paid150k).toBe(657);
     const L = file.latest;
     expect(L.agencies.length).toBe(25);
-    expect(L.agencies[0]!.name).toBe("CORRECTIONS");
-    expect(L.agencies[0]!.n).toBe(11_876);
+    expect(firstOf(L.agencies).name).toBe("CORRECTIONS");
+    expect(firstOf(L.agencies).n).toBe(11_876);
   });
 
   it.runIf(hasRaw(join(RAW, "2025.csv")))(
@@ -101,7 +102,7 @@ describe("Missouri payroll", () => {
         cents += c;
         paid.set(person!, (paid.get(person!) ?? 0) + c);
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(lines.length - 1).toBe(73_744);
       expect(Math.round(cents / 100)).toBe(y.wages.total);
       expect(paid.size).toBe(63_717);

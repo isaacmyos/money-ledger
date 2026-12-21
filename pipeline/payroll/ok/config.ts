@@ -33,6 +33,7 @@
 // disclaimers (class A in docs/data-terms.md).
 
 import type { PayKind } from "../lib/types.ts";
+import { lastOf } from "../../../shared/must.ts";
 
 export const OK = {
   code: "ok",
@@ -418,7 +419,7 @@ export const OK_YEARS: readonly OkYear[] = [
 export const OK_PUBLISHED = OK_YEARS.filter((y) => y.status === "publish").map((y) => y.fy);
 /** Years whose person lists are read: the published ones and the complete ones held back. */
 export const withPersons = (y: OkYear) => y.status !== "check";
-export const OK_LAST_YEAR = OK_PUBLISHED.at(-1)!;
+export const OK_LAST_YEAR = lastOf(OK_PUBLISHED);
 
 /**
  * Years held back for a reason the DataStore can't recheck (the others are rechecked by run.ts

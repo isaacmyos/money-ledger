@@ -21,12 +21,16 @@ import {
   SEA_TERMS,
   seaDefinitions,
 } from "./config.ts";
-import { fetchSeattle, readSoda } from "./fetch.ts";
-import { count, readCounts, readGroups, seaPositions } from "./read.ts";
+import { fetchSeattle } from "./fetch.ts";
+import { readCounts } from "./read.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf } from "../../../shared/must.ts";
+import { count, countedPositions, readCountedGroups } from "../lib/counted.ts";
+import { readSodaRows } from "../../lib/soda.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
@@ -128,10 +132,10 @@ async function main(): Promise<void> {
   if (!meta.description.includes("Exclusions may apply for vulnerable populations"))
     throw new Error("The description no longer says exclusions may apply");
 
-  const totals = readSoda(raw.totals.path)[0]!;
+  const totals = firstOf(readSodaRows(raw.totals.path));
   const rowsN = count(totals.n, "totals n");
   if (count(totals.rated, "totals rated") !== rowsN) throw new Error("Rows without an hourly rate");
-  const groups = readGroups(raw.groups.path);
+  const groups = readCountedGroups(raw.groups.path);
   const grouped = groups.reduce((s, g) => s + g.n, 0);
   if (grouped !== rowsN) throw new Error(`${grouped} rows in groups, the file has ${rowsN}`);
   if (new Set(groups.map((g) => g.department)).size !== count(totals.departments, "departments"))
@@ -146,10 +150,10 @@ async function main(): Promise<void> {
     throw new Error("Employees by department differ from the server's counts");
 
   // Name pairs, as counts only.
-  const names = readSoda(raw.names.path)[0]!;
+  const names = firstOf(readSodaRows(raw.names.path));
   const namePairs = count(names.names, "names");
   if (count(names.n, "names n") !== rowsN) throw new Error("Name counts don't cover every row");
-  const repeats = readSoda(raw.repeats.path).map((r, i) => ({
+  const repeats = readSodaRows(raw.repeats.path).map((r, i) => ({
     rows: count(r.c, `repeats ${i}`),
     departments: count(r.dd, `repeats ${i}`),
     titles: count(r.tt, `repeats ${i}`),
@@ -165,7 +169,7 @@ async function main(): Promise<void> {
 
   // The companion demographics file of the same day, as counts.
   const demoMeta = readMeta(raw.demographicsMeta.path);
-  const demo = readSoda(raw.demographics.path).map((r, i) => ({
+  const demo = readSodaRows(raw.demographics.path).map((r, i) => ({
     department: (r.deptname ?? "").trim(),
     regTemp: r.reg_temp,
     status: r.empl_status,
@@ -193,7 +197,7 @@ async function main(): Promise<void> {
     // The day the City last updated the file (its metadata's dataUpdatedAt), which the pages
     // print as the roster's date ("last updated"). Not the year's last day, which hasn't come yet.
     headcountDate: updated,
-    positions: seaPositions(groups),
+    positions: countedPositions(groups),
     // No wages paid in the file: no earnings rows.
     earnings: [],
     dedupe: "sum",
@@ -206,7 +210,7 @@ async function main(): Promise<void> {
   // Census: the latest survey (March 2025).
   const aspep = aspepFigures(o.repoRoot, SEA.placeId);
   const cy = Math.max(...aspep.keys());
-  const a = aspep.get(cy)!;
+  const a = entryOf(aspep, cy);
   const rec = censusRecord(o.repoRoot, cy);
   const lines = rec.byFunction.kind === "value" ? rec.byFunction.lines : null;
   const census = (fns: string[]) =>
@@ -230,7 +234,7 @@ async function main(): Promise<void> {
   if (census(noneIn) !== 0) throw new Error("Census now counts school, transit or port employees");
   const r = ratio4(y.headcount, a.employees);
   const ok = r >= SEA_ASPEP_BAND.min && r <= SEA_ASPEP_BAND.max;
-  const a2 = aspep.get(cy - 2)!;
+  const a2 = entryOf(aspep, cy - 2);
   const growth = Math.round((Math.sqrt(a.employees / a2.employees) - 1) * 100);
   const months = (year - cy) * 12 + Number(updated.slice(5, 7)) - 3;
   // The figures quoted in SEA_ASPEP_BAND.justification still hold.
@@ -373,7 +377,7 @@ async function main(): Promise<void> {
 
 const groupsQueryText = "employees counted by department and job title on the City's server";
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

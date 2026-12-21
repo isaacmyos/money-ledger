@@ -15,6 +15,8 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { PHX, PHX_RESOURCES, resourceUrl } from "./config.ts";
 import { curl, textTransform } from "../../lib/fetch/index.ts";
+import { itemAt } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** The name column the City's files open with, and the two columns put in its place. */
 export const NAME_COLUMN = "Name";
@@ -47,7 +49,7 @@ export async function* withoutNames(chunks: AsyncIterable<string>): AsyncGenerat
     }
     row++;
     if (cells.length !== width) throw new Error(`Row ${row}: ${cells.length} cells, not ${width}`);
-    const name = cells[nameAt]!.replace(/\s+/g, " ").trim().toUpperCase();
+    const name = itemAt(cells, nameAt).replace(/\s+/g, " ").trim().toUpperCase();
     let person = row;
     if (name !== "") {
       const seen = firstRow.get(name);
@@ -97,7 +99,7 @@ export async function fetchPhoenix(
 }
 
 // npx tsx pipeline/payroll/az-phoenix/fetch.ts: download (or verify) every year, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(PHX);
   await fetchPhoenix(

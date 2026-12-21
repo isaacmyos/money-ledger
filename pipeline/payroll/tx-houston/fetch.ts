@@ -5,6 +5,7 @@
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { HOU, HOU_RESOURCES, packageUrl, resourceUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** The portal's own sums of one year's resource: rows, gross, base, overtime and other pay. */
 export function totalSql(y: number): string {
@@ -54,7 +55,7 @@ export async function fetchHouston(
 }
 
 // npx tsx pipeline/payroll/tx-houston/fetch.ts: download (or verify) every year, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(HOU);
   await fetchHouston(

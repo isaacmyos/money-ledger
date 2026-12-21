@@ -5,6 +5,7 @@
 import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { KC, columnsUrl, countsUrl } from "./config.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export interface KcRaw {
   counts: { path: string; entry: RawFileEntry };
@@ -32,7 +33,7 @@ export async function fetchKansasCity(o: PayrollFetchOptions): Promise<KcRaw> {
 }
 
 // npx tsx pipeline/payroll/mo-kansas-city/fetch.ts: download (or verify) the files, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(KC);
   await fetchKansasCity(o);

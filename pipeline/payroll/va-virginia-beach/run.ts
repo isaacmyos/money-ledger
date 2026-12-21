@@ -28,6 +28,8 @@ import { z } from "zod";
 import { arcgisLayer, readArcgisRows } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const titleCase = (s: string) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
@@ -93,10 +95,7 @@ async function main(): Promise<void> {
     [...server.values()].reduce((a, b) => a + b, 0) !== count
   )
     throw new Error("Rows by department differ from the server's counts");
-  const latestHire = rows
-    .map((r) => r.hired)
-    .sort()
-    .at(-1)!;
+  const latestHire = lastOf(rows.map((r) => r.hired).sort());
   if (latestHire > edited) throw new Error(`A hire date (${latestHire}) after the last edit`);
   const forms = { hourly: 0, biweekly: 0, zero: 0 };
   for (const r of rows) forms[r.form]++;
@@ -141,13 +140,13 @@ async function main(): Promise<void> {
   const aspep = aspepFigures(o.repoRoot, VB.placeId);
   const schools = censusSchools(o.repoRoot);
   const cy = Math.max(...aspep.keys());
-  const a = aspep.get(cy)!;
-  const s = schools.get(cy)!;
+  const a = entryOf(aspep, cy);
+  const s = entryOf(schools, cy);
   const r = ratio4(y.headcount, a.employees);
   const ok = r >= VB_ASPEP_BAND.min && r <= VB_ASPEP_BAND.max;
   const shares = [...aspep.values()]
     .filter((x) => x.year >= 2019)
-    .map((x) => (x.employees - schools.get(x.year)!) / x.employees);
+    .map((x) => (x.employees - entryOf(schools, x.year)) / x.employees);
   // The figures quoted in VB_ASPEP_BAND.justification still hold.
   if (
     cy !== 2025 ||
@@ -172,7 +171,7 @@ async function main(): Promise<void> {
   ];
 
   const notes = [
-    `The City's table is one roster that it replaces each month; this is the table as read on ${words(raw.pages[0]!.entry.retrieved)}, so the site has one count and no series from year to year. Its latest hire date is ${words(latestHire)}.`,
+    `The City's table is one roster that it replaces each month; this is the table as read on ${words(firstOf(raw.pages).entry.retrieved)}, so the site has one count and no series from year to year. Its latest hire date is ${words(latestHire)}.`,
     `In March ${cy} Census counted ${f(a.employees)} employees of Virginia Beach's city government, ${f(s)} of them (${pct(s, a.employees)} percent) in elementary and secondary education: Census counts Virginia Beach City Public Schools as part of the city government, and the school system keeps its own payroll, outside this table. The table's ${f(y.headcount)} employees are ${pct(y.headcount, a.employees)} percent of Census's count and ${pct(y.headcount, a.employees - s)} percent of its ${f(a.employees - s)} without the schools.`,
     `Base Pay is an hourly rate on ${f(forms.hourly)} rows and a biweekly rate on ${f(forms.biweekly)}; the City's dictionary says full-time employees have an annual salary, but no row has one, and the FLSA_Exempt column the dictionary describes is empty on every row. The split follows pay practice rather than the schedule (every police officer is paid by the hour, and every firefighter past recruit by the pay period), and the table has no full- or part-time field, so no salary or pay figure is shown.`,
     `${f(zero.length)} rows with a base pay of zero aren't counted: ${f(equalization)} Board of Equalization members, ${f(contingent)} contingent workers and ${f(zeroOther)} positions in the ${listWords(zeroOtherDepts.map(titleCase))} departments.`,
@@ -247,12 +246,9 @@ async function main(): Promise<void> {
       id: VB.rowsSourceId,
       name: NAME,
       dataset: `Every row of the table without Position_ID (${ROW_LIST}), in ${raw.pages.length} pages of ${f(VB.pageSize)} rows by OBJECTID (resultOffset 0 to ${f((raw.pages.length - 1) * VB.pageSize)}; this is the first page's address). data/raw-manifests/payroll/5182000.json lists each page's SHA-256.`,
-      url: raw.pages[0]!.entry.url,
+      url: firstOf(raw.pages).entry.url,
       coversYear: year,
-      retrieved: raw.pages
-        .map((p) => p.entry.retrieved)
-        .sort()
-        .at(-1)!,
+      retrieved: lastOf(raw.pages.map((p) => p.entry.retrieved).sort()),
       sha256: null,
       terms: VB_TERMS,
     },
@@ -291,7 +287,7 @@ async function main(): Promise<void> {
 
 const ROW_LIST = rowsParams(0).outFields!.split(",").join(", ");
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

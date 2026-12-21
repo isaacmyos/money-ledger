@@ -33,6 +33,8 @@ import {
 import { fetchCt } from "./fetch.ts";
 import { readCtAgencyNames, readCtDecember, readCtPay, toCents } from "./read.ts";
 import { readSodaRows } from "../../lib/soda.ts";
+import { entryOf, firstOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME =
@@ -140,7 +142,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const t = totals.get(yr)!;
+    const t = entryOf(totals, yr);
     reconciliation.push(
       wageSplitCheck(y, CT.sourceId(yr)),
       sourceTotalCheck(
@@ -178,8 +180,8 @@ async function main(): Promise<void> {
   }
   reconciliation.push(...aspepChecks(years, aspep, CT_ASPEP_BAND, CT_WAGE_BAND));
 
-  const last = years.at(-1)!;
-  const lm = meta.get(last.period.year)!;
+  const last = lastOf(years);
+  const lm = entryOf(meta, last.period.year);
   const yr = last.period.year;
   const cls = (c: string) => f(lm.byClass.get(c) ?? 0);
   const other = (y: number) => years.find((x) => x.period.year === y)!.wages.other;
@@ -293,7 +295,7 @@ function judicialEmployees(y: YearResult): number {
 function lowRates(y: YearResult): number {
   const h = y.detail?.place.salaryHist;
   if (h === undefined) throw new Error("The latest year must be built with detail");
-  return h[0]! + h[1]!;
+  return firstOf(h) + itemAt(h, 1);
 }
 
 /**
@@ -321,7 +323,7 @@ function censusNote(repoRoot: string, y: YearResult): string {
   return `In March ${y.period.year} Census counted ${f(ft)} full-time and ${f(pt)} part-time state government employees in Connecticut, ${f(higherPt)} of the part-time ones in higher education. On December 31 this file has ${f(y.schedule.fullTime)} full-time employees, ${(y.schedule.fullTime / ft).toFixed(2)} times Census's full-time count, and ${f(ours)} part-time, intermittent and seasonal ones, ${(ours / pt).toFixed(2)} times its part-time count: the two sources differ mainly in part-time workers, whom Census counts if they were paid in March.`;
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

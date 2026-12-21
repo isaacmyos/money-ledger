@@ -8,6 +8,7 @@
 import type { PositionRow } from "../lib/types.ts";
 import { readAnswer } from "./fetch.ts";
 import { CLT_DEPARTMENTS, GROUP_FIELDS } from "./config.ts";
+import { must } from "../../../shared/must.ts";
 
 /** One group of identical rows (no names). */
 export interface CltGroup {
@@ -100,7 +101,7 @@ export function cltPositions(groups: readonly CltGroup[]): PositionRow[] {
       out.push({
         person: `g${gi}:${k}`,
         active: true,
-        agency: { code: g.unit, name: CLT_DEPARTMENTS[g.unit]! },
+        agency: { code: g.unit, name: must(CLT_DEPARTMENTS[g.unit], `CLT_DEPARTMENTS[${g.unit}]`) },
         division: g.dept,
         job: g.title,
         schedule: g.schedule === "F" ? "full_time" : "part_time",

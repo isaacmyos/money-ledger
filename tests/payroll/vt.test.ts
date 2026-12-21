@@ -22,6 +22,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "50.json"), "utf8");
@@ -109,7 +110,7 @@ describe("Vermont payroll", () => {
   });
 
   it("has the fiscal 2026 headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(12_039);
     expect(y.peoplePaid).toBe(12_039);
     expect(y.wages).toEqual({
@@ -125,8 +126,8 @@ describe("Vermont payroll", () => {
     expect(y.temporary).toBe(1_713);
     const L = file.latest;
     expect(L.agencies.length).toBe(32);
-    expect(L.agencies[0]!.name).toBe("Agency of Human Services");
-    expect(L.agencies[0]!.n).toBe(4_115);
+    expect(firstOf(L.agencies).name).toBe("Agency of Human Services");
+    expect(firstOf(L.agencies).n).toBe(4_115);
   });
 
   it.runIf(hasRaw(join(RAW, "fy2026.csv")))(
@@ -148,7 +149,7 @@ describe("Vermont payroll", () => {
         sums.total += t;
         paid.set(person!, (paid.get(person!) ?? 0) + t);
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(lines.length - 1).toBe(13_262);
       expect(Math.round(sums.total / 100)).toBe(y.wages.total);
       expect(Math.round(sums.pay / 100)).toBe(y.wages.regular);

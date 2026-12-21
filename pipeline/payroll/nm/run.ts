@@ -30,6 +30,8 @@ import {
 import { fetchNm } from "./fetch.ts";
 import { readNmBranches, readNmYear, type NmBranchRow, type NmYearRows } from "./read.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 export const NM_BASIS: YearBasis = { kind: "fiscal", startMonth: 7 };
 
@@ -90,13 +92,13 @@ async function main(): Promise<void> {
   // Every year: the export's filled positions are the portal's own count. The Legislature's staff
   // are in the export only from fiscal 2022 (config.ts NM_HELD_BACK); stop if that changes.
   for (const fy of allYears) {
-    const m = rows.get(fy)!;
-    const b = branches.get(fy)!;
-    if (m.filled !== b.get("All")!.filled)
+    const m = entryOf(rows, fy);
+    const b = entryOf(branches, fy);
+    if (m.filled !== entryOf(b, "All").filled)
       throw new Error(
-        `FY${fy}: ${m.filled} filled read, the portal's summary has ${b.get("All")!.filled}`,
+        `FY${fy}: ${m.filled} filled read, the portal's summary has ${entryOf(b, "All").filled}`,
       );
-    const leg = b.get("Legislative")!;
+    const leg = entryOf(b, "Legislative");
     const legIn = leg.filled + leg.vacant > 0;
     if (legIn !== fy >= NM.firstYear)
       throw new Error(`FY${fy}: legislative positions ${legIn ? "are" : "aren't"} in the export`);
@@ -104,7 +106,7 @@ async function main(): Promise<void> {
 
   const years: YearResult[] = [];
   for (const fy of published) {
-    const m = rows.get(fy)!;
+    const m = entryOf(rows, fy);
     if (m.noSalary > 0 || m.noHireDate > 0 || m.noTitle > 0)
       throw new Error(
         `FY${fy}: filled positions with no salary (${m.noSalary}), hire date (${m.noHireDate}) or title (${m.noTitle})`,
@@ -138,12 +140,12 @@ async function main(): Promise<void> {
   for (const y of years) {
     const a = aspep.get(y.period.year);
     if (a === undefined) continue;
-    const salaries = Math.round(rows.get(y.period.year)!.salaryCents / 100);
+    const salaries = Math.round(entryOf(rows, y.period.year).salaryCents / 100);
     reconciliation.push(salaryAspepCheck(y.period.year, salaries, a));
   }
   for (const y of years) {
     const fy = y.period.year;
-    const all = branches.get(fy)!.get("All")!;
+    const all = entryOf(entryOf(branches, fy), "All");
     reconciliation.push(
       publishedCheck(
         fy,
@@ -155,7 +157,7 @@ async function main(): Promise<void> {
       ),
       publishedCheck(
         fy,
-        Math.round(rows.get(fy)!.salaryCents / 100),
+        Math.round(entryOf(rows, fy).salaryCents / 100),
         Math.round(all.salary),
         1,
         `The filled positions' annual salaries against the Sunshine Portal's own summary for fiscal ${fy} (Cumulative Annual Salary, all branches)`,
@@ -172,43 +174,45 @@ async function main(): Promise<void> {
   const noLeg = held("no legislative staff");
   const lateSnap = held("not a year-end snapshot");
   const twice = held("rows listed twice");
-  const legPositions = noLeg.map((fy) => branches.get(fy)!.get("Legislative")!.positions);
+  const legPositions = noLeg.map((fy) => entryOf(entryOf(branches, fy), "Legislative").positions);
   for (const fy of lateSnap) {
-    const m = rows.get(fy)!;
+    const m = entryOf(rows, fy);
     if (m.hiredAfterYear < 1000)
       throw new Error(`FY${fy}: only ${m.hiredAfterYear} hired after June 30`);
   }
   const usualRepeats = allYears
     .filter((fy) => !twice.includes(fy))
-    .map((fy) => rows.get(fy)!.adjacentRepeats);
+    .map((fy) => entryOf(rows, fy).adjacentRepeats);
   for (const fy of twice)
-    if (rows.get(fy)!.adjacentRepeats < 2 * Math.max(...usualRepeats))
-      throw new Error(`FY${fy}: ${rows.get(fy)!.adjacentRepeats} repeated rows, no longer unusual`);
-  const first = published[0]!;
-  const firstLeg = branches.get(first)!.get("Legislative")!;
+    if (entryOf(rows, fy).adjacentRepeats < 2 * Math.max(...usualRepeats))
+      throw new Error(
+        `FY${fy}: ${entryOf(rows, fy).adjacentRepeats} repeated rows, no longer unusual`,
+      );
+  const first = firstOf(published);
+  const firstLeg = entryOf(entryOf(branches, first), "Legislative");
   const lateWords = lateSnap
     .map((fy) => {
-      const m = rows.get(fy)!;
-      return `${num(m.hiredAfterYear)} in fiscal ${fy}, up to ${inWords(m.latestHire!)}`;
+      const m = entryOf(rows, fy);
+      return `${num(m.hiredAfterYear)} in fiscal ${fy}, up to ${inWords(must(m.latestHire, "m.latestHire"))}`;
     })
     .join("; ");
   const twiceWords = twice
-    .map((fy) => `${num(rows.get(fy)!.adjacentRepeats)} in fiscal ${fy}`)
+    .map((fy) => `${num(entryOf(rows, fy).adjacentRepeats)} in fiscal ${fy}`)
     .join(", ");
   const census = (fy: number) => aspep.get(fy);
 
-  const last = years.at(-1)!;
-  const lm = rows.get(last.period.year)!;
-  const prior = rows.get(last.period.year - 1)!;
+  const last = lastOf(years);
+  const lm = entryOf(rows, last.period.year);
+  const prior = entryOf(rows, last.period.year - 1);
   const upper = (fy: number) =>
-    rows.get(fy)!.positions.filter((p) => p.job === p.job.toUpperCase() && /[A-Z]/.test(p.job))
+    entryOf(rows, fy).positions.filter((p) => p.job === p.job.toUpperCase() && /[A-Z]/.test(p.job))
       .length;
   const notes = [
     `Fiscal ${NM.fileFirstYear} to ${first - 1} are on the Sunshine Portal but not here. Until fiscal ${first} the employee export leaves out the Legislature's staff: the portal's own summary lists ${num(Math.min(...legPositions))} to ${num(Math.max(...legPositions))} legislative positions in each of those years as neither filled nor vacant, and none is in the export. From fiscal ${first} they are (${num(firstLeg.filled)} filled positions that year), so only the years counted the same way are shown. The earlier files have other problems too: fiscal ${lateSnap[0]} to ${lateSnap.at(-1)} weren't taken at the year's end, since thousands of filled positions carry hire dates after the year ended (${lateWords}); and fiscal ${twice.join(", ")} lists many positions twice, one identical row after another (${twiceWords} rows repeat the row before them, against at most ${num(Math.max(...usualRepeats))} in any other year).`,
     `Fiscal ${NM.lastYear + 1} (July ${NM.lastYear} to June ${NM.lastYear + 1}) is under way: the portal's snapshot for it is taken mid-year and is held back until the year ends.`,
     `In fiscal ${last.period.year} the file lists ${num(lm.rows)} positions: ${num(lm.filled)} filled, counted here, and ${num(lm.vacant)} vacant, left out. Of the filled positions, ${num(lm.classified)} are classified (the portal writes "Classified Employee" in place of a name) and ${num(lm.named)} exempt.`,
     `The file has no full- or part-time field. Most annual salaries are a full year's pay (in fiscal ${last.period.year} the filled positions' salaries add up to ${usd(lm.salaryCents / 100)}, and ${num(lm.under30k)} are under $30,000), but part-time and seasonal positions carry salaries for part of a year, so no full-time salary is shown. The salaries are compared with Census's March payroll, and with the portal's own totals, which they equal to the dollar.`,
-    `The file's only date is the Position Hire Date, the day the holder started in that position. In fiscal ${last.period.year}, ${pct(lm.hiredInYear, lm.filled)} of filled positions had one inside the year, and none is earlier than ${inWords(lm.earliestHire!)}, so it reads as time in the current position, not years of service, and isn't shown.`,
+    `The file's only date is the Position Hire Date, the day the holder started in that position. In fiscal ${last.period.year}, ${pct(lm.hiredInYear, lm.filled)} of filled positions had one inside the year, and none is earlier than ${inWords(must(lm.earliestHire, "lm.earliestHire"))}, so it reads as time in the current position, not years of service, and isn't shown.`,
     `The fiscal ${last.period.year} file writes job titles in a new style (${num(upper(last.period.year))} of its filled positions have an all-capitals title, against ${num(upper(last.period.year - 1))} of ${num(prior.filled)} in fiscal ${last.period.year - 1}: "Correctional Officer" for "CORRECTIONAL OFFICER", "Office Support Clerk" and so on), so job titles here are fiscal ${last.period.year}'s and don't match earlier years'.`,
     "Agency names are written as SHARE abbreviates them. The file has no agency codes, so a renamed agency is a new one in the yearly figures: the Human Services Department became the Health Care Authority and the Office of the Attorney General the Department of Justice in fiscal 2024, and the Department of Game & Fish the Department of Wildlife in fiscal 2026.",
     ...(census(last.period.year) === undefined
@@ -299,7 +303,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

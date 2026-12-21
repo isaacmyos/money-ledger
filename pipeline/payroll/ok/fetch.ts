@@ -27,11 +27,11 @@ import {
   OK_PAY_TYPES,
   OK_YEARS,
   withPersons,
-  type OkTable,
   type OkYear,
 } from "./config.ts";
 import { z } from "zod";
 import { readCkanRecords } from "../../lib/ckan.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 export const SALT_PLACEHOLDER = "SALT";
 
@@ -86,7 +86,7 @@ function union(y: OkYear, fields: readonly Field[], filtered: boolean): string {
       const where = !filtered
         ? ""
         : t.months.length === 1
-          ? ` WHERE ${report}=${sqlString(t.months[0]!)}`
+          ? ` WHERE ${report}=${sqlString(firstOf(t.months))}`
           : ` WHERE ${report} IN(${t.months.map(sqlString).join(",")})`;
       const cols = fields.map((k) => `${col(c[k])}::text ${ALIAS[k]}`).join(",");
       return `SELECT ${filtered ? "" : `${ti} t,`}${mo} mo,${cols} FROM ${col(t.id)}${where}`;
@@ -278,5 +278,3 @@ export async function fetchOk(o: PayrollFetchOptions): Promise<OkRawYear[]> {
   o.manifest.entries = o.manifest.entries.filter((e) => used.has(e.url));
   return out;
 }
-
-export type { OkTable };

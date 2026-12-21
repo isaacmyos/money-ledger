@@ -33,6 +33,7 @@ import {
 import { fetchMa } from "./fetch.ts";
 import { readMaDepartments, readMaTotals, readMaYear, type MaYearRows } from "./read.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, lastOf } from "../../../shared/must.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "Massachusetts Office of the Comptroller, CTHRU Commonwealth of Massachusetts Payroll";
@@ -81,7 +82,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const t = totals.get(yr)!;
+    const t = entryOf(totals, yr);
     reconciliation.push(
       wageSplitCheck(y, MA.sourceId(yr)),
       sourceTotalCheck(
@@ -121,8 +122,8 @@ async function main(): Promise<void> {
     ...aspepChecks(years, aspep, MA_ASPEP_BAND, MA_WAGE_BAND, "state government"),
   );
 
-  const last = years.at(-1)!;
-  const lm = meta.get(last.period.year)!;
+  const last = lastOf(years);
+  const lm = entryOf(meta, last.period.year);
   const typeRows = (t: string) => f(lm.activeByType.get(t) ?? 0);
   const yearsWith = (pred: (m: YearMeta) => boolean) =>
     [...meta].filter(([, m]) => pred(m)).map(([y]) => y);
@@ -170,7 +171,7 @@ async function main(): Promise<void> {
     (y) => ({
       headcount: {
         sourceId: MA.sourceId(y.period.year),
-        query: `CTHRU Commonwealth of Massachusetts Payroll v4 (9ttk-7vz6), SoQL: ${rowsQuery(y.period.year)}; rows whose service end date is on or after ${inWords(meta.get(y.period.year)!.lastPeriodEnd)} (the year's most common one), each trans_no counted once`,
+        query: `CTHRU Commonwealth of Massachusetts Payroll v4 (9ttk-7vz6), SoQL: ${rowsQuery(y.period.year)}; rows whose service end date is on or after ${inWords(entryOf(meta, y.period.year).lastPeriodEnd)} (the year's most common one), each trans_no counted once`,
       },
       wages: {
         sourceId: MA.sourceId(y.period.year),
@@ -238,7 +239,7 @@ async function main(): Promise<void> {
 /** Why other pay rose in 2022: stipends, bonuses, awards and shift differentials (the portal's sums). */
 function otherPayNote(totals: ReturnType<typeof readMaTotals>): string {
   const m = (y: number, k: "stipends" | "shift") =>
-    `$${Math.round(totals.get(y)!.cents[k] / 1e8).toLocaleString("en-US")} million`;
+    `$${Math.round(entryOf(totals, y).cents[k] / 1e8).toLocaleString("en-US")} million`;
   return `Other pay rose in 2022: stipends, bonus pay and awards came to ${m(2022, "stipends")}, against ${m(2021, "stipends")} in 2021 and ${m(2023, "stipends")} in 2023, and shift differentials to ${m(2022, "shift")}, against ${m(2021, "shift")} in 2021 (the file's own columns for them, summed by the portal).`;
 }
 

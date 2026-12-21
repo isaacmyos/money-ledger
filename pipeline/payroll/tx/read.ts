@@ -20,6 +20,7 @@
 import { execFileSync } from "node:child_process";
 import type { PositionRow } from "../lib/types.ts";
 import { NAME_FIXES } from "./config.ts";
+import { capture, entryOf, firstOf, must } from "../../../shared/must.ts";
 
 interface Box {
   x0: number;
@@ -43,7 +44,8 @@ const ENTITIES: Record<string, string> = {
   "&#39;": "'",
   "&apos;": "'",
 };
-const decode = (s: string) => s.replace(/&(amp|lt|gt|quot|#39|apos);/g, (m) => ENTITIES[m]!);
+const decode = (s: string) =>
+  s.replace(/&(amp|lt|gt|quot|#39|apos);/g, (m) => must(ENTITIES[m], `ENTITIES[${m}]`));
 const box = (m: RegExpExecArray): Box => ({
   x0: Number(m[1]),
   y0: Number(m[2]),
@@ -62,11 +64,13 @@ export function pdfBlocks(path: string): Block[][] {
   for (const p of xml.matchAll(/<page[^>]*>([\s\S]*?)<\/page>/g)) {
     const blocks: Block[] = [];
     const blockRe = new RegExp(String.raw`<block ${BOX}>([\s\S]*?)</block>`, "g");
-    for (let b = blockRe.exec(p[1]!); b !== null; b = blockRe.exec(p[1]!)) {
+    for (let b = blockRe.exec(capture(p, 1)); b !== null; b = blockRe.exec(capture(p, 1))) {
       const lines: Line[] = [];
       const lineRe = new RegExp(String.raw`<line ${BOX}>([\s\S]*?)</line>`, "g");
-      for (let l = lineRe.exec(b[5]!); l !== null; l = lineRe.exec(b[5]!)) {
-        const words = [...l[5]!.matchAll(/>([^<]*)<\/word>/g)].map((w) => decode(w[1]!));
+      for (let l = lineRe.exec(capture(b, 5)); l !== null; l = lineRe.exec(capture(b, 5))) {
+        const words = [...capture(l, 5).matchAll(/>([^<]*)<\/word>/g)].map((w) =>
+          decode(capture(w, 1)),
+        );
         lines.push({ ...box(l), text: words.join(" ") });
       }
       blocks.push({ ...box(b), lines, text: lines.map((l) => l.text).join(" ") });
@@ -175,13 +179,13 @@ export function readTables(pages: readonly Block[][]): TableRow[] {
       for (const line of nb.lines) {
         const on = beside.find((v) => overlaps(v, line));
         const to = on ?? [...beside].sort((a, c) => gap(a, line) - gap(c, line))[0]!;
-        rows.get(to)!.push(line);
+        entryOf(rows, to).push(line);
       }
     }
     // A name cell set apart from its number (a three-line subtotal) goes with the nearest number.
     for (const nb of loose) {
-      const to = [...values].sort((a, c) => gap(a, nb) - gap(c, nb))[0]!;
-      if (gap(to, nb) < 14) rows.get(to)!.push(...nb.lines);
+      const to = firstOf([...values].sort((a, c) => gap(a, nb) - gap(c, nb)));
+      if (gap(to, nb) < 14) entryOf(rows, to).push(...nb.lines);
     }
     for (const [v, lines] of rows) {
       if (lines.length === 0) throw new Error(`page ${page}: the figure ${v.text} has no name`);
@@ -233,8 +237,8 @@ function checkTables(rows: readonly TableRow[]): void {
         run = 0;
       }
     }
-    if (all !== totals[0]!.tenths)
-      throw new Error(`${section}: the total is ${totals[0]!.tenths}, the rows add to ${all}`);
+    if (all !== firstOf(totals).tenths)
+      throw new Error(`${section}: the total is ${firstOf(totals).tenths}, the rows add to ${all}`);
     const names = rs.filter((r) => r.kind === "row").map((r) => r.name);
     const twice = names.filter((n, i) => names.indexOf(n) !== i);
     if (twice.length > 0) throw new Error(`${section}: listed twice: ${twice.join(", ")}`);
@@ -271,7 +275,7 @@ export function apportion(
   const left = target - given;
   if (left < 0 || left > byFraction.length)
     throw new Error(`cannot round ${parts.length} parts to ${target}`);
-  for (const p of byFraction.slice(0, left)) out.set(p.key, out.get(p.key)! + 1);
+  for (const p of byFraction.slice(0, left)) out.set(p.key, entryOf(out, p.key) + 1);
   return out;
 }
 

@@ -15,10 +15,11 @@ import {
   SEA_TERMS,
   totalsQuery,
 } from "../../pipeline/payroll/wa-seattle/config.ts";
-import { count, seaPositions } from "../../pipeline/payroll/wa-seattle/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
+import { count, countedPositions } from "../../pipeline/payroll/lib/counted.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "5363000.json"), "utf8");
@@ -27,18 +28,18 @@ const RAW = join(ROOT, "data", "raw", "payroll", "seattle");
 
 /** The SELECT list of a SoQL query, up to its first GROUP BY or chain (what comes back). */
 const returned = (q: string) =>
-  q
-    .split("|>")
-    .at(-1)!
-    .replace(/^\s*SELECT\s+/i, "")
-    .split(/\s+(GROUP BY|ORDER BY|HAVING|LIMIT)\s+/i)[0]!;
+  firstOf(
+    lastOf(q.split("|>"))
+      .replace(/^\s*SELECT\s+/i, "")
+      .split(/\s+(GROUP BY|ORDER BY|HAVING|LIMIT)\s+/i),
+  );
 
 describe("Seattle payroll", () => {
   it("is one roster, filed under calendar 2026, and declares what the file doesn't publish", () => {
     expect(file.years.map((y) => y.year)).toEqual([2026]);
     expect(file.yearBasis).toEqual({ kind: "calendar" });
     expect(file.kind).toBe("city");
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     // The day the City last updated the file: the roster's date, printed as "last updated".
     expect(y.headcountDate).toBe("2026-11-23");
     expect(y.fullTimeSalary).toBeNull();
@@ -69,7 +70,7 @@ describe("Seattle payroll", () => {
   });
 
   it("has the headline figures", () => {
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     expect(y.headcount).toBe(14_534);
     expect(file.latest.place.n).toBe(14_534);
     expect(y.agencies[0]).toMatchObject({ name: "Parks and Recreation Department", n: 1_986 });
@@ -84,7 +85,7 @@ describe("Seattle payroll", () => {
     expect(count("14534", "t")).toBe(14_534);
     expect(() => count("1.5", "t")).toThrow();
     expect(() => count(undefined, "t")).toThrow();
-    const p = seaPositions([{ department: "D", title: "T", n: 3 }]);
+    const p = countedPositions([{ department: "D", title: "T", n: 3 }]);
     expect(p).toHaveLength(3);
     expect(new Set(p.map((x) => x.person)).size).toBe(3);
     expect(p.every((x) => x.annualRate === null && x.hired === null && !x.temporary)).toBe(true);
@@ -106,7 +107,7 @@ describe("Seattle payroll", () => {
       }
       const n = [...byDept.values()].reduce((s, x) => s + x, 0);
       expect(n).toBe(14_534);
-      expect(n).toBe(file.years[0]!.headcount);
+      expect(n).toBe(firstOf(file.years).headcount);
       for (const a of file.latest.agencies) expect(byDept.get(a.name), a.name).toBe(a.n);
       for (const j of file.latest.jobs) expect(byTitle.get(j.name), j.name).toBe(j.n);
       const totals = JSON.parse(readFileSync(join(RAW, "totals.json"), "utf8")) as Record<
@@ -127,7 +128,7 @@ describe("Seattle payroll", () => {
   it("reconciles with Census's city government in the documented band", () => {
     const head = file.reconciliation.filter((r) => r.check === "aspep_headcount");
     expect(head).toHaveLength(1);
-    const r = head[0]!;
+    const r = firstOf(head);
     expect(file.aspepBand).toMatchObject({ min: SEA_ASPEP_BAND.min, max: SEA_ASPEP_BAND.max });
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(13_318);

@@ -14,10 +14,12 @@ import {
   sunyQuery,
   totalsQuery,
 } from "../../pipeline/payroll/ny/config.ts";
-import { agencyName, count, nyPositions, text } from "../../pipeline/payroll/ny/read.ts";
+import { agencyName, nyPositions } from "../../pipeline/payroll/ny/read.ts";
 import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf } from "../../shared/must.ts";
+import { cellText, count } from "../../pipeline/payroll/lib/counted.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "36.json"), "utf8");
@@ -29,7 +31,7 @@ describe("New York workforce file", () => {
     expect(file.years.map((y) => y.year)).toEqual([2026]);
     expect(file.yearBasis).toEqual({ kind: "calendar" });
     expect(file.kind).toBe("state");
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     // The day the Department last updated the listing: the roster's date, printed as "last updated".
     expect(y.headcountDate).toBe("2026-10-02");
     expect(y.fullTimeSalary).toBeNull();
@@ -60,7 +62,7 @@ describe("New York workforce file", () => {
   });
 
   it("has the headline figures", () => {
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     expect(y.headcount).toBe(149_898);
     expect(file.latest.place.n).toBe(149_898);
     // Titles used in more than one agency come under the listing's own "Multiple Agencies".
@@ -78,7 +80,7 @@ describe("New York workforce file", () => {
     expect(count("149898", "t")).toBe(149_898);
     expect(() => count("1.5", "t")).toThrow();
     expect(() => count(undefined, "t")).toThrow();
-    expect(text(" P&R Long Island  Park-Special ")).toBe("P&R Long Island Park-Special");
+    expect(cellText(" P&R Long Island  Park-Special ")).toBe("P&R Long Island Park-Special");
     expect(agencyName("01XXX", "")).toBe("Agency code 01XXX");
     expect(agencyName(null, "")).toBe("No agency given");
     expect(agencyName("08000", "Civil Service, Department of")).toBe(
@@ -102,13 +104,16 @@ describe("New York workforce file", () => {
       const byAgency = new Map<string, number>();
       const byTitle = new Map<string, number>();
       for (const g of groups) {
-        const agency = agencyName(text(g.agency_code) || null, text(g.agency_description));
+        const agency = agencyName(cellText(g.agency_code) || null, cellText(g.agency_description));
         byAgency.set(agency, (byAgency.get(agency) ?? 0) + Number(g.n));
-        byTitle.set(text(g.title_name), (byTitle.get(text(g.title_name)) ?? 0) + Number(g.n));
+        byTitle.set(
+          cellText(g.title_name),
+          (byTitle.get(cellText(g.title_name)) ?? 0) + Number(g.n),
+        );
       }
       const n = [...byAgency.values()].reduce((s, x) => s + x, 0);
       expect(n).toBe(149_898);
-      expect(n).toBe(file.years[0]!.headcount);
+      expect(n).toBe(firstOf(file.years).headcount);
       for (const a of file.latest.agencies) expect(byAgency.get(a.name), a.name).toBe(a.n);
       for (const j of file.latest.jobs) expect(byTitle.get(j.name), j.name).toBe(j.n);
       expect(byTitle.size).toBe(3_441);
@@ -135,7 +140,7 @@ describe("New York workforce file", () => {
   it("reconciles with Census's state government in the documented band", () => {
     const head = file.reconciliation.filter((r) => r.check === "aspep_headcount");
     expect(head).toHaveLength(1);
-    const r = head[0]!;
+    const r = firstOf(head);
     expect(file.aspepBand).toMatchObject({ min: NY_ASPEP_BAND.min, max: NY_ASPEP_BAND.max });
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(277_366);

@@ -11,7 +11,7 @@ import { chiPayKind } from "./config.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { readSodaRows, soqlCents } from "../../lib/soda.ts";
-import { getOrInsert } from "../../../shared/must.ts";
+import { entryOf, getOrInsert, must } from "../../../shared/must.ts";
 
 const COLUMNS = [
   "employee_dataset_id",
@@ -188,7 +188,7 @@ export async function readChiYear(
     const list = [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
     for (const [key, cents] of list) {
       const [dept, title] = key.split("\t") as [string, string];
-      const job = titles.get(title)!;
+      const job = entryOf(titles, title);
       const active = cents > 0;
       const schedule = scheduleOf(job, roster);
       if (active) {
@@ -198,7 +198,7 @@ export async function readChiYear(
       out.positions.push({
         person,
         active,
-        agency: { code: dept, name: departments.get(dept)! },
+        agency: { code: dept, name: entryOf(departments, dept) },
         division: null,
         job,
         schedule,
@@ -223,7 +223,10 @@ export function readChiTotals(
     const e = out.get(y) ?? { rows: 0, lastPeriod: 0, cents: new Map<string, number>() };
     e.rows += Number(r.rows);
     e.lastPeriod = Math.max(e.lastPeriod, Number(r.last_period));
-    e.cents.set(r.pay_element!, (e.cents.get(r.pay_element!) ?? 0) + soqlCents(r.paid));
+    e.cents.set(
+      must(r.pay_element, "r.pay_element"),
+      (e.cents.get(must(r.pay_element, "r.pay_element")) ?? 0) + soqlCents(r.paid),
+    );
     out.set(y, e);
   }
   return out;

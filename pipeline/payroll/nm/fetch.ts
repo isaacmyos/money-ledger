@@ -15,6 +15,8 @@ import { csvRows } from "../../checkbooks/lib/csv-stream.ts";
 import { cachePayrollFile, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { NM, NM_NAME_KIND, branchesUrl, exportUrl } from "./config.ts";
 import { curl, textTransform } from "../../lib/fetch/index.ts";
+import { firstOf, itemAt } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 /** The export's name column, and the two columns put in its place. */
 export const NAME_COLUMN = "Name";
@@ -52,10 +54,10 @@ export async function* withoutNames(chunks: AsyncIterable<string>): AsyncGenerat
       yield `${[...KEY_COLUMNS, ...others].map(quote).join(",")}\n`;
       continue;
     }
-    if (cells.length === 1 && cells[0]!.trim() === "") continue;
+    if (cells.length === 1 && firstOf(cells).trim() === "") continue;
     row++;
     if (cells.length !== width) throw new Error(`Row ${row}: ${cells.length} cells, not ${width}`);
-    const kind = nameKind(cells[nameAt]!);
+    const kind = nameKind(itemAt(cells, nameAt));
     const others = cells.filter((_, i) => i !== nameAt);
     yield `${[String(row), kind, ...others].map(quote).join(",")}\n`;
   }
@@ -108,7 +110,7 @@ export async function fetchNm(o: PayrollFetchOptions, years: readonly number[]):
 }
 
 // npx tsx pipeline/payroll/nm/fetch.ts: download (or verify) every year, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(NM);
   const years = Array.from(

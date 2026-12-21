@@ -21,6 +21,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3240000.json"), "utf8");
@@ -75,7 +76,7 @@ describe("Las Vegas payroll", () => {
   });
 
   it("has the latest year's headline figures", () => {
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(4_467);
     expect(y.peoplePaid).toBe(4_474);
     expect(y.medianWagesPaid).toBe(68_884);
@@ -84,8 +85,8 @@ describe("Las Vegas payroll", () => {
     expect(y.wages.overtime).toBe(38_311_390);
     expect(y.wages.other).toBe(23_627_988);
     expect(y.schedule).toEqual({ fullTime: 3_121, partTime: 0, other: 1_346 });
-    expect(y.agencies[0]!.name).toBe("Parks, Recreation and Cultural Affairs");
-    expect(y.agencies[1]!.name).toBe("Department of Fire and Rescue");
+    expect(firstOf(y.agencies).name).toBe("Parks, Recreation and Cultural Affairs");
+    expect(itemAt(y.agencies, 1).name).toBe("Department of Fire and Rescue");
   });
 
   it("reads years and places organizations in agencies", () => {
@@ -138,7 +139,7 @@ describe("Las Vegas payroll", () => {
           base.set(key, (base.get(key) ?? 0) + Number(a.Base_Salary ?? 0));
         }
       }
-      const y = file.years.at(-1)!;
+      const y = lastOf(file.years);
       expect(n).toBe(4_474);
       expect(rows.size).toBe(n);
       expect(base.size).toBe(n);

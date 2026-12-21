@@ -14,6 +14,7 @@ import {
   type PayrollFile,
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
+import { firstOf, lastOf } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "27.json"), "utf8");
@@ -54,7 +55,7 @@ describe("Minnesota payroll", () => {
       expect(Math.round(y.wages.overtime / 1e5) / 10, fy).toBeCloseTo(site.otMillions, 1);
     }
     // The headline figures of fiscal 2026, by hand from the MMB file.
-    const y = file.years.at(-1)!;
+    const y = lastOf(file.years);
     expect(y.headcount).toBe(60_373);
     expect(y.peoplePaid).toBe(69_125);
     expect(y.fullTimeSalary?.median).toBe(85_796);
@@ -127,7 +128,7 @@ describe("payroll schema", () => {
 
   it("refuses a listed group under the suppression size", () => {
     const f = copy();
-    f.latest.jobs[0]!.n = 2;
+    firstOf(f.latest.jobs).n = 2;
     expect(() => validatePayrollFile(f)).toThrow();
   });
 
@@ -139,10 +140,10 @@ describe("payroll schema", () => {
 
   it("refuses agencies that don't add up to the headcount, and a failed check", () => {
     const f = copy();
-    f.latest.agencies[0]!.n += 1;
+    firstOf(f.latest.agencies).n += 1;
     expect(() => validatePayrollFile(f)).toThrow(/add up/);
     const g = copy();
-    g.reconciliation[0]!.status = "fail";
+    firstOf(g.reconciliation).status = "fail";
     expect(() => validatePayrollFile(g)).toThrow(/failed/);
   });
 

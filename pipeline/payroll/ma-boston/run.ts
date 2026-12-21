@@ -35,6 +35,8 @@ import { fetchBoston } from "./fetch.ts";
 import { bosYearRows, readBosFile, type BosYearFile, type BosYearRows } from "./read.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
+import { entryOf, firstOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 
@@ -108,7 +110,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const [i, y] of years.entries()) {
     const yr = y.period.year;
-    const file = files[i]!;
+    const file = itemAt(files, i);
     const check = BOS_FILE_CHECK[yr];
     if (check === undefined) throw new Error(`${yr}: no file check recorded`);
     reconciliation.push(
@@ -144,12 +146,12 @@ async function main(): Promise<void> {
   );
 
   // ---- Notes, measured from the files ----
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const lm = meta.get(ly)!;
-  const lastFile = files.at(-1)!;
-  const detail = last.detail!;
-  const portal = totals.get(ly)!;
+  const lm = entryOf(meta, ly);
+  const lastFile = lastOf(files);
+  const detail = must(last.detail, "last.detail");
+  const portal = entryOf(totals, ly);
   const bps = detail.agencies.find((a) => a.name === BPS_AGENCY)!;
   const bpsUnits = new Set(
     lastFile.rows.filter((r) => r.side === "schools").map((r) => r.department),
@@ -158,8 +160,10 @@ async function main(): Promise<void> {
     lastFile.rows.filter((r) => r.side === "city").map((r) => r.department),
   );
   const head = reconciliation.filter((r) => r.check === "aspep_headcount");
-  const wageRatios = reconciliation.filter((r) => r.check === "aspep_payroll").map((r) => r.ratio!);
-  const ratios = head.map((r) => r.ratio!);
+  const wageRatios = reconciliation
+    .filter((r) => r.check === "aspep_payroll")
+    .map((r) => must(r.ratio, "r.ratio"));
+  const ratios = head.map((r) => must(r.ratio, "r.ratio"));
   const off = files.filter((x) => x.offRows > 0);
   const onlyOther = [...meta.entries()].sort((a, b) => b[1].paidOnlyOther - a[1].paidOnlyOther);
   const police = detail.agencies.find((a) => a.name === "Boston Police Department");
@@ -170,7 +174,7 @@ async function main(): Promise<void> {
   const firstAspep = Math.min(...head.map((r) => r.year));
 
   const notes = [
-    `The file gives each person's pay for the whole year and has no active flag or end date, so the headcount is everyone who held a position during the year: everyone paid regular or injured pay in it. Of the ${f(last.peoplePaid)} people paid in ${ly}, ${f(last.headcount)} were; the other ${f(lm.paidOnlyOther)} were paid only back pay, buybacks or other pay, mostly people who had left. That number rises in years when new contracts pay retroactive raises to former employees too (${f(onlyOther[0]![1].paidOnlyOther)} in ${onlyOther[0]![0]}, ${f(onlyOther[1]![1].paidOnlyOther)} in ${onlyOther[1]![0]}). Their pay is in the year's wages either way.`,
+    `The file gives each person's pay for the whole year and has no active flag or end date, so the headcount is everyone who held a position during the year: everyone paid regular or injured pay in it. Of the ${f(last.peoplePaid)} people paid in ${ly}, ${f(last.headcount)} were; the other ${f(lm.paidOnlyOther)} were paid only back pay, buybacks or other pay, mostly people who had left. That number rises in years when new contracts pay retroactive raises to former employees too (${f(firstOf(onlyOther)[1].paidOnlyOther)} in ${firstOf(onlyOther)[0]}, ${f(itemAt(onlyOther, 1)[1].paidOnlyOther)} in ${itemAt(onlyOther, 1)[0]}). Their pay is in the year's wages either way.`,
     `The file has no employee ID: a person's rows are tied together by name within a year. That is done on the City's portal, and only a row number comes back; no name is read or stored. Two employees with the same name are counted as one: the ${ly} file has ${f(portal.rows)} rows and ${f(portal.names)} distinct names, and ${f(lm.multiRow)} names have two rows or more, which may be one person with two jobs or two people. A person paid in two departments is counted once, in the one that paid them the most regular pay, with all their pay.`,
     `The file lists each Boston Public Schools school and central office as a department of its own, and from 2011 to 2013 lists them all as one department, "Boston Public Schools". They are put together here as one agency, ${BPS_AGENCY} (${f(bps.n)} people in ${ly}), with each school or office as a division: ${f(bpsUnits.size)} in ${ly}. Which departments are the schools' is decided from their names and job titles (teachers, paraprofessionals, bus monitors, cafeteria and custodial staff, school police), since the file doesn't say. Every other department, ${f(cityDepartments.size)} in ${ly}, is an agency of its own.`,
     `Departments and titles are written as the file writes them each year, so a department the City renamed (the Elderly Commission became Age Strong in 2019; most schools and offices lost their "BPS" prefix in 2023) appears under each name in the years it was used.`,
@@ -279,7 +283,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

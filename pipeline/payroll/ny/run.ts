@@ -22,12 +22,16 @@ import {
   NY_TERMS,
   nyDefinitions,
 } from "./config.ts";
-import { fetchNewYork, readSoda } from "./fetch.ts";
-import { agencyName, count, nyPositions, readGroups, text } from "./read.ts";
+import { fetchNewYork } from "./fetch.ts";
+import { agencyName, nyPositions, readGroups } from "./read.ts";
 import { z } from "zod";
 import { readJson } from "../../../shared/read-json.ts";
 import { sodaMeta } from "../../lib/soda.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, firstOf } from "../../../shared/must.ts";
+import { cellText, count } from "../lib/counted.ts";
+import { readSodaRows } from "../../lib/soda.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const f = (n: number) => n.toLocaleString("en-US");
 const ratio4 = (a: number, b: number) => Math.round((a / b) * 10_000) / 10_000;
@@ -95,7 +99,7 @@ async function main(): Promise<void> {
     throw new Error("The note on the State Police has changed");
 
   // Totals, groups and agencies, all summed on the server, must agree.
-  const totals = readSoda(raw.totals.path)[0]!;
+  const totals = firstOf(readSodaRows(raw.totals.path));
   const filled = count(totals.n, "totals n");
   const groups = readGroups(raw.groups.path);
   const grouped = groups.reduce((s, g) => s + g.n, 0);
@@ -108,9 +112,10 @@ async function main(): Promise<void> {
   if (new Set(groups.map((g) => g.title)).size !== groups.length)
     throw new Error("A title name is in more than one group");
   const server = new Map<string, number>();
-  readSoda(raw.agencies.path).forEach((r, i) => {
+  readSodaRows(raw.agencies.path).forEach((r, i) => {
     const n = count(r.n, `agencies row ${i + 1}`);
-    if (n > 0) server.set(agencyName(text(r.agency_code) || null, text(r.agency_description)), n);
+    if (n > 0)
+      server.set(agencyName(cellText(r.agency_code) || null, cellText(r.agency_description)), n);
   });
   const ours = new Map<string, number>();
   for (const g of groups) ours.set(g.agency, (ours.get(g.agency) ?? 0) + g.n);
@@ -185,7 +190,7 @@ async function main(): Promise<void> {
 
   // SUNY's employees, fall by sector: the state-operated campuses and System Administration.
   const sunyMeta = readMeta(raw.sunyMeta.path);
-  const sunyRows = readSoda(raw.suny.path).map((r, i) => ({
+  const sunyRows = readSodaRows(raw.suny.path).map((r, i) => ({
     year: count(r.year, `suny ${i}`),
     sector: (r.sector ?? "").trim(),
     total: count(r.total, `suny ${i}`),
@@ -213,7 +218,7 @@ async function main(): Promise<void> {
   // Census: the latest survey (March 2025), by function.
   const aspep = aspepFigures(o.repoRoot, NY.placeId);
   const cy = Math.max(...aspep.keys());
-  const a = aspep.get(cy)!;
+  const a = entryOf(aspep, cy);
   const rec = censusRecord(o.repoRoot, cy);
   const lines = rec.byFunction.kind === "value" ? rec.byFunction.lines : null;
   const census = (fns: string[]) =>
@@ -382,7 +387,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

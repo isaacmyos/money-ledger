@@ -45,6 +45,8 @@ import {
 import { arcgisLayer } from "../../lib/arcgis.ts";
 import { readJson } from "../../../shared/read-json.ts";
 import { MONTHS } from "../../../shared/months.ts";
+import { entryOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "calendar" };
 const NAME = "City of Sacramento, HR Payroll Dataset";
@@ -117,7 +119,7 @@ async function main(): Promise<void> {
       pension: 0,
       lines: 0,
     };
-    const kind = SAC_EARNING_CODES.get(c.code)!;
+    const kind = entryOf(SAC_EARNING_CODES, c.code);
     if (/^1(FB|FP|MC|SF)$/.test(c.code)) k.pension += c.cents;
     else if (kind === null) k.notPay += c.cents;
     else k[kind] += c.cents;
@@ -149,11 +151,11 @@ async function main(): Promise<void> {
     for (const [i, p] of ps.entries()) {
       if (Number(p.end.slice(0, 4)) !== y) throw new Error(`${p.end} filed under ${y}`);
       if (i > 0) {
-        const gap = (Date.parse(p.end) - Date.parse(ps[i - 1]!.end)) / 86_400_000;
-        if (gap !== 14) throw new Error(`${y}: pay periods ${ps[i - 1]!.end} and ${p.end}`);
+        const gap = (Date.parse(p.end) - Date.parse(itemAt(ps, i - 1).end)) / 86_400_000;
+        if (gap !== 14) throw new Error(`${y}: pay periods ${itemAt(ps, i - 1).end} and ${p.end}`);
       }
     }
-    const s = server.get(y)!;
+    const s = entryOf(server, y);
     const pay = ps.reduce((t, p) => t + p.cents, 0);
     if (pay !== s.regular + s.overtime + s.other)
       throw new Error(
@@ -168,7 +170,7 @@ async function main(): Promise<void> {
   for (const year of SAC_YEARS) {
     const groups = readYearPages(raw.pages.filter((p) => p.year === year).map((p) => p.path));
     const shared = toShared(groups);
-    const s = server.get(year)!;
+    const s = entryOf(server, year);
     if (shared.lines !== s.lines)
       throw new Error(`${year}: ${shared.lines} lines read, the server counts ${s.lines}`);
     for (const k of ["regular", "overtime", "other", "notPay", "pension"] as const)
@@ -201,7 +203,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const s = server.get(yr)!;
+    const s = entryOf(server, yr);
     reconciliation.push(
       wageSplitCheck(y, SAC.rowsSourceId),
       sourceTotalCheck(
@@ -229,7 +231,7 @@ async function main(): Promise<void> {
       ),
       publishedCheck(
         yr,
-        meta.get(yr)!.people,
+        entryOf(meta, yr).people,
         readCount(raw.people.find((p) => p.year === yr)!.path),
         0,
         "People with an earnings line in the year (the pension payroll aside) against the City's server count of distinct employee identifiers",
@@ -259,14 +261,14 @@ async function main(): Promise<void> {
     ratios.extra.push(share);
     const parks = y.agencies.find((x) => x.name.startsWith("Parks"));
     console.log(
-      `${yr} ASPEP: employees ${f(a.employees)}, March pay ${millions(a.marchPayroll)}; headcount ratio ${(y.headcount / a.employees).toFixed(4)}, paid in the March period ${f(march)} (${(march / a.employees).toFixed(4)}), wage ratio ${(y.wages.total / a.marchPayroll).toFixed(4)}, regular ${(y.wages.regular / a.marchPayroll).toFixed(4)}, per period ${(y.wages.regular / a.marchPayroll / PERIODS.get(yr)!).toFixed(4)}, OT+other / regular ${share.toFixed(4)}; parks ${parks?.n}`,
+      `${yr} ASPEP: employees ${f(a.employees)}, March pay ${millions(a.marchPayroll)}; headcount ratio ${(y.headcount / a.employees).toFixed(4)}, paid in the March period ${f(march)} (${(march / a.employees).toFixed(4)}), wage ratio ${(y.wages.total / a.marchPayroll).toFixed(4)}, regular ${(y.wages.regular / a.marchPayroll).toFixed(4)}, per period ${(y.wages.regular / a.marchPayroll / entryOf(PERIODS, yr)).toFixed(4)}, OT+other / regular ${share.toFixed(4)}; parks ${parks?.n}`,
     );
   }
   // The bands' justifications quote these figures; stop if they stop holding.
   const within = (xs: number[], lo: number, hi: number) => xs.every((x) => x >= lo && x <= hi);
   const marchPay = SAC_YEARS.map((yr) => {
     const p = periodsOf(yr).find((x) => x.end === SAC_MARCH_PERIOD.get(yr))!;
-    return ((p.cents / 100) * 31) / 14 / aspep.get(yr)!.marchPayroll;
+    return ((p.cents / 100) * 31) / 14 / entryOf(aspep, yr).marchPayroll;
   });
   const marchPeople = SAC_YEARS.map((yr) => readCount(raw.march.find((p) => p.year === yr)!.path));
   const parksPaid = years.map((y) => y.agencies.find((x) => x.name === PARKS)!.n);
@@ -290,12 +292,12 @@ async function main(): Promise<void> {
     ...aspepChecks(years, aspep, SAC_ASPEP_BAND, SAC_WAGE_BAND, "city government"),
   );
 
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
-  const ls = server.get(ly)!;
+  const ls = entryOf(server, ly);
   const a = aspep.get(ly);
   const march = readCount(raw.march.find((p) => p.year === ly)!.path);
-  const marchEnd = SAC_MARCH_PERIOD.get(ly)!;
+  const marchEnd = entryOf(SAC_MARCH_PERIOD, ly);
   const marchStart = new Date(Date.parse(marchEnd) - 13 * 86_400_000).toISOString().slice(0, 10);
   const otherPay = codes
     .filter((c) => c.year === ly && otherPayCodes.includes(c.code))
@@ -395,10 +397,7 @@ async function main(): Promise<void> {
       dataset: `Pay for each calendar year ${SAC.firstYear} to ${SAC.lastYear}, summed on the City's server by employee identifier, department, division, business title and earning code (outStatistics: lines, amount and the latest pay period), in pages of ${f(SAC.pageSize)} groups: ${SAC_YEARS.map((y) => `${raw.pages.filter((p) => p.year === y).length} pages for ${y}`).join(", ")}. This is the first page of ${ly} (${pages.length} pages); data/raw-manifests/payroll/0664000.json lists every page's address and SHA-256.`,
       url: firstOf(ly).entry.url,
       coversYear: SAC.lastYear,
-      retrieved: raw.pages
-        .map((p) => p.entry.retrieved)
-        .sort()
-        .at(-1)!,
+      retrieved: lastOf(raw.pages.map((p) => p.entry.retrieved).sort()),
       sha256: null,
       terms: SAC_TERMS,
     },
@@ -439,20 +438,20 @@ async function main(): Promise<void> {
       id: SAC.peopleSourceId,
       name: NAME,
       dataset: `The number of distinct employee identifiers with a line in each year, the pension payroll aside, counted on the City's server (returnDistinctValues with returnCountOnly, one query a year, ${SAC.firstYear} to ${SAC.lastYear}; this is ${ly}'s address): a count only`,
-      url: raw.people.at(-1)!.entry.url,
+      url: lastOf(raw.people).entry.url,
       coversYear: SAC.lastYear,
-      retrieved: raw.people.at(-1)!.entry.retrieved,
-      sha256: raw.people.at(-1)!.entry.sha256,
+      retrieved: lastOf(raw.people).entry.retrieved,
+      sha256: lastOf(raw.people).entry.sha256,
       terms: SAC_TERMS,
     },
     {
       id: SAC.marchSourceId,
       name: NAME,
       dataset: `The number of distinct employees paid in the biweekly pay period that includes March 12, counted on the City's server (one query a year, ${SAC.firstYear} to ${SAC.lastYear}; this is ${ly}'s address): a count only`,
-      url: raw.march.at(-1)!.entry.url,
+      url: lastOf(raw.march).entry.url,
       coversYear: SAC.lastYear,
-      retrieved: raw.march.at(-1)!.entry.retrieved,
-      sha256: raw.march.at(-1)!.entry.sha256,
+      retrieved: lastOf(raw.march).entry.retrieved,
+      sha256: lastOf(raw.march).entry.sha256,
       terms: SAC_TERMS,
     },
   ];
@@ -468,7 +467,7 @@ async function main(): Promise<void> {
   );
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

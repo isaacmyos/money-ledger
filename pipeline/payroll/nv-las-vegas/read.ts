@@ -6,6 +6,7 @@
 import type { EarningsRow, PositionRow } from "../lib/types.ts";
 import { HOURLY_WORK_GROUP, LV_AGENCIES, ROW_FIELDS } from "./config.ts";
 import { arcgisRowsAnswer, readArcgis } from "../../lib/arcgis.ts";
+import { firstOf } from "../../../shared/must.ts";
 
 /** One row of the file: a person's pay in one organization and job in one calendar year. */
 export interface LvRow {
@@ -134,7 +135,7 @@ export function readAllRows(
  * code, or the whole name when it starts with another code folded into the agency (CD_BS, PW_OM).
  */
 export function organizationAgency(org: string): { code: string; name: string; division: string } {
-  const head = org.split(" ")[0]!;
+  const head = firstOf(org.split(" "));
   for (const a of LV_AGENCIES)
     for (const prefix of a.prefixes) {
       if (head !== prefix) continue;

@@ -7,6 +7,7 @@ import type { RawFileEntry } from "../../lib/manifest.ts";
 import { cachePayrollFileWithRetry, type PayrollFetchOptions } from "../lib/fetch.ts";
 import { countUrl, NSH, NSH_ALL_YEARS, peopleUrl, rowsUrl, totalsUrl } from "./config.ts";
 import { arcgisCount, readArcgis } from "../../lib/arcgis.ts";
+import { isMain } from "../../lib/cli.ts";
 
 interface Cached {
   path: string;
@@ -84,7 +85,7 @@ export async function fetchNashville(o: PayrollFetchOptions): Promise<NshRaw> {
 }
 
 // npx tsx pipeline/payroll/tn-nashville/fetch.ts: download (or verify) every file, and record the manifest.
-if (process.argv[1]?.endsWith("fetch.ts")) {
+if (isMain(import.meta)) {
   const { payrollRunOptions, writeManifest } = await import("../lib/fetch.ts");
   const o = payrollRunOptions(NSH);
   try {

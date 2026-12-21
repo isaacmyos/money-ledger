@@ -21,6 +21,7 @@ import {
 } from "../../schema/payroll.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
+import { firstOf, itemAt } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4748000.json"), "utf8");
@@ -33,7 +34,7 @@ describe("Memphis payroll", () => {
     expect(file.yearBasis).toEqual({ kind: "calendar" });
     expect(file.kind).toBe("city");
     expect(file.bins).toEqual({ salary: [...SALARY_BINS], tenure: [...TENURE_BINS] });
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     // The day the City loaded the table: the roster's date, printed as "last updated".
     expect(y.headcountDate).toBe("2025-09-30");
     expect(y.wages).toEqual({ total: 0, regular: 0, overtime: 0, other: 0 });
@@ -66,7 +67,7 @@ describe("Memphis payroll", () => {
   });
 
   it("has the headline figures", () => {
-    const y = file.years[0]!;
+    const y = firstOf(file.years);
     expect(y.headcount).toBe(8_202);
     expect(y.schedule).toEqual({ fullTime: 6_846, partTime: 1_356, other: 0 });
     expect(y.fullTimeSalary).toEqual({ count: 6_846, average: 69_743, median: 72_496 });
@@ -115,15 +116,15 @@ describe("Memphis payroll", () => {
         }
       }
       expect(rows).toBe(8_202);
-      expect(rows).toBe(file.years[0]!.headcount);
+      expect(rows).toBe(firstOf(file.years).headcount);
       expect(partTime).toBe(1_356);
       salaries.sort((a, b) => a - b);
       const m = salaries.length / 2;
-      expect(Math.round((salaries[m - 1]! + salaries[m]!) / 2)).toBe(
-        file.years[0]!.fullTimeSalary!.median,
+      expect(Math.round((itemAt(salaries, m - 1) + itemAt(salaries, m)) / 2)).toBe(
+        firstOf(file.years).fullTimeSalary!.median,
       );
       expect(Math.round(salaries.reduce((s, x) => s + x, 0) / salaries.length)).toBe(
-        file.years[0]!.fullTimeSalary!.average,
+        firstOf(file.years).fullTimeSalary!.average,
       );
       for (const a of file.latest.agencies) expect(byDivision.get(a.name), a.name).toBe(a.n);
       // The server's own count by division.
@@ -149,7 +150,7 @@ describe("Memphis payroll", () => {
   it("reconciles with Census's city government in the documented band", () => {
     const head = file.reconciliation.filter((r) => r.check === "aspep_headcount");
     expect(head).toHaveLength(1);
-    const r = head[0]!;
+    const r = firstOf(head);
     expect(file.aspepBand).toMatchObject({ min: MEM_ASPEP_BAND.min, max: MEM_ASPEP_BAND.max });
     expect(r.status).toBe("explained");
     expect(r.theirs).toBe(11_308);

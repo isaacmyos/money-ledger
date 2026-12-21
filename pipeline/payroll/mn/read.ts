@@ -4,6 +4,7 @@
 import { excelDate, xlsxRows } from "../../checkbooks/lib/xlsx.ts";
 import type { EarningsRow, PositionRow, Schedule } from "../lib/types.ts";
 import { MN, MN_TEMPORARY } from "./config.ts";
+import { itemAt } from "../../../shared/must.ts";
 
 export interface MnYearRows {
   positions: PositionRow[];
@@ -116,7 +117,7 @@ export async function readMnYear(path: string, fy: number): Promise<MnYearRows> 
         hr = indexOf(c, HR_COLUMNS, `FY${fy} ${row.sheet}`);
         active = c.findIndex((h) => h.startsWith("ACTIVE_ON_"));
         if (active < 0) throw new Error(`FY${fy}: no ACTIVE_ON_ column`);
-        out.activeColumn = c[active]!;
+        out.activeColumn = itemAt(c, active);
         facetAt = (Object.entries(MN_FACET_COLUMNS) as [keyof typeof MN_FACET_COLUMNS, string][])
           .map(([kind, name]): [keyof typeof MN_FACET_COLUMNS, number] => [kind, c.indexOf(name)])
           .filter(([, i]) => i >= 0);

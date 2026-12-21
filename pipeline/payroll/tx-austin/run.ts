@@ -27,6 +27,8 @@ import {
 } from "./config.ts";
 import { fetchAustin } from "./fetch.ts";
 import { ausPositions, readAusCounts, readAusTotals, type AusCount } from "./read.ts";
+import { entryOf, itemAt, lastOf, must } from "../../../shared/must.ts";
+import { isMain } from "../../lib/cli.ts";
 
 const BASIS: YearBasis = { kind: "fiscal", startMonth: 10 };
 const f = (n: number) => Math.round(n).toLocaleString("en-US");
@@ -76,7 +78,7 @@ async function main(): Promise<void> {
   const sum = (xs: readonly AusCount[], k: "n" | "rows") => xs.reduce((s, c) => s + c[k], 0);
   const ofYear = (y: number) => counts.filter((c) => c.year === y);
   for (const y of fileYears) {
-    const t = totals.get(y)!;
+    const t = entryOf(totals, y);
     if (t.nodept !== 0 || t.notitle !== 0)
       throw new Error(`fiscal ${y}: ${t.nodept} rows with no department, ${t.notitle} no title`);
     if (sum(ofYear(y), "rows") !== t.rows)
@@ -106,7 +108,7 @@ async function main(): Promise<void> {
   const reconciliation: PayrollReconciliation[] = [];
   for (const y of years) {
     const yr = y.period.year;
-    const t = totals.get(yr)!;
+    const t = entryOf(totals, yr);
     reconciliation.push(
       treeSumCheck(y, AUS.rowsSourceId),
       publishedCheck(
@@ -133,7 +135,7 @@ async function main(): Promise<void> {
 
   // ---- Notes, measured from the files ----
   const lines = censusLines(o.repoRoot);
-  const last = years.at(-1)!;
+  const last = lastOf(years);
   const ly = last.period.year;
   const by = (y: number) => years.find((x) => x.period.year === y)!;
   const dept = (y: number, name: string) =>
@@ -142,10 +144,10 @@ async function main(): Promise<void> {
       "n",
     );
   const head = reconciliation.filter((r) => r.check === "aspep_headcount");
-  const ratios = head.map((r) => r.ratio!);
+  const ratios = head.map((r) => must(r.ratio, "r.ratio"));
   const aspepYears = head.map((r) => r.year);
-  const lc = lines.get(ly)!;
-  const la = aspep.get(ly)!;
+  const lc = entryOf(lines, ly);
+  const la = entryOf(aspep, ly);
   const pairs = {
     energy: {
       file: dept(ly, AUS_UTILITIES.energy.department),
@@ -159,25 +161,25 @@ async function main(): Promise<void> {
     fire: { file: dept(ly, "Fire"), census: census(lc, ["firefighters", "fire_other"]) },
     police: { file: dept(ly, "Police"), census: census(lc, ["police_officers", "police_other"]) },
     parks: { file: dept(ly, "Parks and Recreation"), census: census(lc, ["parks_recreation"]) },
-    parksFt: lc.parks_recreation!.ft,
-    parksPt: lc.parks_recreation!.pt,
+    parksFt: must(lc.parks_recreation, "lc.parks_recreation").ft,
+    parksPt: must(lc.parks_recreation, "lc.parks_recreation").pt,
   };
   const energyRatios = aspepYears.map(
     (yr) =>
       dept(yr, AUS_UTILITIES.energy.department) /
-      census(lines.get(yr)!, AUS_UTILITIES.energy.census),
+      census(entryOf(lines, yr), AUS_UTILITIES.energy.census),
   );
   const ftRatios = aspepYears.map((yr) => {
     const t = validateFt(o.repoRoot, yr);
     return by(yr).headcount / t;
   });
-  const held = AUS.heldBack.map((y) => ({ y, n: totals.get(y)!.n }));
+  const held = AUS.heldBack.map((y) => ({ y, n: entryOf(totals, y).n }));
   const levels = new Map<string, number>();
   for (const c of ofYear(ly)) levels.set(c.level, (levels.get(c.level) ?? 0) + c.n);
   const classes = new Set(counts.map((c) => c.class));
-  const detail = last.detail!;
-  const census21 = aspep.get(2021)!.employees;
-  const census20 = aspep.get(2020)!.employees;
+  const detail = must(last.detail, "last.detail");
+  const census21 = entryOf(aspep, 2021).employees;
+  const census20 = entryOf(aspep, 2020).employees;
   const depts3 = [...new Set(ofYear(2019).map((c) => c.department))].filter(
     (d) => dept(2020, d) > 0 && dept(2021, d) > 0,
   );
@@ -280,7 +282,7 @@ async function main(): Promise<void> {
     console.log(`${r.check} ${r.year}: ${r.ratio} (${f(r.ours)} / ${f(r.theirs)})`);
   for (const [i, yr] of aspepYears.entries())
     console.log(
-      `${yr}: energy ${energyRatios[i]!.toFixed(3)}, full-time ${ftRatios[i]!.toFixed(3)}`,
+      `${yr}: energy ${itemAt(energyRatios, i).toFixed(3)}, full-time ${itemAt(ftRatios, i).toFixed(3)}`,
     );
   for (const n of notes) console.log(`NOTE: ${n}`);
   await writePayroll(o.repoRoot, AUS, file, sources);
@@ -300,7 +302,7 @@ function validateFt(repoRoot: string, year: number): number {
   return ft.amount;
 }
 
-if (process.argv[1]?.endsWith("run.ts"))
+if (isMain(import.meta))
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;
