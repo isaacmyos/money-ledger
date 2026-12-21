@@ -84,6 +84,7 @@ The derived datasets (`agencies`, `anomalies`, `transparency-scores`) rebuild by
 ## What usually breaks
 
 - **The source moved or renamed a file.** New years often live at a new address, or a column is renamed (Census's state codes changed scheme in 2017; Minnesota's payroll columns changed in 2016). Fix the setting or the reader; keep the old years reading as before, with a test for each.
+- **The source stopped.** A dataset frozen or retired, books moved to a viewer with no files, or new years that the method can't total honestly (a year holding a tenth of its rows). Never bridge the gap with an estimate or show a missing year as $0. Say so in the place's notes for readers (and in `data/gaps.json` when the place has no data at all), record what you found in `data/inventory/<id>.json`, and add the place to the dataset's `discontinued` entries in `pipeline/layers.ts` (`stopped` or `unusable`, with the date you looked), so `status` stops calling it due. It is due again after a year (six months for `unusable`), or as soon as the data has a newer year, when the entry must go.
 - **A bot block or a new robots.txt rule.** A 403 from CloudFront, Akamai or Cloudflare, or a challenge page, stops the run by design. Never route around it: record it in `data/inventory/<id>.json` and, for readers, in `data/gaps.json`.
 - **Reconciliation bands.** Checkbook and payroll runs compare each year with Census and with audited reports within a band. A new year outside the band is a finding to explain (a one-off transfer, a reorganization), recorded with the explanation the config already supports, never a wider band.
 - **Stale caches.** Until a dataset reads `ML_FETCH_MODE` (the shared fetch client, in progress), a cached answer is reused while its sha256 matches; `--fresh` then says so, and deleting the dataset's folder under `data/raw/` is the way to fetch again. A checkout without `data/raw/` fetches everything.
@@ -344,6 +345,7 @@ Budgets (budget books).
 - **Gaps.** its `budget` entries in `data/gaps.json`
 - **Setting.** `cycles` in `pipeline/budgets/{folder}/{id}.ts`: add the proposed book when it is released and the adopted book after passage (docs/budgets-adding-a-place.md, "Write the place file")
 - **Due.** 0 months after the next year begins, our allowance because a fiscal year's adopted budget is passed before the year begins
+- **Discontinued.** 3 places whose sources have nothing newer the site can use (`discontinued` in `pipeline/layers.ts`): `status` calls each stopped or unusable instead of due until the check is old, and `npm run refresh -- status budgets` lists them
 - **Note.** docs/agents/budget-place.md is the step-by-step version. A blocked place writes nothing; its downloads are kept for the next run.
 - **Needs.** `pdftotext`, `python3`, `pdfplumber`
 - **Tests.** `tests/budgets/*.test.ts`, `!tests/budgets/execution*.test.ts`
@@ -359,6 +361,7 @@ Budget and spending so far.
 - **Receipts.** `data/sources/budget-execution/*.json`, `data/raw-manifests/budget-execution/*.json`
 - **Setting.** `YEARS` in `pipeline/budgets/{folder}/execution.ts`: add the new fiscal year when the dataset has it (Austin: FY and QUARTER; Boston: FY and the quoted definition; San Diego: FIRST, LAST and NOT_IN_ACTUALS)
 - **Due.** 2 months after the next year begins, our allowance because a dataset usually adds the new fiscal year within its first months
+- **Discontinued.** 1 place whose source has nothing newer the site can use (`discontinued` in `pipeline/layers.ts`): `status` calls it stopped or unusable instead of due until the check is old, and `npm run refresh -- status budget-execution` lists it
 - **Note.** Read each comparison line the run prints: a difference that grows needs a reason in the place's spec before merging, and a newer annual report can move a comparison year.
 - **Note.** Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.
 - **Needs.** `pdftotext`
@@ -376,6 +379,7 @@ Checkbooks (payments).
 - **Gaps.** its `checkbook` entries in `data/gaps.json`
 - **Setting.** `lastYear` in `pipeline/checkbooks/{folder}/config.ts`: the latest complete fiscal year, once the portal has all of it
 - **Due.** 3 months after the next year ends, our allowance because a portal posts a year's last payments within a few months of the year's end
+- **Discontinued.** 5 places whose sources have nothing newer the site can use (`discontinued` in `pipeline/layers.ts`): `status` calls each stopped or unusable instead of due until the check is old, and `npm run refresh -- status checkbooks` lists them
 - **Note.** Read the run's reconciliation lines: the year's total against the portal's own total, against Census, and against the audited financial report where there is one. A year still being posted belongs in the next refresh.
 - **Tests.** `tests/checkbooks/*.test.ts`
 - **Method.** [docs/checkbooks-method.md](checkbooks-method.md)
@@ -391,6 +395,7 @@ Payroll.
 - **Gaps.** its `payroll` entries in `data/gaps.json`
 - **Setting.** `lastYear` in `pipeline/payroll/{folder}/config.ts`: or the year list, once the publisher has the year
 - **Due.** 4 months after the next year ends, our allowance because a payroll file usually has a year within a few months of its end
+- **Discontinued.** 6 places whose sources have nothing newer the site can use (`discontinued` in `pipeline/layers.ts`): `status` calls each stopped or unusable instead of due until the check is old, and `npm run refresh -- status payroll` lists them
 - **Check.** `pipeline/payroll/gaps.ts --check` runs with every refresh
 - **Note.** Watch the size budgets in docs/agents/payroll-place.md.
 - **Tests.** `tests/payroll/*.test.ts`

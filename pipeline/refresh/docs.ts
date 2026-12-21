@@ -75,6 +75,12 @@ export function datasetNotes(): string {
       );
     if (l.checked !== undefined)
       item("Due", `when a place was last checked more than ${l.checked.days} days ago`);
+    const ended = Object.values(l.discontinued ?? {});
+    if (ended.length > 0)
+      item(
+        "Discontinued",
+        `${ended.length === 1 ? "1 place whose source has" : `${ended.length} places whose sources have`} nothing newer the site can use (${code("discontinued")} in ${code("pipeline/layers.ts")}): ${code("status")} calls ${ended.length === 1 ? "it" : "each"} stopped or unusable instead of due until the check is old, and ${code(`npm run refresh -- status ${l.id}`)} lists ${ended.length === 1 ? "it" : "them"}`,
+      );
     for (const c of l.checks ?? [])
       item("Check", `${code([c.script, ...(c.args ?? [])].join(" "))} runs with every refresh`);
     for (const t of l.tools ?? [])

@@ -210,6 +210,33 @@ export interface DueRule {
   basis: string;
 }
 
+/**
+ * A place whose source has nothing newer this site can use, as a person found it at the source:
+ * - "stopped": the publisher adds no newer period in a form we may read (a dataset frozen or
+ *   retired, books moved to a viewer with no files, the rest of the site closed to us);
+ * - "unusable": it adds periods, but in a form the layer's method can't total honestly (a year
+ *   that leaves out most of its rows, a table whose lines changed meaning), as the place's own
+ *   notes say.
+ * `status` shows the place as stopped or unusable instead of due while the data still ends at
+ * `lastYear` and the check is recent (a year for "stopped", six months for "unusable"); after that
+ * it is due again, as a prompt to look. Readers learn why from the place's notes, never from here.
+ */
+export interface Discontinued {
+  kind: "stopped" | "unusable";
+  /** The year of the newest period in the data (as `status` reads it): a newer one ends this. */
+  lastYear: number;
+  /** When a person last looked at the source, as an ISO date. */
+  checked: string;
+  /** What the source does, in a few words, for `status`. */
+  says: string;
+}
+
+/** Days after `checked` that a Discontinued entry holds, by kind. */
+export const DISCONTINUED_DAYS: Readonly<Record<Discontinued["kind"], number>> = {
+  stopped: 365,
+  unusable: 183,
+};
+
 export interface Run {
   /** The entry point. With `place: "folder"`, `{folder}` is the place's folder. */
   script: string;
@@ -266,6 +293,8 @@ export interface Layer {
   steps?: readonly string[];
   needs?: readonly Need[];
   due?: DueRule;
+  /** Places whose source has nothing newer we can use, by place id (Discontinued). */
+  discontinued?: Readonly<Record<string, Discontinued>>;
   /** Hand-kept evidence: when each place was last checked, and how old is too old. */
   checked?: {
     days: number;
@@ -374,6 +403,111 @@ export const PAYROLL_PLACES: readonly string[] = [
 
 const FETCH_NOTE =
   "Cached answers are reused while their sha256 matches and they are younger than the layer's maxAgeDays; `--fresh` fetches every one again.";
+
+// Sources with nothing newer we can use (Discontinued), as found at each source on the date given.
+// The place's config or place file says the same at length, and its notes tell readers.
+
+const CHECKBOOKS_DISCONTINUED: Readonly<Record<string, Discontinued>> = {
+  "11": {
+    kind: "unusable",
+    lastYear: 2022,
+    checked: "2026-12-21",
+    says: "PASS Payments still grows (FY2027 rows), but from FY2023 holds only transaction code 225 lines, whole payments repeated on partial voucher lines (DC_LATER_YEARS)",
+  },
+  "2622000": {
+    kind: "stopped",
+    lastYear: 2020,
+    checked: "2026-12-21",
+    says: "Open Checkbook Payments' data last edited January 6, 2021 (FY2021 holds two months); no other checkbook table in the City's ArcGIS organization",
+  },
+  "37": {
+    kind: "stopped",
+    lastYear: 2023,
+    checked: "2026-12-21",
+    says: "OpenBudget's bulk vendor payment files end with FY2024's first quarter; later years only in an interactive report",
+  },
+  "40": {
+    kind: "unusable",
+    lastYear: 2021,
+    checked: "2026-12-21",
+    says: "the FY2022 to FY2026 files hold about a tenth of a year's lines (OK_INCOMPLETE); no dataset changed since",
+  },
+  "51": {
+    kind: "unusable",
+    lastYear: 2019,
+    checked: "2026-12-21",
+    says: "the FY2020 to FY2026 exports don't equal the dashboard's own totals (VA_GAP_YEARS); the dashboard files are unchanged",
+  },
+};
+
+const PAYROLL_DISCONTINUED: Readonly<Record<string, Discontinued>> = {
+  "0644000": {
+    kind: "unusable",
+    lastYear: 2023,
+    checked: "2026-12-21",
+    says: "2024 leaves out most people paid off during the year and 2025 holds half a year of Water and Power pay (config.ts); rows last updated November 25, 2026",
+  },
+  "0664000": {
+    kind: "stopped",
+    lastYear: 2023,
+    checked: "2026-12-21",
+    says: "the HR Payroll Dataset's data last edited January 18, 2024; it holds 2021 to 2023 only",
+  },
+  "2938000": {
+    kind: "stopped",
+    lastYear: 2022,
+    checked: "2026-12-21",
+    says: "no dated June count after June 15, 2022; the March 2026 update added none (the autumn 2024 count has no day)",
+  },
+  "4805000": {
+    kind: "unusable",
+    lastYear: 2024,
+    checked: "2026-12-21",
+    says: "the dataset is as of June 14, 2025 (FY2025 held back, heldBack); rows not updated since September 9, 2025",
+  },
+  "4835000": {
+    kind: "unusable",
+    lastYear: 2023,
+    checked: "2026-12-21",
+    says: "the 2024, 2025 and 2026 files are part-year snapshots (last changed June 14, 2024, May 14, 2025 and April 23, 2026)",
+  },
+  "53": {
+    kind: "stopped",
+    lastYear: 2013,
+    checked: "2026-12-21",
+    says: "the only salary file on data.wa.gov ends with 2013 (rows last changed January 22, 2015); later years only in an interactive report or by email",
+  },
+};
+
+const BUDGETS_DISCONTINUED: Readonly<Record<string, Discontinued>> = {
+  "2255000": {
+    kind: "stopped",
+    lastYear: 2024,
+    checked: "2026-12-21",
+    says: "the 2025 to 2027 budgets are only in the City's OpenBook viewer and Council presentations; no book is posted",
+  },
+  "2938000": {
+    kind: "stopped",
+    lastYear: 2024,
+    checked: "2026-12-21",
+    says: "no line-item budget dataset on data.kcmo.org after April 2023; the City's own site, with the books, turns us away",
+  },
+  "3755000": {
+    kind: "stopped",
+    lastYear: 2019,
+    checked: "2026-12-21",
+    says: 'the adopted budget tables end with FY2019 (update frequency "Never"); the books are on raleighnc.gov, which turns us away',
+  },
+};
+
+const EXECUTION_DISCONTINUED: Readonly<Record<string, Discontinued>> = {
+  "0666000": {
+    kind: "stopped",
+    lastYear: 2023,
+    checked: "2026-12-21",
+    says: "Operating Actuals, last updated July 31, 2026, holds no year after fiscal 2023",
+  },
+};
 
 export const LAYERS: readonly Layer[] = [
   {
@@ -861,6 +995,7 @@ export const LAYERS: readonly Layer[] = [
       lagMonths: 0,
       basis: "a fiscal year's adopted budget is passed before the year begins",
     },
+    discontinued: BUDGETS_DISCONTINUED,
   },
   {
     id: "budget-execution",
@@ -896,6 +1031,7 @@ export const LAYERS: readonly Layer[] = [
       lagMonths: 2,
       basis: "a dataset usually adds the new fiscal year within its first months",
     },
+    discontinued: EXECUTION_DISCONTINUED,
     maxAgeDays: 25,
   },
   {
@@ -947,6 +1083,7 @@ export const LAYERS: readonly Layer[] = [
       lagMonths: 3,
       basis: "a portal posts a year's last payments within a few months of the year's end",
     },
+    discontinued: CHECKBOOKS_DISCONTINUED,
   },
   {
     id: "payroll",
@@ -985,6 +1122,7 @@ export const LAYERS: readonly Layer[] = [
       lagMonths: 4,
       basis: "a payroll file usually has a year within a few months of its end",
     },
+    discontinued: PAYROLL_DISCONTINUED,
   },
   {
     id: "grants",

@@ -9,6 +9,7 @@ import { GROUPS, LAYERS, SHARED_OUTPUTS, unattended, type Layer } from "../../pi
 import { folderOf, loadPlaces, placeFolder } from "../../pipeline/lib/places.ts";
 import { orderLayers } from "../../pipeline/refresh/plan.ts";
 import { expand } from "../../pipeline/refresh/snapshot.ts";
+import { layerStatus } from "../../pipeline/refresh/status.ts";
 import { capture } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -218,6 +219,30 @@ describe("the registry", () => {
       [],
     );
   });
+
+  it("marks as discontinued only places the dataset has, at the year their data ends", () => {
+    const ids = new Set(loadPlaces(ROOT).map((p) => p.id));
+    for (const l of LAYERS) {
+      const entries = Object.entries(l.discontinued ?? {});
+      if (entries.length === 0) continue;
+      expect(l.due, `${l.id}: discontinued needs a due rule`).toBeDefined();
+      for (const [id, d] of entries) {
+        expect(ids.has(id), `${l.id} ${id}: a place`).toBe(true);
+        expect(l.places?.() ?? [], `${l.id} ${id}: one of its places`).toContain(id);
+        expect(d.checked, `${l.id} ${id}`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(d.says.trim(), `${l.id} ${id}`).not.toBe("");
+      }
+      // Read on the day each was checked: the data must still end at the entry's year, so the
+      // entry holds. A newer year in the data means the entry is out of date: remove it.
+      const byDate = new Map<string, ReturnType<typeof layerStatus>>();
+      for (const [id, d] of entries) {
+        const status = byDate.get(d.checked) ?? layerStatus(ROOT, l, d.checked);
+        byDate.set(d.checked, status);
+        const place = status.places.find((p) => p.placeId === id);
+        expect(place?.state, `${l.id} ${id}: data through ${place?.through}`).toBe(d.kind);
+      }
+    }
+  }, 120_000);
 
   it("refers only to npm scripts that exist", () => {
     const scripts = Object.keys(

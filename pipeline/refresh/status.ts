@@ -3,14 +3,15 @@
 // period has ended, plus an allowance for the publisher), never from a guess about a release date.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { GROUPS, LAYERS, type Layer } from "../layers.ts";
+import { DISCONTINUED_DAYS, GROUPS, LAYERS, type Layer } from "../layers.ts";
 import { builtPlaces } from "./plan.ts";
 import { expand, takeSnapshot } from "./snapshot.ts";
 import type { Series } from "./series.ts";
 import { folderOf } from "../lib/places.ts";
 import { firstOf, itemAt, must } from "../../shared/must.ts";
 
-export type State = "ok" | "due" | "paused" | "unknown";
+/** "stopped" and "unusable": the layer's `discontinued` entry for the place holds (Discontinued). */
+export type State = "ok" | "due" | "paused" | "unknown" | "stopped" | "unusable";
 
 export interface PlaceStatus {
   placeId: string;
@@ -99,6 +100,18 @@ export function placeStatus(
       says: rule === undefined ? "" : "no periods in the data",
       change: [],
     };
+  const ended = layer.discontinued?.[placeId];
+  if (ended !== undefined && latest.year <= ended.lastYear) {
+    const until = addDays(ended.checked, DISCONTINUED_DAYS[ended.kind]);
+    if (until > today)
+      return {
+        placeId,
+        through,
+        state: ended.kind,
+        says: `${ended.kind} at the source: ${ended.says} (checked ${ended.checked}; look again from ${until.slice(0, 7)})`,
+        change: [],
+      };
+  }
   const next = latest.year + 1;
   const nextEnds = addMonths(latest.ends, 12);
   const nextStarts = addDays(latest.ends, 1);
@@ -207,6 +220,7 @@ export function renderStatus(
   const lines = [row(["Dataset", "Runs", "Data through", "Retrieved", "State"])];
   for (const s of statuses) {
     const due = s.places.filter((p) => p.state === "due");
+    const ended = s.places.filter((p) => p.state === "stopped" || p.state === "unusable");
     const count = s.national === true ? Number(s.places[0]?.placeId ?? 0) : s.places.length;
     const throughs = s.places.map((p) => p.through).filter((t): t is string => t !== null);
     // Hand-kept evidence is as old as its oldest check; data runs as far as its newest period.
@@ -230,6 +244,7 @@ export function renderStatus(
     else
       state =
         s.national === true || s.places.length === 1 ? `ok: ${s.places[0]?.says ?? ""}` : "ok";
+    if (ended.length > 0) state += `; ${endedWords(ended)}`;
     lines.push(row([s.layer.id, s.runs, throughCell, s.retrieved ?? "-", state]));
     const perPlace = s.national !== true && s.places.length > 1;
     const shown = perPlace ? (all ? s.places : due) : [];
@@ -247,6 +262,15 @@ export function renderStatus(
       lines.push(`    unreadable: ${problem.split("\n")[0]}`);
   }
   return lines.join("\n");
+}
+
+/** "3 stopped and 2 unusable at the source". */
+function endedWords(places: readonly PlaceStatus[]): string {
+  const count = (state: State) => places.filter((p) => p.state === state).length;
+  const parts = (["stopped", "unusable"] as const)
+    .filter((k) => count(k) > 0)
+    .map((k) => `${count(k)} ${k}`);
+  return `${parts.join(" and ")} at the source`;
 }
 
 /** Text cut to `width` characters, with an ellipsis when cut. */

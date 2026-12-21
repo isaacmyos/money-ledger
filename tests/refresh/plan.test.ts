@@ -169,6 +169,45 @@ describe("status", () => {
     expect(early.says).toBe("2026 ended 2026-09-30; due from 2026-12");
   });
 
+  it("shows a discontinued source as stopped, not due, until its check is old or the data moves", () => {
+    const base = layer("checkbooks");
+    const stopped: Layer = {
+      ...base,
+      discontinued: {
+        "4805000": { kind: "stopped", lastYear: 2025, checked: "2026-12-21", says: "frozen" },
+      },
+    };
+    const held = placeStatus(ROOT, stopped, "4805000", checkbook([2024, 2025]), "2027-03-01");
+    expect(held.state).toBe("stopped");
+    expect(held.says).toBe(
+      "stopped at the source: frozen (checked 2026-12-21; look again from 2027-12)",
+    );
+    expect(held.change).toEqual([]);
+    // A year after the check it is due again, as a prompt to look at the source.
+    expect(placeStatus(ROOT, stopped, "4805000", checkbook([2025]), "2027-12-22").state).toBe(
+      "due",
+    );
+    // Data newer than the entry's year: the entry no longer applies.
+    expect(placeStatus(ROOT, stopped, "4805000", checkbook([2025, 2026]), "2027-03-01").state).toBe(
+      "ok",
+    );
+    // "unusable" holds for six months.
+    const unusable: Layer = {
+      ...base,
+      discontinued: {
+        "4805000": { kind: "unusable", lastYear: 2025, checked: "2026-12-21", says: "partial" },
+      },
+    };
+    expect(placeStatus(ROOT, unusable, "4805000", checkbook([2025]), "2027-06-01").state).toBe(
+      "unusable",
+    );
+    expect(placeStatus(ROOT, unusable, "4805000", checkbook([2025]), "2027-06-23").state).toBe(
+      "due",
+    );
+    // Other places are untouched.
+    expect(placeStatus(ROOT, stopped, "48", checkbook([2025]), "2027-03-01").state).toBe("due");
+  });
+
   it("finds a place's setting in its own file", () => {
     const s = placeStatus(
       ROOT,
