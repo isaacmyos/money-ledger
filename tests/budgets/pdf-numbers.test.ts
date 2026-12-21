@@ -75,9 +75,11 @@ describe("pdf_numbers.py split digits", () => {
 describe("pdf_numbers.py sideways pages", () => {
   const FIXTURE = join(dirname(fileURLToPath(import.meta.url)), "fixtures/sideways-table.pdf");
   const read = (...pages: number[]): Record<string, number[]> =>
-    JSON.parse(
+    parseJson(
       execFileSync("python3", ["-I", SCRIPT, FIXTURE, ...pages.map(String)], { encoding: "utf8" }),
-    ) as Record<string, number[]>;
+      z.record(z.string(), z.array(z.number())),
+      "the reader's figures",
+    );
 
   it.skipIf(!hasPdfplumber())("reads the figures of a table printed sideways", () => {
     const page2 = read(2)["2"] ?? [];

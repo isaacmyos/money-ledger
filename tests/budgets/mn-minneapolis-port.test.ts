@@ -9,6 +9,9 @@ import { describe, expect, it } from "vitest";
 import { validateBudgetCycle, type BudgetLine } from "../../schema/budgets.ts";
 import { readClearGov, toPrecision } from "../../pipeline/budgets/lib/build.ts";
 import { hasRaw } from "../support/raw.ts";
+import { z } from "zod";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const LEDGER = process.env.MINNEAPOLIS_LEDGER ?? "/home/claude/minneapolis-money-ledger";
@@ -22,10 +25,7 @@ type Saved = ReturnType<typeof readClearGov>;
 /** The dynamic table the ledger saved for a ClearGov page, keyed by the API URL it fetched. */
 function savedTable(url: string): Saved {
   const page = /pages\/(\d+)\//.exec(url)?.[1];
-  const saved = JSON.parse(readFileSync(join(SAVED, `${page}.data.json`), "utf8")) as Record<
-    string,
-    unknown
-  >;
+  const saved = readJson(join(SAVED, `${page}.data.json`), z.record(z.string(), z.unknown()));
   const entry = saved[url];
   if (!entry) throw new Error(`the ledger saved no table at ${url}`);
   return readClearGov(entry, url);
@@ -64,9 +64,7 @@ describe.runIf(ledgerSaved)("Minneapolis port", () => {
 
   it("downloaded the same tables the ledger saved", () => {
     const manifestPath = join(ROOT, "data", "raw-manifests", "budgets", `${PLACE}.json`);
-    const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as {
-      entries: { url: string; path: string }[];
-    };
+    const manifest = readJson(manifestPath, manifestSchema);
     for (const e of manifest.entries.filter((x) => x.url.includes("gw.cleargov.com"))) {
       const raw = join(ROOT, e.path);
       if (!hasRaw(raw)) continue;

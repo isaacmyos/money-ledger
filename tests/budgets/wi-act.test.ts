@@ -23,12 +23,17 @@ import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 import { ROOT, rawCached } from "./raw-cache.ts";
 import { hasCommand } from "../support/commands.ts";
+import { z } from "zod";
+import { parseJson } from "../../shared/read-json.ts";
 
 const pages = (texts: Record<number, string>) => (p: number) => {
   const text = texts[p];
   if (text === undefined) throw new Error(`no page ${p}`);
   return text;
 };
+
+/** What the veto scan prints: each struck figure, its page and kind. */
+const vetoMarks = z.array(z.object({ page: z.number(), kind: z.string(), figure: z.string() }));
 
 describe("amounts", () => {
   it("reads figures and −0−", () => {
@@ -216,7 +221,7 @@ describe.runIf(canScan)("declared vetoes are every red or boxed amount in the sc
           ],
           { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 },
         );
-        const scanned = (JSON.parse(out) as { page: number; kind: string; figure: string }[])
+        const scanned = parseJson(out, vetoMarks, "the veto scan")
           .map((x) => `${x.kind} p${x.page} ${amountOf(x.figure)}`)
           .sort();
         const pageText = (p: number) =>

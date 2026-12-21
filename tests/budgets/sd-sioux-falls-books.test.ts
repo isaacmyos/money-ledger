@@ -4,7 +4,6 @@
 // (group headings, subtotals, a transfer row without a percent), the 2023 positions table (a
 // position added mid-year marked "1*"), and the 2027 General Fund table (a label wrapped onto
 // the line above its figures, the ClearGov page foot).
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { bookTable, readRows, splitLine } from "../../pipeline/budgets/sd-sioux-falls/readers.ts";
 import {
@@ -14,6 +13,8 @@ import {
   bookFor,
 } from "../../pipeline/budgets/sd-sioux-falls/documents.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
+import { validateBudgetCycle } from "../../schema/budgets.ts";
+import { readValidated } from "../../shared/read-json.ts";
 
 const GF_2025 = [
   "                                                            2022                2023                 2024              2025               Difference",
@@ -235,12 +236,7 @@ describe("Sioux Falls documents", () => {
 });
 
 describe("Sioux Falls 2027 cycle (committed data)", () => {
-  const file = JSON.parse(readFileSync("data/budgets/4659020/fy2027.json", "utf8")) as {
-    snapshots: {
-      id: string;
-      totals: { measure: string; scope: string; value: { amount: number } }[];
-    }[];
-  };
+  const file = readValidated("data/budgets/4659020/fy2027.json", validateBudgetCycle);
   const total = (id: string, scope: string) =>
     file.snapshots
       .find((s) => s.id === id)

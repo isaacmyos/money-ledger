@@ -9,16 +9,25 @@ import { checkRules, mapCategory } from "../../pipeline/checkbooks/lib/category-
 import { csvRows } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import { AZ_CATEGORY_RULES } from "../../pipeline/checkbooks/az/categories.ts";
 import { azCsvRows, splitLine } from "../../pipeline/checkbooks/az/csv.ts";
-import { headerName, parseResourceName, wholeNumber } from "../../pipeline/checkbooks/az/fetch.ts";
+import {
+  headerName,
+  parseResourceName,
+  readSidecar,
+  wholeNumber,
+} from "../../pipeline/checkbooks/az/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
+import { must } from "../../shared/must.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const az = validateCheckbookFile(
   JSON.parse(readFileSync(join(ROOT, "data", "checkbooks", "04.json"), "utf8")),
 );
-const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "04.json"), "utf8"),
-) as { entries: { url: string; path: string; sha256: string; bytes: number }[] };
+const manifest = readJson(
+  join(ROOT, "data", "raw-manifests", "checkbooks", "04.json"),
+  manifestSchema,
+);
 
 /**
  * Each year's expenditure total in dollars, summed from the cached aggregates' sidecars by a
@@ -104,19 +113,14 @@ describe("Arizona", { timeout: 60_000 }, () => {
         expect(sidecars.length).toBeGreaterThan(0);
         let cents = 0;
         for (const s of sidecars) {
-          const side = JSON.parse(readFileSync(join(dir, s), "utf8")) as {
-            url: string;
-            sha256: string;
-            bytes: number;
-            byType: Record<string, { cents: number }>;
-            aggregates: Record<string, { path: string; sha256: string }>;
-          };
+          const id = s.replace(/\.json$/, "");
+          const side = must(readSidecar({ fiscalYear: y.fiscalYear, id }), s);
           // Own small reader: the cents column is the second last; names never hold a newline.
-          const ledger = readFileSync(join(ROOT, side.aggregates.ledger!.path), "utf8");
+          const ledger = readFileSync(join(ROOT, side.aggregates.ledger.path), "utf8");
           let fileCents = 0;
           for (const line of ledger.trimEnd().split("\n").slice(1))
             fileCents += Number(line.split(",").at(-2));
-          expect(fileCents).toBe(side.byType.EX!.cents);
+          expect(fileCents).toBe(must(side.byType.EX, `${s} EX`).cents);
           for (const a of Object.values(side.aggregates)) {
             const sha = createHash("sha256")
               .update(readFileSync(join(ROOT, a.path)))

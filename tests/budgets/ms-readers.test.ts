@@ -4,10 +4,10 @@
 // FY 2028 documents as pdftotext -layout prints it, trimmed to a few rows; where a trimmed table
 // needs a total, the fixture's total row is the trimmed rows' own (said where it is). The last
 // tests read the committed data: the FY 2022 and FY 2023 vetoes subtracted, and none elsewhere.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { BudgetCycleFile } from "../../schema/budgets.ts";
+import { validateBudgetCycle, type BudgetCycleFile } from "../../schema/budgets.ts";
 import {
   amountOf,
   folioOf,
@@ -21,6 +21,7 @@ import {
 } from "../../pipeline/budgets/ms/readers.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { ROOT } from "./raw-cache.ts";
+import { readValidated } from "../../shared/read-json.ts";
 
 // The FY 2024 memorandum's table, as printed (trimmed to three sources of each group; the
 // subtotals and total below are the trimmed rows' own, said where they are).
@@ -289,7 +290,7 @@ describe("Mississippi statements", () => {
 describe("Mississippi committed data: vetoes", () => {
   const cycle = (fy: number): BudgetCycleFile | null => {
     const path = join(ROOT, "data", "budgets", "28", `fy${fy}.json`);
-    return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as BudgetCycleFile) : null;
+    return existsSync(path) ? readValidated(path, validateBudgetCycle) : null;
   };
   const adopted = (fy: number) => cycle(fy)?.snapshots.find((s) => s.stage === "adopted");
 

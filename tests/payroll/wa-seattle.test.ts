@@ -20,6 +20,7 @@ import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf, lastOf } from "../../shared/must.ts";
 import { count, countedPositions } from "../../pipeline/payroll/lib/counted.ts";
+import { readSodaRows } from "../../pipeline/lib/soda.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "5363000.json"), "utf8");
@@ -94,10 +95,7 @@ describe("Seattle payroll", () => {
   it.runIf(hasRaw(join(RAW, "groups.json")))(
     "equals a hand count of the cached counts",
     () => {
-      const groups = JSON.parse(readFileSync(join(RAW, "groups.json"), "utf8")) as Record<
-        string,
-        string
-      >[];
+      const groups = readSodaRows(join(RAW, "groups.json"));
       const byDept = new Map<string, number>();
       const byTitle = new Map<string, number>();
       for (const g of groups) {
@@ -110,10 +108,7 @@ describe("Seattle payroll", () => {
       expect(n).toBe(firstOf(file.years).headcount);
       for (const a of file.latest.agencies) expect(byDept.get(a.name), a.name).toBe(a.n);
       for (const j of file.latest.jobs) expect(byTitle.get(j.name), j.name).toBe(j.n);
-      const totals = JSON.parse(readFileSync(join(RAW, "totals.json"), "utf8")) as Record<
-        string,
-        string
-      >[];
+      const totals = readSodaRows(join(RAW, "totals.json"));
       expect(totals[0]).toEqual({ n: "14534", rated: "14534", departments: "41", titles: "1207" });
       expect(byTitle.size).toBe(1_207);
       // The counts-only files carry no name column.

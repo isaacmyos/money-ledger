@@ -1,10 +1,8 @@
 // New York City's NYC Open Data reader (pipeline/budgets/ny-new-york-city/socrata.ts) and its place file: query
 // URLs, grouped and multi-column tables with their totals, refusal of rows it cannot read, the
 // edition-based stage, and the editions' publication dates against the release dates recorded.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { BudgetCycleFile } from "../../schema/budgets.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { EDITION_SPECS } from "../../pipeline/budgets/ny-new-york-city/3651000.ts";
 import {
@@ -15,6 +13,8 @@ import {
   socrataUrl,
   wholeAmount,
 } from "../../pipeline/budgets/ny-new-york-city/socrata.ts";
+import { readValidated } from "../../shared/read-json.ts";
+import { validateBudgetCycle } from "../../schema/budgets.ts";
 
 const DOCS: Record<string, unknown> = {
   agency: [
@@ -160,7 +160,7 @@ describe("New York City editions", () => {
   it("dates each proposal's release on the publication date of its edition's rows", () => {
     const years = [...new Set(EDITION_SPECS.map((e) => e.fiscalYear))];
     for (const fy of years) {
-      const file = JSON.parse(readFileSync(join(dir, `fy${fy}.json`), "utf8")) as BudgetCycleFile;
+      const file = readValidated(join(dir, `fy${fy}.json`), validateBudgetCycle);
       const released = file.events
         .filter((e) => e.kind === "proposed_released")
         .map((e) => e.date.replace(/-/g, ""))

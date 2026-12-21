@@ -21,12 +21,17 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { capture, itemAt, lastOf } from "../../shared/must.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "2507000.json"), "utf8");
 const file: PayrollFile = validatePayrollFile(JSON.parse(raw), "data/payroll/2507000.json");
 const YEARS = Array.from({ length: 15 }, (_, i) => 2011 + i);
 const RAW = join(ROOT, "data", "raw", "payroll", "boston");
+
+/** A cell of the cached CKAN answer. */
+const cell = z.union([z.string(), z.number(), z.null()]);
 
 describe("Boston payroll", () => {
   it("covers calendar 2011 to 2025 on the shared bins", () => {
@@ -92,9 +97,25 @@ describe("Boston payroll", () => {
   it.runIf(hasRaw(join(RAW, "2025.json")))(
     "recounts 2025 from the cached rows",
     () => {
-      const json = JSON.parse(readFileSync(join(RAW, "2025.json"), "utf8")) as {
-        result: { fields: { id: string }[]; records: Record<string, string | number | null>[] };
-      };
+      const json = readJson(
+        join(RAW, "2025.json"),
+        z.looseObject({
+          result: z.looseObject({
+            fields: z.array(z.looseObject({ id: z.string() })),
+            // The columns read here; others (an "unnamed" flag) pass through.
+            records: z.array(
+              z.looseObject({
+                row: cell,
+                person: cell,
+                total: cell,
+                overtime: cell,
+                regular: cell,
+                injured: cell,
+              }),
+            ),
+          }),
+        }),
+      );
       // The answer holds no name column.
       const cols = json.result.fields.map((f) => f.id);
       expect(cols.map((c) => c.toLowerCase())).not.toContain("name");

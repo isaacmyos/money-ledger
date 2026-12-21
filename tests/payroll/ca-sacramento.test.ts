@@ -22,6 +22,7 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { lastOf } from "../../shared/must.ts";
+import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "0664000.json"), "utf8");
@@ -105,9 +106,7 @@ describe("Sacramento payroll", () => {
       const paid = new Map<string, number>();
       const kinds = { regular: 0, overtime: 0, other: 0 };
       for (const name of readdirSync(RAW).filter((n) => /^rows-2023-\d{3}\.json$/.test(n))) {
-        const page = JSON.parse(readFileSync(join(RAW, name), "utf8")) as {
-          features: { attributes: Record<string, string | number> }[];
-        };
+        const page = readArcgis(join(RAW, name), arcgisStatsAnswer);
         for (const { attributes: a } of page.features) {
           expect(Object.keys(a).sort()).toEqual(
             [...GROUP_FIELDS, "lines", "paid", "last_paid"].sort(),

@@ -2,7 +2,6 @@
 // "n/a", wrapped department names, footnote markers glued to labels, OSPB's and JBC staff's names
 // for the same department, the spreadsheet column reader; and the Census difference that quotes a
 // figure from the FY 2023-24 Appropriations Report.
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   cellNumber,
@@ -15,6 +14,8 @@ import {
 } from "../../pipeline/budgets/co/readers.ts";
 import { aliasStage } from "../../pipeline/budgets/lib/stage-aliases.ts";
 import { COLORADO } from "../../pipeline/budgets/co/08.ts";
+import { validateBudgetCycle } from "../../schema/budgets.ts";
+import { readValidated } from "../../shared/read-json.ts";
 
 const row = (label: string, figures: string[]) =>
   label.padEnd(48) + figures.map((f) => f.padStart(18)).join("");
@@ -216,12 +217,7 @@ describe("sheetColumn", () => {
 describe("Colorado's Census differences", () => {
   const path = "data/budgets/08/fy2024.json";
   it("quote the reappropriated funds the FY 2023-24 report prints", () => {
-    const cycle = JSON.parse(readFileSync(path, "utf8")) as {
-      snapshots: {
-        id: string;
-        tables: { id: string; lines: { name: string; amount: number }[] }[];
-      }[];
-    };
+    const cycle = readValidated(path, validateBudgetCycle);
     const byFund = cycle.snapshots
       .find((s) => s.id === "fy2024-adopted")
       ?.tables.find((t) => t.id === "operating-by-fund-source");

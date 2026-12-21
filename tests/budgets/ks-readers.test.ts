@@ -1,10 +1,9 @@
 // Kansas (20): the Division of the Budget's schedule reader, on page text laid out as the
 // Governor's Budget Report and the Comparison Report print it, and the committed approved budget's
 // handling of the FY 2027 veto override.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { BudgetCycleFile } from "../../schema/budgets.ts";
+import { validateBudgetCycle } from "../../schema/budgets.ts";
 import {
   figureOf,
   readSchedule,
@@ -12,6 +11,7 @@ import {
   splitRow,
   type ScheduleSpec,
 } from "../../pipeline/budgets/ks/readers.ts";
+import { readValidated } from "../../shared/read-json.ts";
 
 const COMPARISON = [
   "                         Schedule 2.1--Expenditures from All Funding Sources by Agency",
@@ -150,9 +150,10 @@ describe("Kansas schedule rows", () => {
 
 describe("Kansas committed data", () => {
   const file = (cycle: string) =>
-    JSON.parse(
-      readFileSync(join(__dirname, "..", "..", "data", "budgets", "20", `${cycle}.json`), "utf8"),
-    ) as BudgetCycleFile;
+    readValidated(
+      join(__dirname, "..", "..", "data", "budgets", "20", `${cycle}.json`),
+      validateBudgetCycle,
+    );
 
   it("keeps the overridden FY 2027 veto of the Legislature's operating budget", () => {
     const adopted = file("fy2027").snapshots.find((s) => s.id === "fy2027-adopted");

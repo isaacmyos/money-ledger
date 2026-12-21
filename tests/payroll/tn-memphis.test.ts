@@ -22,11 +22,16 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf, itemAt } from "../../shared/must.ts";
+import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
+import { z } from "zod";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "4748000.json"), "utf8");
 const file: PayrollFile = validatePayrollFile(JSON.parse(raw), "data/payroll/4748000.json");
 const RAW = join(ROOT, "data", "raw", "payroll", "memphis");
+
+/** A cached group answer: its columns (no name column may be among them) and its rows. */
+const groupAnswer = arcgisStatsAnswer.extend({ fields: z.array(z.object({ name: z.string() })) });
 
 describe("Memphis payroll", () => {
   it("is one roster, filed under calendar 2025, and declares what the table doesn't publish", () => {
@@ -98,10 +103,7 @@ describe("Memphis payroll", () => {
       let rows = 0;
       let partTime = 0;
       for (const name of readdirSync(join(RAW, "groups"))) {
-        const answer = JSON.parse(readFileSync(join(RAW, "groups", name), "utf8")) as {
-          fields: { name: string }[];
-          features: { attributes: Record<string, string | number | null> }[];
-        };
+        const answer = readArcgis(join(RAW, "groups", name), groupAnswer);
         expect(answer.fields.map((x) => x.name)).not.toContain("Person_Name");
         for (const { attributes: a } of answer.features) {
           const n = a.n as number;
@@ -128,9 +130,10 @@ describe("Memphis payroll", () => {
       );
       for (const a of file.latest.agencies) expect(byDivision.get(a.name), a.name).toBe(a.n);
       // The server's own count by division.
-      const server = JSON.parse(readFileSync(join(RAW, "by-division.json"), "utf8")) as {
-        features: { attributes: { n: number } }[];
-      };
+      const server = readArcgis(
+        join(RAW, "by-division.json"),
+        z.object({ features: z.array(z.object({ attributes: z.object({ n: z.number() }) })) }),
+      );
       expect(server.features.reduce((s, x) => s + x.attributes.n, 0)).toBe(8_202);
       // The name queries came back as bare counts.
       for (const n of [

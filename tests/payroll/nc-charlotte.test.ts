@@ -25,11 +25,18 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { itemAt, lastOf } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
+import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
+import { z } from "zod";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3712000.json"), "utf8");
 const file: PayrollFile = validatePayrollFile(JSON.parse(raw), "data/payroll/3712000.json");
 const RAW = join(ROOT, "data", "raw", "payroll", "charlotte");
+
+/** A cached group answer: its columns (no name column may be among them) and its rows. */
+const groupAnswer = arcgisStatsAnswer.extend({ fields: z.array(z.object({ name: z.string() })) });
 
 describe("Charlotte payroll", () => {
   it("covers calendar 2020 to 2024 and 2026, and declares what the table doesn't publish", () => {
@@ -114,11 +121,7 @@ describe("Charlotte payroll", () => {
       let part = 0;
       let temp = 0;
       for (const name of readdirSync(dir)) {
-        const d = JSON.parse(readFileSync(join(dir, name), "utf8")) as {
-          exceededTransferLimit?: boolean;
-          fields: { name: string }[];
-          features: { attributes: Record<string, string | number | null> }[];
-        };
+        const d = readArcgis(join(dir, name), groupAnswer);
         expect(d.exceededTransferLimit).not.toBe(true);
         expect(d.features.length).toBeLessThan(2000);
         expect(d.fields.map((x) => x.name).join(" ")).not.toMatch(/name/i);
@@ -144,9 +147,16 @@ describe("Charlotte payroll", () => {
       expect(Math.round(median)).toBe(y.fullTimeSalary!.median);
       for (const a of file.latest.agencies) expect(byUnit.get(a.code!), a.name).toBe(a.n);
       // The server's own count by department.
-      const server = JSON.parse(readFileSync(join(RAW, "by-unit.json"), "utf8")) as {
-        features: { attributes: { Year: number; Quarter: number; n: number } }[];
-      };
+      const server = readArcgis(
+        join(RAW, "by-unit.json"),
+        z.object({
+          features: z.array(
+            z.object({
+              attributes: z.object({ Year: z.number(), Quarter: z.number(), n: z.number() }),
+            }),
+          ),
+        }),
+      );
       const q4 = server.features.filter(
         (x) => x.attributes.Year === 2026 && x.attributes.Quarter === 4,
       );
@@ -229,9 +239,10 @@ describe("Charlotte payroll", () => {
     }
     const names = new URL(namesCountUrl(2026)).searchParams;
     expect(names.get("returnCountOnly")).toBe("true");
-    const manifest = JSON.parse(
-      readFileSync(join(ROOT, "data", "raw-manifests", "payroll", "3712000.json"), "utf8"),
-    ) as { entries: { url: string }[] };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "payroll", "3712000.json"),
+      manifestSchema,
+    );
     expect(manifest.entries.length).toBeGreaterThan(150);
     for (const e of manifest.entries)
       if (e.url.includes("/MapServer/1/query")) {

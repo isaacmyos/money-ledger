@@ -26,15 +26,18 @@ import { ncAgencyName } from "../../pipeline/checkbooks/nc/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
 import { capture, firstOf, itemAt } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nc = validateCheckbookFile(
   JSON.parse(readFileSync(join(ROOT, "data", "checkbooks", "37.json"), "utf8")),
 );
 const YEARS = [2020, 2021, 2022, 2023];
-const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "37.json"), "utf8"),
-) as { entries: { url: string; path: string; sha256: string }[] };
+const manifest = readJson(
+  join(ROOT, "data", "raw-manifests", "checkbooks", "37.json"),
+  manifestSchema,
+);
 
 /**
  * Yearly totals summed by hand on December 14, 2026 with a separate Python script (csv module,

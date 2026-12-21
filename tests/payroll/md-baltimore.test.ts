@@ -15,6 +15,7 @@ import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/p
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { itemAt, lastOf } from "../../shared/must.ts";
+import { arcgisCount, arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const RAW = join(ROOT, "data", "raw", "payroll", "baltimore");
@@ -100,9 +101,7 @@ describe("Baltimore payroll", () => {
       let cents = 0;
       const salaries: number[] = [];
       for (const p of pages) {
-        const json = JSON.parse(readFileSync(join(RAW, p), "utf8")) as {
-          features: { attributes: Record<string, string | number | null> }[];
-        };
+        const json = readArcgis(join(RAW, p), arcgisStatsAnswer);
         for (const { attributes: a } of json.features) {
           expect(Object.keys(a)).not.toContain("Name");
           const n = a.people as number;
@@ -141,9 +140,7 @@ describe("Baltimore payroll", () => {
       });
       expect(y.fullTimeSalary!.median).toBe(71_652);
       // Each row is one person: as many distinct name and hire-date pairs as rows.
-      const distinct = JSON.parse(readFileSync(join(RAW, "fy2025-distinct.json"), "utf8")) as {
-        count: number;
-      };
+      const distinct = readArcgis(join(RAW, "fy2025-distinct.json"), arcgisCount);
       expect(distinct.count).toBe(rows);
     },
     60_000,

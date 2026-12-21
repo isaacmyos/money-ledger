@@ -17,6 +17,8 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf, lastOf } from "../../shared/must.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "1714000.json"), "utf8");
@@ -71,9 +73,10 @@ describe("Chicago payroll", () => {
   it("maps every pay element, leaving out only reimbursements", () => {
     // The raw cache isn't in the repo; check every downloaded pay element only where it is.
     if (existsSync(join(RAW, "totals.json"))) {
-      const totals = JSON.parse(readFileSync(join(RAW, "totals.json"), "utf8")) as {
-        pay_element: string;
-      }[];
+      const totals = readJson(
+        join(RAW, "totals.json"),
+        z.array(z.looseObject({ pay_element: z.string() })),
+      );
       for (const t of totals) expect(CHI_PAY_ELEMENTS.has(t.pay_element), t.pay_element).toBe(true);
     }
     const left = [...CHI_PAY_ELEMENTS].filter(([, k]) => k === null).map(([e]) => e);

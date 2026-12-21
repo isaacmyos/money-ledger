@@ -14,6 +14,8 @@ import { OR_ACFR, OR_ACFR_EXPENSES } from "../../pipeline/checkbooks/or/config.t
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
 import { firstOf, itemAt } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const or = validateCheckbookFile(
@@ -103,9 +105,10 @@ describe("Oregon", () => {
   it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached raw pages, whose hashes match the manifest",
     async () => {
-      const manifest = JSON.parse(
-        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "41.json"), "utf8"),
-      ) as { entries: { path: string; sha256: string }[] };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "41.json"),
+        manifestSchema,
+      );
       const hashes = new Map(manifest.entries.map((e) => [e.path, e.sha256]));
       // Whole cents from a decimal string, without the pipeline's parser.
       const cents = (s: string) => {

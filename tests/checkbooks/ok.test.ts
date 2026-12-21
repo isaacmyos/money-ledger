@@ -11,6 +11,8 @@ import { OK_CATEGORY_RULES, okPayeeType } from "../../pipeline/checkbooks/ok/cat
 import { OK_INCOMPLETE, OK_LEDGER, OK_YEARS } from "../../pipeline/checkbooks/ok/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { capture, itemAt } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ok = validateCheckbookFile(
@@ -86,9 +88,10 @@ describe("Oklahoma", { timeout: 60_000 }, () => {
   it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached files, whose hashes match the manifest",
     async () => {
-      const manifest = JSON.parse(
-        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "40.json"), "utf8"),
-      ) as { entries: { path: string; sha256: string }[] };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "40.json"),
+        manifestSchema,
+      );
       const hashes = new Map(manifest.entries.map((e) => [e.path, e.sha256]));
       // Whole cents from a decimal string, without the pipeline's parser.
       const cents = (s: string) => {

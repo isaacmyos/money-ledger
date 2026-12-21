@@ -4,7 +4,7 @@
 // column, not the pipeline's .xlsx reader).
 import { spawn, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -25,6 +25,7 @@ import {
 import { amountCents } from "../../pipeline/checkbooks/wa/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
+import { readManifest } from "../../pipeline/lib/manifest.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const wa = validateCheckbookFile(
@@ -230,11 +231,7 @@ describe("Washington rules", () => {
 describe("Washington raw files", () => {
   const raw = join(ROOT, "data", "raw", "checkbooks", "53");
   const manifestPath = join(ROOT, "data", "raw-manifests", "checkbooks", "53.json");
-  const manifest = existsSync(manifestPath)
-    ? (JSON.parse(readFileSync(manifestPath, "utf8")) as {
-        entries: { path: string; sha256: string }[];
-      })
-    : { entries: [] };
+  const manifest = readManifest(manifestPath, "checkbooks-wa");
   const hashes = new Map(manifest.entries.map((e) => [e.path, e.sha256]));
 
   /** Sum the Amount cells (column K, numbers only: the header is a shared string) of one sheet. */

@@ -124,7 +124,8 @@ describe("Minnesota payroll", () => {
 });
 
 describe("payroll schema", () => {
-  const copy = (): PayrollFile => JSON.parse(raw) as PayrollFile;
+  /** A copy of the committed file to break, checked first so only the break can fail it. */
+  const copy = (): PayrollFile => validatePayrollFile(JSON.parse(raw));
 
   it("refuses a listed group under the suppression size", () => {
     const f = copy();

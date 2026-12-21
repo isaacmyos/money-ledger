@@ -18,6 +18,8 @@ import {
 import { fromCp1252, parseCsvLine } from "../../pipeline/checkbooks/va/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const va = validateCheckbookFile(
@@ -93,11 +95,7 @@ describe("Virginia", () => {
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "51");
   const manifest = () =>
-    JSON.parse(
-      readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "51.json"), "utf8"),
-    ) as {
-      entries: { path: string; sha256: string }[];
-    };
+    readJson(join(ROOT, "data", "raw-manifests", "checkbooks", "51.json"), manifestSchema);
 
   it.runIf(hasRaw(raw))(
     "keeps cached files that match the manifest",

@@ -1,9 +1,10 @@
 // Shared by the raw-book tests (raw.test.ts, raw-slow.test.ts): whether a place's books are cached,
 // and the second-reading fingerprints committed with its data.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
-import type { BudgetCycleFile } from "../../schema/budgets.ts";
-import type { Manifest } from "../../pipeline/lib/manifest.ts";
+import { validateBudgetCycle, type BudgetCycleFile } from "../../schema/budgets.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson, readValidated } from "../../shared/read-json.ts";
 import { hasRaw } from "../support/raw.ts";
 
 export const ROOT = join(import.meta.dirname, "..", "..");
@@ -12,14 +13,15 @@ export const ROOT = join(import.meta.dirname, "..", "..");
 export function rawCached(placeId: string): boolean {
   const path = join(ROOT, "data", "raw-manifests", "budgets", `${placeId}.json`);
   if (!existsSync(path)) return false;
-  const manifest = JSON.parse(readFileSync(path, "utf8")) as Manifest;
+  const manifest = readJson(path, manifestSchema);
   return hasRaw(...manifest.entries.map((e) => join(ROOT, e.path)));
 }
 
 export function committedCycle(placeId: string, cycle: string): BudgetCycleFile {
-  return JSON.parse(
-    readFileSync(join(ROOT, "data", "budgets", placeId, `${cycle}.json`), "utf8"),
-  ) as BudgetCycleFile;
+  return readValidated(
+    join(ROOT, "data", "budgets", placeId, `${cycle}.json`),
+    validateBudgetCycle,
+  );
 }
 
 /** Cycle to the fingerprint committed on its second-reading check (cycles without one are left out). */

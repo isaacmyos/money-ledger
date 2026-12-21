@@ -13,6 +13,8 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { classifyName } from "../../pipeline/checkbooks/lib/person.ts";
 import { loadPlaces, placeFolder } from "../../pipeline/lib/places.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const DIR = join(ROOT, "data", "checkbooks");
@@ -47,13 +49,18 @@ function testFileFor(f: CheckbookFile): string {
   return `${placeFolder(place)}.test.ts`;
 }
 
-interface PlaceRecords {
-  records: { scope: string; fiscalYear: number; spending: { total: { kind: string } } }[];
-}
+/** The parts of a place file (schema/validate.ts) these checks read. */
+const placeRecords = z.looseObject({
+  records: z.array(
+    z.looseObject({
+      scope: z.string(),
+      fiscalYear: z.number(),
+      spending: z.looseObject({ total: z.looseObject({ kind: z.string() }) }),
+    }),
+  ),
+});
 const readPlace = (f: CheckbookFile) =>
-  JSON.parse(
-    readFileSync(join(ROOT, "data", "places", `${f.placeId}.json`), "utf8"),
-  ) as PlaceRecords;
+  readJson(join(ROOT, "data", "places", `${f.placeId}.json`), placeRecords);
 
 // The Census government a checkbook is compared with: its city's or its state's, or state and
 // local combined where Census records no state government at all (the District of Columbia).

@@ -37,6 +37,9 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { z } from "zod";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { parseJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "40.json"), "utf8");
@@ -129,9 +132,13 @@ describe("Oklahoma payroll", () => {
         // The portal echoes the query; the cached copy has the salt masked.
         expect(text).not.toMatch(/'[0-9a-f]{32}'/);
         expect(text).toContain("'SALT'");
-        const body = JSON.parse(text) as {
-          result: { records: { v: string }[] };
-        };
+        const body = parseJson(
+          text,
+          z.looseObject({
+            result: z.looseObject({ records: z.array(z.looseObject({ v: z.string() })) }),
+          }),
+          p,
+        );
         for (const { v } of body.result.records) {
           // Each row: a 16-digit hash, an agency number and sums; nothing else.
           expect(v).toMatch(/^[0-9a-f]{16},\d{1,5}(,-?\d+(\.\d+)?){14}$/);
@@ -270,7 +277,7 @@ describe("Oklahoma payroll", () => {
       join(ROOT, "data", "raw-manifests", "payroll", "40.json"),
       "utf8",
     );
-    const urls = (JSON.parse(manifest) as { entries: { url: string; path: string }[] }).entries;
+    const urls = parseJson(manifest, manifestSchema, "payroll/40.json").entries;
     const persons = urls.filter((e) => e.path.includes("/persons-"));
     expect(persons.length).toBeGreaterThan(0);
     for (const e of persons)

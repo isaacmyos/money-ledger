@@ -1,10 +1,8 @@
 // Kansas City's data.kcmo.org reader (pipeline/budgets/mo-kansas-city/socrata.ts) and the
 // edition-based stage: query URLs, sums, grouped tables with their totals, the edition read from a
 // dataset's description, the single-edition check, and refusal of what it cannot read.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { BudgetCycleFile } from "../../schema/budgets.ts";
 import type { PlaceContext } from "../../pipeline/budgets/lib/place.ts";
 import { DOCUMENTS, KANSAS_CITY } from "../../pipeline/budgets/mo-kansas-city/2938000.ts";
 import {
@@ -18,6 +16,8 @@ import {
   socrataUrl,
   sumValue,
 } from "../../pipeline/budgets/mo-kansas-city/socrata.ts";
+import { readValidated } from "../../shared/read-json.ts";
+import { validateBudgetCycle } from "../../schema/budgets.ts";
 
 const COLUMN = "FY 2023-2024 Line Item Budget: Proposed (Submitted Budget Line Item Data)";
 
@@ -168,7 +168,7 @@ describe("Kansas City place file", () => {
   const dir = join(process.cwd(), "data", "budgets", "2938000");
   it("writes proposed snapshots only, each with an all-funds spending total", () => {
     for (const cycle of ["fy2022", "fy2024"]) {
-      const file = JSON.parse(readFileSync(join(dir, `${cycle}.json`), "utf8")) as BudgetCycleFile;
+      const file = readValidated(join(dir, `${cycle}.json`), validateBudgetCycle);
       expect(file.snapshots.map((s) => s.stage)).toEqual(["proposed"]);
       for (const s of file.snapshots) {
         expect(s.stageLabel).toBe("Submitted Budget");

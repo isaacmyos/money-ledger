@@ -1,14 +1,17 @@
 // The checkbook schema refuses files that don't add up, hide a failed check, skip the redaction
 // log, or label people any other way.
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { roundingTolerance, validateCheckbookFile } from "../../schema/checkbook.ts";
 import { firstOf } from "../../shared/must.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
-const good = JSON.parse(
-  readFileSync(join(import.meta.dirname, "..", "..", "data", "checkbooks", "09.json"), "utf8"),
-) as Record<string, unknown> & { years: Record<string, unknown>[] };
+/** A committed file, as plain JSON for the tests below to break. */
+const good = readJson(
+  join(import.meta.dirname, "..", "..", "data", "checkbooks", "09.json"),
+  z.looseObject({ years: z.array(z.record(z.string(), z.unknown())) }),
+);
 const copy = () => structuredClone(good);
 
 describe("validateCheckbookFile", () => {

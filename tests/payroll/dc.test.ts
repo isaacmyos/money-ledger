@@ -24,11 +24,18 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
+import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
+import { z } from "zod";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "11.json"), "utf8");
 const file: PayrollFile = validatePayrollFile(JSON.parse(raw), "data/payroll/11.json");
 const RAW = join(ROOT, "data", "raw", "payroll", "dc");
+
+/** A cached group answer: its columns (no name column may be among them) and its rows. */
+const groupAnswer = arcgisStatsAnswer.extend({ fields: z.array(z.object({ name: z.string() })) });
 
 describe("District of Columbia payroll", () => {
   it("is one quarterly roster, filed under calendar 2026, and declares what the table doesn't publish", () => {
@@ -113,11 +120,7 @@ describe("District of Columbia payroll", () => {
       const tenure: number[] = [];
       let rows = 0;
       for (const name of readdirSync(join(RAW, "groups"))) {
-        const d = JSON.parse(readFileSync(join(RAW, "groups", name), "utf8")) as {
-          exceededTransferLimit?: boolean;
-          fields: { name: string }[];
-          features: { attributes: Record<string, string | number | null> }[];
-        };
+        const d = readArcgis(join(RAW, "groups", name), groupAnswer);
         // A cut-short answer was asked again in halves; only whole answers count.
         if (d.exceededTransferLimit === true || d.features.length >= 1000) continue;
         expect(d.fields.map((x) => x.name).join(" ")).not.toMatch(/NAME/);
@@ -138,9 +141,10 @@ describe("District of Columbia payroll", () => {
       );
       for (const a of file.latest.agencies) expect(byAgency.get(a.code!), a.name).toBe(a.n);
       // The server's own count by agency.
-      const server = JSON.parse(readFileSync(join(RAW, "by-agency.json"), "utf8")) as {
-        features: { attributes: { N: number } }[];
-      };
+      const server = readArcgis(
+        join(RAW, "by-agency.json"),
+        z.object({ features: z.array(z.object({ attributes: z.object({ N: z.number() }) })) }),
+      );
       expect(server.features.reduce((s, f) => s + f.attributes.N, 0)).toBe(62_201);
     },
     60_000,
@@ -220,9 +224,10 @@ describe("District of Columbia payroll", () => {
       expect(p.get("outFields")).toBeNull();
       expect(u).not.toMatch(/NAME/);
     }
-    const manifest = JSON.parse(
-      readFileSync(join(ROOT, "data", "raw-manifests", "payroll", "11.json"), "utf8"),
-    ) as { entries: { url: string }[] };
+    const manifest = readJson(
+      join(ROOT, "data", "raw-manifests", "payroll", "11.json"),
+      manifestSchema,
+    );
     for (const e of manifest.entries) {
       expect(e.url).not.toMatch(/FIRST_NAME|LAST_NAME/);
       if (e.url.includes("/MapServer/35/query"))

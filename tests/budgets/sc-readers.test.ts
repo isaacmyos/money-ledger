@@ -292,6 +292,8 @@ with pdfplumber.open(sys.argv[1]) as pdf:
             out[i] = " ".join(marked)
 print(json.dumps(out))
 `;
+import { z } from "zod";
+import { parseJson } from "../../shared/read-json.ts";
 
 describe("vetoed Part IA lines are the act's bold-italic text", () => {
   const ready = rawCached("45") && hasPdfplumber();
@@ -300,9 +302,11 @@ describe("vetoed Part IA lines are the act's bold-italic text", () => {
       `FY ${fy}`,
       () => {
         const path = join(ROOT, "data", "raw", "budgets", "45", file);
-        const found = JSON.parse(
+        const found = parseJson(
           execFileSync("python3", ["-I", "-c", FONT_SCRIPT, path], { encoding: "utf8" }),
-        ) as Record<string, string>;
+          z.record(z.string(), z.string()),
+          "the font check",
+        );
         const want: Record<string, string> = {};
         for (const v of vetoes) {
           const figs = [v.total, ...(v.general === null ? [] : [v.general])].map((n) =>

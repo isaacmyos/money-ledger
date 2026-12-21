@@ -18,6 +18,8 @@ import { MIN_GROUP, validatePayrollFile, type PayrollFile } from "../../schema/p
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf, itemAt } from "../../shared/must.ts";
+import { z } from "zod";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const PATH = join(ROOT, "data", "payroll", "2938000.json");
@@ -141,10 +143,10 @@ describe("Kansas City workforce file", () => {
       expect(n).toBe(4_022);
       expect(total).toBe(4_022);
       for (const a of file.latest.agencies) expect(byDept.get(a.name), a.name).toBe(a.n);
-      const cols = JSON.parse(readFileSync(COLUMNS, "utf8")) as {
-        fieldName: string;
-        description?: string;
-      }[];
+      const cols = readJson(
+        COLUMNS,
+        z.array(z.looseObject({ fieldName: z.string(), description: z.string().optional() })),
+      );
       const desc = new Map(cols.map((c) => [c.fieldName, c.description]));
       expect(desc.get("_2021_06_07t00_00_00_000")).toBe("Employee count as of 6-7-2021");
       expect(desc.has("_6_15_2022")).toBe(true);

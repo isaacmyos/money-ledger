@@ -4,7 +4,7 @@
 // pipeline's xlsx.ts).
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { createReadStream, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateCheckbookFile } from "../../schema/checkbook.ts";
@@ -24,6 +24,7 @@ import { amountCents } from "../../pipeline/checkbooks/nd/fetch.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
 import { capture, itemAt } from "../../shared/must.ts";
+import { readManifest } from "../../pipeline/lib/manifest.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nd = validateCheckbookFile(
@@ -134,11 +135,10 @@ describe("North Dakota", () => {
   );
 
   const raw = join(ROOT, "data", "raw", "checkbooks", "38");
-  const manifest = existsSync(join(ROOT, "data", "raw-manifests", "checkbooks", "38.json"))
-    ? (JSON.parse(
-        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "38.json"), "utf8"),
-      ) as { entries: { path: string; sha256: string }[] })
-    : { entries: [] };
+  const manifest = readManifest(
+    join(ROOT, "data", "raw-manifests", "checkbooks", "38.json"),
+    "checkbooks-nd",
+  );
   const hashes = new Map(manifest.entries.map((e) => [e.path, e.sha256]));
 
   it.runIf(hasRaw(raw) && hasCommand("unzip")).each(YEARS)(

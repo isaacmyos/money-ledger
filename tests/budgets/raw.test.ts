@@ -8,6 +8,7 @@ import { hasPdfplumber } from "../../pipeline/lib/pdf.ts";
 import { PLACES } from "../../pipeline/budgets/places.ts";
 import { ROOT, committedCycle, committedFingerprints, rawCached } from "./raw-cache.ts";
 import { hasCommand } from "../support/commands.ts";
+import { validateBudgetCycle } from "../../schema/budgets.ts";
 
 // A place that keeps a second-reading fingerprint (PlaceBudgetSpec.secondReadingFingerprint) is not
 // read by pdfplumber again here: the fingerprint is recomputed from the figures and the books'
@@ -36,7 +37,9 @@ describe("budgets re-extracted from the raw books", () => {
             ...f,
             checks: f.checks.filter((c) => c.id !== "second-reading"),
           });
-          expect(strip(JSON.parse(JSON.stringify(file)) as typeof file)).toEqual(strip(committed));
+          // Through JSON and the schema, as the file was written: undefined keys drop out.
+          const written = validateBudgetCycle(JSON.parse(JSON.stringify(file)));
+          expect(strip(written)).toEqual(strip(committed));
           const was = committed.checks.find((c) => c.id === "second-reading")?.fingerprint;
           const now = file.checks.find((c) => c.id === "second-reading")?.fingerprint;
           if (spec.secondReadingFingerprint && now !== undefined) expect(now).toBe(was);

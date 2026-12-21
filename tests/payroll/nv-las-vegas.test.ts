@@ -22,6 +22,7 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { arcgisStatsAnswer, readArcgis } from "../../pipeline/lib/arcgis.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "3240000.json"), "utf8");
@@ -122,9 +123,7 @@ describe("Las Vegas payroll", () => {
       let grossCents = 0;
       let otCents = 0;
       for (const name of readdirSync(RAW).filter((x) => /^rows-\d{3}\.json$/.test(x))) {
-        const page = JSON.parse(readFileSync(join(RAW, name), "utf8")) as {
-          features: { attributes: Record<string, string | number | null> }[];
-        };
+        const page = readArcgis(join(RAW, name), arcgisStatsAnswer);
         for (const { attributes: a } of page.features) {
           expect(Object.keys(a).some((k) => /name/i.test(k))).toBe(false);
           if (a.Year_Ending !== 1767211200000) continue;

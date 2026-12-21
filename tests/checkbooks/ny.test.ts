@@ -12,6 +12,8 @@ import { NY_CATEGORY_RULES } from "../../pipeline/checkbooks/ny/categories.ts";
 import { nyAgencyName, nyPayeeKind, PAYEE_KINDS } from "../../pipeline/checkbooks/ny/config.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ny = validateCheckbookFile(
@@ -63,9 +65,10 @@ describe("New York", () => {
   it.runIf(hasRaw(raw))(
     "matches totals recomputed from the cached exports, which match the manifest",
     async () => {
-      const manifest = JSON.parse(
-        readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "36.json"), "utf8"),
-      ) as { entries: { path: string; sha256: string }[] };
+      const manifest = readJson(
+        join(ROOT, "data", "raw-manifests", "checkbooks", "36.json"),
+        manifestSchema,
+      );
       for (const y of ny.years) {
         const rel = `data/raw/checkbooks/36/fy${y.fiscalYear}.txt.zip`;
         const hash = createHash("sha256");

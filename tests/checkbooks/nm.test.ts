@@ -23,15 +23,18 @@ import { nmAgencyName } from "../../pipeline/checkbooks/nm/run.ts";
 import { hasRaw } from "../support/raw.ts";
 import { hasCommand } from "../support/commands.ts";
 import { itemAt } from "../../shared/must.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const nm = validateCheckbookFile(
   JSON.parse(readFileSync(join(ROOT, "data", "checkbooks", "35.json"), "utf8")),
 );
 const YEARS = [2022, 2023, 2024, 2025, 2026];
-const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "35.json"), "utf8"),
-) as { entries: { url: string; path: string; sha256: string }[] };
+const manifest = readJson(
+  join(ROOT, "data", "raw-manifests", "checkbooks", "35.json"),
+  manifestSchema,
+);
 
 describe("New Mexico", () => {
   it("covers FY2022 to FY2026 to the dollar, with FY2015-FY2021 listed as missing", () => {

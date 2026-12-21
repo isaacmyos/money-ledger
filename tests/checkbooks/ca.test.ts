@@ -10,14 +10,18 @@ import { csvRows } from "../../pipeline/checkbooks/lib/csv-stream.ts";
 import { CA_CATEGORY_RULES } from "../../pipeline/checkbooks/ca/categories.ts";
 import { fastCsvRows, splitCsvLine } from "../../pipeline/checkbooks/ca/fast-csv.ts";
 import { hasRaw } from "../support/raw.ts";
+import { manifestSchema } from "../../pipeline/lib/manifest.ts";
+import { readJson } from "../../shared/read-json.ts";
+import { sidecarSchema } from "../../pipeline/checkbooks/ca/fetch.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const ca = validateCheckbookFile(
   JSON.parse(readFileSync(join(ROOT, "data", "checkbooks", "06.json"), "utf8")),
 );
-const manifest = JSON.parse(
-  readFileSync(join(ROOT, "data", "raw-manifests", "checkbooks", "06.json"), "utf8"),
-) as { entries: { url: string; path: string; sha256: string; bytes: number }[] };
+const manifest = readJson(
+  join(ROOT, "data", "raw-manifests", "checkbooks", "06.json"),
+  manifestSchema,
+);
 
 // Recomputing totals from the cached monthly sums takes a while on a busy machine.
 describe("California", { timeout: 60_000 }, () => {
@@ -68,9 +72,7 @@ describe("California", { timeout: 60_000 }, () => {
           const lines = readFileSync(join(dir, f), "utf8").trimEnd().split("\n").slice(1);
           let fileCents = 0;
           for (const line of lines) fileCents += Number(line.split(",").at(-2));
-          const side = JSON.parse(
-            readFileSync(join(dir, f.replace(/\.agg\.csv$/, ".agg.json")), "utf8"),
-          ) as { url: string; sha256: string; bytes: number; cents: number };
+          const side = readJson(join(dir, f.replace(/\.agg\.csv$/, ".agg.json")), sidecarSchema);
           expect(fileCents).toBe(side.cents);
           const entry = manifest.entries.find((e) => e.url === side.url)!;
           expect(entry.sha256).toBe(side.sha256);

@@ -16,6 +16,7 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf, itemAt, lastOf } from "../../shared/must.ts";
+import { readSodaRows } from "../../pipeline/lib/soda.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "41.json"), "utf8");
@@ -79,11 +80,11 @@ describe("Oregon payroll", () => {
     "recounts fiscal 2026 from the cached grouped rows",
     () => {
       type G = Record<string, string | undefined>;
-      const state = JSON.parse(readFileSync(join(RAW, "fy2026.json"), "utf8")) as G[];
-      const lottery = (JSON.parse(readFileSync(join(RAW, "lottery.json"), "utf8")) as G[]).filter(
+      const state: G[] = readSodaRows(join(RAW, "fy2026.json"));
+      const lottery = readSodaRows(join(RAW, "lottery.json")).filter(
         (g) => g.fiscal_year === "2026",
       );
-      const totals = JSON.parse(readFileSync(join(RAW, "totals.json"), "utf8")) as G[];
+      const totals: G[] = readSodaRows(join(RAW, "totals.json"));
       let people = 0;
       let rows = 0;
       const rates: number[] = [];

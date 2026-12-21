@@ -22,11 +22,18 @@ import {
 import { validateSources } from "../../schema/validate.ts";
 import { hasRaw } from "../support/raw.ts";
 import { firstOf } from "../../shared/must.ts";
+import { readArcgis } from "../../pipeline/lib/arcgis.ts";
+import { z } from "zod";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const raw = readFileSync(join(ROOT, "data", "payroll", "5182000.json"), "utf8");
 const file: PayrollFile = validatePayrollFile(JSON.parse(raw), "data/payroll/5182000.json");
 const RAW = join(ROOT, "data", "raw", "payroll", "virginiabeach");
+
+/** A cached page of rows, every column text (or empty). */
+const textRows = z.object({
+  features: z.array(z.object({ attributes: z.record(z.string(), z.string().nullable()) })),
+});
 
 describe("Virginia Beach payroll", () => {
   it("is one roster, filed under calendar 2026, and declares what the table doesn't publish", () => {
@@ -95,9 +102,7 @@ describe("Virginia Beach payroll", () => {
       const tenure: number[] = [];
       let rows = 0;
       for (const name of readdirSync(RAW).filter((n) => /^rows-\d{3}\.json$/.test(n))) {
-        const page = JSON.parse(readFileSync(join(RAW, name), "utf8")) as {
-          features: { attributes: Record<string, string | null> }[];
-        };
+        const page = readArcgis(join(RAW, name), textRows);
         for (const { attributes: a } of page.features) {
           rows++;
           expect(Object.keys(a)).not.toContain("Position_ID");
@@ -115,9 +120,10 @@ describe("Virginia Beach payroll", () => {
       );
       for (const a of file.latest.agencies) expect(byDept.get(a.name), a.name).toBe(a.n);
       // The server's own count by department, before rows at zero are left out.
-      const server = JSON.parse(readFileSync(join(RAW, "departments.json"), "utf8")) as {
-        features: { attributes: { n: number } }[];
-      };
+      const server = readArcgis(
+        join(RAW, "departments.json"),
+        z.object({ features: z.array(z.object({ attributes: z.object({ n: z.number() }) })) }),
+      );
       expect(server.features.reduce((s, f) => s + f.attributes.n, 0)).toBe(7_709);
     },
     60_000,
