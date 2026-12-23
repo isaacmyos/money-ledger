@@ -15,6 +15,7 @@ import { possessiveName } from "./names.ts";
 import { compareChips } from "./overview-tab.ts";
 import { asof, frame, tabHref } from "./place-frame.ts";
 import { capital, soleGovernment, type Context } from "./place.ts";
+import { placeSources, sourcesTable } from "./place-sources.ts";
 import { chip, chips } from "./receipts.ts";
 import { placeScopes } from "./tabs.ts";
 
@@ -247,8 +248,20 @@ export function renderSources(c: Context): string {
     sub: `Every dataset behind ${esc(possessiveName(c.name))} pages, what each covers, and every note on the figures.`,
   });
   const links = `<ul class="notes"><li><a href="/methods/">How we count</a></li><li><a href="/corrections/">Corrections</a></li><li><a href="/glossary/">Glossary</a></li><li><a href="/data/places/${esc(c.file.place.id)}.json">Download this place's Census data (JSON)</a></li></ul>`;
+  const list = sourcesTable(placeSources(c.data, c.file));
+  const count = placeSources(c.data, c.file).length;
   const body = `${head}${stack(
     card({ id: "coverage", title: "What's here", body: gapList(coverageOf(c)) }),
+    card({
+      id: "every-source",
+      title: "Every source",
+      cap: `${count} ${count === 1 ? "source" : "sources"}: when the publisher last updated each, when we retrieved it, and links to the publisher's page and the file we read.${
+        list.since === 0
+          ? ""
+          : ` ${list.since} ${list.since === 1 ? "was" : "were"} updated by the publisher after we retrieved ${list.since === 1 ? "it" : "them"}.`
+      }`,
+      body: list.html,
+    }),
     card({
       id: "about",
       title: "About these numbers",

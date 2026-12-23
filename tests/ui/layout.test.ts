@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Source } from "../../schema/types.ts";
+import type { StampedSource } from "../../schema/types.ts";
 import { categoryList } from "../../site/ui/components/category-list.ts";
 import { comparisonBar } from "../../site/ui/components/comparison-bar.ts";
 import {
@@ -15,7 +15,7 @@ import { figure } from "../../site/ui/figure.ts";
 import { show } from "../../site/ui/format.ts";
 import { cssPart, uiCss } from "../../site/ui/assets.ts";
 
-const SOURCE: Source = {
+const SOURCE: StampedSource = {
   id: "s",
   name: "Test <Bureau>",
   dataset: "Table 1",
@@ -24,6 +24,9 @@ const SOURCE: Source = {
   retrieved: "2026-12-11",
   sha256: null,
   terms: "Public domain",
+  page: null,
+  pageWhy: "No page",
+  sourceUpdated: { date: null, basis: "not-stated", detail: "Looked" },
 };
 
 describe("layout components", () => {

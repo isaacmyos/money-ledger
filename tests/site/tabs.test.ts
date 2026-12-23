@@ -139,3 +139,28 @@ describe("the place's data file", () => {
     expect(pages.get("mn/sources")).toContain('href="/data/places/27.json"');
   });
 });
+
+describe("the Sources tab's list of sources (docs/source-dates.md)", () => {
+  const visible = (html: string) =>
+    html
+      .replace(/<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>/g, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ");
+  it("lists every source with the publisher's date and ours in words, and its links", () => {
+    for (const slug of ["mn", "il/chicago", "tx/houston"]) {
+      const html = pages.get(`${slug}/sources`) ?? "";
+      expect(html, slug).toContain('id="source-list"');
+      const table = html.slice(
+        html.indexOf('id="source-list"'),
+        html.indexOf("</table>", html.indexOf('id="source-list"')),
+      );
+      const t = visible(table);
+      expect(t, slug).toContain("Updated by publisher");
+      expect(t, slug).toMatch(
+        /(January|February|March|April|May|June|July|August|September|October|November|December)[\s\u00A0]\d{1,2}, \d{4}/,
+      );
+      expect(t, slug).not.toMatch(/\b\d{4}-\d{2}-\d{2}\b/);
+      expect(table, slug).toContain("View source page");
+    }
+  });
+});

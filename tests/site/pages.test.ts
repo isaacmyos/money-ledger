@@ -252,6 +252,17 @@ describe("receipts", () => {
     );
   });
 
+  it("each have the publisher's page or say why not, and when the publisher last updated it", () => {
+    for (const s of data.sources.values()) {
+      expect(s.page ?? s.pageWhy, s.id).toBeTruthy();
+      expect(s.sourceUpdated.basis, s.id).toBeTruthy();
+      if (s.sourceUpdated.date === null) expect(s.sourceUpdated.detail, s.id).toBeTruthy();
+      // A date the publisher's system recorded is never later than the day we looked.
+      const seen = s.sourceUpdated.checked ?? s.retrieved;
+      if (s.sourceUpdated.date !== null) expect(s.sourceUpdated.date <= seen, s.id).toBe(true);
+    }
+  });
+
   it("take items and note from the mapping table, and add the record's own note", () => {
     const table = data.mappings.get("census-general");
     const field = Object.keys(table ?? {})[0] as string;

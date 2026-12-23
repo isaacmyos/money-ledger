@@ -2,7 +2,7 @@
 // tokens.css, so it can't drift) and every component in every state. All figures are
 // illustrative and every place is fictional, so nothing here can be mistaken for real data.
 import { readFileSync } from "node:fs";
-import type { Amount, Source, SourceRef } from "../../schema/types.ts";
+import type { Amount, SourceRef, StampedSource } from "../../schema/types.ts";
 import type { Part } from "./categories.ts";
 import {
   change,
@@ -63,7 +63,7 @@ const NR: Amount = { kind: "not_reported" };
 const NA: Amount = { kind: "not_applicable" };
 const OB: Amount = { kind: "outside_basis" };
 
-const SOURCE: Source = {
+const SOURCE: StampedSource = {
   id: "census-sample",
   name: "US Census Bureau, Annual Survey of State Government Finances",
   dataset: "State government finances, table 1 (illustrative)",
@@ -72,6 +72,13 @@ const SOURCE: Source = {
   retrieved: "2026-12-11",
   sha256: "3f9ac21b7e5d4a08c6f1e92b3d7a5c40e8b1f6d29a7c3e05b4d8f1a6c2e9b7d3",
   terms: "Public domain (US government work)",
+  page: "https://www.census.gov/programs-surveys/state.html",
+  sourceUpdated: {
+    date: "2026-03-05",
+    basis: "http-last-modified",
+    detail: "Last-Modified header of the sample file",
+    checked: "2026-12-23",
+  },
 };
 
 const REF: SourceRef = {

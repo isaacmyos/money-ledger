@@ -110,7 +110,11 @@ test.describe("interaction", () => {
     await page.keyboard.press("Enter");
     const pop = page.locator(".pop:popover-open");
     await expect(pop).toBeVisible();
-    await expect(pop.locator(".pop-source .pop-link")).toHaveAttribute("href", /^https:\/\//);
+    await expect(pop.locator(".pop-source .pop-link").first()).toHaveAttribute(
+      "href",
+      /^https:\/\//,
+    );
+    await expect(pop.locator(".pop-source")).toContainText("Updated by publisher");
     await page.keyboard.press("Escape");
     await expect(pop).toHaveCount(0);
   });

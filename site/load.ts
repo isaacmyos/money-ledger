@@ -37,7 +37,7 @@ import { layerById } from "../pipeline/layers.ts";
 import { LAYERS, type SiteLayer } from "./layers.ts";
 import { RereadFiles } from "./reread-files.ts";
 import type { CheckbookLicense, ExtraData, PlaceBudgets } from "./pages/extras-data.ts";
-import type { PlaceFile, Source } from "../schema/types.ts";
+import type { PlaceFile, StampedSource } from "../schema/types.ts";
 import type { SiteData } from "./pages/data.ts";
 import { parseJsonText } from "../shared/read-json.ts";
 import { readChecked, saveChecked } from "./validated-cache.ts";
@@ -148,9 +148,9 @@ async function loadMappings(DATA: string): Promise<Map<string, MappingFile>> {
  * Merges every receipts file: data/sources/<layer>.json, and data/sources/<layer>/<id>.json for
  * the layers that keep one per place. A duplicate id across files is an error.
  */
-async function loadSources(DATA: string): Promise<Map<string, Source>> {
+async function loadSources(DATA: string): Promise<Map<string, StampedSource>> {
   const dir = join(DATA, "sources");
-  const merged = new Map<string, Source>();
+  const merged = new Map<string, StampedSource>();
   const names = (await exists(dir))
     ? await readdir(dir, { recursive: true, encoding: "utf8" })
     : [];
@@ -172,7 +172,7 @@ async function loadSources(DATA: string): Promise<Map<string, Source>> {
  */
 function checkSourceRefs(
   files: PlaceFile[],
-  sources: Map<string, Source>,
+  sources: Map<string, StampedSource>,
   mappings: Map<string, MappingFile>,
   extra: { label: string; sourceIds: readonly string[] }[],
 ): void {
@@ -215,7 +215,7 @@ function checkSourceRefs(
 }
 
 /** Every JSON source (sources are retrieved on many days); the newest is when data last changed. */
-function newestRetrieval(sources: Map<string, Source>): string {
+function newestRetrieval(sources: Map<string, StampedSource>): string {
   let newest = "";
   for (const source of sources.values()) if (source.retrieved > newest) newest = source.retrieved;
   return newest;

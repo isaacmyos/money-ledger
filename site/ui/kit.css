@@ -1433,6 +1433,20 @@
   margin-top: var(--space-16);
 }
 
+.src-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-12);
+}
+
+/* Two links side by side in a dense table: each a 24px target (WCAG 2.2 target size). */
+.src-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  white-space: nowrap;
+}
+
 .st-sub {
   display: block;
   color: var(--ink-2);

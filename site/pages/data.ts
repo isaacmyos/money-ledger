@@ -12,13 +12,13 @@ import type {
   FinanceRecord,
   PlaceFile,
   Scope,
-  Source,
   SourceRef,
+  StampedSource,
 } from "../../schema/types.ts";
 
 export interface SiteData {
   places: readonly PlaceFile[];
-  sources: ReadonlyMap<string, Source>;
+  sources: ReadonlyMap<string, StampedSource>;
   mappings: ReadonlyMap<string, MappingFile>;
   federal: {
     summary: SummaryFile | null;
@@ -110,7 +110,7 @@ export function perResident(file: PlaceFile, year: number, amount: Amount): Amou
 }
 
 export interface Receipt {
-  source: Source;
+  source: StampedSource;
   ref: SourceRef;
 }
 
@@ -139,7 +139,7 @@ export function receiptOf(data: SiteData, record: FinanceRecord, field: string):
 }
 
 /** Short words for a receipt chip: "Census 2024", "Treasury 2026", "USAspending 2025". */
-export function shortSource(source: Source): string {
+export function shortSource(source: StampedSource): string {
   const who = source.name.startsWith("USAspending")
     ? "USAspending"
     : source.name.startsWith("US Treasury")

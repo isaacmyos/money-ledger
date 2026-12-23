@@ -69,6 +69,7 @@ import { deflator } from "./inflation.ts";
 import { spendingLabel } from "./labels.ts";
 import type { Context } from "./place.ts";
 import { chips, sourceChip, sourceRows } from "./receipts.ts";
+import { updatedWords } from "../ui/components/receipt.ts";
 import { scopeBase } from "./tabs.ts";
 import { shortenedNames, shownName } from "./shortened.ts";
 import { executionSection } from "./budget-execution.ts";
@@ -889,7 +890,7 @@ export function budgetTab(c: Context): string {
     breakdown("revenue", "source", "budget-revenue", "Revenue"),
     history,
     plan,
-    books(cycle),
+    books(data, cycle),
   )}`;
 }
 
@@ -1089,18 +1090,28 @@ function bienniumBudgetTab(
     above: `<p class="stamp"><span class="stamp-dot" aria-hidden="true"></span><span>${escText(cycle.cycleLabel)}</span></p>`,
     title: "Budget",
     sub: `What ${escText(isCity ? `the ${c.govNoun}` : `${c.name}'s state government`)} proposed and adopted for the ${escText(span)}, read from its own budget books. ${esc(who)} budgets for two years at a time and prints no single-year figure, so every amount here is a two-year total.`,
-  })}${stack(kpiRow, twoYears, budgetTimeline(data, cycle), versus, ...breakdowns, history, notes, plan, books(cycle))}`;
+  })}${stack(kpiRow, twoYears, budgetTimeline(data, cycle), versus, ...breakdowns, history, notes, plan, books(data, cycle))}`;
 }
 
 /**
  * The books a budget was read from. Each is its own source: the list names it, and every figure's
  * receipt holds its fingerprint. One retrieval date is said once; past five books the rest fold.
  */
-function books(cycle: BudgetCycleFile): string {
+function books(data: SiteData, cycle: BudgetCycleFile): string {
   const days = [...new Set(cycle.documents.map((d) => d.retrieved))];
   const one = days.length === 1;
+  // The publisher's date for the book, and its page when that isn't the file (docs/source-dates.md).
+  const dated = (d: BudgetCycleFile["documents"][number]): string => {
+    const source = data.sources.get(d.sourceId);
+    if (source === undefined) return "";
+    const page =
+      source.page === null || source.page === d.url
+        ? ""
+        : ` <a class="src-link ext" href="${escText(source.page)}">Page</a>`;
+    return `; updated by the publisher: ${esc(updatedWords(source))}${page}`;
+  };
   const item = (d: BudgetCycleFile["documents"][number]) =>
-    `<li><a href="${escText(d.url)}">${escText(d.title)}</a> (${escText(d.publisher)}${one ? "" : `, retrieved ${esc(date(d.retrieved))}`})</li>`;
+    `<li><a href="${escText(d.url)}">${escText(d.title)}</a> (${escText(d.publisher)}${one ? "" : `, retrieved ${esc(date(d.retrieved))}`}${dated(d)})</li>`;
   const shown = cycle.documents.length > 7 ? cycle.documents.slice(0, 5) : cycle.documents;
   const rest = cycle.documents.slice(shown.length);
   return card({

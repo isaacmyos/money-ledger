@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Amount, Source } from "../../schema/types.ts";
+import type { Amount, StampedSource } from "../../schema/types.ts";
 import { dollarsOfHundred, PROGRAMS, splitTop, type Part } from "../../site/ui/categories.ts";
 import { splitNotes } from "../../site/ui/components/split-notes.ts";
 import { show, showPerPerson } from "../../site/ui/format.ts";
@@ -34,7 +34,7 @@ const OB: Amount = { kind: "outside_basis" };
 /** Any rendered dollar zero: "$0", "$0.00", "$0B"... but not "$0.42". */
 const DOLLAR_ZERO = /\$0(?![.,]?\d)/;
 
-const SOURCE: Source = {
+const SOURCE: StampedSource = {
   id: "test-source",
   name: "Test <Bureau> & Co",
   dataset: "Table 1",
@@ -43,7 +43,12 @@ const SOURCE: Source = {
   retrieved: "2026-12-11",
   sha256: "a".repeat(64),
   terms: "Public domain",
+  page: "https://example.gov/table-1",
+  sourceUpdated: { date: "2026-12-20", basis: "portal-metadata", checked: "2026-12-23" },
 };
+
+/** Visible text with the apostrophes and ampersands a reader sees. */
+const words = (html: string): string => text(html).replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 
 /** Visible text only, without tags or icon geometry. */
 function text(html: string): string {
@@ -459,6 +464,40 @@ describe("components", () => {
     expect(html).toContain("E01, E02");
     expect(html).toContain("aaaaaaaaaaaa");
     expect(html).toContain("Test &lt;Bureau&gt; &amp; Co");
+  });
+  it("give the receipt the publisher's date in words, our retrieval, the page and the file", () => {
+    const t = words(
+      receiptChip({ source: SOURCE, ref: { sourceId: SOURCE.id, items: [] }, field: "Police" }),
+    );
+    expect(t).toContain("Updated by publisher");
+    expect(t).toContain("December 20, 2026 (data portal's record, after we retrieved it)");
+    expect(t).toContain("December\u00A011, 2026");
+    expect(t).toContain("View source page");
+    expect(t).toContain("File");
+    expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}/);
+    const same = receiptChip({
+      source: {
+        ...SOURCE,
+        page: SOURCE.url,
+        sourceUpdated: { date: "2025-01", basis: "document-date", detail: "x" },
+      },
+      ref: { sourceId: SOURCE.id, items: [] },
+      field: "Police",
+    });
+    expect(words(same)).toContain("January 2025 (date printed in the document)");
+    expect(same.match(/href="https:\/\/example\.gov\/data\.csv"/g)).toHaveLength(1);
+    const none = receiptChip({
+      source: {
+        ...SOURCE,
+        page: null,
+        pageWhy: "No page",
+        sourceUpdated: { date: null, basis: "not-stated", detail: "Looked" },
+      },
+      ref: { sourceId: SOURCE.id, items: [] },
+      field: "Police",
+    });
+    expect(text(none)).toContain("Not stated by the publisher");
+    expect(text(none)).not.toContain("View source page");
   });
   it("render the remaining states", () => {
     expect(notApplicable({ title: "This city doesn't run its own schools", body: "b" })).toContain(

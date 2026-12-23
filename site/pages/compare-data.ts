@@ -6,7 +6,7 @@ import {
   type Amount,
   type DebtKind,
   type FinanceRecord,
-  type Source,
+  type StampedSource,
   type SpendingFunction,
 } from "../../schema/types.ts";
 import { fiscalYear } from "../ui/format.ts";
@@ -46,7 +46,7 @@ export interface ComparePlace {
 
 export interface CompareData {
   places: ComparePlace[];
-  sources: Record<string, Source>;
+  sources: Record<string, StampedSource>;
 }
 
 /** Years kept per scope: enough to find a year every pick shares, small enough to ship. */
@@ -127,7 +127,7 @@ export function compareData(data: SiteData): CompareData {
     }
     return { slug: file.place.slug, name: file.place.name, scopes };
   });
-  const sources: Record<string, Source> = {};
+  const sources: Record<string, StampedSource> = {};
   for (const id of [...used].sort()) {
     const source = data.sources.get(id);
     if (source !== undefined) sources[id] = source;

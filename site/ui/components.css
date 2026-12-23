@@ -614,6 +614,17 @@ html:not(.js) .js-only {
   font-weight: var(--weight-medium);
 }
 
+.ext::after {
+  content: "\2197" / "";
+  margin-inline-start: 2px;
+}
+
+.pop-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-16);
+}
+
 .pop-link .icon {
   width: 16px;
   height: 16px;
