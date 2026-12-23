@@ -24,10 +24,12 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
 import { sha256Hex } from "../hash.ts";
+import { lastModifiedIso } from "../source-dates.ts";
 import { type Manifest, type RawFileEntry, upsertEntry } from "../manifest.ts";
 import { requestHeaders } from "../useragent.ts";
 import { fetchModeFrom, maxAgeDaysFrom, type FetchMode } from "./mode.ts";
 import { type FetchRequest, manifestLabelOf, manifestUrlOf, requestUrl } from "./request.ts";
+import { notePublished } from "./published.ts";
 import { assertRobotsAllowed } from "./robots.ts";
 import { nodeFetch, type Transport } from "./transports.ts";
 
@@ -206,7 +208,7 @@ async function cache(
   }
   if (modeOf(ctx) === "offline") throw new Error(`Offline and no verified cached copy of ${url}`);
 
-  const { sha256, bytes } = await download(ctx, request, abs, options);
+  const { sha256, bytes, headers } = await download(ctx, request, abs, options);
   if (known && known.sha256 !== sha256)
     ctx.log?.(`upstream file changed since ${known.retrieved}: ${url}`);
   const entry: RawFileEntry = {
@@ -216,10 +218,41 @@ async function cache(
     retrieved: known?.sha256 === sha256 ? known.retrieved : ctx.today,
     sha256,
     bytes,
+    ...validators(headers),
+    // The portal's date (set by the readers) describes the dataset, not these bytes: kept until
+    // a reader reads the metadata again.
+    ...(known?.published === undefined ? {} : { published: known.published }),
   };
   upsertEntry(ctx.manifest, entry);
+  notePublished(ctx.manifest, entry, () => readFileSync(abs), ctx.today);
   return { entry };
 }
+
+/**
+ * The answer's Last-Modified (as an ISO date and time) and ETag, for the manifest: when the
+ * publisher's server says the file last changed (docs/source-dates.md).
+ */
+function validators(headers: Headers | null): Pick<RawFileEntry, "lastModified" | "etag"> {
+  const lastModified = fileDate(headers);
+  const etag = headers?.get("etag")?.trim();
+  return {
+    ...(lastModified === null ? {} : { lastModified }),
+    ...(etag === undefined || etag === "" ? {} : { etag }),
+  };
+}
+
+/** Last-Modified, unless the server stamps every answer with the time it sends it (Date). */
+export function fileDate(headers: Headers | null): string | null {
+  const lastModified = lastModifiedIso(headers?.get("last-modified"));
+  const sent = Date.parse(headers?.get("date") ?? "");
+  if (lastModified === null) return null;
+  return Number.isFinite(sent) && Math.abs(sent - Date.parse(lastModified)) < GENERATED_MS
+    ? null
+    : lastModified;
+}
+
+/** A Last-Modified this close to the answer's Date is the answer's own time, not the file's. */
+const GENERATED_MS = 5 * 60_000;
 
 /** In cache mode with a maximum age: whether the cached copy was last fetched too long ago. */
 function stale(ctx: FetchContext, abs: string): boolean {
@@ -245,7 +278,7 @@ async function download(
   request: FetchRequest,
   abs: string,
   options: FetchOptions,
-): Promise<{ sha256: string; bytes: number }> {
+): Promise<Saved> {
   const o = { ...DEFAULTS, ...options };
   const url = requestUrl(request);
   const host = new URL(url).host;
@@ -278,6 +311,13 @@ const retryable = (error: unknown): boolean =>
 
 class TooLarge extends Error {}
 
+/** A downloaded answer: its sha256 and size, and the headers it came with. */
+interface Saved {
+  sha256: string;
+  bytes: number;
+  headers: Headers | null;
+}
+
 /** An answer `verify` refused; the cause is its error. */
 class AnswerRefused extends Error {}
 
@@ -294,7 +334,7 @@ async function saveAnswer(
   request: FetchRequest,
   abs: string,
   o: typeof DEFAULTS & FetchOptions,
-): Promise<{ sha256: string; bytes: number }> {
+): Promise<Saved> {
   const url = requestUrl(request);
   const post = typeof request === "string" ? null : request;
   const response = await transport(url, {
@@ -333,7 +373,7 @@ async function saveAnswer(
     throw error;
   }
   renameSync(partial, abs);
-  return { sha256: hash.digest("hex"), bytes };
+  return { sha256: hash.digest("hex"), bytes, headers: response.headers };
 }
 
 const message = (error: unknown): string =>

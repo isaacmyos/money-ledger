@@ -14,6 +14,7 @@ import { OFFICES, type Office } from "./offices.ts";
 import { READERS, type Get } from "./readers.ts";
 import { placeArgs, isMain } from "../lib/cli.ts";
 import { firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const WORKER = "auditor-reports";
@@ -108,7 +109,10 @@ async function main(): Promise<void> {
   if (wanted.length === 0)
     await writeJsonIfChanged(
       SOURCES,
-      sources.sort((a, b) => a.id.localeCompare(b.id)),
+      stampReceipts(
+        sources.sort((a, b) => a.id.localeCompare(b.id)),
+        SOURCES,
+      ),
     );
 }
 

@@ -270,6 +270,40 @@ export function robotsVerdict(
 const bodies = new Map<string, string | null>();
 const pending = new Map<string, Promise<string | null>>();
 
+/**
+ * The longest Crawl-delay, in milliseconds, that the robots.txt already read for `url`'s origin
+ * sets for "*", our token or one of Claude's agents; 0 when it sets none or wasn't read.
+ */
+export function crawlDelayMs(url: string): number {
+  const body = bodies.get(new URL(url).origin);
+  if (body === undefined || body === null) return 0;
+  const ours = new Set([
+    "*",
+    AGENT_TOKEN.toLowerCase(),
+    ...CLAUDE_TOKENS.map((t) => t.toLowerCase()),
+  ]);
+  let agents: string[] = [];
+  let lastWasAgent = false;
+  let delay = 0;
+  for (const raw of body.split(/\r\n|\r|\n/)) {
+    const line = raw.replace(/#.*$/, "").trim();
+    const colon = line.indexOf(":");
+    if (colon < 0) continue;
+    const key = line.slice(0, colon).trim().toLowerCase();
+    const value = line.slice(colon + 1).trim();
+    if (key === "user-agent") {
+      agents = lastWasAgent ? [...agents, value.toLowerCase()] : [value.toLowerCase()];
+      lastWasAgent = true;
+      continue;
+    }
+    lastWasAgent = false;
+    const seconds = Number(value);
+    if (key === "crawl-delay" && agents.some((a) => ours.has(a)) && Number.isFinite(seconds))
+      delay = Math.max(delay, seconds * 1000);
+  }
+  return delay;
+}
+
 /** Forget every robots.txt read in this run (tests). */
 export function clearRobotsCache(): void {
   bodies.clear();

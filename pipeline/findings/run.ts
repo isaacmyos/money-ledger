@@ -29,6 +29,7 @@ import { joinAudits, type JoinedAudit, type JoinedFinding } from "./join.ts";
 import { agencyLabel, programLabel, requirementNames } from "./labels.ts";
 import { placeAudits } from "./places.ts";
 import { entryOf, firstOf, must } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const OUT_DIR = join(ROOT, "data/findings");
 const SOURCES = join(ROOT, "data/sources/findings.json");
@@ -233,7 +234,7 @@ async function main(): Promise<void> {
     places: rows,
   });
   await writeJsonIfChanged(join(OUT_DIR, "summary.json"), summary);
-  await writeJsonIfChanged(SOURCES, sources);
+  await writeJsonIfChanged(SOURCES, stampReceipts(sources, SOURCES));
   await writeRedactions({ excerpts: excerptRedactions });
   const t = summary.totals.latestAudits;
   console.log(

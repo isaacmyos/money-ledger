@@ -72,6 +72,7 @@ import { placeArgs } from "../lib/cli.ts";
 import { entryOf, firstOf, itemAt, must, addAt } from "../../shared/must.ts";
 import { z } from "zod";
 import { readJson } from "../../shared/read-json.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const log = (line: string) => console.log(`[local] ${line}`);
@@ -598,7 +599,7 @@ async function main(): Promise<void> {
     await writeLocal(join(REPO, OUT_DIR, `${s.fips}.json`), file);
   }
 
-  await writeJsonIfChanged(join(REPO, SOURCES_PATH), sources);
+  await writeJsonIfChanged(join(REPO, SOURCES_PATH), stampReceipts(sources, SOURCES_PATH));
   await writeJsonIfChanged(join(REPO, MANIFEST_PATH), sortedManifest(manifest));
   if (held.length > 0) {
     console.error(`Held back, not reconciled:\n  ${held.join("\n  ")}`);

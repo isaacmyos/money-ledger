@@ -9,6 +9,7 @@ import {
   type IndexEntry,
   type PlaceFile,
   type Source,
+  type StampedSource,
 } from "./types.ts";
 
 const amount = z.discriminatedUnion("kind", [
@@ -121,7 +122,25 @@ const indexEntry = z.strictObject({
 
 const indexFile = z.array(indexEntry);
 
-const source = z.strictObject({
+const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+/** ISO date, or year and month, or year: as precise as the source says, never more. */
+const sourceDate = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/);
+const sourceUpdated = z.discriminatedUnion("basis", [
+  z.strictObject({
+    date: sourceDate,
+    basis: z.enum(["portal-metadata", "http-last-modified", "document-date", "release"]),
+    detail: z.string().min(1).exactOptional(),
+    checked: isoDay.exactOptional(),
+  }),
+  z.strictObject({
+    date: z.null(),
+    basis: z.literal("not-stated"),
+    detail: z.string().min(1),
+    checked: isoDay.exactOptional(),
+  }),
+]);
+
+const sourceObject = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string().min(1),
   dataset: z.string().min(1),
@@ -133,8 +152,22 @@ const source = z.strictObject({
     .regex(/^[0-9a-f]{64}$/)
     .nullable(),
   terms: z.string().min(1),
+  page: z.url().startsWith("https://").nullable(),
+  pageWhy: z.string().min(1).exactOptional(),
+  sourceUpdated: sourceUpdated,
+});
+const source = sourceObject.refine((s) => (s.page === null) === (s.pageWhy !== undefined), {
+  error: "a receipt without a page says why (pageWhy), and only then",
+  path: ["pageWhy"],
 });
 const sourcesFile = z.array(source);
+/** A receipt as a pipeline assembles it, or as written before pages and dates were required. */
+const sourceDraftsFile = z.array(
+  sourceObject.extend({
+    page: sourceObject.shape.page.exactOptional(),
+    sourceUpdated: sourceUpdated.exactOptional(),
+  }),
+);
 
 export class ValidationError extends Error {
   constructor(what: string, issues: z.ZodError) {
@@ -156,7 +189,17 @@ export function validateIndex(input: unknown, label = "index"): IndexEntry[] {
   return result.data;
 }
 
-export function validateSources(input: unknown, label = "sources"): Source[] {
+/**
+ * Receipts whose page and publisher's date may still be missing: what stamping and the dates check
+ * (pipeline/lib/receipt-stamp.ts, pipeline/refresh/dates.ts) read before filling them in.
+ */
+export function validateSourceDrafts(input: unknown, label = "sources"): Source[] {
+  const result = sourceDraftsFile.safeParse(input);
+  if (!result.success) throw new ValidationError(label, result.error);
+  return result.data;
+}
+
+export function validateSources(input: unknown, label = "sources"): StampedSource[] {
   const result = sourcesFile.safeParse(input);
   if (!result.success) throw new ValidationError(label, result.error);
   const seen = new Set<string>();

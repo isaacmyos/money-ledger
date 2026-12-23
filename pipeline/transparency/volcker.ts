@@ -23,6 +23,7 @@ import { parseJsonText, readJsonKeepingKeys } from "../../shared/read-json.ts";
 import { validateSources } from "../../schema/validate.ts";
 import { evidenceSchema, type Evidence } from "../../schema/transparency-evidence.ts";
 import { capture, entryOf, firstOf, itemAt, must } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const MANIFEST = join(ROOT, "data/raw-manifests/transparency.json");
@@ -209,7 +210,10 @@ async function main() {
   const sources: Source[] = existsSync(SOURCES)
     ? validateSources(parseJsonText(readFileSync(SOURCES, "utf8"), SOURCES), SOURCES)
     : [];
-  await writeJsonIfChanged(SOURCES, [...sources.filter((s) => s.id !== source.id), source]);
+  await writeJsonIfChanged(
+    SOURCES,
+    stampReceipts([...sources.filter((s) => s.id !== source.id), source], SOURCES),
+  );
   console.log(
     `volcker: ${changed} state files updated, ${Object.keys(pending).length} pending, sha256 ${sha}`,
   );

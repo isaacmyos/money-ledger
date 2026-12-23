@@ -33,6 +33,7 @@ import {
 } from "./config.ts";
 import { validateCpi, type CpiFile } from "../../schema/prices.ts";
 import { isMain } from "../lib/cli.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
@@ -234,7 +235,7 @@ async function main(): Promise<void> {
     OUTPUT_PATH,
   );
   await writeJsonIfChanged(join(ROOT, OUTPUT_PATH), file);
-  await writeJsonIfChanged(join(ROOT, SOURCES_PATH), validateSources(sources, SOURCES_PATH));
+  await writeJsonIfChanged(join(ROOT, SOURCES_PATH), stampReceipts(sources, SOURCES_PATH));
   await writeJsonIfChanged(join(ROOT, MANIFEST_PATH), sortedManifest(manifest));
   console.log(`CPI-U written: ${months.length} months, ${months[0]?.month} to ${latest}.`);
 }

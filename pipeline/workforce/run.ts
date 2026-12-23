@@ -12,7 +12,6 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Source } from "../../schema/types.ts";
-import { validateSources } from "../../schema/validate.ts";
 import {
   NO_WORKFORCE_LINE,
   publishedTotals,
@@ -69,6 +68,7 @@ import { cityPopulation, placeRow, statePopulation } from "./population.ts";
 import { buildRecord } from "./record.ts";
 import { stateUnitId, type Unit } from "./units.ts";
 import { entryOf, must } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const STATE_SCOPES: readonly PublishedScope[] = ["state_government", "state_and_local"];
@@ -287,8 +287,7 @@ async function main() {
     publishedTotals.parse(extract),
   );
   sources.sort((a, b) => a.id.localeCompare(b.id));
-  validateSources(sources, "workforce sources");
-  await writeJsonIfChanged(join(REPO, SOURCES_PATH), sources);
+  await writeJsonIfChanged(join(REPO, SOURCES_PATH), stampReceipts(sources, SOURCES_PATH));
   await writeJsonIfChanged(manifestPath, sortedManifest(manifest));
   log(`wrote ${files.size} place files for ${YEARS[0]}-${LAST_YEAR}`);
 }

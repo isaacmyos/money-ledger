@@ -19,6 +19,7 @@ import {
   fetchCached,
   fetchModeEnv,
   type FetchContext,
+  headRequest,
   HttpError,
   postJson,
   type Transport,
@@ -184,6 +185,65 @@ describe("fresh mode", () => {
     expect(entry).toMatchObject({ retrieved: "2026-12-17", sha256: sha256Hex("changed") });
     expect(log).toContain(`upstream file changed since 2026-01-02: ${URL_A}`);
     expect(ctx.manifest.entries).toHaveLength(1);
+  });
+});
+
+describe("the publisher's dates (docs/source-dates.md)", () => {
+  const dated = () => () =>
+    new Response("new", {
+      status: 200,
+      headers: { "last-modified": "Tue, 14 Jan 2025 18:22:05 GMT", etag: '"abc"' },
+    });
+
+  it("records the answer's Last-Modified and ETag in the manifest entry", async () => {
+    answers.push(dated());
+    const entry = await cacheFile(context(), URL_A, PATH_A, "A");
+    expect(entry).toMatchObject({ lastModified: "2025-01-14T18:22:05Z", etag: '"abc"' });
+  });
+
+  it("records neither when the server sends neither", async () => {
+    answers.push(ok("new"));
+    const entry = await cacheFile(context(), URL_A, PATH_A, "A");
+    expect(entry).not.toHaveProperty("lastModified");
+    expect(entry).not.toHaveProperty("etag");
+  });
+
+  it("records a portal's date on its dataset's entries when a reader downloads its metadata", async () => {
+    const query = `${ORIGIN}/resource/abcd-1234.json?%24query=SELECT%20sum(x)`;
+    const meta = `${ORIGIN}/api/views/abcd-1234.json`;
+    answers.push(ok("[]"), ok(JSON.stringify({ id: "abcd-1234", rowsUpdatedAt: 1734652800 })));
+    const ctx = context();
+    await cacheFile(ctx, query, "data/raw/test/q.json", "Q");
+    await cacheFile(ctx, meta, "data/raw/test/m.json", "M");
+    const published = {
+      date: "2024-12-20",
+      field: "rowsUpdatedAt",
+      from: meta,
+      page: `${ORIGIN}/d/abcd-1234`,
+      checked: "2026-12-17",
+    };
+    expect(ctx.manifest.entries.map((e) => e.published)).toEqual([published, published]);
+  });
+
+  it("asks HEAD for a file's date, obeying robots.txt, and caches the answer", async () => {
+    vi.stubEnv("ML_FETCH_MODE", "cache");
+    answers.push(dated());
+    const head = { repoRoot: root, today: "2026-12-23", paceMs: 0, transport };
+    const a = await headRequest(head, URL_A);
+    expect(calls[0]?.init.method).toBe("HEAD");
+    expect(calls[0]?.init.headers).toMatchObject({ "user-agent": DEFAULT_USER_AGENT });
+    expect(a).toMatchObject({
+      status: 200,
+      lastModified: "2025-01-14T18:22:05Z",
+      checked: "2026-12-23",
+    });
+    expect(await headRequest(head, URL_A)).toEqual(a);
+    expect(calls).toHaveLength(1);
+    setRobotsBody("https://blocked.example.gov", "User-agent: *\nDisallow: /");
+    const refused = await headRequest(head, "https://blocked.example.gov/f.pdf");
+    expect(refused).toMatchObject({ status: 0, lastModified: null });
+    expect(refused.note).toMatch(/^robots\.txt/);
+    expect(calls).toHaveLength(1);
   });
 });
 

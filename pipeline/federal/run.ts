@@ -4,7 +4,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Source } from "../../schema/types.ts";
-import { validateSources } from "../../schema/validate.ts";
 import {
   buildPlace,
   buildPlaceFile,
@@ -46,6 +45,7 @@ import {
   table9Url,
 } from "./requests.ts";
 import type { FunctionsFile, SummaryFile, SummaryYear, YtdFile } from "./types.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 function writeIfChanged(path: string, content: string): void {
   if (existsSync(path) && readFileSync(path, "utf8") === content) return;
@@ -291,7 +291,12 @@ async function main(): Promise<void> {
   writeIfChanged(join(FEDERAL_DIR, "ytd.json"), json(ytd));
   writeIfChanged(
     SOURCES_FILE,
-    json(validateSources(sources.sort((a, b) => a.id.localeCompare(b.id)))),
+    json(
+      stampReceipts(
+        sources.sort((a, b) => a.id.localeCompare(b.id)),
+        SOURCES_FILE,
+      ),
+    ),
   );
   for (const file of functionFiles)
     writeIfChanged(join(FEDERAL_DIR, `functions-${file.fiscalYear}.json`), json(file));

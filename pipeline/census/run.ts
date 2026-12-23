@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import type { PlaceFile, Source } from "../../schema/types.ts";
 import { SCHEMA_VERSION } from "../../schema/types.ts";
 import { validateMapping } from "../../schema/mappings.ts";
-import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
+import { validatePlaceFile } from "../../schema/validate.ts";
 import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest } from "../lib/manifest.ts";
@@ -27,6 +27,7 @@ import { type PublishedExtract, publishedExtractEntry } from "./published.ts";
 import { DC_FISCAL_YEAR_SOURCE, FISCAL_YEAR_SOURCE, STATES } from "./states.ts";
 import { CENSUS_YEARS, LATEST_YEAR } from "./years.ts";
 import { entryOf, firstOf } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const MANIFEST_PATH = join(REPO, "data/raw-manifests/census.json");
@@ -166,8 +167,10 @@ async function main() {
   }
 
   sources.sort((a, b) => a.id.localeCompare(b.id));
-  validateSources(sources, "census sources");
-  await writeJsonIfChanged(join(REPO, "data/sources/census.json"), sources);
+  await writeJsonIfChanged(
+    join(REPO, "data/sources/census.json"),
+    stampReceipts(sources, "data/sources/census.json"),
+  );
   await writeJsonIfChanged(join(REPO, "data/census/published-lines.json"), extract);
   await writeJsonIfChanged(
     join(REPO, `data/mappings/${MAPPING_ID}.json`),

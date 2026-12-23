@@ -18,6 +18,7 @@ import { readManifest, sortedManifest } from "./manifest.ts";
 import { readJson } from "../../shared/read-json.ts";
 import { z } from "zod";
 import { placeArgs } from "./cli.ts";
+import { stampReceipts } from "./receipt-stamp.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 
@@ -84,7 +85,7 @@ export async function runPlaceLayer<P extends LayerPlace, F>(
     sources.push(...validateSources(others, sourcesFile).filter((s) => !ids.has(s.id)));
   }
   sources.sort((a, b) => a.id.localeCompare(b.id));
-  await writeJsonIfChanged(sourcesFile, validateSources(sources, `${layer.id} sources`));
+  await writeJsonIfChanged(sourcesFile, stampReceipts(sources, sourcesFile));
 }
 
 /** One log line per dataset: its periods, and the latest period's count, total and date. */

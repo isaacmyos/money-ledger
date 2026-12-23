@@ -7,7 +7,13 @@
     "coversYear": 2026,
     "retrieved": "2026-12-17",
     "sha256": "b845f820cf2643f7d8d3f93f65925c7591c97ea9bc5d1fee3ce044125ad7a829",
-    "terms": "License not specified on the files (data.ca.gov; the dataset page says Public Access Level: Public, Rights: No restrictions). data.ca.gov's conditions of use say visiting the site is acceptance; terms that bind by use are accepted by the site owner's standing decision of December 17, 2026 (docs/data-terms.md). The files were downloaded from publish.data.ca.gov, whose robots.txt allows them (data.ca.gov's disallows its API, which was not used). Nothing was clicked or submitted."
+    "terms": "License not specified on the files (data.ca.gov; the dataset page says Public Access Level: Public, Rights: No restrictions). data.ca.gov's conditions of use say visiting the site is acceptance; terms that bind by use are accepted by the site owner's standing decision of December 17, 2026 (docs/data-terms.md). The files were downloaded from publish.data.ca.gov, whose robots.txt allows them (data.ca.gov's disallows its API, which was not used). Nothing was clicked or submitted.",
+    "page": "https://data.ca.gov/dataset/california-grants-portal-grant-awards-2025-2026",
+    "sourceUpdated": {
+      "date": null,
+      "basis": "not-stated",
+      "detail": "Looked for portal metadata (https://publish.data.ca.gov/api/3/action/resource_show?id=3b2bd98d-2151-4474-82ad-70741c588b42: robots.txt of https://publish.data.ca.gov disallows https://publish.data.ca.gov/api/3/action/resource_show?id=3b2bd98d-2151-4474-82ad-70741c588b42 for User-agent \"*\" (Disallow: /api/). We respect robots.txt: get this file from a source that allows it.; https://data.ca.gov/api/3/action/package_show?id=california-grants-portal-grant-awards-2025-2026: robots.txt of https://data.ca.gov disallows https://data.ca.gov/api/3/action/package_show?id=california-grants-portal-grant-awards-2025-2026 for User-agent \"*\" (Disallow: /api/). We respect robots.txt: get this file from a source that allows it.; https://publish.data.ca.gov/api/3/action/resource_show?id=86870d5c-e9fa-46f5-8f86-2a9893662ce1: robots.txt of https://publish.data.ca.gov disallows https://publish.data.ca.gov/api/3/action/resource_show?id=86870d5c-e9fa-46f5-8f86-2a9893662ce1 for User-agent \"*\" (Disallow: /api/). We respect robots.txt: get this file from a source that allows it.; https://publish.data.ca.gov/api/3/action/resource_show?id=018f3523-652d-4197-a4a8-a055bfd1544f: robots.txt of https://publish.data.ca.gov disallows https://publish.data.ca.gov/api/3/action/resource_show?id=018f3523-652d-4197-a4a8-a055bfd1544f for User-agent \"*\" (Disallow: /api/). We respect robots.txt: get this file from a source that allows it.; https://publish.data.ca.gov/api/3/action/resource_show?id=97bbaf09-c935-4897-9529-b8cc56b080a1: robots.txt of https://publish.data.ca.gov disallows https://publish.data.ca.gov/api/3/action/resource_show?id=97bbaf09-c935-4897-9529-b8cc56b080a1 for User-agent \"*\" (Disallow: /api/). We respect robots.txt: get this file from a source that allows it.), a Last-Modified header (the source is an API's answer, which carries no file date), a printed date (not a PDF)."
+    }
   },
   {
     "id": "grants-portal-md-grant-loan-data",
@@ -17,7 +23,14 @@
     "coversYear": 2025,
     "retrieved": "2026-12-16",
     "sha256": "06626f6ac40ea79db7834d2702c044d5cff2a7101f982286338be8528b8f18eb",
-    "terms": "Public domain, as marked on opendata.maryland.gov"
+    "terms": "Public domain, as marked on opendata.maryland.gov",
+    "page": "https://opendata.maryland.gov/d/absk-avps",
+    "sourceUpdated": {
+      "date": "2026-10-09",
+      "basis": "portal-metadata",
+      "detail": "Socrata metadata rowsUpdatedAt (https://opendata.maryland.gov/api/views/absk-avps.json)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "grants-portal-nashville-direct-appropriations",
@@ -27,7 +40,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "618fa17abb546132c8259883552fe8f27d8da20f7667ec27e27d25677d536fe6",
-    "terms": "Published under Metro Nashville's Open Data Executive Order, as the dataset's license field says"
+    "terms": "Published under Metro Nashville's Open Data Executive Order, as the dataset's license field says",
+    "page": "https://www.arcgis.com/home/item.html?id=bae7ef97ba18492b9a875e56337a9f55",
+    "sourceUpdated": {
+      "date": "2026-03-18",
+      "basis": "portal-metadata",
+      "detail": "ArcGIS layer metadata editingInfo.dataLastEditDate (https://services2.arcgis.com/HdTo6HJqh92wn4D8/arcgis/rest/services/Direct_Appropriation_Awards_view/FeatureServer/0?f=json)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "grants-portal-seattle-neighborhood-matching-fund",
@@ -37,7 +57,14 @@
     "coversYear": 2025,
     "retrieved": "2026-12-16",
     "sha256": "bd7492f7d30cae780f95c19adac26666125768783aec4cad3c0099c7a9af85b1",
-    "terms": "Public domain, as marked on data.seattle.gov"
+    "terms": "Public domain, as marked on data.seattle.gov",
+    "page": "https://data.seattle.gov/d/pr2n-4pn6",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "Socrata metadata rowsUpdatedAt (https://data.seattle.gov/api/views/pr2n-4pn6.json)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "grants-portal-vt-grants-issued",
@@ -47,7 +74,14 @@
     "coversYear": 2025,
     "retrieved": "2026-12-16",
     "sha256": "8a4912a2eea15e8241065e9c175c3f9b7f367e51340e7bf1f7393ed9ba75cac2",
-    "terms": "Public record of the State of Vermont (the annual grants report under 32 V.S.A. § 314); no license is marked on the dataset"
+    "terms": "Public record of the State of Vermont (the annual grants report under 32 V.S.A. § 314); no license is marked on the dataset",
+    "page": "https://data.vermont.gov/d/xifk-zskz",
+    "sourceUpdated": {
+      "date": "2026-01-29",
+      "basis": "portal-metadata",
+      "detail": "Socrata metadata rowsUpdatedAt (https://data.vermont.gov/api/views/xifk-zskz.json)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0137000",
@@ -57,7 +91,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "c31080c25d31b3be2087ae0cd4bdf9683752a6f92846b0835bf262f4663f7a9b",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0203000",
@@ -67,7 +108,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "d1213cb07adedd6526249413703b876dde23c491d65e03909522abb63da8d437",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0446000",
@@ -77,7 +125,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "151387ba84320ab107bc6b634c2c91de470aa6575d5d35d5ad0d83cf14613f76",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0455000",
@@ -87,7 +142,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "557cc9ebb611b9e84d329dd1ab2503f73c5663864215d4b57ac3f64dca670687",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0477000",
@@ -97,7 +159,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "367c3c39e50f2fefbdd2c6f32522132b410cbcb655f5fe16f0326cf89eeca064",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0541000",
@@ -107,7 +176,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "cff09d065da1fadd819b6d1f310b292faf9685c9d33151bdbb809e38d13296ce",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0627000",
@@ -117,7 +193,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "9213a99b54feb64d59f8d63ed8e5a7e664c3f14536b232764cc8017464bdfd12",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0644000",
@@ -127,7 +210,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "b45534a3708aec7b5ddfaf00a546e2bfd76309f1eb617c01321107785581211d",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0664000",
@@ -137,7 +227,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "09eac83220d9e029195577fa46ef57aa8faa77fe78d8aeac3ab403f60112d341",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0666000",
@@ -147,7 +244,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "98af3b731fee68a4c40d07e5df62fe32c750c2c082cd133caaf578c680cfd6ff",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0667000",
@@ -157,7 +261,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "515c97a2240affa7796d2419dda972c656e2872ab7bc0be56c4fb03a0b31cd53",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0668000",
@@ -167,7 +278,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "a97cd4d17f845192eb887c96d7d6891b900197e9d917ca708487451b64eb8d45",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0820000",
@@ -177,7 +295,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "8199830ad4e9d220df9cca5a7c756219f3f6584bec8f73c2506011e911c081b5",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-0908000",
@@ -187,7 +312,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "58ed6d414a53776a42ef1755b5731c0d08439af27fc2a22115fcb8c17f716d0e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-1077580",
@@ -197,7 +329,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "b1b2ec05f9e3475c8a10e262d91d01bc11f8604ba4ecf03a24b56970c52359eb",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-1235000",
@@ -207,7 +346,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "eeecb3a66b67756cbec51f7161aa9f9b01283b034aa5cc73806894d3780de5fe",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-1304000",
@@ -217,7 +363,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f2d4a5b5de0f0f4b063fdc5dfff3724b8adf2c56c47478d8d022037a3571ea69",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-1517000",
@@ -227,7 +380,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "bdf35f902c8b8ffd013e6275351065ec016615e47ae85c651025fd96a73ecc5f",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-1608830",
@@ -237,7 +397,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "86d37ec52e4b4c1025c51ada507cf231c37733666c660552632e3db951bfb06e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-1714000",
@@ -247,7 +414,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "ee8c6dc5bf566d0b89e7e708246e387d145e36b6f5710eb8fd03ee56e2dcbc1e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-1836000",
@@ -257,7 +431,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "204e9497d9637bd9fa8e2b8aae36c5383494825a6f897e2b7bc0e0bde210df14",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-1921000",
@@ -267,7 +448,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "19a6255578e50aa3463f0ae5a23991733cb281ded28b2a9b6657882e9506865a",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2079000",
@@ -277,7 +465,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "6ad085c1488a4f913ef5a5db147be37e69aff3e74bbfa7440ccfd682214a7d9b",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2148003",
@@ -287,7 +482,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "3fcd3769e75b44d8cdc3153efcaaa9a33f5a6fd754cbc8d5540fc24dcac444f6",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2255000",
@@ -297,7 +499,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "e5eea62cb83d18d9ca3c72c9e5f83fd89cf6aee0da29d5bdea79c5628889eece",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2360545",
@@ -307,7 +516,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "ef306b5ffe250caea35c75d40b20b812c11a3df1768d1baf2f21dd5a5b86a4ac",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2404000",
@@ -317,7 +533,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "4cfa2e0ed183bd5a2b99e13c659e619d0aecf27591670d71b4f3ef39cd58eb6d",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2507000",
@@ -327,7 +550,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "4977d5cd4514f7c9a32876ab6c2fa705bcac068ea407702635576db823c2aa2a",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2622000",
@@ -337,7 +567,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "1c342558330151b1e742adc5ba05817c49baaf955f6a0c8f9317d777cea45421",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2743000",
@@ -347,7 +584,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "fa9eec3001961510e15caa75a0abd96c5592b46ef00842dff2db026d177cdfc4",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2836000",
@@ -357,7 +601,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "94b7754383ec195ebb5f21768f973c6264136aee90be2a90ae717a8ea2dc23cf",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-2938000",
@@ -367,7 +618,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "83f0310f36a59f04859e0675ffb98406db051263a992e2743bdf03067e2fbc1e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3006550",
@@ -377,7 +635,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "29debc9f5ab69bcfd4e73cdf102dc09c7207923139f6cbabacaa20bf43d6047e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3137000",
@@ -387,7 +652,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "4b35c1ee7902fa75796c04ced78653c0ecf2728889970e97386e1dbf33771e59",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3240000",
@@ -397,7 +669,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "7dc6bd8abc0700f322b5c7025c253870032702f6370a6c830c88e43ff2f9b606",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3345140",
@@ -407,7 +686,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "42c7c29d484ede12678c431619817582e7be1d36c1fda58ce5728000482a51fc",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3451000",
@@ -417,7 +703,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "c75b75d947e5af03707928c518eece1899e444870ea956ca7021c482720a379f",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3502000",
@@ -427,7 +720,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "dbd245d9553ffd9e0767368d208093075af9276276dfbf3089fab3910b0b0fce",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3651000",
@@ -437,7 +737,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "8f2d73469b51054dec3b7c9c655f9d6b12cfb7a18fc9ca81920281daff1e450b",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3712000",
@@ -447,7 +754,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "2f20c5aa465d3589a40f4387ec5ed4d4cb1acf7375835682e7d21737fd4f6ce0",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3755000",
@@ -457,7 +771,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "17e58750c129d6b64f5aff753c442c87b745def0274f46431fbd2c5951d57e71",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3825700",
@@ -467,7 +788,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "1d1a93cf634601edb96ffb0a6cd8d4280e10ecc4f46774b596fad9c14851586c",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-3918000",
@@ -477,7 +805,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "a9b1745cb9dd38c5536da65ce635444b5eb9dfb79d0cdc370d1f0f9a6bdba504",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4055000",
@@ -487,7 +822,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "708362e8a5123fb957596d2398e380c2251e3da95cf824f72eee4337bf9a189f",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4159000",
@@ -497,7 +839,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "3f1fc2a5958a6683e542a9bdd6b6b698ed2e2c17819723ae21b845bcab2fc069",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4260000",
@@ -507,7 +856,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "749fc36e00a2051738f509aa43e81c6d4e41f0ab71b2e3fb1149c2cfbbcfa384",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4459000",
@@ -517,7 +873,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "fef72e3e394ecb04898683b944e7232ed9d75d72066113fdcf32d2b5e54e7ec4",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4513330",
@@ -527,7 +890,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "8181309bb4614c8f89f05cb53caa1004b4ea17559bfd33058549505f6aa6360a",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4659020",
@@ -537,7 +907,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "414735ce48a68e8d4fed95f71ccdb37ff7540c7779ed1be10483179c7480f3fb",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4748000",
@@ -547,7 +924,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "2cdcb54417e68a128a501f77e239d8e3c74434527f9f351ad25f2292c37082c2",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4752004",
@@ -557,7 +941,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "773942ec4f293f7f39061cc437cd7bc629a8f508f864496708399134ef89285c",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4805000",
@@ -567,7 +958,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "93020505ffa33ee4537ea997e1c4349eba6be59016fd08abf8f70fd98a4b043b",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4819000",
@@ -577,7 +975,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "28e5dd3ea0d947df9ad8e1be068e5e232bce7f6369cc2ed34562d86383f9ee3e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4824000",
@@ -587,7 +992,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "21b6e4c19d3cdd9156aebaa0d05bfb7d96e27c115b35d8a37d73fcecd131ebb8",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4827000",
@@ -597,7 +1009,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f21f89ef2c72c30786a6229dbfe3fd807f3db50c3f5355c027d78912027751b3",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4835000",
@@ -607,7 +1026,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f4a58b1098753189550847a58c9a8147e256985f78e18036239214859bf37c02",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4865000",
@@ -617,7 +1043,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "5dc1182acf807773c7ee37fa678048bb9858668864e67b0a6aea8453b62bf05d",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-4967000",
@@ -627,7 +1060,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "9f526a367199e8351714d652fdd21dbcc6ea4b2e5ff38077f43839ad75079d1b",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-5010675",
@@ -637,7 +1077,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "df7d7a5a5685edf728891a919188b2a6aff3db4ee15b8ece1b984f0c8605e26d",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-5182000",
@@ -647,7 +1094,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "118031e34faf0f3ff804040e74be8f88ba22bdb64fdb0c81c2d60748f8dda4f4",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-5363000",
@@ -657,7 +1111,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "171e73b0f53eb71c7ae6c682088625779a45106b486e49914049d8d5bd5d1d9e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-5414600",
@@ -667,7 +1128,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "e010c24e7112a87f4344fd6e59b46f7ce4d2a8df5593b3a73074b806d2c20ce7",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-5553000",
@@ -677,7 +1145,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "9bf343eb77ef088ba70698a9e0bfa6b9c8685d9e12f7d424e2297ad919251bfb",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-5613900",
@@ -687,7 +1162,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "b8a5c2e93fabc5773e07fc4acfb204854e3932c126693080f35d61f3e599be7c",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ak",
@@ -697,7 +1179,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "9efd86566a48d917c4b3e48b30efc1ab5238cab4603cb4a63db06dcd68da14e3",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-al",
@@ -707,7 +1196,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "dc13061b0163846d611f716d96773b78f8995684eacb576fc4e8be018fa93b67",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ar",
@@ -717,7 +1213,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "72930fc804323b6629ee5cbca9855cf4367fa445a238cb7f97d8c9debc85f408",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-az",
@@ -727,7 +1230,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "0c088dcb82bd287bd82d38b928d954a9e6635c07d79fcb3b406b61664f25c38c",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ca",
@@ -737,7 +1247,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "1845c5db427be0d1647fd080469ef2d8de1ff7aaeb00457380ff79abdf122f84",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-co",
@@ -747,7 +1264,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "fc11c0bceef34450bee6fe856adae65dcb0b5f3790ab679c17252ee2a4ba9c6e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ct",
@@ -757,7 +1281,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "aaacbf38b9121b7687424a37c03710cc2c9651fb18028f7e3267f756ac60e873",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-dc",
@@ -767,7 +1298,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "22f4768796403739c473f83fe7a6b6f4fec33a3e95ce226b6af0a87d1157f5d4",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-de",
@@ -777,7 +1315,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "811d593d94dca7036c20a480f9e76f8eb1f14046a853fb0d594a2a6f97c51005",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-fl",
@@ -787,7 +1332,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "a307af14efda855cd48896eca49b0603da97541c7150df209cc0dd35e6ac19a5",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ga",
@@ -797,7 +1349,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "93511ce2e12edf544a0d2dc29c7f88742ef2687985ab4548dc49ec43d851986b",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-hi",
@@ -807,7 +1366,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "8c37db1d1ede6948ee4f131509d20a585357e7a8686a3369a1b0f0231ad637e2",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ia",
@@ -817,7 +1383,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f7f41719121998d7a4822dbf94a1a2df7813f3cd600063e84205f68a72177f9e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-id",
@@ -827,7 +1400,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "e6cdb5825d69dd1068c1f237a6d8f130241f55252158c46e2b706ebb1ab89a83",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-il",
@@ -837,7 +1417,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "a26fc482970fd4b3536a4dfb171d18c680fef50efa5d1b79d96a9059305c1b68",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-in",
@@ -847,7 +1434,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "8b8d63c6d362ce3764b16ff6efbd2594949eecb73bf7a97d1f8e7e4a8680e682",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ks",
@@ -857,7 +1451,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "2d117bfd86630d879a0059be7d5fff0fb233123b6a0825f647d3351a8f721f1c",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ky",
@@ -867,7 +1468,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "30f8177dfbf0f2ba0a114b18e8a0e570c693a2cd42efd7d1298269612150d04d",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-la",
@@ -877,7 +1485,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "4ff05527653d091edc93335743e70c5c1b5c32853da3d4a133325b0c747b077f",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ma",
@@ -887,7 +1502,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "701df6e089c6a9dbb8560b2305d97634d700e4099d99100e48697e9f099e1233",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-md",
@@ -897,7 +1519,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "100a41c6171c1d81522dfbc4ecd59670ea774c4860cca99f896060305e0f0be4",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-me",
@@ -907,7 +1536,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "4482aa8b25e205540d68da3eaf83dc2c20d7ae0672e234b79d5ed8a264764a02",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-mi",
@@ -917,7 +1553,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "5f02ab604c1fd403b4ec92aaaacb2222dc428e6504e38a5de7a1a6e65fc43d07",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-mn",
@@ -927,7 +1570,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "32ace7ce1e8acd5c46af1497c38404ff3b1d1482a8925ca5f606fc44ab9cd964",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-mo",
@@ -937,7 +1587,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "e49bdda3d1116475cec738aa729adcc1141f3be3a55b2ef6a9bca98d9b1a5cc2",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ms",
@@ -947,7 +1604,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f833ba43801a3a3e2a9908f83d222a13758501291bd019c2086490888508a3d0",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-mt",
@@ -957,7 +1621,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "5e16bd07b4bf5f4c77b54807287dfa0eea500d57905324a4aa66982d254f1bd0",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-nc",
@@ -967,7 +1638,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "abe8a58383aced7c2f0f4e171a28932ae9442ddb8ff65f72bb1e0d0d1c5ba631",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-nd",
@@ -977,7 +1655,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "d2a9d04b604eecd44d55f8d00ff2ea45f1d14fe0c44fa10ce77877b6eae46733",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ne",
@@ -987,7 +1672,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "07df5984072886a45ae141bac1fce83e685db53f5b2bb86e470bce23fd0567d8",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-nh",
@@ -997,7 +1689,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "77ca37c59829647ea5ce4d7f9f717c4ce73ffec951e1818193a74fff8688adf4",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-nj",
@@ -1007,7 +1706,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "af3b68dc236b8789f132ee5762b1a3f4090d68ce845c512efcfa764dc56c622c",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-nm",
@@ -1017,7 +1723,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "c2e1b77c49c2926df2d0a36a191dc417f5317fc48c83d23f517d0ff193f9f40f",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-nv",
@@ -1027,7 +1740,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "879a30f6ec94d8c8ec6942fb7cc03623963e68e78a51b6d79036c117b3664d5e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ny",
@@ -1037,7 +1757,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "24b6c69bf85fb0f14ca2ee7a1af19249837f07a86efd80724d228c03954796c4",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-oh",
@@ -1047,7 +1774,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "eb19e35c05d70a281eeff1235b320cdf8263b4220c8a05531c0ddfafbabc3b4c",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ok",
@@ -1057,7 +1791,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f548350c2f72e09b79ef95bcfc375994568c41ea2c52081c32d690101fd3cfd2",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-or",
@@ -1067,7 +1808,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "5139789cc4efaee98b5bf39117423c71c0f89118601af9db5c3b9d88d075ac21",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-pa",
@@ -1077,7 +1825,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f19c1ca6035170849251196d7bd8516e85598f9d08e68021e6cc0357fd3fd6ca",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ri",
@@ -1087,7 +1842,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "7303bd6042302c9014d0b72d79187faf387b6b9f8a6426f7d41f963774027de7",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-sc",
@@ -1097,7 +1859,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "b6919fedd9ddb30198b18eb33f741abff3c6dc97eaa034b88f815da69f604198",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-sd",
@@ -1107,7 +1876,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f52ad4553a3d9ce5203d8d28eeff2c91d2c6068dd13aaa491a5fdeb2ab378f30",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-tn",
@@ -1117,7 +1893,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "189d9b6205e8e546442cc68d42b4714557cac18203595b6c8df9eb25c81d716c",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-tx",
@@ -1127,7 +1910,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "a6f503d9f6d7d462344a8fccc093a07ffe5a2bc6a3b004ef6133b8fab3360683",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-ut",
@@ -1137,7 +1927,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "dad80c1141ac8288d38b7d76d55655df7a21f848175262ea12b8f404cd66492b",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-va",
@@ -1147,7 +1944,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "601f2b62e4ac5d70795c9b5d47c742a07747a6fdd78985e3592082c8e2c8acf7",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-vt",
@@ -1157,7 +1961,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "7b2f1b4fd30e4aa814bc1704e9b258aeef7f71ff3bdc596b71d759f3de5e5045",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-wa",
@@ -1167,7 +1978,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "8d51c3734b7265e79608a3cbecc943ebbd3a3b2af188a92171ace9ed21f27e6e",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-wi",
@@ -1177,7 +1995,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "dfd5cb241075ce42ba787ead619f85008e20afbef1a8483367be6c99d0ab6a43",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-wv",
@@ -1187,7 +2012,14 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "ab7162956c76add16f0e6e1d98dac0525b3159fffc95f85afb76c1bca0e89a2f",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   },
   {
     "id": "usaspending-subawards-wy",
@@ -1197,6 +2029,13 @@
     "coversYear": 2026,
     "retrieved": "2026-12-16",
     "sha256": "f1c41652d72218a4095911919ebed63d4400adda943248ec286be6e5b387f15f",
-    "terms": "Public domain (US government work)"
+    "terms": "Public domain (US government work)",
+    "page": "https://www.usaspending.gov/search",
+    "sourceUpdated": {
+      "date": "2026-12-23",
+      "basis": "portal-metadata",
+      "detail": "USAspending's award data last_updated (https://api.usaspending.gov/api/v2/awards/last_updated/)",
+      "checked": "2026-12-23"
+    }
   }
 ]

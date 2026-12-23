@@ -88,7 +88,7 @@ The national datasets (Census finances, federal, flows, findings, prices) and bu
 
 - **Missing is never zero.** Use the `Amount` kinds (`value`, `not_reported`, `not_applicable`, `outside_basis`).
 - **Money:** whole dollars as integers. Per-person figures use the population of the same fiscal year. Inflation adjustment happens at display time with one CPI table and one base-year setting.
-- **Receipts:** every figure maps to a `SourceRef`; every source has an address, year, retrieval date, sha256 and reuse terms.
+- **Receipts:** every figure maps to a `SourceRef`; every source has an address, year, retrieval date, sha256 and reuse terms, the publisher's page for it and when the publisher last updated it (`page`, `sourceUpdated`: [source-dates.md](source-dates.md)), filled in by `stampReceipts` as each pipeline writes its receipts.
 - **Reconciliation:** pipeline totals equal the source's own published totals (to the dollar after unit conversion), or the run and its tests fail.
 - **Fetching:** every request goes through `pipeline/lib/fetch/`: robots.txt honored, the honest User-Agent (`pipeline/lib/useragent.ts`), paced per host, cached with a receipt. Official data APIs come first. `ML_FETCH_MODE` (`cache`, `fresh`, `offline`) chooses whether a cached answer is reused.
 - **Dependencies:** under 10 runtime dependencies; ask in `docs/requests.md` before adding one.

@@ -8,6 +8,10 @@
 //   docs [--check]                 rewrite (or verify) the generated parts of docs/REFRESH.md and
 //                                  .github/workflows/refresh.yml
 //   plan [--schedule <cron>] [--group <name>]   the workflow's targets, as JSON
+//   dates [<dataset>...] [--cache | --offline] [--no-heads]
+//                                  when each publisher last updated what our receipts point to,
+//                                  and its page: portal metadata, Last-Modified, printed dates
+//                                  (docs/source-dates.md); rewrites data/sources/ where it changed
 //
 // Options for a refresh:
 //   --place <place>   one place (repeatable): an id, a slug or folder, a postal code or a name
@@ -24,6 +28,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { LAYERS, layerById, type Layer } from "../layers.ts";
+import { checkDates, renderDates } from "./dates.ts";
 import { writeDocs } from "./docs.ts";
 import type { FetchMode } from "../lib/fetch/mode.ts";
 import { folderOf, loadPlaces, placeLabel, resolvePlace, type Place } from "../lib/places.ts";
@@ -59,6 +64,8 @@ const OPTIONS = {
   all: { type: "boolean" },
   schedule: { type: "string" },
   group: { type: "string" },
+  cache: { type: "boolean" },
+  "no-heads": { type: "boolean" },
   help: { type: "boolean", short: "h" },
 } as const;
 
@@ -105,6 +112,21 @@ async function main(argv: readonly string[]): Promise<number> {
     case "plan":
       print(JSON.stringify({ targets: scheduledTargets(flags.schedule, flags.group) }));
       return 0;
+    case "dates": {
+      // A check asks the portals and servers again unless told to reuse what it cached.
+      process.env.ML_FETCH_MODE =
+        flags.offline === true ? "offline" : flags.cache === true ? "cache" : "fresh";
+      const report = await checkDates({
+        root: ROOT,
+        datasets: rest,
+        offline: flags.offline === true,
+        heads: flags["no-heads"] !== true,
+        today: new Date().toISOString().slice(0, 10),
+        log: print,
+      });
+      print(`\n${renderDates(report)}`);
+      return 0;
+    }
     default:
       return refresh([command, ...rest], flags, places, labelOf);
   }

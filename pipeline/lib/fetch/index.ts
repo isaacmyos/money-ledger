@@ -11,9 +11,10 @@ export {
   type Fetched,
   type FetchOptions,
 } from "./cache.ts";
+export { headRequest, type HeadAnswer } from "./head.ts";
 export { fetchModeEnv } from "./mode.ts";
 export { postJson, type FetchRequest } from "./request.ts";
-export { checkRobots } from "./robots.ts";
+export { checkRobots, crawlDelayMs } from "./robots.ts";
 export {
   checkedRedirects,
   curl,

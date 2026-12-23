@@ -29,6 +29,7 @@ import { uniqueIds, type YearDetail, type YearResult } from "./aggregate.ts";
 import type { YearBasis } from "./types.ts";
 import type { PayrollPlace } from "./fetch.ts";
 import { firstOf, itemAt, lastOf } from "../../../shared/must.ts";
+import { stampReceipts } from "../../lib/receipt-stamp.ts";
 
 /** The suppression rule in words, naming the file's own levels ("Job categories, divisions..."). */
 export function suppressionNote(
@@ -255,9 +256,10 @@ export async function writePayroll(
   for (const r of file.reconciliation.filter((c) => c.status === "fail"))
     console.error(`FAILED ${r.check} ${r.year}: ours ${r.ours}, theirs ${r.theirs}. ${r.note}`);
   const valid = validatePayrollFile(file, `payroll ${code}`);
-  const sorted = validateSources(
+  const sorted = stampReceipts(
     [...sources].sort((a, b) => a.id.localeCompare(b.id)),
-    `payroll-${code} sources`,
+    sourcesPath(repoRoot, place),
+    repoRoot,
   );
   await writeJsonIfChanged(join(repoRoot, "data", "payroll", `${valid.placeId}.json`), valid);
   await writeJsonIfChanged(sourcesPath(repoRoot, place), sorted);

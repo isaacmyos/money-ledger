@@ -211,6 +211,30 @@ export interface Responsibilities {
   receipts: Record<Service, SourceRef | null>;
 }
 
+/**
+ * What says when the publisher last updated a source (docs/source-dates.md):
+ * - portal-metadata: the open-data portal's own record (Socrata rowsUpdatedAt, ArcGIS
+ *   dataLastEditDate or an item's modified, CKAN last_modified or metadata_modified);
+ * - http-last-modified: the publisher's server's Last-Modified header for the file;
+ * - document-date: a date printed in the document ("Released January 2025"), with its page;
+ * - release: the publisher's stated release date (a Census table's release);
+ * - not-stated: none of these was found; `detail` says where we looked.
+ */
+export type SourceUpdatedBasis =
+  "portal-metadata" | "http-last-modified" | "document-date" | "release" | "not-stated";
+
+export type SourceUpdated =
+  | {
+      /** ISO date, or "YYYY-MM" or "YYYY" when that is all the source gives. Never guessed. */
+      date: string;
+      basis: Exclude<SourceUpdatedBasis, "not-stated">;
+      /** Which field, header or printed line, and where. */
+      detail?: string;
+      /** When we read the portal's metadata or the header (ISO date), if not at retrieval. */
+      checked?: string;
+    }
+  | { date: null; basis: "not-stated"; detail: string; checked?: string };
+
 export interface Source {
   id: string;
   name: string; // "US Census Bureau, Annual Survey of State and Local Government Finances"
@@ -220,7 +244,22 @@ export interface Source {
   retrieved: string; // ISO date
   sha256: string | null; // fingerprint of the raw file
   terms: string; // reuse terms, e.g. "Public domain (US government work)"
+  /**
+   * The publisher's page for the dataset, document or report, for a reader (a portal's dataset
+   * page, the budget office's page listing the book), or null with `pageWhy`. May equal `url`
+   * when the address we read is itself that page. Required in every receipts file
+   * (validateSources); a pipeline assembling a receipt may leave it to stampReceipts
+   * (pipeline/lib/receipts.ts), which fills it before the file is written.
+   */
+  page?: string | null;
+  /** Why there is no page, when `page` is null. */
+  pageWhy?: string;
+  /** When the publisher last updated it. Required in every receipts file, as `page` is. */
+  sourceUpdated?: SourceUpdated;
 }
+
+/** A receipt as every file under data/sources/ holds it: with its page and publisher's date. */
+export type StampedSource = Source & { page: string | null; sourceUpdated: SourceUpdated };
 
 /** One file per place: data/places/<id>.json */
 export interface PlaceFile {

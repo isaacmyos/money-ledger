@@ -58,6 +58,7 @@ import {
 import { centsToDollars, sumOf } from "./rounding.ts";
 import { buildTrend } from "./trend.ts";
 import { entryOf, itemAt, lastOf, must } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const CITY_SOURCE_IDS = {
   profiles: "usaspending-recipient-profiles",
@@ -546,7 +547,7 @@ async function writeOutputs(
   }
   sources.push(...trendSources);
   sources.sort((a, b) => a.id.localeCompare(b.id));
-  await writeJsonIfChanged(SOURCES_FILE, sources);
+  await writeJsonIfChanged(SOURCES_FILE, stampReceipts(sources, SOURCES_FILE));
   mkdirSync(dirname(MANIFEST_FILE), { recursive: true });
   await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(manifest));
 }

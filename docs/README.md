@@ -10,6 +10,7 @@ Every document in this folder, by what it is for. Files marked **history** are r
 - [REFRESH.md](REFRESH.md): refreshing data with `npm run refresh`, and the table of every dataset (generated from `pipeline/layers.ts`).
 - [operations.md](operations.md): the scheduled refresh, merging a refresh branch, launching, Ask AI and the feedback form.
 - [export.md](export.md): the bulk data export (`npm run export`) for research and AI projects: how it is built, checked, refreshed and released.
+- [source-dates.md](source-dates.md): each receipt's publisher page and the date the publisher last updated it, how they are found (`npm run refresh -- dates`), and "source updated since we retrieved".
 - [data-terms.md](data-terms.md): the terms of use of every data source's host, and the owner's decisions on them.
 
 ## Methods, by dataset

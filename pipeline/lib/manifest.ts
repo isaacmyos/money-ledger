@@ -13,6 +13,30 @@ export const rawFileEntrySchema = z.strictObject({
   retrieved: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "an ISO date"),
   sha256: z.string().regex(/^[0-9a-f]{64}$/, "a sha256 in hex"),
   bytes: z.number().int().nonnegative(),
+  /** The answer's Last-Modified header, as an ISO date and time, when the server sent one. */
+  lastModified: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}T[\d:]+Z$/, "an ISO date and time")
+    .optional(),
+  /** The answer's ETag header, when the server sent one. */
+  etag: z.string().min(1).optional(),
+  /**
+   * When the portal says the dataset behind this answer last changed, read from its metadata
+   * (pipeline/lib/source-dates.ts) by the Socrata, ArcGIS and CKAN readers.
+   */
+  published: z
+    .strictObject({
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "an ISO date"),
+      /** The metadata field: "rowsUpdatedAt", "editingInfo.dataLastEditDate", "last_modified". */
+      field: z.string().min(1),
+      /** The metadata document's address. */
+      from: z.string().min(1),
+      /** The dataset's page for readers, when the metadata gives one. */
+      page: z.string().min(1).optional(),
+      /** When the metadata was read (ISO date). */
+      checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "an ISO date"),
+    })
+    .optional(),
 });
 export type RawFileEntry = z.infer<typeof rawFileEntrySchema>;
 

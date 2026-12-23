@@ -19,7 +19,6 @@ import {
   type StatePensionFile,
 } from "../../schema/pensions.ts";
 import type { Source } from "../../schema/types.ts";
-import { validateSources } from "../../schema/validate.ts";
 import { STATES } from "../census/states.ts";
 import { fetchCached, type FetchContext } from "../lib/fetch/index.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
@@ -55,6 +54,7 @@ import { parseUnitFile, type UnitSystem } from "./units.ts";
 import { cityList } from "../cities/list.ts";
 import { readJson } from "../../shared/read-json.ts";
 import { entryOf, must } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const MANIFEST_PATH = join(REPO, "data/raw-manifests/pensions.json");
@@ -328,8 +328,10 @@ async function main() {
 
   await writeJsonIfChanged(join(REPO, PUBLISHED_PATH), validatePublishedSummary(published));
   sources.sort((a, b) => a.id.localeCompare(b.id));
-  validateSources(sources, "pensions sources");
-  await writeJsonIfChanged(join(REPO, "data/sources/pensions.json"), sources);
+  await writeJsonIfChanged(
+    join(REPO, "data/sources/pensions.json"),
+    stampReceipts(sources, "data/sources/pensions.json"),
+  );
   await writeJsonIfChanged(MANIFEST_PATH, sortedManifest(manifest));
   log(`wrote ${STATES.length} state files and ${cities.length} city files`);
 }

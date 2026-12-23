@@ -13,7 +13,6 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateBudgetExecution } from "../../schema/budgets.ts";
-import { validateSources } from "../../schema/validate.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { sortedManifest } from "../lib/manifest.ts";
 import {
@@ -25,6 +24,7 @@ import {
 } from "./lib/execution.ts";
 import { EXECUTION_PLACES } from "./execution-places.ts";
 import { placeArgs } from "../lib/cli.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const log = (line: string) => console.log(line);
@@ -53,7 +53,10 @@ async function runPlace(spec: ExecutionPlaceSpec, offline: boolean, today: strin
   await writeJsonIfChanged(join(ROOT, "data", "budgets", spec.placeId, "execution.json"), file);
   await writeJsonIfChanged(
     join(ROOT, "data", "sources", "budget-execution", `${spec.placeId}.json`),
-    validateSources(executionSources(spec, docs), `budget-execution-${spec.placeId} sources`),
+    stampReceipts(
+      executionSources(spec, docs),
+      `data/sources/budget-execution/${spec.placeId}.json`,
+    ),
   );
 }
 

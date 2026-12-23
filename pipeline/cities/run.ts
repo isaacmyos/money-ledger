@@ -10,7 +10,7 @@
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SCHEMA_VERSION, type PlaceFile, type Source } from "../../schema/types.ts";
-import { validatePlaceFile, validateSources } from "../../schema/validate.ts";
+import { validatePlaceFile } from "../../schema/validate.ts";
 import { annotateSeries } from "../census/data-notes.ts";
 import { MAPPING_ID } from "../census/mapping.ts";
 import { stateByFips } from "../census/states.ts";
@@ -75,6 +75,7 @@ import {
 } from "./units.ts";
 import { fiscalYearEnding } from "../../shared/census-years.ts";
 import { entryOf, firstOf, itemAt, lastOf, must } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const log = (line: string) => console.log(`[cities] ${line}`);
@@ -718,8 +719,7 @@ async function main() {
   });
   await writeJsonIfChanged(join(REPO, CITY_LIST_PATH), list);
   sources.sort((a, b) => a.id.localeCompare(b.id));
-  validateSources(sources, "cities sources");
-  await writeJsonIfChanged(join(REPO, SOURCES_PATH), sources);
+  await writeJsonIfChanged(join(REPO, SOURCES_PATH), stampReceipts(sources, SOURCES_PATH));
   await writeJsonIfChanged(join(REPO, MANIFEST_PATH), sortedManifest(manifest));
   const usedYears = [...new Set(entries.map((e) => e.financeUnit.surveyYear))].join(", ");
   const reported = places.reduce(

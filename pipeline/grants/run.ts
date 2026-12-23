@@ -9,7 +9,6 @@ import { join } from "node:path";
 import { validateCheckbookFile, type CheckbookFile } from "../../schema/checkbook.ts";
 import { validateGrantsFile, type GrantsFile } from "../../schema/grants.ts";
 import type { Source } from "../../schema/types.ts";
-import { validateSources } from "../../schema/validate.ts";
 import { sha256Hex } from "../lib/hash.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../lib/manifest.ts";
@@ -33,6 +32,7 @@ import { portalsFor, portalSources } from "./portals.ts";
 import { citySubawards, stateSubawards } from "./subawards.ts";
 import { placeArgs, isMain } from "../lib/cli.ts";
 import { firstOf, lastOf } from "../../shared/must.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 /** A pause before each live request, to keep the load on USAspending's API light. */
 const API_PAUSE_MS = 250;
@@ -168,9 +168,9 @@ async function main(): Promise<void> {
     (e) => allUsed.has(e.url) || !e.url.includes("api.usaspending.gov"),
   );
   await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(manifest));
-  const sorted = validateSources(
+  const sorted = stampReceipts(
     [...sources].sort((a, b) => a.id.localeCompare(b.id)),
-    "grants sources",
+    SOURCES_FILE,
   );
   await writeJsonIfChanged(SOURCES_FILE, sorted);
 }

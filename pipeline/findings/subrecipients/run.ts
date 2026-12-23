@@ -17,6 +17,7 @@ import { matcher, readAliases } from "./match.ts";
 import { targets } from "./targets.ts";
 import { yearArgs, isMain } from "../../lib/cli.ts";
 import { entryOf, lastOf } from "../../../shared/must.ts";
+import { stampReceipts } from "../../lib/receipt-stamp.ts";
 
 const OUT_DIR = join(ROOT, "data/subrecipients");
 const SOURCES = join(ROOT, `data/sources/${WORKER}.json`);
@@ -143,7 +144,7 @@ async function main(): Promise<void> {
     );
     await writeJsonIfChanged(join(OUT_DIR, `${t.placeId}.json`), file);
   }
-  await writeJsonIfChanged(SOURCES, sources);
+  await writeJsonIfChanged(SOURCES, stampReceipts(sources, SOURCES));
   // Unpadded tables: docs/ isn't Prettier-formatted, and padding tripled the file's size.
   writeFileSync(
     REPORT,

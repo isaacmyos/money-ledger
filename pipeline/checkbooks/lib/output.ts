@@ -10,13 +10,13 @@ import {
   type CheckbookYear,
 } from "../../../schema/checkbook.ts";
 import type { Source } from "../../../schema/types.ts";
-import { validateSources } from "../../../schema/validate.ts";
 import { writeJsonIfChanged } from "../../lib/json.ts";
 import { readManifest, sortedManifest, type Manifest } from "../../lib/manifest.ts";
 import { validateCheckbookGrants } from "../../../schema/checkbook-grants.ts";
 import { buildGrantRowsFile, grantRowsText, takeGrantRows } from "./grant-rows.ts";
 import { buildLedgerFile, ledgerText, takeLedgerYears } from "./ledger.ts";
 import type { FetchContext } from "../../lib/fetch/index.ts";
+import { stampReceipts } from "../../lib/receipt-stamp.ts";
 
 export const REPO_ROOT = join(import.meta.dirname, "..", "..", "..");
 
@@ -112,9 +112,9 @@ export async function writeOutputs(
       `FAILED ${r.check} FY${r.fiscalYear}: ours ${r.ours}, theirs ${r.theirs}. ${r.note}`,
     );
   const valid = validateCheckbookFile(file, `checkbook ${st}`);
-  const sorted = validateSources(
+  const sorted = stampReceipts(
     [...sources].sort((a, b) => a.id.localeCompare(b.id)),
-    `checkbooks-${st} sources`,
+    `data/sources/checkbooks/${idOf(place)}.json`,
   );
   const known = new Set(sorted.map((s) => s.id));
   for (const y of valid.years)

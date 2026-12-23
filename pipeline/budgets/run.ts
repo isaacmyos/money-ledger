@@ -15,7 +15,6 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateBudgetCrosscheck } from "../../schema/budgets.ts";
 import type { Source } from "../../schema/types.ts";
-import { validateSources } from "../../schema/validate.ts";
 import { writeJsonIfChanged } from "../lib/json.ts";
 import { sortedManifest } from "../lib/manifest.ts";
 import { censusCrosscheck } from "./lib/census.ts";
@@ -25,6 +24,7 @@ import { hasPdfplumber } from "../lib/pdf.ts";
 import type { PlaceBudgetSpec } from "./lib/place.ts";
 import { PLACES } from "./places.ts";
 import { placeArgs } from "../lib/cli.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const log = (line: string) => console.log(line);
@@ -62,7 +62,7 @@ async function runPlace(spec: PlaceBudgetSpec, offline: boolean, today: string):
   }));
   await writeJsonIfChanged(
     join(ROOT, "data", "sources", "budgets", `${spec.placeId}.json`),
-    validateSources(sources, `budgets-${spec.placeId} sources`),
+    stampReceipts(sources, `data/sources/budgets/${spec.placeId}.json`),
   );
 }
 

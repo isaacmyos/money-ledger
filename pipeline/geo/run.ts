@@ -24,6 +24,7 @@ import {
 } from "./config.ts";
 import { labelPoint } from "./labels.ts";
 import { projectAndSimplify, type Point, type ProjectedPolygon } from "./project.ts";
+import { stampReceipts } from "../lib/receipt-stamp.ts";
 
 export interface GeoState {
   fips: string;
@@ -187,7 +188,7 @@ async function main(): Promise<void> {
     terms: "Public domain (US government work)",
   };
   await writeJsonIfChanged(OUT_FILE, { viewBox, sourceId: SOURCE_ID, states });
-  await writeJsonIfChanged(SOURCES_FILE, [source]);
+  await writeJsonIfChanged(SOURCES_FILE, stampReceipts([source], SOURCES_FILE));
   await writeJsonIfChanged(MANIFEST_FILE, sortedManifest(manifest));
 }
 
