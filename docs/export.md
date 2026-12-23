@@ -80,7 +80,7 @@ After a data refresh is merged into `main` ([REFRESH.md](REFRESH.md)):
 
 1. Add a section to `scripts/export/CHANGES.md` for the release's date (replace "Unreleased"): what was added, refreshed, corrected or removed, by table.
 2. Commit it, run `npm run verify`, and push.
-3. `npm run export:release` (or `bash scripts/export/release.sh <date>`). It refuses an unclean tree, a commit not on origin, an existing tag or a zip of 2 GB or more; builds the export at HEAD with today's date; and creates the release `data-<date>` on `isaacmyos/money-ledger` at that commit with both zips, both manifests and the datasheet as assets, and the newest CHANGES.md section as its notes. It needs `gh` signed in with permission to create releases.
+3. `npm run export:release` (or `bash scripts/export/release.sh <date>`). It refuses an unclean tree, a commit not on origin, an existing tag or a zip of 2 GB or more; builds the export at HEAD with today's date; and creates the release `data-<date>` on `isaacmyos/money-ledger` at that commit with both zips, both manifests and the datasheet as assets, and the newest CHANGES.md section as its notes. It needs `gh` signed in with permission to create releases. Without that locally, run the **Publish bulk data** workflow instead (Actions tab → Publish bulk data → Run workflow, on main): it runs the same script on GitHub with the repository's own token (`.github/workflows/release-data.yml`).
 4. The Data downloads page links to the latest release once `PUBLISH_BULK_DATA` in `site/pages/info.ts` is `true` (it is `false` until the first release exists).
 
 ## Decisions
