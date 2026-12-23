@@ -92,7 +92,7 @@ All data comes from official sources. Each source's record (address, year, retri
 
 ## Bulk data for research and AI
 
-Everything the site publishes, in one versioned download: a tidy table per dataset (one row per figure, in Parquet and gzipped CSV), a DuckDB file with every table and its column comments, `facts.jsonl` (plain-English sentences, one per headline figure, each with its source's title, address and dates), a datasheet with the misuse rules, and a Frictionless `datapackage.json`. Every row carries its receipt (`source_id`, resolved in the sources table) and its source's license; a commercial-safe bundle leaves out the rows under NonCommercial or NoDerivatives licenses.
+Everything the site publishes, in one versioned download: a tidy table per dataset (one row per figure, in Parquet and gzipped CSV), a DuckDB file with every table and its column comments, `facts.jsonl` (plain-English sentences, one per headline figure, each with its source's title, address and dates), a datasheet with the misuse rules, and a Frictionless `datapackage.json`. Every row carries its receipt (`source_id`, resolved in the sources table) and its source's license; a commercial-safe bundle leaves out the rows under NonCommercial licenses. Sources under a NoDerivatives license (Oklahoma's budget books) are in neither bundle.
 
 - **Download:** the `data-<date>` releases on [GitHub Releases](https://github.com/isaacmyos/money-ledger/releases).
 - **Build it yourself:** `npm run export` writes both bundles to `export/` from the committed `data/` folder; the same commit gives the same bytes. [docs/export.md](docs/export.md) says how it is built, checked and released.

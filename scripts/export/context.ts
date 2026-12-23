@@ -279,8 +279,9 @@ export class Context {
   }
 
   /**
-   * Raw downloads, from the manifests. A manifest says nothing of terms: each entry carries the
-   * strictest license among the receipts file of the same name (data/raw-manifests/checkbooks/
+   * Raw downloads, from the manifests. A manifest says nothing of terms: each entry carries its
+   * receipt's license when a receipt has its address, otherwise the strictest license among the
+   * receipts file of the same name (data/raw-manifests/checkbooks/
    * 0446000.json beside data/sources/checkbooks/0446000.json), or a public record's when none.
    */
   private loadManifests(): void {
@@ -296,14 +297,23 @@ export class Context {
       const stem = key.replace(/(-spotcheck|-names)?\.json$/, ".json");
       return byFile.get(stem);
     };
+    const byUrl = new Map<string, License>();
+    for (const s of this.sources.values()) {
+      const own: License = { name: s.license, class: s.license_class };
+      const had = byUrl.get(s.url);
+      byUrl.set(s.url, had === undefined ? own : stricter(had, own));
+    }
     for (const file of this.walk("data/raw-manifests")) {
       const m = manifestSchema.parse(parseJsonText(readFileSync(this.path(file), "utf8"), file));
       const key = file.replace(/^data\/raw-manifests\//, "");
-      const license = near(key) ?? {
+      const fileLicense = near(key) ?? {
         name: "Public record (no license stated)",
         class: "public_record" as const,
       };
       m.entries.forEach((e, i) => {
+        // A download that is itself a receipt's file (same address) carries that receipt's license.
+        const same = byUrl.get(e.url);
+        const license = same ?? fileLicense;
         const tag = e.sha256 ?? `n${i}`;
         const id = `raw-${key
           .replace(/\.json$/, "")

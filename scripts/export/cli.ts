@@ -2,7 +2,8 @@
 // It reads the data/ folder of a commit (HEAD by default, through `git archive`, so uncommitted
 // and raw files never get in) and writes, under export/ (gitignored):
 //   etd-<date>-<shortsha>/                   the full bundle
-//   etd-<date>-<shortsha>-commercial-safe/   the same without NonCommercial or NoDerivatives rows
+//   etd-<date>-<shortsha>-commercial-safe/   the same without NonCommercial rows (NoDerivatives
+//                                            rows are in neither: columns.ts, WITHHELD)
 //   etd-<date>-<shortsha>.zip, etd-<date>-<shortsha>-commercial-safe.zip
 // Each bundle holds a Parquet and a gzipped CSV file per table, etd.duckdb, facts.jsonl, the
 // datasheet (README.md), datapackage.json, CHANGES.md, CITATION.cff, the license notes and a
@@ -19,7 +20,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { isMain } from "../../pipeline/lib/cli.ts";
 import { isOneOf } from "../../shared/must.ts";
-import { columnsOf, NON_COMMERCIAL, type Row, type TableDef } from "./columns.ts";
+import { columnsOf, NON_COMMERCIAL, WITHHELD, type Row, type TableDef } from "./columns.ts";
 import { Context } from "./context.ts";
 import { CsvGz } from "./csv.ts";
 import { writeDocs, type TableCount } from "./docs.ts";
@@ -71,14 +72,15 @@ function checkoutData(root: string, commit: string): string {
 
 /**
  * Writes one table to both bundles; returns its row counts. The full bundle's file is written as
- * the rows come; the commercial-safe file is the same file when no row is NonCommercial or
- * NoDerivatives, and otherwise a second pass over the same rows, leaving those out.
+ * the rows come; the commercial-safe file is the same file when no row is NonCommercial, and
+ * otherwise a second pass over the same rows, leaving those out.
  */
 async function writeTable(
   def: TableDef,
   rows: () => Iterable<Row>,
   dirs: { full: string; safe: string },
   onRow?: (row: Row) => Promise<void> | void,
+  onWithheld?: (row: Row) => void,
 ): Promise<TableCount> {
   const cols = columnsOf(def);
   const fullPath = `${dirs.full}/tables/${def.name}.csv.gz`;
@@ -86,9 +88,16 @@ async function writeTable(
   const full = new CsvGz(fullPath, def.name, cols);
   const classes: Record<string, number> = {};
   let excluded = 0;
+  let withheld = 0;
   for (const row of rows()) {
-    if (full.add(row)) await full.flush();
     const cls = row.license_class;
+    // NoDerivatives rows go in neither bundle (columns.ts, WITHHELD); the datasheet lists them.
+    if (isOneOf(WITHHELD, cls)) {
+      withheld++;
+      onWithheld?.(row);
+      continue;
+    }
+    if (full.add(row)) await full.flush();
     if (typeof cls === "string") classes[cls] = (classes[cls] ?? 0) + 1;
     if (isOneOf(NON_COMMERCIAL, cls)) excluded++;
     if (onRow) await onRow(row);
@@ -96,13 +105,20 @@ async function writeTable(
   await full.close();
   if (excluded === 0) {
     copyFileSync(fullPath, safePath);
-    return { name: def.name, rows: full.rows, safeRows: full.rows, classes, copied: true };
+    return {
+      name: def.name,
+      rows: full.rows,
+      safeRows: full.rows,
+      withheld,
+      classes,
+      copied: true,
+    };
   }
   const safe = new CsvGz(safePath, def.name, cols);
   for (const row of rows())
     if (!isOneOf(NON_COMMERCIAL, row.license_class) && safe.add(row)) await safe.flush();
   await safe.close();
-  return { name: def.name, rows: full.rows, safeRows: safe.rows, classes, copied: false };
+  return { name: def.name, rows: full.rows, safeRows: safe.rows, withheld, classes, copied: false };
 }
 
 class Jsonl {
@@ -163,9 +179,16 @@ export async function runExport(root: string, o: ExportOptions): Promise<ExportR
     await factsSafe.close();
     // The reference tables last: the extractors add compiled receipts and places as they read.
     const refs = [SOURCES, PLACES];
+    const withheldSources: Row[] = [];
     for (const def of refs) {
       const rows = def === SOURCES ? [...sourceRows(ctx)] : [...placeRows(ctx)];
-      const count = await writeTable(def, () => rows, dirs);
+      const count = await writeTable(
+        def,
+        () => rows,
+        dirs,
+        undefined,
+        (row) => withheldSources.push(row),
+      );
       tables.unshift(count);
       o.log(`${def.name}: ${count.rows} rows`);
     }
@@ -207,6 +230,7 @@ export async function runExport(root: string, o: ExportOptions): Promise<ExportR
         tables: [...refs, ...defs],
         counts: tables,
         facts: variant === "full" ? factsFull.lines : factsSafe.lines,
+        withheldSources,
         places: o.places,
       });
       let zip: string | null = null;

@@ -316,7 +316,7 @@ const PUBLISH_BULK_DATA = setting(false);
 /** The bulk data section: every table in one download, its licenses, and where to start. */
 const BULK_DATA = `<h2 id="bulk">Everything in one download</h2>
 <p>Every table behind the site, one row per figure with its source and license, for research and AI projects: Parquet and CSV files, a DuckDB database, and plain-English facts with citations (facts.jsonl). <a href="${REPO_URL}/releases/latest">Download the latest bulk data release</a>.</p>
-<p>Read its datasheet first: it lists the tables and the misuse rules (never add across datasets, scopes or years; contract values and capital plans aren't spending; missing means not published, never zero). The compilation is under CC BY 4.0; rows from sources with their own license keep it, and a commercial-safe download leaves out the rows under noncommercial or no-derivatives terms.</p>`;
+<p>Read its datasheet first: it lists the tables and the misuse rules (never add across datasets, scopes or years; contract values and capital plans aren't spending; missing means not published, never zero). The compilation is under CC BY 4.0; rows from sources with their own license keep it, and a commercial-safe download leaves out the rows under noncommercial terms.</p>`;
 
 function downloads(): string {
   const body = `${pageIntro({ context: "Data", title: "Data downloads", lede: "The data behind every page, free to reuse." })}

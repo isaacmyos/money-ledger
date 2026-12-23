@@ -7,6 +7,7 @@ import { firstItems, firstOf } from "../../shared/must.ts";
 import { fiscalYear as fiscalYearWords } from "../../site/ui/format.ts";
 import type { Missing, Row, Status, TableDef, Unit } from "./columns.ts";
 import type { Context, PlaceInfo } from "./context.ts";
+import { fileLicense, stricter } from "./license.ts";
 
 export interface Fact {
   place: PlaceInfo;
@@ -25,6 +26,8 @@ export interface Fact {
   precision?: number | null | undefined;
   /** The receipt behind this figure; the file's first when left out. */
   sourceId?: string | undefined;
+  /** Other files the row is built from, whose licenses it carries too (a crosswalk's layers). */
+  derivedFrom?: readonly string[] | undefined;
   /** The receipts of the record the row belongs to, when not the file's. */
   sourceIds?: readonly string[] | undefined;
   extra?: Row | undefined;
@@ -88,7 +91,13 @@ export class FileRows {
         throw new Error(`export: ${this.dataFile} ${f.measure}: ${f.value} is not whole dollars`);
       amountUsd = f.value;
     }
-    const license = this.ctx.license(sourceId, this.licenseFrom);
+    const license = (f.derivedFrom ?? []).reduce(
+      (l, file) => {
+        const own = fileLicense(file);
+        return own === null ? l : stricter(l, own);
+      },
+      this.ctx.license(sourceId, this.licenseFrom),
+    );
     // A file with many receipts (one per year) lists only the row's own; a file with a few lists
     // them all, since its figures are read across them.
     const own = f.sourceIds === undefined ? null : [...new Set(f.sourceIds)].join(";");

@@ -55,6 +55,13 @@ export const agencies: Extractor = {
         value: null,
         status: "final" as const,
       };
+      // A row carries the licenses of the files it names agencies from (Oklahoma's budget books
+      // are NoDerivatives, Mesa's checkbook NonCommercial): the layers it draws on.
+      const layerFile = {
+        checkbook: `data/checkbooks/${f.placeId}.json`,
+        payroll: `data/payroll/${f.placeId}.json`,
+        budget: `data/budgets/${f.placeId}/${f.layers.budget?.cycle ?? "none"}.json`,
+      } as const;
       for (const a of f.agencies) {
         const how = (["checkbook", "budget", "payroll"] as const).flatMap((l) => {
           const ref = a[l];
@@ -64,6 +71,9 @@ export const agencies: Extractor = {
           ...base,
           measure: "agency",
           label: a.name,
+          derivedFrom: (["checkbook", "budget", "payroll"] as const).flatMap((l) =>
+            a[l] === null ? [] : [layerFile[l]],
+          ),
           extra: {
             agency_slug: a.slug,
             agency_name: a.name,
@@ -84,6 +94,7 @@ export const agencies: Extractor = {
             ...base,
             measure: "unmatched",
             label: name,
+            derivedFrom: [layerFile[layer]],
             extra: { layer, unmatched_name: name },
           });
     }

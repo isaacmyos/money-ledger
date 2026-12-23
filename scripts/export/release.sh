@@ -62,7 +62,7 @@ awk '/^## /{n++} n==1' scripts/export/CHANGES.md > "$notes"
   echo "Built from $commit by \`npm run export\`. Read the datasheet ($name-datasheet.md) before use: it lists the tables, the licenses and the misuse rules."
   echo
   echo "- \`$name.zip\`: the full bundle ($(du -h "$full" | cut -f1))."
-  echo "- \`$name-commercial-safe.zip\`: without the rows under NonCommercial or NoDerivatives licenses ($(du -h "$safe" | cut -f1))."
+  echo "- \`$name-commercial-safe.zip\`: without the rows under NonCommercial licenses ($(du -h "$safe" | cut -f1))."
   echo "- The compilation is CC BY 4.0; each row carries its source's license (\`license\`)."
 } >> "$notes"
 

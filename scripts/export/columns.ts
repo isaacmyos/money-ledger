@@ -94,6 +94,13 @@ export const NON_COMMERCIAL: readonly LicenseClass[] = [
   "noncommercial_no_derivatives",
 ];
 
+/**
+ * The classes neither bundle holds: a NoDerivatives license (Oklahoma's budget books) doesn't
+ * allow sharing its figures rearranged into tables, so those rows are left out of both, and the
+ * datasheet says where to get them from the publisher.
+ */
+export const WITHHELD: readonly LicenseClass[] = ["noncommercial_no_derivatives"];
+
 /** Columns every fact table has, in this order, before its own. */
 export const CORE: readonly Column[] = [
   {
@@ -230,7 +237,7 @@ export const CORE: readonly Column[] = [
     required: true,
     values: LICENSE_CLASSES,
     description:
-      "The license in one word: public_domain, public_record (no license stated), attribution, terms_of_use (terms that bind by use; no license), share_alike, noncommercial, noncommercial_no_derivatives. The commercial-safe bundle leaves out the last two.",
+      'The license in one word: public_domain, public_record (no license stated), attribution, terms_of_use (terms that bind by use; no license), share_alike, noncommercial, noncommercial_no_derivatives. Rows under noncommercial_no_derivatives are in neither bundle (the datasheet\'s "Not in the bundle"); the commercial-safe bundle also leaves out noncommercial rows.',
   },
   {
     name: "data_file",

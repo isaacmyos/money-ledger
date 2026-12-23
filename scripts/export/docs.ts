@@ -21,6 +21,7 @@ import {
   LICENSE_CLASSES,
   NON_COMMERCIAL,
   TYPES,
+  type Row,
   type TableDef,
 } from "./columns.ts";
 
@@ -32,6 +33,8 @@ export interface TableCount {
   classes: Record<string, number>;
   /** The commercial-safe file is the full bundle's, copied (no row left out). */
   copied: boolean;
+  /** Rows left out of both bundles (a NoDerivatives license, columns.ts WITHHELD). */
+  withheld: number;
 }
 
 export interface DocsInput {
@@ -49,6 +52,8 @@ export interface DocsInput {
   counts: readonly TableCount[];
   facts: number;
   places: readonly string[] | null;
+  /** The receipts whose rows are in neither bundle, as the sources table would have them. */
+  withheldSources: readonly Row[];
 }
 
 export const CITATION_TEXT =
@@ -71,7 +76,7 @@ export const MISUSE = `### Misuse: read these before adding anything up
 12. **Duplicated views of one figure.** A budget year appears in several cycles and stages (proposed, adopted, restated, planned out-years): pick one snapshot. The federal summary repeats the federal records' totals. Breakdown rows add up to their totals within the stated \`precision\`; never add a total to its own breakdown.
 13. **Payees and payroll are not about people.** Payees are organizations and governments only; payments to people are one line a year, never named. Payroll rows are groups of 3 or more people. Don't try to re-identify anyone from these aggregates.
 14. **Census estimates and revisions.** Some city records are mostly Census's own estimate (\`mostly_estimated\`); some figures Census is known to understate (\`understated\`). Census revises recent years; the bundle has the release the site uses.
-15. **Licenses travel with rows.** Check each row's \`license\`. NonCommercial and NoDerivatives rows are in the full bundle only. Public-record and terms-of-use rows carry no license grant: the publisher's rights are reserved, and the commercial-safe bundle is "safe" only in leaving out NC and ND licenses, not as legal advice.
+15. **Licenses travel with rows.** Check each row's \`license\`. NonCommercial rows are in the full bundle only; NoDerivatives sources are in neither ("Not in the bundle"). ShareAlike and NonCommercial rows stay under their own licenses inside the CC BY 4.0 compilation. Public-record and terms-of-use rows carry no license grant: the publisher's rights are reserved, and the commercial-safe bundle is "safe" only in leaving out NonCommercial licenses, not as legal advice.
 16. **facts.jsonl is a list of separate facts.** Each sentence states one figure from one row, true as of its source's dates. Don't join sentences into sums or comparisons the site doesn't make, and cite the source given with each.`;
 
 const fmtBytes = (n: number): string =>
@@ -89,6 +94,23 @@ function sha256(path: string): Promise<string> {
       .on("end", () => resolve(h.digest("hex")))
       .on("error", reject);
   });
+}
+
+/** The datasheet's "Not in the bundle": what neither bundle holds, why, and where to get it. */
+function notInBundle(i: DocsInput): string {
+  const rows = i.counts.filter((c) => c.withheld > 0);
+  const docs = i.withheldSources.filter((r) => r.kind === "receipt");
+  if (rows.length === 0 && docs.length === 0)
+    return "Every row of every table is here; nothing was left out for its license in this build.";
+  const tables = rows.map((c) => `\`${c.name}\` ${c.withheld.toLocaleString("en-US")}`).join(", ");
+  const list = docs
+    .map((r) => `- ${String(r.publisher)}, ${String(r.title)}: <${String(r.page ?? r.url)}>`)
+    .join("\n");
+  return `The State of Oklahoma publishes its executive budget books under a Creative Commons Attribution-NonCommercial-NoDerivs license, which doesn't allow sharing the figures rearranged into tables like these. The site cites those figures as a public record, with attribution, but neither bundle holds them: the rows read from the books (${tables}; the agency crosswalk's rows that name agencies from the books are among them), and the books' receipts and raw-file records in \`sources\`. Get the figures from the publisher:
+
+${list}
+
+\`manifest.json\` (\`withheld\`) lists the same.`;
 }
 
 function datasheet(i: DocsInput, sizes: Map<string, number>): string {
@@ -116,7 +138,7 @@ Version ${i.date}, built from commit [\`${i.commit.slice(0, 12)}\`](${REPO_URL}/
 
 Everything [Every Tax Dollar](${SITE_URL}) publishes about how the federal government, every US state and the largest cities raise and spend public money, as tidy tables with a receipt for every figure. This file is the dataset's datasheet, after "Datasheets for Datasets" (Gebru et al., 2021).
 
-${i.variant === "full" ? `This is the **full bundle**. The commercial-safe bundle beside it leaves out the ${excluded.toLocaleString("en-US")} rows whose sources carry a NonCommercial or NoDerivatives license.` : `This is the **commercial-safe bundle**: the full bundle without the rows whose sources carry a NonCommercial (CC BY-NC-SA: the City of Mesa, the City of Charlotte) or NoDerivatives (CC BY-NC-ND: the State of Oklahoma's budget books) license, and without the files derived from them. Everything else is the same.`}
+${i.variant === "full" ? `This is the **full bundle**. The commercial-safe bundle beside it leaves out the ${excluded.toLocaleString("en-US")} rows whose sources carry a NonCommercial license.` : `This is the **commercial-safe bundle**: the full bundle without the rows whose sources carry a NonCommercial license (CC BY-NC-SA: the City of Mesa, the City of Charlotte) and without the files derived from them. Everything else is the same.`} Neither bundle holds the sources under a NoDerivatives license: see "Not in the bundle".
 
 ## Quick start
 
@@ -172,7 +194,7 @@ ${coreLines}
 - **Missing values.** Never zero: a null \`value\` comes with a reason in \`missing\`. A place without a dataset is in the \`gaps\` table with the reason.
 - **Sources: two dates, two links.** Each source has \`retrieved\`, the day the project downloaded or read it, and \`source_updated\`, when the publisher says it last updated the data, as precisely as it says it (a day, a month or a year), from the portal's own metadata, the server's Last-Modified header, a date printed in the document or a stated release date (\`source_updated_basis\` says which; it is null with basis not-stated when the publisher gives none, and \`source_updated_detail\` says where we looked). \`retrieved\` tells you how fresh our copy is; \`source_updated\` tells you how fresh the publisher's data was when we read it: a file retrieved yesterday can hold data last updated years ago. \`url\` is the exact file or API address that was read; \`page\` is the publisher's own page for the dataset or document, for a person (null with \`page_why\` where there is none). Every fact row reaches both through its \`source_id\`; facts.jsonl carries them in each citation.
 - **Confidential or personal data.** None beyond what the site publishes. Payroll is aggregates of groups of 3 or more people, with no names or IDs. Payees are organizations and governments, by positive evidence; payments to people are one line a year. Audit excerpts have private people and firms redacted. Names of public bodies, officials' offices and vendors that are organizations are public records.
-- **Not included.** Raw downloads (their receipts are in \`sources\`, kind raw_file), the site's transparency scores (not published until the criteria are approved), and the inventory's working notes.
+- **Not included.** Raw downloads (their receipts are in \`sources\`, kind raw_file), the site's transparency scores (not published until the criteria are approved), the inventory's working notes, and the sources under a NoDerivatives license (below).
 
 ## Collection
 
@@ -189,6 +211,10 @@ Pipelines reconcile their totals with each source's own published totals (to the
 - Names are cleaned for reading (\`line_name\`), with the source's spelling kept (\`original_name\`, \`other_spellings\`).
 - The bundle is generated by \`npm run export\` from the committed data; nothing is edited by hand. The same commit gives the same bytes, apart from the build date (\`manifest.json\` \`built\` and the bundle's name).
 
+## Not in the bundle
+
+${notInBundle(i)}
+
 ## Uses
 
 - **Good uses.** Research on public finance across places and years with the labels kept; checking a figure against its source (every row has the address); training or grounding AI systems with cited facts (facts.jsonl); building tools that explain public budgets.
@@ -199,7 +225,7 @@ ${MISUSE}
 ## Distribution
 
 - **Where.** GitHub Releases of ${REPO_URL} (tag \`data-<date>\`), with this datasheet, the manifest and both bundles.
-- **License.** The compilation (the tables' structure, the selection and arrangement, the mappings, crosswalks and receipts, and the wording of facts.jsonl) is under **Creative Commons Attribution 4.0 International (CC BY 4.0)**: credit "Every Tax Dollar (everytaxdollar.vercel.app)". Each row also carries its source's own license or terms in \`license\` and \`license_class\`, and those terms apply to that row's data: public domain (US government works and PDDL), public records without a license, attribution licenses (CC BY, ODC-By), share-alike (Vermont's ODbL: derived databases stay ODbL), NonCommercial (City of Mesa CC BY-NC-SA 3.0 US, City of Charlotte CC BY-NC-SA 4.0) and NoDerivatives (Oklahoma's budget books, CC BY-NC-ND 3.0). See \`LICENSES/DATA-LICENSE.md\`.
+- **License.** The compilation (the tables' structure, the selection and arrangement, the mappings, crosswalks and receipts, and the wording of facts.jsonl) is under **Creative Commons Attribution 4.0 International (CC BY 4.0)**: credit "Every Tax Dollar (everytaxdollar.vercel.app)". Each row also carries its source's own license or terms in \`license\` and \`license_class\`, and those terms apply to that row's data: public domain (US government works and PDDL), public records without a license, attribution licenses (CC BY, ODC-By), share-alike (Vermont's ODbL: derived databases stay ODbL), NonCommercial (City of Mesa CC BY-NC-SA 3.0 US, City of Charlotte CC BY-NC-SA 4.0) (NoDerivatives sources are not in the bundle: see above). ShareAlike and NonCommercial rows (Vermont's ODbL; Mesa's and Charlotte's CC BY-NC-SA) stay under their own licenses inside the CC BY 4.0 compilation: reusing them means following both. See \`LICENSES/DATA-LICENSE.md\`.
 - **Rows by license class** in this bundle: ${LICENSE_CLASSES.map((c) => `${c} ${i.counts.reduce((s, t) => s + (i.variant === "full" || !isOneOf(NON_COMMERCIAL, c) ? (t.classes[c] ?? 0) : 0), 0).toLocaleString("en-US")}`).join("; ")}.
 - **Cite as:** ${CITATION_TEXT.replace("<version>", i.date).replace("<commit>", i.commit.slice(0, 12))} (CITATION.cff has the same.)
 
@@ -339,6 +365,19 @@ export async function writeDocs(i: DocsInput): Promise<string[]> {
     places: i.places ?? "all",
     generator: "npm run export (scripts/export/cli.ts)",
     facts: i.facts,
+    withheld: {
+      why: "NoDerivatives license (CC BY-NC-ND): sharing its figures rearranged into tables isn't allowed, so neither bundle holds them; get them from the publisher.",
+      rows: Object.fromEntries(
+        i.counts.filter((c) => c.withheld > 0).map((c) => [c.name, c.withheld]),
+      ),
+      sources: i.withheldSources.map((r) => ({
+        source_id: r.source_id,
+        kind: r.kind,
+        title: r.title,
+        url: r.url,
+        page: r.page ?? null,
+      })),
+    },
     tables: i.tables.map((t) => {
       const c = counts.get(t.name);
       const classes = Object.fromEntries(

@@ -27,7 +27,12 @@ import {
 import { MIN_GROUP, validatePayrollFile } from "../../schema/payroll.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
 import { runExport, type ExportResult } from "../../scripts/export/cli.ts";
-import { columnsOf, NON_COMMERCIAL, type TableDef } from "../../scripts/export/columns.ts";
+import {
+  columnsOf,
+  NON_COMMERCIAL,
+  WITHHELD,
+  type TableDef,
+} from "../../scripts/export/columns.ts";
 import { MISUSE } from "../../scripts/export/docs.ts";
 import { query } from "../../scripts/export/duck.ts";
 import { licenseOfTerms } from "../../scripts/export/license.ts";
@@ -56,6 +61,32 @@ const factLines = (dir: string) =>
     .trim()
     .split("\n")
     .map((l) => checkJson(parseJsonText(l, "facts.jsonl"), fact, "facts.jsonl"));
+const withheldSchema = z.looseObject({
+  withheld: z.looseObject({
+    rows: z.record(z.string(), z.number()),
+    sources: z.array(
+      z.looseObject({
+        source_id: z.string(),
+        kind: z.string(),
+        url: z.string(),
+        page: z.string().nullable(),
+      }),
+    ),
+  }),
+});
+
+/** A place's budget rows as the export writes them: totals, table totals and lines. */
+function budgetRows(placeId: string): number {
+  const dir = join(ROOT, `data/budgets/${placeId}`);
+  let rows = 0;
+  for (const name of readdirSync(dir).filter((x) => x.startsWith("fy"))) {
+    const c = validateBudgetCycle(json(join(dir, name)));
+    for (const s of [...c.snapshots, ...(c.biennium?.snapshots ?? [])])
+      rows += s.totals.length + s.tables.reduce((t, x) => t + 1 + x.lines.length, 0);
+  }
+  return rows;
+}
+
 const manifestSchema = z.looseObject({
   commit: z.string(),
   files: z.array(z.looseObject({ path: z.string(), bytes: z.number(), sha256: z.string() })),
@@ -255,14 +286,9 @@ describe("the rows match the committed data", () => {
   });
 
   it("has every budget total, table total and line", async () => {
-    const dir = join(ROOT, "data/budgets/40");
-    let rows = 0;
-    for (const name of readdirSync(dir).filter((x) => x.startsWith("fy"))) {
-      const c = validateBudgetCycle(json(join(dir, name)));
-      for (const s of [...c.snapshots, ...(c.biennium?.snapshots ?? [])])
-        rows += s.totals.length + s.tables.reduce((t, x) => t + 1 + x.lines.length, 0);
-    }
-    expect(await n(`SELECT count(*) FROM ${pq(full, "budgets")} WHERE place_id = '40'`)).toBe(rows);
+    expect(await n(`SELECT count(*) FROM ${pq(full, "budgets")} WHERE place_id = '3712000'`)).toBe(
+      budgetRows("3712000"),
+    );
   });
 
   it("has each payroll year's headcount and wages", async () => {
@@ -351,10 +377,7 @@ describe("licenses", () => {
     );
     expect(await cls("checkbooks", "data/checkbooks/50.json")).toEqual(["share_alike"]);
     expect(await cls("payroll", "data/payroll/50.json")).toEqual(["share_alike"]);
-    const ok = await query(
-      `SELECT DISTINCT license_class FROM ${pq(full, "budgets")} WHERE place_id = '40'`,
-    );
-    expect(ok.map((r) => r[0])).toEqual(["noncommercial_no_derivatives"]);
+
     expect(
       await one(
         `SELECT DISTINCT license FROM ${pq(full, "payroll")} WHERE data_file = 'data/payroll/3712000.json'`,
@@ -367,7 +390,41 @@ describe("licenses", () => {
     ).toBe("Public domain");
   });
 
-  it("leaves NonCommercial and NoDerivatives rows out of the commercial-safe bundle, and only them", async () => {
+  it("holds no NoDerivatives row in either bundle, and says what it left out and where to get it", async () => {
+    for (const dir of [full, safe]) {
+      for (const t of TABLES.filter((x) => x !== PLACES))
+        expect(
+          await n(
+            `SELECT count(*) FROM ${pq(dir, t.name)} WHERE license_class IN (${WITHHELD.map((c) => `'${c}'`).join(",")})`,
+          ),
+          t.name,
+        ).toBe(0);
+      expect(await n(`SELECT count(*) FROM ${pq(dir, "budgets")} WHERE place_id = '40'`)).toBe(0);
+      for (const f of factLines(dir)) expect(WITHHELD).not.toContain(f.license_class);
+      const m = checkJson(json(`${dir}/manifest.json`), withheldSchema, "manifest.json");
+      expect(m.withheld.rows.budgets).toBe(budgetRows("40"));
+      expect(
+        m.withheld.sources.some((x) => x.source_id.startsWith("budgets-40-ok-executive-budget")),
+      ).toBe(true);
+      const readme = readFileSync(`${dir}/README.md`, "utf8");
+      expect(readme).toContain("## Not in the bundle");
+      for (const x of m.withheld.sources.filter((y) => y.kind === "receipt"))
+        expect(readme).toContain(x.page ?? x.url);
+    }
+    // The crosswalk keeps Oklahoma's agencies matched without the books, and drops the rest.
+    const ok = await query(
+      `SELECT count(*), count(budget_keys) FROM ${pq(full, "agencies")} WHERE place_id = '40' AND measure = 'agency'`,
+    );
+    expect(Number(ok[0]?.[0])).toBeGreaterThan(0);
+    expect(Number(ok[0]?.[1])).toBe(0);
+    expect(
+      await n(
+        `SELECT count(*) FROM ${pq(full, "agencies")} WHERE place_id = '40' AND layer = 'budget'`,
+      ),
+    ).toBe(0);
+  });
+
+  it("leaves NonCommercial rows out of the commercial-safe bundle, and only them", async () => {
     const nc = NON_COMMERCIAL.map((c) => `'${c}'`).join(",");
     for (const t of TABLES.filter((x) => x !== PLACES)) {
       expect(
