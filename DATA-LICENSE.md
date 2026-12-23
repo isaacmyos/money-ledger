@@ -4,11 +4,9 @@ This file covers the data in `data/` and the figures on the site. The code is un
 
 ## The site's own compiled data
 
-> **Placeholder: the owner has not chosen a license yet.**
->
-> This section will state the license of what the project itself adds: the compiled files in `data/`, the mappings and receipts, and the derived figures (totals, per-resident amounts, crosswalks). Until it does, no license is granted for that compilation beyond what each source's own terms allow.
+What the project itself adds is licensed under the **[Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)**: the compilation of the files in `data/` (their selection, arrangement and structure), the mappings, crosswalks and receipts, the derived figures (totals, per-resident amounts), and the bulk export's tables and the wording of its facts (`npm run export`, [docs/export.md](docs/export.md)). Credit it as "Every Tax Dollar (everytaxdollar.vercel.app)"; [CITATION.cff](CITATION.cff) has a citation.
 
-Whatever is chosen here, it applies only to the project's own work. Each source keeps its own terms (below), and a file built from a licensed source carries that source's license as well.
+This applies only to the project's own work. Each source keeps its own terms (below), and a file built from a licensed source carries that source's license as well. In the bulk export every row carries its source's license (`license`, `license_class`), and a commercial-safe bundle leaves out the rows under NonCommercial or NoDerivatives terms.
 
 ## Each source's own terms
 

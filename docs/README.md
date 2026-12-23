@@ -9,6 +9,7 @@ Every document in this folder, by what it is for. Files marked **history** are r
 - [../CONTRIBUTING.md](../CONTRIBUTING.md): setup, the test suites, code standards, commits and pull requests.
 - [REFRESH.md](REFRESH.md): refreshing data with `npm run refresh`, and the table of every dataset (generated from `pipeline/layers.ts`).
 - [operations.md](operations.md): the scheduled refresh, merging a refresh branch, launching, Ask AI and the feedback form.
+- [export.md](export.md): the bulk data export (`npm run export`) for research and AI projects: how it is built, checked, refreshed and released.
 - [data-terms.md](data-terms.md): the terms of use of every data source's host, and the owner's decisions on them.
 
 ## Methods, by dataset
