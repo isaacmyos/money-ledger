@@ -9,6 +9,7 @@ import { expand, takeSnapshot } from "./snapshot.ts";
 import type { Series } from "./series.ts";
 import { folderOf } from "../lib/places.ts";
 import { firstOf, itemAt, must } from "../../shared/must.ts";
+import { updatedSinceRetrieved } from "../../shared/source-updated.ts";
 
 /** "stopped" and "unusable": the layer's `discontinued` entry for the place holds (Discontinued). */
 export type State = "ok" | "due" | "paused" | "unknown" | "stopped" | "unusable";
@@ -34,6 +35,11 @@ export interface LayerStatus {
   national?: boolean;
   /** Files that didn't pass their schema while reading the status. */
   problems: readonly string[];
+  /**
+   * Receipts whose publisher updated the source after we retrieved it, by the portal's metadata
+   * or the server's Last-Modified (`npm run refresh -- dates`): the sign a re-up is worth it.
+   */
+  since?: readonly { id: string; retrieved: string; updated: string }[];
 }
 
 const addMonths = (iso: string, months: number): string => {
@@ -178,6 +184,15 @@ function readStatus(root: string, layer: Layer, today: string): LayerStatus {
     };
   }
   const snap = takeSnapshot(root, layer);
+  const since = [...snap.sources]
+    .flatMap(([id, r]) => {
+      const u = r.updated;
+      // updatedSinceRetrieved holds only for a dated update.
+      return u !== undefined && updatedSinceRetrieved(u, r.retrieved)
+        ? [{ id, retrieved: r.retrieved, updated: u.date ?? "" }]
+        : [];
+    })
+    .sort((a, b) => b.updated.localeCompare(a.updated) || a.id.localeCompare(b.id));
   const retrieved =
     [...snap.sources.values(), ...snap.downloads.values()]
       .map((r) => r.retrieved)
@@ -202,7 +217,7 @@ function readStatus(root: string, layer: Layer, today: string): LayerStatus {
     paused === undefined
       ? places
       : places.map((p) => ({ ...p, state: "paused" as const, says: paused }));
-  return { layer, runs, retrieved, places: out, national, problems: snap.problems };
+  return { layer, runs, retrieved, places: out, national, problems: snap.problems, since };
 }
 
 /** One layer's line and, below it, the places that are due (every place with `all`). */
@@ -258,10 +273,22 @@ export function renderStatus(
     }
     if ((shared || !perPlace) && changes.length > 0)
       for (const c of changes) lines.push(`    -> change ${c}`);
+    if (s.since !== undefined && s.since.length > 0) lines.push(...sinceLines(s.since));
     for (const problem of s.problems.slice(0, 3))
       lines.push(`    unreadable: ${problem.split("\n")[0]}`);
   }
   return lines.join("\n");
+}
+
+/** How many receipts' sources changed after we read them, and the newest few. */
+function sinceLines(since: NonNullable<LayerStatus["since"]>): string[] {
+  const shown = since
+    .slice(0, 3)
+    .map((s) => `${s.id} (retrieved ${s.retrieved}, updated ${s.updated})`);
+  const more = since.length > shown.length ? `, and ${since.length - shown.length} more` : "";
+  return [
+    `    source updated since we retrieved: ${since.length} ${since.length === 1 ? "receipt" : "receipts"}: ${shown.join("; ")}${more}`,
+  ];
 }
 
 /** "3 stopped and 2 unusable at the source". */

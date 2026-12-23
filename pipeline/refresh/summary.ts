@@ -4,6 +4,7 @@ import type { Layer } from "../layers.ts";
 import type { Series, Unit } from "./series.ts";
 import type { FileState, Receipt, Snapshot } from "./snapshot.ts";
 import { must } from "../../shared/must.ts";
+import { updatedSinceRetrieved } from "../../shared/source-updated.ts";
 
 /** A settled period whose value moves more than this share is listed under "Needs a look". */
 export const SETTLED_MOVE = 0.01;
@@ -27,7 +28,8 @@ export interface SeriesChange {
 
 export interface Changes {
   files: { changed: string[]; added: string[]; removed: string[]; unchanged: number };
-  sources: { total: number; added: number; newer: number };
+  /** `updatedSince`: receipts whose publisher updated the source after we retrieved it. */
+  sources: { total: number; added: number; newer: number; updatedSince: number };
   downloads: { total: number; added: number; changedUpstream: number };
   series: SeriesChange[];
   gaps: { added: number; changed: number; removed: number };
@@ -92,6 +94,9 @@ export function compare(
       total: after.sources.size,
       added: missingFrom(after.sources, before.sources),
       newer,
+      updatedSince: [...after.sources.values()].filter(
+        (r) => r.updated !== undefined && updatedSinceRetrieved(r.updated, r.retrieved),
+      ).length,
     },
     downloads: {
       total: after.downloads.size,
@@ -300,6 +305,7 @@ function layerLines(r: LayerReport, labelOf: (id: string) => string): string[] {
       `receipts ${counted(sources.total, [
         [sources.added, "new"],
         [sources.newer, "newer"],
+        [sources.updatedSince, "source updated since we retrieved"],
       ])}`,
     );
   if (downloads.total > 0)

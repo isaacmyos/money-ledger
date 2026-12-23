@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, globSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
+import type { SourceUpdated } from "../../schema/types.ts";
 import { validateSources } from "../../schema/validate.ts";
 import type { Layer, Output } from "../layers.ts";
 import { manifestSchema, rawFileEntrySchema } from "../lib/manifest.ts";
@@ -15,11 +16,12 @@ export interface FileState {
   bytes: number;
 }
 
-/** A receipt: what was read, from where, and when. */
+/** A receipt: what was read, from where, and when; for a source, when its publisher updated it. */
 export interface Receipt {
   url: string;
   sha256: string | null;
   retrieved: string;
+  updated?: SourceUpdated;
 }
 
 export interface Snapshot {
@@ -127,7 +129,12 @@ export function takeSnapshot(root: string, layer: Layer, places?: readonly strin
     try {
       const json = parseJsonText(readFileSync(join(root, path), "utf8"), path);
       for (const s of validateSources(json, path))
-        sources.set(s.id, { url: s.url, sha256: s.sha256, retrieved: s.retrieved });
+        sources.set(s.id, {
+          url: s.url,
+          sha256: s.sha256,
+          retrieved: s.retrieved,
+          updated: s.sourceUpdated,
+        });
     } catch (error) {
       problems.push(error instanceof Error ? error.message : String(error));
     }

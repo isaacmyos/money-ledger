@@ -27,6 +27,8 @@ Needs a look
   - none
 ```
 
+**Publishers' dates.** `npm run refresh -- dates [<dataset>...]` asks each portal's metadata and each other file's server when the publisher last updated what our receipts point to, and reads the dates printed on cached PDFs, without downloading any data ([source-dates.md](source-dates.md)). `status` then lists, under each dataset, the receipts whose source the publisher updated after we retrieved it ("source updated since we retrieved"), and a refresh's summary counts them among its receipts: the datasets worth a re-up.
+
 **Needs a look** lists what a reviewer should open: a period that disappeared, a settled period that moved more than 1%, an output that shrank by more than a fifth, a file that changed upstream at the same address (a correction), skipped tests, and a file written outside the dataset's declared outputs. It never fails the run: the pipelines' own reconciliations do that. A red run names the failing step and keeps the full log in `.refresh/logs/<dataset>.log`.
 
 Then commit `data/` (and any doc the run rewrote) on a branch, and open a pull request with the summary (`--summary summary.md` writes it as Markdown). CI runs everything again, including the browser tests.

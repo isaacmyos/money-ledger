@@ -73,6 +73,9 @@ function write(years: readonly [number, number, boolean][], source: string, pad 
     retrieved: source === "a".repeat(64) ? "2026-01-01" : "2026-12-01",
     sha256: source,
     terms: "Public domain",
+    page: "https://example.gov/fixture",
+    // The portal says it changed after the second retrieval: a re-up is worth it.
+    sourceUpdated: { date: "2026-12-10", basis: "portal-metadata", checked: "2026-12-20" },
   };
   writeFileSync(join(root, "data", "sources", "fixture.json"), JSON.stringify([receipt]));
 }
@@ -118,7 +121,7 @@ describe("the change summary", () => {
       },
     ]);
     expect(changes.files.changed).toEqual(["data/fixture/27.json", "data/sources/fixture.json"]);
-    expect(changes.sources).toEqual({ total: 1, added: 0, newer: 1 });
+    expect(changes.sources).toEqual({ total: 1, added: 0, newer: 1, updatedSince: 1 });
   });
 
   it("lists what needs a look: a removed period, a settled one that moved, a shrunk file, a correction", () => {
