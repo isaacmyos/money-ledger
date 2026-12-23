@@ -57,22 +57,21 @@ const OKLAHOMA_BOOKS: License = { name: "CC BY-NC-ND 3.0", class: "noncommercial
 
 /**
  * Files that carry a license of their own (DATA-LICENSE.md, data/checkbooks/LICENSES.md), and
- * the files derived from them: a payee ledger and grant rows are the checkbook's rows, a place's
- * grants page reads its checkbook's grant rows, and an agency crosswalk is built from the
- * checkbook, budget and payroll names of its place.
+ * the files derived from them: a payee ledger and grant rows are the checkbook's rows, and an
+ * agency crosswalk is built from the checkbook, budget and payroll names of its place. A grants
+ * file's checkbook feeder is its checkbook's grant rows, so those rows name that file as the one
+ * they derive from (grants.ts); its subawards and portals don't come from the checkbook.
  */
 const FILE_LICENSES: readonly (readonly [RegExp, License])[] = [
   [/^data\/checkbooks\/(payees\/|grants\/)?0446000\.json$/, MESA],
   [/^data\/payroll\/0446000\.json$/, MESA],
   [/^data\/capital\/0446000\.json$/, MESA],
   [/^data\/budgets\/0446000\/execution\.json$/, MESA],
-  [/^data\/grants\/0446000\.json$/, MESA],
   [/^data\/agencies\/0446000\.json$/, MESA],
   [/^data\/payroll\/3712000\.json$/, CHARLOTTE],
   [/^data\/agencies\/3712000\.json$/, CHARLOTTE],
   [/^data\/checkbooks\/(payees\/|grants\/)?50\.json$/, VERMONT],
   [/^data\/payroll\/50\.json$/, VERMONT],
-  [/^data\/grants\/50\.json$/, VERMONT],
   [/^data\/agencies\/50\.json$/, VERMONT],
   [/^data\/budgets\/40\/fy[\d-]+\.json$/, OKLAHOMA_BOOKS],
   [/^data\/agencies\/40\.json$/, OKLAHOMA_BOOKS],

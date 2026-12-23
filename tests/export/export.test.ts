@@ -344,6 +344,11 @@ describe("licenses", () => {
       "noncommercial",
     ]);
     expect(await cls("payroll", "data/payroll/3712000.json")).toEqual(["noncommercial"]);
+    // A grants file's checkbook feeder is the checkbook's rows; its subawards are USAspending's.
+    expect(await cls("grants_checkbook", "data/grants/0446000.json")).toEqual(["noncommercial"]);
+    expect(await cls("grants_subawards", "data/grants/0446000.json")).not.toContain(
+      "noncommercial",
+    );
     expect(await cls("checkbooks", "data/checkbooks/50.json")).toEqual(["share_alike"]);
     expect(await cls("payroll", "data/payroll/50.json")).toEqual(["share_alike"]);
     const ok = await query(

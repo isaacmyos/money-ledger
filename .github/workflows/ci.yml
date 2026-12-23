@@ -92,6 +92,10 @@ jobs:
           compression-level: 0
           retention-days: 3
           if-no-files-found: error
+      # The bulk export (docs/export.md) for two places and the national files, after the upload so
+      # the browser tests needn't wait: the command works on a clean checkout. The full export
+      # takes about 8 minutes, so it runs when a data release is made, not here.
+      - run: npm run export -- --places 50,0446000 --out "$RUNNER_TEMP/etd-export" --no-zip
 
   e2e:
     name: e2e (${{ matrix.shard }}/2)

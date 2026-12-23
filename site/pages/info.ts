@@ -1,6 +1,7 @@
 // The plain-English pages: methods, corrections, glossary, about and data downloads.
 // Short on purpose; each links to the full notes in the repository.
 import { SPENDING_FUNCTIONS, REVENUE_SOURCES } from "../../schema/types.ts";
+import { setting } from "../../shared/setting.ts";
 import { REPO_URL, REPORT_URL } from "../repo.ts";
 import { page } from "../ui/components/frame.ts";
 import { pageIntro, prose } from "../ui/components/layout.ts";
@@ -306,10 +307,21 @@ ${prose(`
   });
 }
 
+/**
+ * Whether the Data downloads page links the bulk data release (docs/export.md). Off until the
+ * first `data-<date>` release exists on GitHub; then flip this one line.
+ */
+const PUBLISH_BULK_DATA = setting(false);
+
+/** The bulk data section: every table in one download, its licenses, and where to start. */
+const BULK_DATA = `<h2 id="bulk">Everything in one download</h2>
+<p>Every table behind the site, one row per figure with its source and license, for research and AI projects: Parquet and CSV files, a DuckDB database, and plain-English facts with citations (facts.jsonl). <a href="${REPO_URL}/releases/latest">Download the latest bulk data release</a>.</p>
+<p>Read its datasheet first: it lists the tables and the misuse rules (never add across datasets, scopes or years; contract values and capital plans aren't spending; missing means not published, never zero). The compilation is under CC BY 4.0; rows from sources with their own license keep it, and a commercial-safe download leaves out the rows under noncommercial or no-derivatives terms.</p>`;
+
 function downloads(): string {
   const body = `${pageIntro({ context: "Data", title: "Data downloads", lede: "The data behind every page, free to reuse." })}
 ${prose(`
-<ul>
+${PUBLISH_BULK_DATA ? BULK_DATA : ""}<ul>
 <li><a href="/data/index.json">Every place, with spending per resident</a> (JSON)</li>
 <li><a href="/compare/data.json">Spending by function per state, the last three years</a> (JSON)</li>
 </ul>

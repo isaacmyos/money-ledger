@@ -91,6 +91,10 @@ The derived datasets (`agencies`, `anomalies`, `transparency-scores`) rebuild by
 - **Size budgets.** Payee ledgers and payroll files have size limits (`docs/agents/payroll-place.md`, `pipeline/checkbooks/lib/ledger.ts`); a new year can push a large place over. The build fails past 50 KB of JavaScript per page; a slow build only warns (`docs/operations.md`, "Build time").
 - **Rate limits and outages.** FAC's `DEMO_KEY` allows about ten requests an hour; USAspending and Census occasionally time out. Rerun later: cached files are reused.
 
+## After the refresh: the bulk data
+
+Once a refresh is merged into `main`, rebuild the bulk export from it and release it: add the release's section to `scripts/export/CHANGES.md`, run `npm run verify`, push, then `npm run export:release` ([export.md](export.md), "Refreshing and releasing"). `npm run export` alone builds both bundles under `export/` (about 8 minutes) to look at first.
+
 ## Adding a dataset
 
 Add an entry to `LAYERS` in `pipeline/layers.ts` (the `capital` entry is the model), then run `npm run refresh -- docs`. The tests in `tests/refresh/` fail until every file the dataset writes, every receipt and its entry point belong to it, and until this page and the workflow match the registry.

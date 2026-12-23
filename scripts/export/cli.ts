@@ -88,8 +88,8 @@ async function writeTable(
   let excluded = 0;
   for (const row of rows()) {
     if (full.add(row)) await full.flush();
-    const cls = String(row.license_class);
-    classes[cls] = (classes[cls] ?? 0) + 1;
+    const cls = row.license_class;
+    if (typeof cls === "string") classes[cls] = (classes[cls] ?? 0) + 1;
     if (isOneOf(NON_COMMERCIAL, cls)) excluded++;
     if (onRow) await onRow(row);
   }

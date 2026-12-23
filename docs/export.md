@@ -26,7 +26,7 @@ It writes, under `--out`:
 - `etd-<date>-<shortsha>-commercial-safe/`: the same without the rows whose source carries a NonCommercial or NoDerivatives license (City of Mesa and City of Charlotte, CC BY-NC-SA; Oklahoma's budget books, CC BY-NC-ND) and the files derived from them;
 - `etd-<date>-<shortsha>.zip` and `etd-<date>-<shortsha>-commercial-safe.zip`.
 
-The full run takes about 8 minutes on the 4-core, 7 GB development machine and peaks around 0.6 GB of memory: about 4 minutes to read `data/` and write the CSV files (the local-units table alone, 15 million rows, takes most of it), and about 1.5 minutes per bundle for Parquet and `etd.duckdb`, then the zips. Sizes for the commit of December 21, 2026: the full zip 0.76 GB, the commercial-safe zip 0.75 GB (under GitHub's 2 GB limit for a release asset; the release script refuses a larger one).
+The full run takes about 8 minutes on the 4-core, 7 GB development machine, with about 0.5 GB of memory: about 3.5 minutes to read `data/` and write the CSV files (the local-units table alone, 15 million rows, takes 2 of them), about 1.7 minutes for the full bundle's Parquet files and `etd.duckdb` and 1 minute for the commercial-safe bundle's (it copies every table it has whole), then the zips. For the commit of December 21, 2026 the full zip is 535 MB and the commercial-safe zip 533 MB, each about 0.9 GB unzipped; GitHub's limit for a release asset is 2 GB, and the release script refuses a larger zip.
 
 ## How it is built
 

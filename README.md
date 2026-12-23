@@ -90,9 +90,18 @@ All data comes from official sources. Each source's record (address, year, retri
 - Each state's and city's own checkbooks and budget books, budget-against-actual data, payroll files, grant lists, contract lists, tax expenditure reports and capital budgets: listed on each place's Sources tab and in its receipts. Private individuals are never named.
 - [The Volcker Alliance, Truth and Integrity in State Budgeting](https://www.volckeralliance.org/): budget-practice indicators, in the transparency findings.
 
+## Bulk data for research and AI
+
+Everything the site publishes, in one versioned download: a tidy table per dataset (one row per figure, in Parquet and gzipped CSV), a DuckDB file with every table and its column comments, `facts.jsonl` (plain-English sentences, one per headline figure, each with its source's title, address and dates), a datasheet with the misuse rules, and a Frictionless `datapackage.json`. Every row carries its receipt (`source_id`, resolved in the sources table) and its source's license; a commercial-safe bundle leaves out the rows under NonCommercial or NoDerivatives licenses.
+
+- **Download:** the `data-<date>` releases on [GitHub Releases](https://github.com/isaacmyos/money-ledger/releases).
+- **Build it yourself:** `npm run export` writes both bundles to `export/` from the committed `data/` folder; the same commit gives the same bytes. [docs/export.md](docs/export.md) says how it is built, checked and released.
+- **Before you add anything up,** read the datasheet's misuse rules: never add across datasets, scopes or years; contract values and capital amounts aren't spending; "so far" isn't final; missing means not published, never zero.
+- **Cite it** as [CITATION.cff](CITATION.cff) says.
+
 ## License
 
-The code is under the [MIT License](LICENSE). The data keeps each source's terms: works of the US government are in the public domain, and the state and city sources that attach a license (some of them attribution, share-alike or noncommercial licenses) are listed in [DATA-LICENSE.md](DATA-LICENSE.md), with the license of the project's own compiled data.
+The code is under the [MIT License](LICENSE). The project's own compiled data (the compilation, mappings, crosswalks, receipts and the bulk export) is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data keeps each source's terms: works of the US government are in the public domain, and the state and city sources that attach a license (some of them attribution, share-alike or noncommercial licenses) are listed in [DATA-LICENSE.md](DATA-LICENSE.md).
 
 ## Contributing
 

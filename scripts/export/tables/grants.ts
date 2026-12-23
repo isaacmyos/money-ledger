@@ -87,7 +87,14 @@ export const grantsCheckbook: Extractor = {
     for (const { file, f } of grantFiles(ctx)) {
       const c = f.checkbook;
       if (c?.status !== "built") continue;
-      const out = new FileRows(ctx, "grants_checkbook", file, c.sourceIds);
+      // These rows are the checkbook's grant rows, totaled: they carry that file's license.
+      const out = new FileRows(
+        ctx,
+        "grants_checkbook",
+        file,
+        c.sourceIds,
+        `data/checkbooks/grants/${f.placeId}.json`,
+      );
       const p = ctx.place(f.placeId);
       const start = ctx.place(f.placeId).fyStart ?? 7;
       const codes = c.codes

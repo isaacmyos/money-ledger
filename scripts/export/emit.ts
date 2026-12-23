@@ -54,6 +54,8 @@ export class FileRows {
     readonly dataset: string,
     readonly dataFile: string,
     readonly ids: readonly string[],
+    /** The file whose license the rows carry, when it isn't the one they are read from. */
+    readonly licenseFrom: string = dataFile,
   ) {
     if (ids.length === 0) throw new Error(`export: ${dataFile} has no receipts`);
     for (const id of ids)
@@ -86,7 +88,7 @@ export class FileRows {
         throw new Error(`export: ${this.dataFile} ${f.measure}: ${f.value} is not whole dollars`);
       amountUsd = f.value;
     }
-    const license = this.ctx.license(sourceId, this.dataFile);
+    const license = this.ctx.license(sourceId, this.licenseFrom);
     // A file with many receipts (one per year) lists only the row's own; a file with a few lists
     // them all, since its figures are read across them.
     const own = f.sourceIds === undefined ? null : [...new Set(f.sourceIds)].join(";");
