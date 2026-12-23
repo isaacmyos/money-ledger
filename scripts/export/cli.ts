@@ -14,7 +14,15 @@
 // <dir>/data instead of a commit; for tests), --places <ids> (only files named for these places,
 // plus national files: a quick check), --no-zip.
 import { execFileSync } from "node:child_process";
-import { copyFileSync, createWriteStream, mkdirSync, mkdtempSync, rmSync, statSync } from "node:fs";
+import {
+  copyFileSync,
+  createWriteStream,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { once } from "node:events";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -57,6 +65,29 @@ const git = (args: string[], cwd: string): string =>
   execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
 
 /** Extracts a commit's data/ folder into a new temporary folder; returns that folder. */
+/**
+ * The commit the export is built from, and its date. In a git checkout, git answers. A snapshot
+ * of one commit (a release tarball, or the pre-push check's exported tree) has no .git: it names
+ * itself with ML_COMMIT and ML_COMMIT_DATE (YYYY-MM-DD), and its own data/ is that commit's.
+ */
+export function commitOf(
+  root: string,
+  ref: string,
+): { commit: string; date: string; git: boolean } {
+  if (existsSync(join(root, ".git"))) {
+    const commit = git(["rev-parse", ref], root);
+    return { commit, date: git(["show", "-s", "--format=%cs", commit], root), git: true };
+  }
+  const commit = process.env.ML_COMMIT;
+  const date = process.env.ML_COMMIT_DATE;
+  if (commit === undefined || date === undefined || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    throw new Error(
+      "Not a git checkout: set ML_COMMIT (the full commit id) and ML_COMMIT_DATE (YYYY-MM-DD) to name the snapshot.",
+    );
+  }
+  return { commit, date, git: false };
+}
+
 function checkoutData(root: string, commit: string): string {
   const dir = mkdtempSync(join(tmpdir(), "etd-export-data-"));
   execFileSync(
@@ -139,11 +170,14 @@ class Jsonl {
 
 export async function runExport(root: string, o: ExportOptions): Promise<ExportResult> {
   const started = Date.now();
-  const commit = git(["rev-parse", o.commit], root);
-  const commitDate = git(["show", "-s", "--format=%cs", commit], root);
+  const at = commitOf(root, o.commit);
+  const { commit } = at;
+  const commitDate = at.date;
   const date = o.date ?? commitDate;
   const name = `etd-${date}-${commit.slice(0, 7)}`;
-  const dataRoot = o.data ?? checkoutData(root, commit);
+  // A snapshot's own data/ is its commit's; a checkout reads the commit's data, not the tree's.
+  const copied = o.data === null && at.git;
+  const dataRoot = o.data ?? (copied ? checkoutData(root, commit) : join(root, "data"));
   try {
     const only = o.places === null ? null : new Set(["us", ...o.places]);
     const ctx = new Context(dataRoot, { commit, commitDate }, only);
@@ -250,7 +284,8 @@ export async function runExport(root: string, o: ExportOptions): Promise<ExportR
     result.seconds = (Date.now() - started) / 1000;
     return result;
   } finally {
-    if (o.data === null) rmSync(dataRoot, { recursive: true, force: true });
+    // Only the temporary copy of a commit's data/ goes; never the snapshot's own.
+    if (copied) rmSync(dataRoot, { recursive: true, force: true });
   }
 }
 

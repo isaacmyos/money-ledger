@@ -26,7 +26,7 @@ import {
 } from "../../schema/local.ts";
 import { MIN_GROUP, validatePayrollFile } from "../../schema/payroll.ts";
 import { validatePlaceFile } from "../../schema/validate.ts";
-import { runExport, type ExportResult } from "../../scripts/export/cli.ts";
+import { commitOf, runExport, type ExportResult } from "../../scripts/export/cli.ts";
 import {
   columnsOf,
   NON_COMMERCIAL,
@@ -186,9 +186,7 @@ describe("the files match the column definitions", () => {
 
   it("lists every file with its size and sha256 in the manifest, and the commit", () => {
     const m = checkJson(json(`${full}/manifest.json`), manifestSchema, "manifest.json");
-    expect(m.commit).toBe(
-      execFileSync("git", ["rev-parse", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(),
-    );
+    expect(m.commit).toBe(commitOf(ROOT, "HEAD").commit);
     for (const f of m.files) {
       const bytes = readFileSync(join(full, f.path));
       expect(bytes.length, f.path).toBe(f.bytes);
